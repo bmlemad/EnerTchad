@@ -312,7 +312,7 @@ def build_cap(m, lang, hero, fig, crumb=None):
     if lie is not None:
         nxt = ''.join(f'<a href="{escape(a["href"])}"><span class="pp-k">{text(a.i)}</span><b>{inner(a.b)}</b><span>{inner(a.span)}</span></a>' for a in lie.select('a.lie558-c'))
         suite = (f'<section class="pp-nextsec" aria-labelledby="pp-next"><div class="pp-wrap">'
-                 f'<h2 id="pp-next" class="pp-k">{text(lie.h2)}</h2><div class="pp-next">{nxt}</div></div></section>')
+                 f'<h2 id="pp-next">{text(lie.h2)}</h2><div class="pp-next">{nxt}</div></div></section>')
 
     # Sections avec fond alterne, ancres d origine conservees
     out = []
