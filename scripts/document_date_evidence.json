@@ -1,22 +1,22 @@
 {
   "/Fiche_Investisseur_EnerTchad.pdf": {
-    "git_blob_sha": "4fec9916383f6b4384657fe51092e7efbea433e6",
+    "git_blob_sha": "b5f1040b0123b96a6df0b2a7ca29b6d154dfb444",
     "document_date": "2026-11",
     "date_source": "PDF page 1"
   },
   "/Point_Etape_EnerTchad_2026.pdf": {
-    "git_blob_sha": "ee1a37d674f49cd41f2482de1dd4cefdb3291fa1",
+    "git_blob_sha": "26aebf30096c35e574cc58f81401e95d4749c324",
     "document_date": "2026-11",
     "date_source": "PDF page 1"
   },
   "/Brochure_EnerTchad.pdf": {
-    "git_blob_sha": "63d512f2f9f36fdb7731e9784d3a9bc89e81defd",
+    "git_blob_sha": "3533135f4e682ff483f059e9108fad402222bfc1",
     "document_date": "2026-09",
     "document_updated": "2026-11",
     "date_source": "PDF page 1"
   },
   "/Brochure_EnerTchad_EN.pdf": {
-    "git_blob_sha": "570efeb0e1b3bb1c4e57c011e3e56c62fb91f233",
+    "git_blob_sha": "71865f59a30d03a718020f6c329d3aaea1935d1e",
     "document_date": "2026-09",
     "document_updated": "2026-11",
     "date_source": "PDF page 1"
@@ -27,12 +27,12 @@
     "date_source": "PDF page 1"
   },
   "/Data_Book_EnerTchad.xlsx": {
-    "git_blob_sha": "4a27db1a921dc91e8dc5472fd8a53d5748508f82",
+    "git_blob_sha": "10fd612aec9458ee68326a36c645f726c5d9f200",
     "document_date": "2026-11",
     "date_source": "Onglet Lisez-moi"
   },
   "/Fiche_EnerTchad_AR.pdf": {
-    "git_blob_sha": "6b07594dbecc477772bc441815d666a415937f90",
+    "git_blob_sha": "c2a99123b6ced3a0c674a7283174a5ada24c9730",
     "document_date": "2026-11",
     "date_source": "PDF page 1"
   },
@@ -48,13 +48,13 @@
     "date_source": "PDF page 1"
   },
   "/Fiche_Technique_Intermediaire_EnerTchad.pdf": {
-    "git_blob_sha": "0b7dbe8000c6518e2de93e89c76638c2c23c4cde",
+    "git_blob_sha": "5f53b0a5aab41ebb2a8deffdf217af808f02cf4f",
     "document_date": "2026-10",
     "document_updated": "2026-11",
     "date_source": "PDF page 1"
   },
   "/Fiche_Technique_Intermediaire_EnerTchad_EN.pdf": {
-    "git_blob_sha": "a61893fabd20e605fac1ec2374d0209feb28eeef",
+    "git_blob_sha": "58744df0314d5b17c4e049a90a112665d2314c47",
     "document_date": "2026-10",
     "document_updated": "2026-11",
     "date_source": "PDF page 1"
