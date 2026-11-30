@@ -1208,3 +1208,32 @@ html:not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not
 /* 30 nov. 2026 (revue design, constat 13) : la ligne de crédit « Illustration de synthèse » est un lien autonome de 15 px de haut ;
    cible portée à 24 px au moins (WCAG 2.5.8) sans changer la taille du texte. */
 main a[href^="/credits-photos#"]:not(#_):not(#__){display:inline-block;padding-block:5px;line-height:1.2}
+
+/* ==== 30 nov. 2026 · Revue design, lot 2 : typographie harmonisée ====
+   Quatre rôles, une seule échelle, rien sous 12 px :
+   - sur-titre de section : Inter 600, 12 px, capitales espacées de .2em (style déjà majoritaire, 192 pages) ;
+   - étiquette de carte : Inter 600, 12 px, capitales ;
+   - donnée ou méta (date, statut, code, légende) : chasse fixe, 12 px au moins ;
+   - texte : note 14,08 · compact 15,04 · courant 16,32 · article 17,28 · chapeau 18,4 px.
+   Les couleurs ne changent pas. En-tête, pied de page et pages en arabe hors périmètre. */
+
+/* 1. Sur-titres de section : un seul style (l'accueil, les carnets et les pages d'outils utilisaient la chasse fixe à 11-12 px) */
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.pp-k:not(h2),h2#pp-conv,.hm-eyebrow,.jkick,.more-k,.cb-k,.kick,.atlas-kicker,.jn-kick,.prt560 .pk,.sec-next>a){font-family:var(--pp-sans,"Inter",system-ui,sans-serif)!important;font-size:12px!important;font-weight:600!important;letter-spacing:.2em!important;line-height:1.4!important;text-transform:uppercase!important}
+
+/* 2. Étiquettes de carte et libellés courts : 12 px */
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.pp-cell>span:first-child,.pp-lab,.pp-toc>span,figure.jn-fig>figcaption>b,figure.jn-fig>figcaption>span,.jn-date,.jn-art time,.jn-river time,.stats>div>.k,.et-product-specs span,.divc .dn,.pipe-ops>div>div,.stoiip-wrap>div>div,.atl-dc>p:not(.lead2),.wrap>p.note,.jn-fil time,.pp-cell>time:first-child,.isv-k,.ppl-tile>i,.ppl-ft>i,.et-proj-legend>span,.ctl>.hint,.et-dr-foot>span,.stoiip-row>div,.ppmap-src,.cops-map>figcaption,.pp-stats>.pp-cap,.jtab>caption,.sp-statusline>span,.sp-mapnote,.hz .hk,.osec,table thead th,table tbody th){font-size:12px!important}
+
+/* 3. Données et méta : une seule chasse fixe, 12 px au moins */
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.jmeta>span,.lie560-c>i,nav.jseq>a>span,nav.pgr .dir,.pc-spec,.pc-cat,.pc-seg,.term>dd>.ab,.isv-s>.no,.atl-tbl>caption,.cdm-lg,.atc-stat>span,.atc-note,.isv-note,.hm-flag,.sp-state,figure.ppmap>figcaption>span,.et-dr-meta>span,.sp-card .meta,.im-status,.cdm-g li>button,table.atl-tbl th){font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:12px!important}
+
+/* 4. Texte courant : 16,32 px (les pages juridiques, Engagements, Communautés, la liste des communiqués et les pôles variaient de 15,36 à 17 px) */
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.pp-prose>p:not([class]),.pp-prose-w>ul>li:not([class]),.pp-prose-w>ol>li:not([class]),.pp-prose-w>div>p:not([class]),.pp-prose-w>p.vi-credit,section.et-web>p,ul.pp-dl>li,.pp-rel-body>p,ul.pp-cards>li,.pp-cap>p,ul.pp-domains>li,ul.pp-feed>li,ol.pp-steps>li,aside.et-status>p,aside.et-readiness>p,.svc-head>p,.atlas-method>p,ul.cops-list>li,.jn-river>ol>li,.pp-promise>div>p,.pp-proj>article>p,.pp-progress>.pp-wrap>p,.pp-wrap>p:not([class]),header.pp-hero-s>.pp-wrap>p:not([class]),.sp-head>p,.cr-item>div>p:not(.cr-meta),.et-product-proof>div>p,.panel ol>li>p,.pp-contrib>ul>li,.sp-callout>p,.thero>p.sub,.ec-directory>p){font-size:1.02rem!important}
+
+/* 5. Texte compact des cartes : 15,04 px (de 12,8 à 14,72 px sur les pages Sites, Réseau, Outils, Carnets, Glossaire) */
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.term>dd,.isv-s>p,.jn-art>p,.jn-lead>p,li.et-hang,a.tool-card>p,.card-m>p,.glow-card>p,.divc>p,.site>p,.modref-grid>div>p,.scada-integrity>div>p,.atlas-card>p,.et-facts dd,.tc-list>li>p,.atc-pd,.ppl-note,.icorr-p-d,.hm-impact>li>p,.eq-list>li>p,.panel>aside>p){font-size:.94rem!important}
+
+/* 6. Notes : 14,08 px */
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.pp-fignote,.disc,.cr-meta,.hm-footnote,.et-privacy,.hm-note,.im-note,.sf-note,.et-dr-note,.aeor-note){font-size:.88rem!important}
+
+/* 7. Chapeaux : 18,4 px */
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.hm-lead,.sp-lead,.isv-lead,.atl-dc>p.lead2,header.atlas-hero>p,.pp-head>p.pp-lead,.ec-lead,.im-lede){font-size:1.15rem!important}
