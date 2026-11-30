@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { withRealisticImages, PHOTOS } from '../lib/realistic-images.js';
+import { withImmersifJournal } from '../lib/immersif-journal.js';
 
 // 30 novembre 2026 (décision du DG) : uniquement des images réalistes.
 const LINE = /\/assets\/img\/p\/|\/assets\/img\/(chantier-ferraillage|casques-chantier|code-numerique)\.webp/;
@@ -19,9 +20,10 @@ for (const [file, photo] of cases) test(`photo réaliste en héros : ${file}`, (
 });
 test('les planches au trait des carnets sont retirées, le texte reste', () => {
   const src = fs.readFileSync('journal-gaz-torche.html', 'utf8');
-  const out = withRealisticImages(src);
+  const out = withRealisticImages(withImmersifJournal(src));
   assert.ok(!/<figure class="jn-fig"/.test(out));
-  assert.equal((out.match(/<p\b/g) || []).length, (src.match(/<p\b/g) || []).length);
+  assert.equal((out.match(/data-et-image-credit/g) || []).length, 1, 'mention IA après la scène');
+  assert.equal((out.match(/<p\b/g) || []).length - 1, (src.match(/<p\b/g) || []).length, 'texte inchangé (+ la mention)');
 });
 test('chaque photo a ses quatre variantes', () => {
   for (const [key, [dir]] of Object.entries(PHOTOS)) for (const v of ['1400.webp', '800.webp', 'm720.webp', 'm720.avif'])
