@@ -340,7 +340,7 @@ def build_main(m, lang, hero, fig):
                    + '<span aria-hidden="true">→</span>'.join(parts) + '</nav>')
     secs.append(('suite', li.h2.get_text(), '',
                  f'<section class="pp-nextsec" aria-labelledby="pp-next"><div class="pp-wrap">'
-                 f'<h2 id="pp-next" class="pp-k">{text(li.h2)}</h2><div class="pp-next">{nxt}</div>{chain_h}</div></section>'))
+                 f'<h2 id="pp-next">{text(li.h2)}</h2><div class="pp-next">{nxt}</div>{chain_h}</div></section>'))
 
     # Sous-navigation (ancres des sections presentes)
     want = ['conviction', 'metier', 'solutions', 'offre', 'approche', 'cas', 'chiffres', 'chantiers', 'documents']
