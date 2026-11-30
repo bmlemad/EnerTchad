@@ -34,7 +34,9 @@ RULES = [
         r'|<b>80 ?%</b><span>De contenu local')),
     ('libellés des segments : Raffinage & Distribution, Ingénierie & Services (24-26/11)', re.compile(
         r'P[ôo]le Distribution|EnerConseils — ing[ée]nierie & conseil|EnerConseils — engineering & advisory'
-        r'|[Ll]e segment Aval\b|[Tt]he Downstream segment')),
+        r'|[Ll]e segment Aval\b|[Tt]he Downstream segment'
+        # 28/11 (inspection visuelle) : fil d’Ariane et surtitres des pages du segment
+        r'|<p class="pp-k">(?:Aval|Downstream|Amont|Upstream|Intermédiaire|Midstream) · |href="/aval/">Distribution</a>|href="/pole-aval-en">Distribution</a>')),
     ('7 chantiers phares : le corridor est retiré (22/11)', re.compile(
         r'\b8 (?:chantiers phares|dated flagship projects|flagship projects)|>8</b><span>(?:chantiers phares|dated flagship|flagship projects)')),
     ('corridor Doba–Kribi : pas un débouché d’EnerTchad (22/11)', re.compile(

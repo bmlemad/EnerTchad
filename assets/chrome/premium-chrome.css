@@ -1101,7 +1101,7 @@ img.et-logo{height:44px!important;width:auto!important}
 #nav .brand,footer .brand,.foot-brand .brand{position:relative;display:flex!important;align-items:flex-start!important;gap:0!important;min-height:44px;padding:0!important}
 #nav .brand{margin-right:10px!important}
 .brand .brand-tx.et-tag{position:absolute!important;left:54px!important;top:31px;margin:0!important;padding:0!important;line-height:1!important;font-size:0!important;white-space:nowrap}
-.brand .brand-tx.et-tag small{display:block!important;font:500 10px/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.14em!important;text-transform:uppercase}
+.brand .brand-tx.et-tag small{display:block!important;font:500 11.5px/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.14em!important;text-transform:uppercase}
 #nav .brand .brand-tx.et-tag small{color:var(--et-glass-ink)!important;opacity:.78}
 @media(max-width:768px){.et-logo,img.et-logo{height:38px!important}#nav .brand .brand-tx.et-tag{display:none}}
 }
@@ -1189,3 +1189,5 @@ footer.pft .fn-form :is(input,button),footer.pft .foot-social a{border-radius:0!
 /* Barre mobile du bas : masquée au défilement vers le bas et quand le menu est ouvert (classe posée par nav_a.js) */
 html body #nezBar.nez-cache{transform:translateY(calc(100% + 2px))!important;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){html body #nezBar{transition:transform .25s ease}}
+/* 28 nov. 2026 (inspection visuelle) : fil d’Ariane des Carnets à 12 px (règle inline .crumb à .7rem dans chaque carnet daté, non réécrit). */
+.jhero nav.crumb:not(#_):not(#__){font-size:.75rem}

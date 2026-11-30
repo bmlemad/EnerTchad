@@ -21,3 +21,5 @@ html footer.pft .foot-resources a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):n
 @media(min-width:561px){footer.pft[data-et-footer-columns="2"] .foot-grid>:first-child{grid-column:span 2}}
 /* 17 novembre 2026 : dans le bloc de marque du pied de page, l'e-mail, le telephone et l'adresse sont chacun sur leur ligne (ils partageaient une ligne a l'ordinateur) */
 html footer.pft .foot-brand .pft-contact{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+/* 28 nov. 2026 (inspection visuelle) : la règle du thème clair « header nav » de nav_a.css donnait un fond blanc à 58 % à ce bloc posé sur le héros sombre (texte blanc, contraste 2,8:1). */
+.pp-hero nav.et-architecture-context{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
