@@ -466,3 +466,7 @@ body.hm #chaine#chaine .hm-groupe .hm-seg-body>a{margin-top:auto}
 @media (min-width:821px) and (max-width:899px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:370px}}
 @media (min-width:1181px) and (max-width:1339px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:420px}}
 @media (min-width:1340px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:372px}}
+
+/* 30 nov. 2026 (revue des images de fond) : chaque carte de segment est cadrée sur son sujet ; au centre, la carte
+   Exploration & Production ne montrait que du ciel, le derrick étant à droite de la photo. */
+html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/upstream-"]{object-position:68% 50%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/transport-"]{object-position:58% 50%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/refining-"]{object-position:55% 45%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/petrochemicals-"]{object-position:56% 50%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/engineering-"]{object-position:60% 50%!important}

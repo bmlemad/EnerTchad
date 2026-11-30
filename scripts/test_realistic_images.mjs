@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { withRealisticImages, PHOTOS } from '../lib/realistic-images.js';
+
+// 30 novembre 2026 (décision du DG) : uniquement des images réalistes.
+const LINE = /\/assets\/img\/p\/|\/assets\/img\/(chantier-ferraillage|casques-chantier|code-numerique)\.webp/;
+const cases = [
+  ['amont/index.html', 'upstream'], ['pole-amont-en.html', 'upstream'], ['achats.html', 'clients'],
+  ['investisseurs.html', 'refining'], ['communautes.html', 'communautes-eau'], ['tchaditude/index.html', 'formation-talents'],
+  ['intermediaire/index.html', 'transport'], ['petrochimie/index.html', 'petrochemicals'], ['aval/produits.html', 'station-service']
+];
+for (const [file, photo] of cases) test(`photo réaliste en héros : ${file}`, () => {
+  const out = withRealisticImages(fs.readFileSync(file, 'utf8'));
+  assert.ok(!LINE.test(out), 'plus aucun dessin au trait');
+  assert.ok(out.includes(`<picture data-et-realiste="${photo}">`));
+  assert.ok(out.includes('data-et-image-credit'));
+  assert.equal(withRealisticImages(out), out);
+});
+test('les planches au trait des carnets sont retirées, le texte reste', () => {
+  const src = fs.readFileSync('journal-gaz-torche.html', 'utf8');
+  const out = withRealisticImages(src);
+  assert.ok(!/<figure class="jn-fig"/.test(out));
+  assert.equal((out.match(/<p\b/g) || []).length, (src.match(/<p\b/g) || []).length);
+});
+test('chaque photo a ses quatre variantes', () => {
+  for (const [key, [dir]] of Object.entries(PHOTOS)) for (const v of ['1400.webp', '800.webp', 'm720.webp', 'm720.avif'])
+    assert.ok(fs.statSync(`${dir.slice(1)}${key}-${v}`).size > 1000, `${key}-${v}`);
+});

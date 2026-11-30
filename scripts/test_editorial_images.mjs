@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { EDITORIAL_IMAGES, withEditorialImages } from '../lib/editorial-images.js';
 import { withImageCollection } from '../lib/image-collection.js';
+import { HERO_REPLACES_EDITORIAL } from '../lib/realistic-images.js';
 
 for (const item of EDITORIAL_IMAGES) for (const [index, route] of item.routes.entries()) {
   test(`editorial collection preserves content and adds a disclosed responsive image: ${route}`, () => {
     const file = route.endsWith('/') ? `${route.slice(1)}index.html` : `${route.slice(1)}.html`;
     const source = fs.readFileSync(file, 'utf8');
     const out = withImageCollection(source);
+    // 30 novembre 2026 : sur ces pages, le héros reprend la même illustration ; elle n'est pas répétée plus bas.
+    if (HERO_REPLACES_EDITORIAL.has(route)) { assert.equal((out.match(/data-et-editorial-image=/g) || []).length, 0); return; }
     assert.equal((out.match(/data-et-editorial-image=/g) || []).length, 1);
     assert.ok(out.includes(`data-et-editorial-image="${item.key}"`));
     assert.ok(out.includes(`alt="${item.alt[index]}"`));

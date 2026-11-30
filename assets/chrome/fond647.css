@@ -436,3 +436,7 @@ html.et-jlight #nav.nav:not(.scrolled)::after{content:none!important}
    la carte retrecit (1024 px : « Criblage · chimie EO… ») ; la pastille passe a la ligne au lieu de perdre son texte, rayon 12 px
    (identique a la pilule sur une ligne, rectangle arrondi sur deux). */
 .plc-badge{white-space:normal;overflow:visible;text-overflow:clip;border-radius:12px;line-height:1.35}
+
+/* 30 nov. 2026 (décision du DG : uniquement des images réalistes) : les fonds texturés au trait sont retirés ;
+   la page garde sa couleur de fond. */
+html[data-fond]:not(#rf0):not(#rf1):not(#rf2):not(#rf3):not(#rf4):not(#rf5):not(#rf6):not(#rf7):not(#rf8):not(#rf9):not(#rf10):not(#rf11):not(#rf12):not(#rf13):not(#rf14):not(#rf15):not(#rf16):not(#rf17):not(#rf18):not(#rf19):not(#rf20):not(#rf21):not(#rf22):not(#rf23):not(#rf24):not(#rf25):not(#rf26):not(#rf27):not(#rf28):not(#rf29) body :is(.rootland,.diapo){background-image:none!important}
