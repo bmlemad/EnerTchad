@@ -1191,3 +1191,20 @@ html body #nezBar.nez-cache{transform:translateY(calc(100% + 2px))!important;poi
 @media (prefers-reduced-motion:no-preference){html body #nezBar{transition:transform .25s ease}}
 /* 28 nov. 2026 (inspection visuelle) : fil d’Ariane des Carnets à 12 px (règle inline .crumb à .7rem dans chaque carnet daté, non réécrit). */
 .jhero nav.crumb:not(#_):not(#__){font-size:.75rem}
+/* 30 nov. 2026 (revue design, constat 1) : courbe de trajectoire d’Investisseurs (FR/EN). Ses styles avaient disparu le 1er oct. 2026
+   (refonte premium) : libellés en liens noirs soulignés, illisibles en thème sombre. Rendu statique, deux thèmes, libellés ≥ 12 px à l’écran. */
+.tj-svg:not(#_):not(#__) .tj-trait{stroke:#E3BC62;stroke-width:2.6;stroke-linecap:round;fill:none}
+.tj-svg:not(#_):not(#__) .tj-dot{fill:#E3BC62;stroke:#0B1422;stroke-width:2}
+.tj-svg:not(#_):not(#__) .tj-l1{font-family:var(--fm,ui-monospace,monospace);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;fill:rgba(233,238,245,.72)}
+.tj-svg:not(#_):not(#__) .tj-l2{font-family:var(--fb,Inter,system-ui,sans-serif);font-size:15.5px;font-weight:700;fill:#fff}
+.tj-svg:not(#_):not(#__) a.tj-a,.tj-svg:not(#_):not(#__) a.tj-a text{text-decoration:none}
+.tj-svg:not(#_):not(#__) a.tj-a:focus-visible{outline:2px solid #E3BC62;outline-offset:3px}
+html.et-plight .tj-svg:not(#_):not(#__) .tj-trait{stroke:#A8822C}
+html.et-plight .tj-svg:not(#_):not(#__) .tj-dot{fill:#C9A24B;stroke:#F5F1E8}
+html.et-plight .tj-svg:not(#_):not(#__) .tj-l1{fill:rgba(20,32,50,.68)}
+html.et-plight .tj-svg:not(#_):not(#__) .tj-l2{fill:#14202E}
+/* Le soulignement des liens de .pp-prose (pole-premium, 24 identifiants, !important) touchait les libellés : neutralisé pour la seule courbe. */
+html:not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13):not(#t14):not(#t15):not(#t16):not(#t17):not(#t18):not(#t19):not(#t20):not(#t21):not(#t22):not(#t23):not(#t24) body main.ppl .tj-svg a.tj-a{text-decoration:none!important}
+/* 30 nov. 2026 (revue design, constat 13) : la ligne de crédit « Illustration de synthèse » est un lien autonome de 15 px de haut ;
+   cible portée à 24 px au moins (WCAG 2.5.8) sans changer la taille du texte. */
+main a[href^="/credits-photos#"]:not(#_):not(#__){display:inline-block;padding-block:5px;line-height:1.2}

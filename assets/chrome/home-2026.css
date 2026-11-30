@@ -455,3 +455,14 @@ body.hm #contact-accueil#contact-accueil .hm-exits a:last-child{--ed-line:transp
 html:not(.et-plight) body.hm #vision#vision .hm-brief>div{position:relative;isolation:isolate}
 html:not(.et-plight) body.hm #vision#vision .hm-brief>div::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(8,14,26,.62);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
 html:not(.et-plight) body.hm #vision#vision .hm-brief dt{color:#e3e8f0}
+
+/* 30 nov. 2026 (revue design, constat 2) : cartes des cinq segments. Le voile du panneau était retiré en thème clair
+   (règle x_cd « main div {background-image:none!important} ») et son flou par nav_a : texte posé à nu sur la photo.
+   Voile dense restauré dans les deux thèmes, panneaux de même hauteur (sur-titres alignés), liens en pied, sur-titre à 12,5 px. */
+body.hm #chaine#chaine .hm-seg .hm-seg-body{background-image:linear-gradient(180deg,rgba(8,14,26,.76),rgba(8,14,26,.9))!important}
+body.hm #chaine#chaine .hm-groupe .hm-seg-k{font-size:12.5px;letter-spacing:.1em;line-height:1.5}
+body.hm #chaine#chaine .hm-groupe .hm-seg-body>a{margin-top:auto}
+@media (min-width:821px) and (max-width:1180px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:345px}}
+@media (min-width:821px) and (max-width:899px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:370px}}
+@media (min-width:1181px) and (max-width:1339px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:420px}}
+@media (min-width:1340px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:372px}}
