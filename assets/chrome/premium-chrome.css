@@ -1237,3 +1237,11 @@ html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):
 
 /* 7. Chapeaux : 18,4 px */
 html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.hm-lead,.sp-lead,.isv-lead,.atl-dc>p.lead2,header.atlas-hero>p,.pp-head>p.pp-lead,.ec-lead,.im-lede){font-size:1.15rem!important}
+
+/* ==== 30 nov. 2026 · Images réalistes (décision du DG) et revue des images de fond, lot A ====
+   Une image de fond n'occupe plus que la hauteur d'un écran : au-delà, elle s'efface en fondu dans le fond de la section.
+   Elle était étirée sur toute la hauteur des sections longues (jusqu'à 6 fois sur ordinateur, 41 fois sur mobile). */
+html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body :is(img.im-bg,img.vi-band-img){max-height:max(100vh,640px)!important;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+/* Héros en photo : l'image s'efface sous le texte (moitié gauche) pour garder le titre et le chapeau lisibles,
+   la photo restant entière à droite. */
+@media (min-width:700px){html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body header#top-pole :is(picture[data-et-realiste],picture[data-et-collection])>img.pp-hero-img{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,#000 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,#000 72%)}}
