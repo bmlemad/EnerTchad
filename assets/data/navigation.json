@@ -584,7 +584,7 @@
   {
    "id": "b",
    "label": "Activités",
-   "description": "Cinq segments, trois fonctions techniques, des solutions par besoin.",
+   "description": "Cinq segments, une académie, deux marques partenaires, des solutions par besoin.",
    "overview": [
     "Vue d’ensemble",
     "Nos activités",
@@ -622,16 +622,16 @@
      ]
     },
     {
-     "title": "Fonctions techniques",
+     "title": "Académie et marques partenaires",
      "links": [
       [
        "Durabilité · GreenTech",
-       "Eau, torchage, HSE-Q",
+       "Marque de STIM SA",
        "/greentech/"
       ],
       [
        "Technologies & données · TchadiTech",
-       "Numérique, données",
+       "Marque de STIM SA",
        "/tchaditech/"
       ],
       [
@@ -1044,7 +1044,7 @@
   {
    "id": "b",
    "label": "Activities",
-   "description": "Five segments, three technical functions, solutions by need.",
+   "description": "Five segments, one academy, two partner brands, solutions by need.",
    "overview": [
     "Overview",
     "What we do",
@@ -1082,16 +1082,16 @@
      ]
     },
     {
-     "title": "Technical functions",
+     "title": "Academy and partner brands",
      "links": [
       [
        "Sustainability · GreenTech",
-       "Water, flaring, HSE-Q",
+       "A STIM SA brand",
        "/pole-greentech-en"
       ],
       [
        "Technology & data · TchadiTech",
-       "Digital, data",
+       "A STIM SA brand",
        "/pole-tchaditech-en"
       ],
       [

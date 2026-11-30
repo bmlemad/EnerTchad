@@ -23,7 +23,7 @@
 - Conseil pressenti : GCIC
 
 ## Organisation
-EnerTchad est une **société unique** (pas un groupe, pas de filiales), organisée en **cinq segments** — Exploration & Production, Transport & Logistique, Raffinage & Distribution, Pétrochimie, Ingénierie & Services. Trois fonctions techniques servent ces cinq segments : GreenTech (durabilité), TchadiTech (technologies), Tchaditude (capital humain). Construire, à terme, un groupe énergétique intégré à capitaux tchadiens est une ambition, pas une description de la société actuelle.
+EnerTchad est une **société unique** (pas un groupe, pas de filiales), organisée en **cinq segments** — Exploration & Production, Transport & Logistique, Raffinage & Distribution, Pétrochimie, Ingénierie & Services. Tchaditude (capital humain), l’académie d’EnerTchad, sert ces cinq segments, avec GreenTech (durabilité) et TchadiTech (technologies), marques de son partenaire STIM SA. Construire, à terme, un groupe énergétique intégré à capitaux tchadiens est une ambition, pas une description de la société actuelle.
 
 ## Palette officielle
 Le logo officiel est un trèfle à quatre pétales dans un anneau d'or, sur fond crème.
