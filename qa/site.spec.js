@@ -324,7 +324,9 @@ test('trust center — FR / EN / AR', async ({ browser }) => {
     expect(response.status(), path).toBe(200);
     await expect(page.locator('html').first(), path).toHaveAttribute('lang', lang);
     await expect(page.locator(trust).first(), path).toBeVisible();
-    await expect(page.locator(trust + ' a[href]'), path).toHaveCount(count);
+    // 1er décembre 2026 (#382) : la mention « illustrations de synthèse générées par IA » de l'accueil s'ajoute à la bande,
+    // avec son lien vers les crédits ; elle n'est pas une sortie et n'entre pas dans le compte.
+    await expect(page.locator(trust + ' a[href]:not([href^="/credits-photos"])'), path).toHaveCount(count);
     await expect(page.locator(trust + ' a[href]').first(), path).toHaveAttribute('href', /.+/);
     const state = await page.evaluate(selector => ({
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
