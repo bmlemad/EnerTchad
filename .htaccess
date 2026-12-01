@@ -761,41 +761,41 @@ RewriteRule ^pole\-greentech\-transition$ https://%{HTTP_HOST}/greentech/#transi
 # /pole-greentech-transition.html /greentech/#transition 308!
 RewriteRule ^pole\-greentech\-transition\.html$ https://%{HTTP_HOST}/greentech/#transition [R=308,END,NE]
 
-# /pole-enertech /tchaditech/ 308!
-RewriteRule ^pole\-enertech$ https://%{HTTP_HOST}/tchaditech/ [R=308,END,NE]
+# /pole-enertech /enertech/ 308!
+RewriteRule ^pole\-enertech$ https://%{HTTP_HOST}/enertech/ [R=308,END,NE]
 
-# /pole-enertech.html /tchaditech/ 308!
-RewriteRule ^pole\-enertech\.html$ https://%{HTTP_HOST}/tchaditech/ [R=308,END,NE]
+# /pole-enertech.html /enertech/ 308!
+RewriteRule ^pole\-enertech\.html$ https://%{HTTP_HOST}/enertech/ [R=308,END,NE]
 
-# /pole-enertech-innovations /tchaditech/#innovations 308!
-RewriteRule ^pole\-enertech\-innovations$ https://%{HTTP_HOST}/tchaditech/#innovations [R=308,END,NE]
+# /pole-enertech-innovations /enertech/#innovations 308!
+RewriteRule ^pole\-enertech\-innovations$ https://%{HTTP_HOST}/enertech/#innovations [R=308,END,NE]
 
-# /pole-enertech-innovations.html /tchaditech/#innovations 308!
-RewriteRule ^pole\-enertech\-innovations\.html$ https://%{HTTP_HOST}/tchaditech/#innovations [R=308,END,NE]
+# /pole-enertech-innovations.html /enertech/#innovations 308!
+RewriteRule ^pole\-enertech\-innovations\.html$ https://%{HTTP_HOST}/enertech/#innovations [R=308,END,NE]
 
-# /pole-enertech-outils /tchaditech/outils 308!
-RewriteRule ^pole\-enertech\-outils$ https://%{HTTP_HOST}/tchaditech/outils [R=308,END,NE]
+# /pole-enertech-outils /enertech/outils 308!
+RewriteRule ^pole\-enertech\-outils$ https://%{HTTP_HOST}/enertech/outils [R=308,END,NE]
 
-# /pole-enertech-outils.html /tchaditech/outils 308!
-RewriteRule ^pole\-enertech\-outils\.html$ https://%{HTTP_HOST}/tchaditech/outils [R=308,END,NE]
+# /pole-enertech-outils.html /enertech/outils 308!
+RewriteRule ^pole\-enertech\-outils\.html$ https://%{HTTP_HOST}/enertech/outils [R=308,END,NE]
 
-# /pole-enertech-rd /tchaditech/#rd 308!
-RewriteRule ^pole\-enertech\-rd$ https://%{HTTP_HOST}/tchaditech/#rd [R=308,END,NE]
+# /pole-enertech-rd /enertech/#rd 308!
+RewriteRule ^pole\-enertech\-rd$ https://%{HTTP_HOST}/enertech/#rd [R=308,END,NE]
 
-# /pole-enertech-rd.html /tchaditech/#rd 308!
-RewriteRule ^pole\-enertech\-rd\.html$ https://%{HTTP_HOST}/tchaditech/#rd [R=308,END,NE]
+# /pole-enertech-rd.html /enertech/#rd 308!
+RewriteRule ^pole\-enertech\-rd\.html$ https://%{HTTP_HOST}/enertech/#rd [R=308,END,NE]
 
-# /pole-enertech-recits /tchaditech/#recits 308!
-RewriteRule ^pole\-enertech\-recits$ https://%{HTTP_HOST}/tchaditech/#recits [R=308,END,NE]
+# /pole-enertech-recits /enertech/#recits 308!
+RewriteRule ^pole\-enertech\-recits$ https://%{HTTP_HOST}/enertech/#recits [R=308,END,NE]
 
-# /pole-enertech-recits.html /tchaditech/#recits 308!
-RewriteRule ^pole\-enertech\-recits\.html$ https://%{HTTP_HOST}/tchaditech/#recits [R=308,END,NE]
+# /pole-enertech-recits.html /enertech/#recits 308!
+RewriteRule ^pole\-enertech\-recits\.html$ https://%{HTTP_HOST}/enertech/#recits [R=308,END,NE]
 
-# /pole-enertech-socle /tchaditech/#socle 308!
-RewriteRule ^pole\-enertech\-socle$ https://%{HTTP_HOST}/tchaditech/#socle [R=308,END,NE]
+# /pole-enertech-socle /enertech/#socle 308!
+RewriteRule ^pole\-enertech\-socle$ https://%{HTTP_HOST}/enertech/#socle [R=308,END,NE]
 
-# /pole-enertech-socle.html /tchaditech/#socle 308!
-RewriteRule ^pole\-enertech\-socle\.html$ https://%{HTTP_HOST}/tchaditech/#socle [R=308,END,NE]
+# /pole-enertech-socle.html /enertech/#socle 308!
+RewriteRule ^pole\-enertech\-socle\.html$ https://%{HTTP_HOST}/enertech/#socle [R=308,END,NE]
 
 # /pole-enertalents /tchaditude/ 308!
 RewriteRule ^pole\-enertalents$ https://%{HTTP_HOST}/tchaditude/ [R=308,END,NE]
@@ -899,20 +899,23 @@ RewriteRule ^pole\-enertalents\-en\.html$ https://%{HTTP_HOST}/pole-tchaditude-e
 # /og-enertalents.jpg /og-tchaditude.jpg 308!
 RewriteRule ^og\-enertalents\.jpg$ https://%{HTTP_HOST}/og-tchaditude.jpg [R=308,END,NE]
 
-# /enertech /tchaditech/ 308!
-RewriteRule ^enertech$ https://%{HTTP_HOST}/tchaditech/ [R=308,END,NE]
+# /tchaditech /enertech/ 308!
+RewriteRule ^tchaditech$ https://%{HTTP_HOST}/enertech/ [R=308,END,NE]
 
-# /enertech/* /tchaditech/:splat 308!
-RewriteRule ^enertech/(.*)$ https://%{HTTP_HOST}/tchaditech/$1 [R=308,END,NE]
+# /tchaditech/ /enertech/ 308!
+RewriteRule ^tchaditech/$ https://%{HTTP_HOST}/enertech/ [R=308,END,NE]
 
-# /pole-enertech-en /pole-tchaditech-en 308!
-RewriteRule ^pole\-enertech\-en$ https://%{HTTP_HOST}/pole-tchaditech-en [R=308,END,NE]
+# /pole-tchaditech-en /pole-enertech-en 308!
+RewriteRule ^pole\-tchaditech\-en$ https://%{HTTP_HOST}/pole-enertech-en [R=308,END,NE]
 
-# /pole-enertech-en.html /pole-tchaditech-en 308!
-RewriteRule ^pole\-enertech\-en\.html$ https://%{HTTP_HOST}/pole-tchaditech-en [R=308,END,NE]
+# /pole-tchaditech-en.html /pole-enertech-en 308!
+RewriteRule ^pole\-tchaditech\-en\.html$ https://%{HTTP_HOST}/pole-enertech-en [R=308,END,NE]
 
-# /enertech/ /tchaditech/ 308!
-RewriteRule ^enertech/$ https://%{HTTP_HOST}/tchaditech/ [R=308,END,NE]
+# /og-tchaditech.jpg /og-enertech.jpg 308!
+RewriteRule ^og\-tchaditech\.jpg$ https://%{HTTP_HOST}/og-enertech.jpg [R=308,END,NE]
+
+# /og-tchaditech-en.jpg /og-enertech-en.jpg 308!
+RewriteRule ^og\-tchaditech\-en\.jpg$ https://%{HTTP_HOST}/og-enertech-en.jpg [R=308,END,NE]
 
 # /enertalents/ /tchaditude/ 308!
 RewriteRule ^enertalents/$ https://%{HTTP_HOST}/tchaditude/ [R=308,END,NE]
@@ -989,29 +992,56 @@ RewriteRule ^tchaditude/rayonnement$ https://%{HTTP_HOST}/tchaditude/#rayonnemen
 # /tchaditude/partenariats /tchaditude/#partenariats 308!
 RewriteRule ^tchaditude/partenariats$ https://%{HTTP_HOST}/tchaditude/#partenariats [R=308,END,NE]
 
-# /tchaditech/socle-en /pole-tchaditech-en#socle 308!
-RewriteRule ^tchaditech/socle\-en$ https://%{HTTP_HOST}/pole-tchaditech-en#socle [R=308,END,NE]
+# /enertech/socle-en /pole-enertech-en#socle 308!
+RewriteRule ^enertech/socle\-en$ https://%{HTTP_HOST}/pole-enertech-en#socle [R=308,END,NE]
 
-# /tchaditech/rd-en /pole-tchaditech-en#rd 308!
-RewriteRule ^tchaditech/rd\-en$ https://%{HTTP_HOST}/pole-tchaditech-en#rd [R=308,END,NE]
+# /enertech/rd-en /pole-enertech-en#rd 308!
+RewriteRule ^enertech/rd\-en$ https://%{HTTP_HOST}/pole-enertech-en#rd [R=308,END,NE]
 
-# /tchaditech/innovations-en /pole-tchaditech-en#innovations 308!
-RewriteRule ^tchaditech/innovations\-en$ https://%{HTTP_HOST}/pole-tchaditech-en#innovations [R=308,END,NE]
+# /enertech/innovations-en /pole-enertech-en#innovations 308!
+RewriteRule ^enertech/innovations\-en$ https://%{HTTP_HOST}/pole-enertech-en#innovations [R=308,END,NE]
 
-# /tchaditech/recits-en /pole-tchaditech-en#recits 308!
-RewriteRule ^tchaditech/recits\-en$ https://%{HTTP_HOST}/pole-tchaditech-en#recits [R=308,END,NE]
+# /enertech/recits-en /pole-enertech-en#recits 308!
+RewriteRule ^enertech/recits\-en$ https://%{HTTP_HOST}/pole-enertech-en#recits [R=308,END,NE]
 
-# /tchaditech/socle /tchaditech/#socle 308!
-RewriteRule ^tchaditech/socle$ https://%{HTTP_HOST}/tchaditech/#socle [R=308,END,NE]
+# /enertech/socle /enertech/#socle 308!
+RewriteRule ^enertech/socle$ https://%{HTTP_HOST}/enertech/#socle [R=308,END,NE]
 
-# /tchaditech/rd /tchaditech/#rd 308!
-RewriteRule ^tchaditech/rd$ https://%{HTTP_HOST}/tchaditech/#rd [R=308,END,NE]
+# /enertech/rd /enertech/#rd 308!
+RewriteRule ^enertech/rd$ https://%{HTTP_HOST}/enertech/#rd [R=308,END,NE]
 
-# /tchaditech/innovations /tchaditech/#innovations 308!
-RewriteRule ^tchaditech/innovations$ https://%{HTTP_HOST}/tchaditech/#innovations [R=308,END,NE]
+# /enertech/innovations /enertech/#innovations 308!
+RewriteRule ^enertech/innovations$ https://%{HTTP_HOST}/enertech/#innovations [R=308,END,NE]
 
-# /tchaditech/recits /tchaditech/#recits 308!
-RewriteRule ^tchaditech/recits$ https://%{HTTP_HOST}/tchaditech/#recits [R=308,END,NE]
+# /enertech/recits /enertech/#recits 308!
+RewriteRule ^enertech/recits$ https://%{HTTP_HOST}/enertech/#recits [R=308,END,NE]
+
+# /tchaditech/socle-en /pole-enertech-en#socle 308!
+RewriteRule ^tchaditech/socle\-en$ https://%{HTTP_HOST}/pole-enertech-en#socle [R=308,END,NE]
+
+# /tchaditech/rd-en /pole-enertech-en#rd 308!
+RewriteRule ^tchaditech/rd\-en$ https://%{HTTP_HOST}/pole-enertech-en#rd [R=308,END,NE]
+
+# /tchaditech/innovations-en /pole-enertech-en#innovations 308!
+RewriteRule ^tchaditech/innovations\-en$ https://%{HTTP_HOST}/pole-enertech-en#innovations [R=308,END,NE]
+
+# /tchaditech/recits-en /pole-enertech-en#recits 308!
+RewriteRule ^tchaditech/recits\-en$ https://%{HTTP_HOST}/pole-enertech-en#recits [R=308,END,NE]
+
+# /tchaditech/socle /enertech/#socle 308!
+RewriteRule ^tchaditech/socle$ https://%{HTTP_HOST}/enertech/#socle [R=308,END,NE]
+
+# /tchaditech/rd /enertech/#rd 308!
+RewriteRule ^tchaditech/rd$ https://%{HTTP_HOST}/enertech/#rd [R=308,END,NE]
+
+# /tchaditech/innovations /enertech/#innovations 308!
+RewriteRule ^tchaditech/innovations$ https://%{HTTP_HOST}/enertech/#innovations [R=308,END,NE]
+
+# /tchaditech/recits /enertech/#recits 308!
+RewriteRule ^tchaditech/recits$ https://%{HTTP_HOST}/enertech/#recits [R=308,END,NE]
+
+# /tchaditech/* /enertech/:splat 308!
+RewriteRule ^tchaditech/(.*)$ https://%{HTTP_HOST}/enertech/$1 [R=308,END,NE]
 
 # /boutique-en /boutique/en/ 308!
 RewriteRule ^boutique\-en$ https://%{HTTP_HOST}/boutique/en/ [R=308,END,NE]
