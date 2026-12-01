@@ -29,7 +29,7 @@
   @media(max-width:760px) {
     [data-et-visual-coherence="home"] .et-hero>.et-inner {padding-block:calc(var(--nav-h,77px) + 24px) 28px!important}
     [data-et-visual-coherence="home"] .hm-verre {padding:20px!important}
-    [data-et-visual-coherence="home"] .et-kicker {font-size:10px!important;line-height:1.5!important;margin-bottom:18px!important}
+    [data-et-visual-coherence="home"] .et-kicker {font-size:12px!important;letter-spacing:.06em!important;line-height:1.5!important;margin-bottom:18px!important}
     [data-et-visual-coherence="home"] .et-lead {font-size:16px!important}
     [data-et-visual-coherence="home"] #ph-h1 {font-size:42px!important}
     [data-et-visual-coherence="brand"] .pp-hero>.pp-wrap {padding-block:calc(var(--nav-h,77px) + 24px) 26px!important}
