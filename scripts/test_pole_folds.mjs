@@ -3,16 +3,19 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { withVisualPriorities } from '../lib/visual-priorities.js';
 import { withPoleFolds } from '../lib/pole-folds.js';
+import { withPoleCompact } from '../lib/pole-compact.js';
 
 // Lot 136 : le détail des pages de pôle est regroupé avant le contact et replié ; aucun texte, lien ou identifiant ne disparaît.
-const pages = { 'amont/index.html': 6, 'pole-amont-en.html': 6, 'intermediaire/index.html': 7, 'pole-intermediaire-en.html': 7, 'aval/index.html': 7, 'pole-aval-en.html': 7, 'petrochimie/index.html': 4, 'pole-enerchimie-en.html': 4,
+// 1er décembre 2026 (lot 3) : l'index des pages du segment se replie aussi, et l'offre technique de l'Exploration & Production.
+const pages = { 'amont/index.html': 8, 'pole-amont-en.html': 8, 'intermediaire/index.html': 8, 'pole-intermediaire-en.html': 8, 'aval/index.html': 8, 'pole-aval-en.html': 8, 'petrochimie/index.html': 5, 'pole-enerchimie-en.html': 5,
   // Lot 141 : les quatre pôles de service.
   'greentech/index.html': 5, 'pole-greentech-en.html': 5, 'enerconseils/index.html': 4, 'pole-enerconseils-en.html': 4, 'enertech/index.html': 5, 'pole-enertech-en.html': 5, 'tchaditude/index.html': 4, 'pole-tchaditude-en.html': 4 };
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<summary>[\s\S]*?<\/summary>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const sorted = list => [...list].sort();
 
 for (const [file, count] of Object.entries(pages)) test(`pole detail folds — ${file}`, () => {
-  const before = withVisualPriorities(readFileSync(file, 'utf8'));
+  // Lot 3 : la page est d'abord raccourcie (lib/pole-compact.js, sans effet sur les pôles de service), comme au build.
+  const before = withPoleCompact(withVisualPriorities(readFileSync(file, 'utf8')));
   const after = withPoleFolds(before);
   assert.equal(withPoleFolds(after), after, 'idempotent');
   const folds = after.match(/<details class="pp-dfold" data-detail-fold>/g) || [];
@@ -30,7 +33,8 @@ for (const [file, count] of Object.entries(pages)) test(`pole detail folds — $
   assert.ok(after.indexOf('id="detail-pole"') < after.indexOf('data-detail-fold') && after.lastIndexOf('data-detail-fold') < after.search(/<section id="(?:carnets-|offre-tiers)/), 'folds sit between the visible sections and the contact chapter');
   assert.ok(!after.includes('data-mobile-fold open'), 'lot 132 mobile folds are replaced');
   assert.ok(after.includes('id="pp-dfold-js"') && after.includes('beforeprint') && after.includes('hashchange'));
-  if (file.includes('amont')) assert.ok(/<section id="offre"[^>]*>(?!<details)/.test(after), 'upstream technical offer stays visible');
+  // Lot 3 : l'offre technique de l'Exploration & Production se replie ; ses liens d'action restent visibles sous les offres.
+  if (file.includes('amont')) assert.ok(/<section id="offre"[^>]*><details/.test(after) && /<section id="solutions"[\s\S]*?<div class="pp-actions"><a class="pp-btn[^>]*href="\/amont\/services-ep/.test(after), 'upstream technical offer folds, its actions stay visible');
 });
 
 test('pole detail folds — other pages are untouched', () => {
