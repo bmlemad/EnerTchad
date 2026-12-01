@@ -50,7 +50,7 @@ html{--et-verre-heros:rgba(12,22,38,.96)}
 #main-content.et-home .et-segments>*,#main-content.et-home .et-paths>*{background:var(--et-verre-plein)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #nav.nx .pn-mega{background:var(--et-verre-menu)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .pp-figs{background:rgba(12,22,38,.86)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-@media (min-width:761px){.pp-figs{background:rgba(12,22,38,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(1.3)!important;backdrop-filter:blur(18px) saturate(1.3)!important}}
+@media (min-width:761px){.pp-figs{background:rgba(12,22,38,.72)!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important;backdrop-filter:blur(20px) saturate(1.3)!important}}
 @media (max-width:760px){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{-webkit-backdrop-filter:blur(10px) saturate(1.2)!important;backdrop-filter:blur(10px) saturate(1.2)!important}}
 @media (prefers-reduced-transparency:reduce){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important}}

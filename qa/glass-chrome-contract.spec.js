@@ -66,7 +66,8 @@ test.describe('glass chrome — one rule for every sliding surface', () => {
           const figs = await page.evaluate(sel => { const el = document.querySelector(sel); if (!el) return null; const cs = getComputedStyle(el); return { background: cs.backgroundColor, filter: cs.backdropFilter }; }, FIGS);
           if (figs) {
             expect(alphaOf(figs.background), `${path} ${theme.name} ${width}px : teinte de la bande de chiffres`).toBeCloseTo(width < 761 ? 0.86 : 0.72, 2);
-            expect(figs.filter, `${path} ${theme.name} ${width}px : flou de la bande de chiffres`).toBe(width < 761 ? 'none' : 'blur(18px) saturate(1.3)');
+            // 1er décembre 2026 (QA verre, « next ») : une seule recette pour les surfaces de contenu, blur(20px) saturate(1.3), comme l'accueil (#376).
+            expect(figs.filter, `${path} ${theme.name} ${width}px : flou de la bande de chiffres`).toBe(width < 761 ? 'none' : 'blur(20px) saturate(1.3)');
           }
 
           const scene = await page.evaluate(sel => [...document.querySelectorAll(sel)].map(el => {
@@ -84,7 +85,7 @@ test.describe('glass chrome — one rule for every sliding surface', () => {
               expect(s.filter, `${path} ${theme.name} ${width}px : pas de flou de contenu sur mobile`).toBe('none');
             } else {
               expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : teinte du verre de contenu`).toBeCloseTo(0.58, 2);
-              expect(s.filter, `${path} ${theme.name} ${width}px : flou du verre de contenu`).toBe('blur(18px) saturate(1.2)');
+              expect(s.filter, `${path} ${theme.name} ${width}px : flou du verre de contenu`).toBe('blur(20px) saturate(1.3)');
             }
           }
 

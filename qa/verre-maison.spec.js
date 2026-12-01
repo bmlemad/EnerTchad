@@ -38,3 +38,36 @@ for (const theme of ['clair', 'sombre']) {
     await ctx.close();
   });
 }
+
+// Lot 2 du 1er décembre 2026 (« next ») : même matière sur les pages intérieures. Bande de chiffres des héros, cellules de la
+// bande Gouvernance, cartes posées sur photo et tableaux passent à la recette des surfaces (20 px, saturation 1,3) et au rayon 18 px.
+// Exclu à dessein : l'encadré de statut daté (aside.et-status), note éditoriale à filet or de 4 px, rayon 0,4 rem.
+const INTERIEURES = ['/investisseurs', '/groupe', '/gouvernance', '/amont/', '/carrieres', '/aval/', '/pole-amont-en'];
+for (const theme of ['clair', 'sombre']) {
+  for (const path of INTERIEURES) {
+    test(`${path} ${theme} : une matière de verre, deux rayons`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(t => { try { localStorage.setItem('et-plight', t === 'clair' ? '1' : '0'); } catch (e) {} }, theme);
+      const page = await ctx.newPage();
+      await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 60000 });
+      const r = await page.evaluate(() => {
+        const rec = new Set(), rad = new Set();
+        for (const e of document.querySelectorAll('body *')) {
+          for (const ps of [null, '::before']) {
+            const c = getComputedStyle(e, ps); const b = e.getBoundingClientRect();
+            if (c.backdropFilter && c.backdropFilter !== 'none' && b.width >= 60) rec.add(c.backdropFilter);
+          }
+          if (e.closest('main') && !e.closest('aside.et-status')) {
+            const c = getComputedStyle(e); const b = e.getBoundingClientRect(); const rr = parseFloat(c.borderTopLeftRadius);
+            if (b.width > 120 && b.height > 60 && rr > 0 && rr < 100 &&
+                (c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(c.borderTopWidth) > 0)) rad.add(c.borderTopLeftRadius);
+          }
+        }
+        return { rec: [...rec], rad: [...rad] };
+      });
+      for (const x of r.rec) expect(RECETTES, `${path} : recette de verre hors charte : ${x}`).toContain(x);
+      for (const x of r.rad) expect(RAYONS, `${path} : rayon hors charte : ${x}`).toContain(x);
+      await ctx.close();
+    });
+  }
+}
