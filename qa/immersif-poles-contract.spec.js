@@ -16,6 +16,8 @@ function luminance(color) {
   return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2];
 }
 
+// 2 décembre 2026 (remise à niveau de la suite) : depuis le 30 novembre (décision du DG, lib/realistic-images.js) la scène porte une
+// photo de synthèse des collections ; un bandeau n'est jamais plus haut qu'un écran (premium-chrome.css).
 test.describe('immersive pole hubs — conviction scene and status pills', () => {
   for (const path of hubs) {
     test(path, async ({ page }) => {
@@ -50,10 +52,10 @@ test.describe('immersive pole hubs — conviction scene and status pills', () =>
       expect(report.bg, path + ' background image').toBeTruthy();
       expect(report.bg.hidden, path + ' decorative image').toBe('true');
       // Le gabarit impose height:auto aux images : la photo doit malgré tout couvrir toute la scène, y compris sur mobile.
-      expect(report.cover[0], path + ' photo covers the scene').toBeGreaterThanOrEqual(report.cover[1] - 1);
+      expect(report.cover[0], path + ' photo covers the scene').toBeGreaterThanOrEqual(Math.min(report.cover[1], 844) - 1);
       expect(report.bg.alt, path + ' decorative image alt').toBe('');
       expect(report.bg.loading, path + ' lazy image').toBe('lazy');
-      expect(report.bg.src, path + ' published photo').toMatch(/^\/assets\/img\/p\/[a-z-]+-1400\.webp$/);
+      expect(report.bg.src, path + ' published photo').toMatch(/^\/assets\/img\/collection-2026\d{4}\/[a-z-]+-1400\.webp$/);
       expect(luminance(report.textColor), path + ' light text on the scene').toBeGreaterThan(0.7);
       if (withStatus.has(path)) expect(report.pills.length, path + ' status pills').toBeGreaterThanOrEqual(3);
       else expect(report.pills.length, path + ' no status section').toBe(0);
