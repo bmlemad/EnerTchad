@@ -324,8 +324,12 @@ test('trust center — FR / EN / AR', async ({ browser }) => {
     expect(response.status(), path).toBe(200);
     await expect(page.locator('html').first(), path).toHaveAttribute('lang', lang);
     await expect(page.locator(trust).first(), path).toBeVisible();
-    await expect(page.locator(trust + ' a[href]'), path).toHaveCount(count);
-    await expect(page.locator(trust + ' a[href]').first(), path).toHaveAttribute('href', /.+/);
+    // 1er décembre 2026 (#382) : la bande Contact porte aussi la mention des illustrations IA (lien vers les crédits, FR et EN) ;
+    // elle n'est pas une sortie et ne compte pas dans les quatre liens.
+    const exits = trust + ' a[href]:not([href*="credits-photos"])';
+    await expect(page.locator(exits), path).toHaveCount(count);
+    await expect(page.locator(exits).first(), path).toHaveAttribute('href', /.+/);
+    if (lang !== 'ar') await expect(page.locator(trust + ' a[href*="credits-photos"]'), path + ' mention IA').toHaveCount(1);
     const state = await page.evaluate(selector => ({
       overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
       links: [...document.querySelectorAll(selector + ' a[href]')].map(a => a.getAttribute('href')),
