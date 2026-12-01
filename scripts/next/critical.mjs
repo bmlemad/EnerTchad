@@ -22,9 +22,13 @@ export const CRITICAL_FILES = ['scripts/critical/pole.json', 'scripts/critical/j
 // fond CSS ; sans attente, les feuilles différées lui prenaient la bande passante, LCP 2,6 → 3,8 s mesuré).
 // Lot 254 : une fois les feuilles différées toutes chargées et appliquées, la racine reçoit
 // data-et-css (voir FOOT_GUARD). Repli : 5 s après « load », le marqueur est posé quoi qu'il arrive.
-export const loader = hero => '(function(){var l=document.querySelectorAll("link[data-et-defer]"),d=0,r=0;function late(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}function done(){if(r)return;r=1;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.setAttribute("data-et-css","")})})}function chk(){if(!d)return;for(var i=0;i<l.length;i++){if(!l[i].sheet&&!l[i].etErr)return}done()}for(var j=0;j<l.length;j++){l[j].addEventListener("load",chk);l[j].addEventListener("error",function(){this.etErr=1;chk()})}function go(){if(d)return;d=1;for(var i=0;i<l.length;i++){l[i].media=l[i].getAttribute("data-media")||"all"}chk()}' +
+// 1er décembre 2026 (revue mobile) : les feuilles différées s'appliquent toutes ensemble, une fois toutes téléchargées
+// (elles le sont en arrière-plan dès le début ; « w » = bascule demandée, en attente). Appliquées une à une dans l'ordre
+// d'arrivée, des états intermédiaires de la cascade produisaient par moments un décalage compté plein écran (CLS 1,0 sur
+// l'accueil : 1 chargement sur 12 dès que l'image du héros arrive vite). À « load », bascule forcée (« f ») quoi qu'il arrive.
+export const loader = hero => '(function(){var l=document.querySelectorAll("link[data-et-defer]"),d=0,r=0,w=0,f=0;function late(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}function done(){if(r)return;r=1;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.setAttribute("data-et-css","")})})}function chk(){if(!d){if(w)go();return}for(var i=0;i<l.length;i++){if(!l[i].sheet&&!l[i].etErr)return}done()}for(var j=0;j<l.length;j++){l[j].addEventListener("load",chk);l[j].addEventListener("error",function(){this.etErr=1;chk()})}function go(){if(d)return;if(!f)for(var k=0;k<l.length;k++){if(!l[k].sheet&&!l[k].etErr){w=1;return}}d=1;for(var i=0;i<l.length;i++){l[i].media=l[i].getAttribute("data-media")||"all"}chk()}' +
   (hero === 'load' ? '' : hero ? 'var m=document.querySelector(' + JSON.stringify(hero) + ');if(m&&!m.complete){m.addEventListener("load",late);m.addEventListener("error",late)}else go();' : 'go();') +
-  'addEventListener("load",function(){go();setTimeout(done,5000)})})()';
+  'addEventListener("load",function(){f=1;go();setTimeout(done,5000)})})()';
 export const LOADER = loader('.pp-hero-img');
 // Lot 41 : avant l'arrivée des feuilles différées, les icônes sociales du pied de page (SVG sans
 // taille propre) s'affichaient à 348 px puis retombaient à 16-18 px : décalage compté dans le CLS
