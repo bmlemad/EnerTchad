@@ -499,7 +499,7 @@ html.et-plight main a:not(#_){color:#0E4172!important}html.et-plight body>sectio
 
 <section class="pp-mist pp-compact"><div class="pp-wrap"><div class="pp-prose pp-prose-w"><div>
 <div class="pp-grid">
-<div class="pp-cell"><h3>The segments, one single chain</h3><p>Five segments, one academy, two partner brands.</p><div><canvas id="poleChart"></canvas></div></div>
+<div class="pp-cell"><h3>The segments, one single chain</h3><p>Five segments, one academy, two partner brands.</p><div style="position:relative;height:320px;max-width:600px;margin:0 auto"><canvas id="poleChart" role="img" aria-label="Five segments, one academy and two partner brands"></canvas></div></div>
 </div>
 </div></div></div></section>
 
@@ -678,9 +678,10 @@ h.addEventListener("click",tg);
  function drawCharts(){if(!window.Chart)return;
   Chart.defaults.color=MUT;Chart.defaults.font.family="ui-monospace,Menlo,monospace";Chart.defaults.font.size=11;
   new Chart(document.getElementById('poleChart'),{type:'doughnut',
-    data:{labels:['Exploration & Production','Transport & Logistics','Refining & Distribution','Petrochemicals','Sustainability','Technology','Human capital','Advisory'],
-      datasets:[{data:[1,1,1,1,1,1,1,1],backgroundColor:[GOLD,BLUE,AMBER,'#D177B4',GREEN,'#7E8AD9','#C4B5FD','#1FA496'],borderColor:'#121D31',borderWidth:2}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'right',labels:{boxWidth:10,padding:8}},
+    data:{labels:['Exploration & Production','Transport & Logistics','Refining & Distribution','Petrochemicals','Engineering & Services','Tchaditude (academy)','GreenTech (STIM SA)','TchadiTech (STIM SA)'],
+      datasets:[{data:[1,1,1,1,1,1,1,1],backgroundColor:[GOLD,BLUE,AMBER,'#D177B4','#1FA496','#C4B5FD',GREEN,'#7E8AD9'],borderColor:'#121D31',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',onResize:function(ch,sz){var p=sz.width<520?'bottom':'right';if(ch.options.plugins.legend.position!==p){ch.options.plugins.legend.position=p;ch.update('none');}},
+      plugins:{legend:{position:(window.innerWidth<600?'bottom':'right'),labels:{boxWidth:10,padding:8,font:{size:12}}},
       tooltip:{callbacks:{label:function(c){return c.label;}}}}}});
  }
  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){loadChartThen(function(){setTimeout(drawCharts,80)});});}else{loadChartThen(function(){setTimeout(drawCharts,80);});}
