@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { PRUNABLE } from './harden-export.mjs';
 import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
 import { withYouTubeBadge } from '../../lib/youtube.js';
@@ -73,7 +75,10 @@ for (const page of manifest.pages) {
     if(path?.startsWith('/'))assert((await stat('out'+path.split('?')[0])).isFile(),page.source+' missing built resource '+path);
   }
 }
+let pruned = 0;
 for(const asset of manifest.assets) {
+  // 1er décembre 2026 : un dessin au trait que plus rien ne cite est retiré de l'export (harden-export.mjs).
+  if (PRUNABLE.test(asset) && !existsSync('out/'+asset)) { pruned++; continue; }
   let original = await readFile(builtSource(asset));
   if (/^assets\/chrome\/[^/]+\.(?:css|js)$/.test(asset)) original = Buffer.from(rewriteRefs(original.toString(), versions));
   const expected = asset === 'sitemap.xml' ? commercialSitemap(original.toString()) : asset.endsWith('.css') ? minifyCss(original.toString()) : original;

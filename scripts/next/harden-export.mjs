@@ -3,6 +3,8 @@ import { join, relative } from 'node:path';
 import { minifyCss, hardenHtml, CSP_MARK } from './harden.mjs';
 import { FINGERPRINTS, rewriteRefs, readChrome, digest } from './fingerprint.mjs';
 import { inlineCritical, earlyConsent, deferScripts, navCapabilities, glassChrome, pressRoom, decorativeIcons, latestPublication } from './critical.mjs';
+// Dessins au trait retirables de l'export quand plus rien ne les cite (voir la fin de hardenExport et verify.mjs).
+export const PRUNABLE = /^assets\/img\/(?:p\/[^/]+|[^/]+)\.(?:webp|avif)$/;
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
@@ -42,7 +44,7 @@ export async function hardenExport(root) {
     const rel = relative(root, path).split('\\').join('/');
     if (/\.(?:html|css|js|json|xml|txt|webmanifest)$/.test(path)) {
       for (const m of (await readFile(path, 'utf8')).matchAll(/assets\/img\/[A-Za-z0-9_\-.\/]+\.(?:webp|avif|png|jpe?g|svg)/g)) cited.add(m[0]);
-    } else if (/^assets\/img\/(?:p\/[^/]+|[^/]+)\.(?:webp|avif)$/.test(rel)) stale.push([rel, path]);
+    } else if (PRUNABLE.test(rel)) stale.push([rel, path]);
   }
   let pruned = 0;
   for (const [rel, path] of stale) if (!cited.has(rel)) { await rm(path); pruned++; }
