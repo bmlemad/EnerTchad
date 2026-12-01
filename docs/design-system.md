@@ -431,3 +431,20 @@ Décision du DG : « Continue sur les pages des segments », illustrations « De
 Contrôles : `qa/image-collection.spec.js` (héros dessiné sur les 8 pages), `qa/glass-chrome-contract.spec.js` (pas de verre de
 contenu sur l'accueil ni sur les segments), `qa/immersif-poles-contract.spec.js` (bande éditoriale sur les segments),
 `qa/css-debt-budget.spec.js` (/amont/ : +1 031 octets écrits dans la page, 0 !important).
+
+## Verre maison de l'accueil (QA verre, 1er décembre 2026)
+
+Demande du DG : « faire un QA de la structure transparente sur les deux thèmes pour un rendu ultra premium », puis « applique ».
+Mesure (site en ligne, 12 pages × 2 thèmes × 1 440 / 390 px) : lisibilité réelle du texte sur le fond rendu (verre, photo, dégradé),
+aucun texte sous WCAG AA ; sur l'accueil, quatre recettes de flou en thème clair, six rayons, cartes Leadership à 0, liens sur la
+photo de la Vision de forme différente selon le thème.
+
+- Deux recettes de flou seulement : barre de navigation `blur(16px) saturate(1.2)` (10 px sous 760 px, verre-2026.css) ;
+  surfaces de contenu `blur(20px) saturate(1.3)` (home-2026.css, pseudo-éléments compris).
+- Deux rayons : cartes 18 px (chiffres, Impact, segments, équipes, Leadership `.mod-card`), panneaux 28 px (titres en verre,
+  carte du Tchad, cartes de segment). Les boutons restent à 0 (règle maison).
+- Thème clair, Vision : verre blanc à 88 % (au lieu de 78 %, effet gris sur la photo de nuit), filet et reflet.
+- Liens posés sur la photo de la Vision : même boîte de verre dans les deux thèmes (sombre à 62 % en thème sombre).
+- Choix retenu sans réponse du DG : l'accueil reste une vitrine sombre dans les deux thèmes (pas de bandes claires ajoutées).
+
+Contrôle : `qa/verre-maison.spec.js` (recettes, rayons, cartes Leadership, liens sur photo, deux thèmes).

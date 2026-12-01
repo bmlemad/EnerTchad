@@ -1020,7 +1020,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   html[data-et-modern] #nezBar .et-mobile-label-long {display:block!important;white-space:normal!important;font-size:12px}
   html[data-et-modern] #nezBar .et-mobile-label-short {display:none}
   .mod-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px;margin:28px 0!important}
-  .mod-card {min-width:0!important;padding:24px!important;border:1px solid var(--et-glass-line)!important;border-radius:16px!important;background:var(--et-glass-dense)!important;color:var(--et-glass-ink)!important;box-shadow:none!important}
+  .mod-card {min-width:0!important;padding:24px!important;border:1px solid var(--et-glass-line)!important;border-radius:18px!important;background:var(--et-glass-dense)!important;color:var(--et-glass-ink)!important;box-shadow:none!important}
   .mod-card a,.mod-doc-shell a {color:inherit!important;text-underline-offset:4px!important}
   .mod-status {border-inline-start:3px solid #b98a35!important;padding-inline-start:12px!important}
   .mod-button,.mod-preview,.mod-filters button {display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px!important;border:1px solid var(--et-glass-ink)!important;border-radius:0!important;color:var(--et-glass-ink)!important;background:transparent!important;font:600 1rem/1.4 Inter,system-ui,sans-serif;text-decoration:none!important;cursor:pointer}
