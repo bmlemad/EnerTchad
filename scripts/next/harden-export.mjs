@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { minifyCss, hardenHtml, CSP_MARK } from './harden.mjs';
 import { FINGERPRINTS, rewriteRefs, readChrome, digest } from './fingerprint.mjs';
@@ -33,5 +33,18 @@ export async function hardenExport(root) {
       pages++; if (out.includes(CSP_MARK)) policies++;
     }
   }
-  return `Hardened export: ${css} stylesheets minified (${cssBefore} -> ${cssAfter} bytes), ${policies}/${pages} HTML pages with a per-page script policy, ${versioned} with content-hashed /assets/chrome URLs.`;
+  // 1er décembre 2026 (analyse des images) : les dessins au trait (assets/img/p/ et quelques fichiers à la racine
+  // d'assets/img) ne sont plus affichés depuis le 30 novembre — lib/realistic-images.js les remplace au build — mais
+  // restaient publiés. Ceux qu'aucune page, feuille de style ou script de l'export ne cite sont retirés de l'export.
+  const cited = new Set();
+  const stale = [];
+  for await (const path of walk(root)) {
+    const rel = relative(root, path).split('\\').join('/');
+    if (/\.(?:html|css|js|json|xml|txt|webmanifest)$/.test(path)) {
+      for (const m of (await readFile(path, 'utf8')).matchAll(/assets\/img\/[A-Za-z0-9_\-.\/]+\.(?:webp|avif|png|jpe?g|svg)/g)) cited.add(m[0]);
+    } else if (/^assets\/img\/(?:p\/[^/]+|[^/]+)\.(?:webp|avif)$/.test(rel)) stale.push([rel, path]);
+  }
+  let pruned = 0;
+  for (const [rel, path] of stale) if (!cited.has(rel)) { await rm(path); pruned++; }
+  return `Hardened export: ${css} stylesheets minified (${cssBefore} -> ${cssAfter} bytes), ${policies}/${pages} HTML pages with a per-page script policy, ${versioned} with content-hashed /assets/chrome URLs, ${pruned} unused line drawings pruned.`;
 }
