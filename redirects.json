@@ -468,62 +468,62 @@
     },
     {
       "source": "/pole-enertech",
-      "destination": "/tchaditech/",
+      "destination": "/enertech/",
       "permanent": true
     },
     {
       "source": "/pole-enertech.html",
-      "destination": "/tchaditech/",
+      "destination": "/enertech/",
       "permanent": true
     },
     {
       "source": "/pole-enertech-innovations",
-      "destination": "/tchaditech/#innovations",
+      "destination": "/enertech/#innovations",
       "permanent": true
     },
     {
       "source": "/pole-enertech-innovations.html",
-      "destination": "/tchaditech/#innovations",
+      "destination": "/enertech/#innovations",
       "permanent": true
     },
     {
       "source": "/pole-enertech-outils",
-      "destination": "/tchaditech/outils",
+      "destination": "/enertech/outils",
       "permanent": true
     },
     {
       "source": "/pole-enertech-outils.html",
-      "destination": "/tchaditech/outils",
+      "destination": "/enertech/outils",
       "permanent": true
     },
     {
       "source": "/pole-enertech-rd",
-      "destination": "/tchaditech/#rd",
+      "destination": "/enertech/#rd",
       "permanent": true
     },
     {
       "source": "/pole-enertech-rd.html",
-      "destination": "/tchaditech/#rd",
+      "destination": "/enertech/#rd",
       "permanent": true
     },
     {
       "source": "/pole-enertech-recits",
-      "destination": "/tchaditech/#recits",
+      "destination": "/enertech/#recits",
       "permanent": true
     },
     {
       "source": "/pole-enertech-recits.html",
-      "destination": "/tchaditech/#recits",
+      "destination": "/enertech/#recits",
       "permanent": true
     },
     {
       "source": "/pole-enertech-socle",
-      "destination": "/tchaditech/#socle",
+      "destination": "/enertech/#socle",
       "permanent": true
     },
     {
       "source": "/pole-enertech-socle.html",
-      "destination": "/tchaditech/#socle",
+      "destination": "/enertech/#socle",
       "permanent": true
     },
     {
@@ -697,28 +697,33 @@
       "permanent": true
     },
     {
-      "source": "/enertech",
-      "destination": "/tchaditech/",
+      "source": "/tchaditech",
+      "destination": "/enertech/",
       "permanent": true
     },
     {
-      "source": "/enertech/:path*",
-      "destination": "/tchaditech/:path*",
+      "source": "/tchaditech/",
+      "destination": "/enertech/",
       "permanent": true
     },
     {
-      "source": "/pole-enertech-en",
-      "destination": "/pole-tchaditech-en",
+      "source": "/pole-tchaditech-en",
+      "destination": "/pole-enertech-en",
       "permanent": true
     },
     {
-      "source": "/pole-enertech-en.html",
-      "destination": "/pole-tchaditech-en",
+      "source": "/pole-tchaditech-en.html",
+      "destination": "/pole-enertech-en",
       "permanent": true
     },
     {
-      "source": "/enertech/",
-      "destination": "/tchaditech/",
+      "source": "/og-tchaditech.jpg",
+      "destination": "/og-enertech.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-tchaditech-en.jpg",
+      "destination": "/og-enertech-en.jpg",
       "permanent": true
     },
     {
@@ -847,43 +852,88 @@
       "permanent": true
     },
     {
+      "source": "/enertech/socle-en",
+      "destination": "/pole-enertech-en#socle",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/rd-en",
+      "destination": "/pole-enertech-en#rd",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/innovations-en",
+      "destination": "/pole-enertech-en#innovations",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/recits-en",
+      "destination": "/pole-enertech-en#recits",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/socle",
+      "destination": "/enertech/#socle",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/rd",
+      "destination": "/enertech/#rd",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/innovations",
+      "destination": "/enertech/#innovations",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/recits",
+      "destination": "/enertech/#recits",
+      "permanent": true
+    },
+    {
       "source": "/tchaditech/socle-en",
-      "destination": "/pole-tchaditech-en#socle",
+      "destination": "/pole-enertech-en#socle",
       "permanent": true
     },
     {
       "source": "/tchaditech/rd-en",
-      "destination": "/pole-tchaditech-en#rd",
+      "destination": "/pole-enertech-en#rd",
       "permanent": true
     },
     {
       "source": "/tchaditech/innovations-en",
-      "destination": "/pole-tchaditech-en#innovations",
+      "destination": "/pole-enertech-en#innovations",
       "permanent": true
     },
     {
       "source": "/tchaditech/recits-en",
-      "destination": "/pole-tchaditech-en#recits",
+      "destination": "/pole-enertech-en#recits",
       "permanent": true
     },
     {
       "source": "/tchaditech/socle",
-      "destination": "/tchaditech/#socle",
+      "destination": "/enertech/#socle",
       "permanent": true
     },
     {
       "source": "/tchaditech/rd",
-      "destination": "/tchaditech/#rd",
+      "destination": "/enertech/#rd",
       "permanent": true
     },
     {
       "source": "/tchaditech/innovations",
-      "destination": "/tchaditech/#innovations",
+      "destination": "/enertech/#innovations",
       "permanent": true
     },
     {
       "source": "/tchaditech/recits",
-      "destination": "/tchaditech/#recits",
+      "destination": "/enertech/#recits",
+      "permanent": true
+    },
+    {
+      "source": "/tchaditech/:path*",
+      "destination": "/enertech/:path*",
       "permanent": true
     },
     {
