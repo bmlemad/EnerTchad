@@ -4,7 +4,7 @@ const url = process.env.SITE_URL || 'https://enertchad.com/';
 
 
 test('site-wide consistency — canonical representative routes stay equivalent', async ({ request }) => {
-  const routes = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/societe', '/investisseurs', '/boutique/clients', '/carrieres', '/contact', '/faq'];
+  const routes = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/societe', '/investisseurs', '/boutique/clients', '/carrieres', '/contact', '/faq'];
   for (const route of routes) {
     const response = await request.get(new URL(route, url).href, { maxRedirects: 5, timeout: 30000 });
     expect(response.status(), route).toBe(200);
@@ -103,7 +103,7 @@ test('legacy redirects — canonical routes', async ({ request }) => {
     ['/pole-amont', '/amont/'],
     ['/pole-aval.html', '/aval/'],
     ['/pole-greentech', '/greentech/'],
-    ['/pole-enertech-en', '/pole-tchaditech-en'],
+    ['/pole-tchaditech-en', '/pole-enertech-en'],
     ['/pole-enertalents-en.html', '/pole-tchaditude-en'],
     ['/hseq-en', '/pole-greentech-en'],
     ['/pole-enerchimie', '/petrochimie/']
@@ -147,7 +147,7 @@ test('language entry points — FR EN AR', async ({ browser }) => {
 });
 
 test('EN pole pages — served directly in English, no redirect to French', async ({ request }) => {
-  const paths = ['/pole-amont-en', '/pole-aval-en', '/pole-enerchimie-en', '/pole-enerconseils-en', '/pole-greentech-en', '/pole-intermediaire-en', '/pole-tchaditech-en', '/pole-tchaditude-en'];
+  const paths = ['/pole-amont-en', '/pole-aval-en', '/pole-enerchimie-en', '/pole-enerconseils-en', '/pole-greentech-en', '/pole-intermediaire-en', '/pole-enertech-en', '/pole-tchaditude-en'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { maxRedirects: 0 });
     expect(response.status(), path).toBe(200);
@@ -171,7 +171,7 @@ test('production security headers', async ({ request }) => {
 
 
 test('SEO structured data — JSON-LD parses and page URLs stay coherent', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/ar-contact', '/investisseurs', '/investisseurs-en', '/ar-investisseurs', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/ar-contact', '/investisseurs', '/investisseurs-en', '/ar-investisseurs', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000 });
     expect(response.status(), path).toBe(200);
@@ -223,13 +223,13 @@ test('hubs — parcours métiers et institutionnels', async ({ browser }) => {
   test.setTimeout(60000); // Lot 121 (12 novembre 2026) : 32 à 44 s mesurés en ligne, seul, contre 30 s par défaut
   const hubs = [
     ['/amont/', 'fr'], ['/intermediaire/', 'fr'], ['/aval/', 'fr'],
-    ['/petrochimie/', 'fr'], ['/greentech/', 'fr'], ['/tchaditech/', 'fr'],
+    ['/petrochimie/', 'fr'], ['/greentech/', 'fr'], ['/enertech/', 'fr'],
     ['/tchaditude/', 'fr'], ['/enerconseils/', 'fr'],
     ['/societe', 'fr'], ['/investisseurs', 'fr'], ['/boutique/clients', 'fr'],
     ['/achats', 'fr'], ['/carrieres', 'fr'], ['/projets', 'fr'], ['/publications', 'fr'],
     ['/amont/activites-en', 'en'], ['/intermediaire/services-en', 'en'],
     ['/aval/distribution-en', 'en'], ['/petrochimie/produits-en', 'en'],
-    ['/tchaditech/outils-en', 'en'], ['/enerconseils/atlas-en', 'en']
+    ['/enertech/outils-en', 'en'], ['/enerconseils/atlas-en', 'en']
   ];
 
   for (const [path, lang] of hubs) {
@@ -277,7 +277,7 @@ test('hubs — parcours métiers et institutionnels', async ({ browser }) => {
 test('hubs — liens internes accessibles et sans 4xx/5xx', async ({ request }) => {
   const hubs = [
     '/amont/', '/intermediaire/', '/aval/', '/petrochimie/',
-    '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/',
+    '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/',
     '/societe', '/investisseurs', '/boutique/clients', '/achats', '/carrieres',
     '/projets', '/publications'
   ];
@@ -400,7 +400,7 @@ test('semantic accessibility and document metadata — representative locales', 
 });
 
 test('forms, anchors and interactive controls — representative pages', async ({ browser }) => {
-  const paths = ['/', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/tchaditech/'];
+  const paths = ['/', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/enertech/'];
   for (const path of paths) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const response = await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -497,7 +497,7 @@ test('SEO sitemap — every indexed URL resolves', async ({ request }) => {
 
 
 test('SEO representative pages — canonical matches requested route', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/boutique/clients', '/boutique/en/clients', '/investisseurs', '/investisseurs-en', '/faq', '/faq-en', '/amont/', '/aval/', '/intermediaire/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/boutique/clients', '/boutique/en/clients', '/investisseurs', '/investisseurs-en', '/faq', '/faq-en', '/amont/', '/aval/', '/intermediaire/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href);
     expect(response.status(), path).toBe(200);
@@ -651,7 +651,7 @@ test('SEO sitemap — chaque URL indexée est auto-canonique', async ({ request 
 
 
 test('hubs — mobile UX contract', async ({ browser }) => {
-  const paths = ['/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     const response = await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -774,7 +774,7 @@ test('accessibility — reduced motion visual contract', async ({ browser }) => 
 
 
 test('performance — external scripts remain non-blocking', async ({ request }) => {
-  const paths = ['/', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000 });
     expect(response.status(), path).toBe(200);
@@ -793,7 +793,7 @@ test('performance — external scripts remain non-blocking', async ({ request })
 
 
 test('security — no mixed-content resource URLs', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/boutique/clients', '/faq', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/boutique/clients', '/faq', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000 });
     expect(response.status(), path).toBe(200);
@@ -902,7 +902,7 @@ test('SEO social metadata — Open Graph locales match document language', async
 
 
 test('SEO hreflang — localized URLs use normalized paths', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/ar-contact', '/investisseurs', '/investisseurs-en', '/ar-investisseurs', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/ar-contact', '/investisseurs', '/investisseurs-en', '/ar-investisseurs', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { maxRedirects: 5, timeout: 30000 });
     expect(response.status(), path).toBe(200);
@@ -919,7 +919,7 @@ test('SEO hreflang — localized URLs use normalized paths', async ({ request })
 
 
 test('navigation — internal HTML links resolve directly without redirects', async ({ request }) => {
-  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/boutique/clients', '/investisseurs', '/contact', '/faq'];
+  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/boutique/clients', '/investisseurs', '/contact', '/faq'];
   const seen = new Set();
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { maxRedirects: 5, timeout: 30000 });
@@ -970,7 +970,7 @@ test('forms — explicit submission contract and safe autocomplete', async ({ re
 
 
 test('performance — internal CSS/JS resources resolve directly', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   const seen = new Set();
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000 });
@@ -1016,7 +1016,7 @@ test('performance — referenced font assets resolve directly', async ({ request
 
 
 test('performance — referenced image assets resolve directly', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   const seen = new Set();
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000 });
@@ -1072,7 +1072,7 @@ test('404 page — branded recovery and noindex', async ({ request }) => {
 
 
 test('accessibility — pages expose language, main landmark and skip navigation', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/boutique/clients', '/investisseurs', '/faq', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000 });
     expect(response.status(), path).toBe(200);
@@ -1136,7 +1136,7 @@ test('SEO — sitemap and robots expose the same canonical host', async ({ reque
 });
 
 test('navigation accessibility — disclosure controls declare valid relationships', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000 });
     expect(response.status(), path).toBe(200);
@@ -1152,7 +1152,7 @@ test('redirects — legacy routes are unique, permanent and point to non-legacy 
   const legacy = [
     '/reporting', '/reporting-en', '/en', '/en.html', '/pole-amont', '/pole-intermediaire',
     '/pole-aval', '/pole-greentech', '/pole-enertech', '/pole-enertalents', '/pole-enerconseils',
-    '/enertech', '/enertalents', '/enerchimie', '/boutique', '/calculateur-baril-additionnel'
+    '/tchaditech', '/enertalents', '/enerchimie', '/boutique', '/calculateur-baril-additionnel'
   ];
   const seen = new Set();
   for (const path of legacy) {
@@ -1172,7 +1172,7 @@ test('redirects — legacy routes are unique, permanent and point to non-legacy 
 });
 
 test('SEO/editorial structure — titles, descriptions, headings and locale metadata', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const response = await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -1594,7 +1594,7 @@ test('navigation — keyboard menu contracts remain explicit', async ({ browser 
 
 test('responsive — key content remains readable across tablet and mobile widths', async ({ browser }) => {
   test.setTimeout(60000); // Lot 121 (12 novembre 2026) : 32 à 44 s mesurés en ligne, seul, contre 30 s par défaut
-  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/contact'];
+  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/contact'];
   const viewports = [{ width: 1024, height: 768 }, { width: 768, height: 1024 }, { width: 390, height: 844 }];
   for (const path of paths) {
     for (const viewport of viewports) {
@@ -1656,7 +1656,7 @@ for (const path of ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', 
 }
 
 test('visual guardrails — typography and layout tokens remain sane', async ({ browser }) => {
-  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const response = await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -1684,7 +1684,7 @@ test('visual guardrails — typography and layout tokens remain sane', async ({ 
 });
 
 test('content integrity — primary navigation and footer expose meaningful labels', async ({ browser }) => {
-  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const page = await browser.newPage();
     const response = await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -1724,7 +1724,7 @@ test('media — images declare intrinsic dimensions or CSS aspect-ratio where ap
 });
 
 test('interaction — same-page anchors resolve to existing targets', async ({ browser }) => {
-  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const page = await browser.newPage();
     const response = await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -1786,7 +1786,7 @@ test('SEO infrastructure — robots and sitemap remain mutually consistent', asy
 });
 
 test('SEO infrastructure — canonical URLs are absolute HTTPS and match requested host', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const page = await browser.newPage();
     const response = await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -1827,7 +1827,7 @@ test('routing — legacy redirects are permanent and terminate on canonical cont
     ['/pole-amont', '/amont/'],
     ['/pole-aval.html', '/aval/'],
     ['/pole-greentech', '/greentech/'],
-    ['/pole-enertech-en', '/pole-tchaditech-en'],
+    ['/pole-tchaditech-en', '/pole-enertech-en'],
     ['/pole-enertalents-en.html', '/pole-tchaditude-en'],
     ['/greentech/hseq-en', '/pole-greentech-en'],
     ['/pole-enerchimie', '/petrochimie/'],
@@ -1846,7 +1846,7 @@ test('routing — legacy redirects are permanent and terminate on canonical cont
 });
 
 test('runtime health — no failed document resources on representative pages', async ({ browser }) => {
-  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs', '/ar'];
+  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs', '/ar'];
   for (const path of paths) {
     const page = await browser.newPage();
     const failures = [];
@@ -1959,7 +1959,7 @@ test('structured data — organization identity remains coherent across strategi
 });
 
 test('metadata — strategic pages have unique descriptive titles', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs', '/societe.html'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs', '/societe.html'];
   const titles = [];
   for (const path of paths) {
     const page = await browser.newPage();
@@ -1974,7 +1974,7 @@ test('metadata — strategic pages have unique descriptive titles', async ({ bro
 });
 
 test('metadata — descriptions are substantive and not duplicated', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   const descriptions = [];
   for (const path of paths) {
     const page = await browser.newPage();
@@ -2005,7 +2005,7 @@ test('links — external destinations use safe target semantics when opening new
 });
 
 test('media — local image sources are HTTPS and expose stable URLs', async ({ browser }) => {
-  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/contact', '/investisseurs', '/ar'];
+  const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/contact', '/investisseurs', '/ar'];
   for (const path of paths) {
     const page = await browser.newPage();
     await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -2021,7 +2021,7 @@ test('media — local image sources are HTTPS and expose stable URLs', async ({ 
 });
 
 test('document structure — heading hierarchy has no skipped levels on strategic pages', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const page = await browser.newPage();
     await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -2238,7 +2238,7 @@ test('performance — images declare decoding and below-fold loading intent', as
 });
 
 test('performance — no oversized inline data payloads in HTML attributes', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/tchaditech/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/enertech/'];
   for (const path of paths) {
     const page = await browser.newPage();
     await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -2275,7 +2275,7 @@ test('localization — language alternates remain mutually consistent', async ({
 });
 
 test('navigation — internal links do not expose malformed or javascript URLs', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
   for (const path of paths) {
     const page = await browser.newPage();
     await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -2331,7 +2331,7 @@ test('interaction — keyboard focus reaches primary controls', async ({ browser
 });
 
 test('runtime — page errors are not emitted during initial load', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/tchaditech/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/enertech/'];
   for (const path of paths) {
     const page = await browser.newPage();
     const errors = [];
@@ -2380,7 +2380,7 @@ test('html — critical metadata appears before body content', async ({ browser 
 });
 
 test('routes — representative public routes resolve successfully', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs', '/carrieres', '/societe.html'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs', '/carrieres', '/societe.html'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000, maxRedirects: 5 });
     expect(response.status(), path).toBeGreaterThanOrEqual(200);
@@ -2390,7 +2390,7 @@ test('routes — representative public routes resolve successfully', async ({ re
 });
 
 test('routes — public HTML pages avoid accidental noindex directives', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { timeout: 30000, maxRedirects: 5 });
     expect(response.status(), path).toBeLessThan(400);
@@ -2410,7 +2410,7 @@ test('headers — public pages retain baseline browser security headers', async 
 });
 
 test('content — strategic pages contain meaningful primary content', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
+  const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/', '/contact', '/investisseurs'];
   for (const path of paths) {
     const page = await browser.newPage();
     await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -2427,7 +2427,7 @@ test('content — strategic pages contain meaningful primary content', async ({ 
 });
 
 test('html integrity — images do not use empty or placeholder alt text', async ({ browser }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/tchaditech/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/investisseurs', '/greentech/', '/enertech/'];
   for (const path of paths) {
     const page = await browser.newPage();
     await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });

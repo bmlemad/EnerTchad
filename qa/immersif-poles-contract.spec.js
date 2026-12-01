@@ -6,8 +6,8 @@ const { test, expect } = require('@playwright/test');
 // pastilles. Ce contrat vérifie la présence et la forme sur les 16 pages, et l'absence de débordement à 390 px.
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const hubs = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/',
-  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/pole-greentech-en', '/pole-tchaditech-en', '/pole-tchaditude-en', '/pole-enerconseils-en'];
+const hubs = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/',
+  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/pole-greentech-en', '/pole-enertech-en', '/pole-tchaditude-en', '/pole-enerconseils-en'];
 const withStatus = new Set(['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en']);
 const SEGMENTS = ['/amont/', '/pole-amont-en', '/intermediaire/', '/pole-intermediaire-en', '/aval/', '/pole-aval-en', '/petrochimie/', '/pole-enerchimie-en'];
 
