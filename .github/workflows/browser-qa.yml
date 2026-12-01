@@ -9,7 +9,7 @@ on:
       - 'assets/chrome/u2_75a2c4383ddf.js'
       - 'assets/chrome/hub-aval-base.css'
       - 'aval/index.html'
-      - 'tchaditech/index.html'
+      - 'enertech/index.html'
       - 'scripts/next/subsites.mjs'
       - 'assets/chrome/subsites.css'
   # Hebdomadaire et a la demande : lancee a chaque envoi, cette QA (toutes les pages,
