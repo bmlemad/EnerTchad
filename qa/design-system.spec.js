@@ -34,7 +34,7 @@ for(const width of [320,1440])test(`forms, anchors and interactive — shared de
       const cards=page.locator('.hm-card,.ec-offer,.ec-status,.pp-box,.et-sector-brief,#et-enquiry-next-steps');
       for(const card of await cards.all()){
         const s=await card.evaluate(n=>({radius:getComputedStyle(n).borderRadius,blur:getComputedStyle(n).backdropFilter}));
-        expect(s.radius,route+' card radius').toBe('16px');expect(s.blur,route+' content blur').toBe('none');
+        expect(s.radius,route+' card radius').toBe('18px'); // verre maison lot 2 (1er décembre 2026) : rayon des cartes 18 pxexpect(s.blur,route+' content blur').toBe('none');
       }
       const action=page.locator('main .pp-btn,main .ec-primary,.hm main .et-actions>a').first();
       if(await action.count()){
