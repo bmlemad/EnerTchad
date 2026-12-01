@@ -10,8 +10,8 @@ const files=readdirSync('.',{recursive:true}).filter(p=>p.endsWith('.html')&&!/^
 const nodes=html=>{const out=[];const walk=n=>{out.push(n);(n.children||[]).forEach(walk);};htmlToDOM(html).forEach(walk);return out;};
 const exists=href=>{const p=href.split('#')[0];return p==='/'||existsSync(p.slice(1)+'.html')||existsSync(p.replace(/\/$/,'').slice(1)+'/index.html')||['/atlas-en','/atlas/','/boutique/clients','/boutique/en/clients'].includes(p);};
 test('six global entries and five business segments in both languages',()=>{
- assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Solutions clients','Impact','Investisseurs','Ressources']);
- assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Client solutions','Impact','Investors','Resources']);
+ assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Solutions clients','Durabilité','Investisseurs','Ressources']);
+ assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Client solutions','Sustainability','Investors','Resources']);
  for(const lang of ['fr','en']){
   const cfg=nav.header[lang];assert.equal(cfg.panels.length,4);
   for(const [,href] of cfg.links)assert(exists(href),href);
