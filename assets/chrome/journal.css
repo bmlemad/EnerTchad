@@ -56,7 +56,7 @@
 .jn-fil time{display:block;font-family:var(--fm,ui-monospace,monospace);font-size:.64rem;letter-spacing:.08em;
  color:var(--muted);opacity:.8;margin:0 0 4px;font-variant-numeric:tabular-nums}
 .jn-fil b{font-family:var(--fj);font-weight:400;font-size:1.06rem;line-height:1.18;display:block}
-.jn-fil .jn-all{display:inline-block;margin:4px 0 0;font-family:var(--fm,ui-monospace,monospace);font-size:.72rem;
+.jn-fil .jn-all{display:inline-block;margin:4px 0 0;font-family:var(--fm,ui-monospace,monospace);font-size:.75rem;
  color:var(--gold-l,var(--et-gold-brand,#E8C36A));text-decoration:none}
 .jn-fil .jn-all:hover{text-decoration:underline}
 
@@ -315,7 +315,7 @@ html.et-plight:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):no
    la page ne descend plus de 72 px apres chargement (CLS). 77 px mobile, 93 px tablette, 144 px grand ecran. */
 :root{--nav-h:77px}@media(min-width:481px){:root{--nav-h:93px}}@media(min-width:1241px){:root{--nav-h:144px}}
 /* Petits textes (8 octobre 2026, maquette validee) : etiquettes, dates et rubriques de 9,3 a 10,9 px portees a 11,5 px (0,72 rem) minimum, toutes largeurs. */
-html .lie560-c i,html .prt560 .pk,html .jn-river time,html .jn-fil time,html .jn-river i,html .jn-lead .jn-kick,html .jn-art .jn-kick,html .jn-dep-h span,html .jn-mast-top{font-size:.72rem}
+html .lie560-c i,html .prt560 .pk,html .jn-river time,html .jn-fil time,html .jn-river i,html .jn-lead .jn-kick,html .jn-art .jn-kick,html .jn-dep-h span,html .jn-mast-top{font-size:.75rem}
 html .jn-dep-h h2,html .jn-fil h2,html .jn-rep h2{font-size:.76rem!important}
 
 /* Lot 824 — planches du journal sur mobile : variante 1600 px (la bande rend
