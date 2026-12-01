@@ -1,5 +1,5 @@
 {
- "note": "Navigation revue le 27 novembre 2026 : Groupe, Activités, Solutions clients, Impact, Investisseurs, Ressources ; Contact permanent. Adresses existantes conservées. Les cinq segments relèvent des Activités. Les ressources restent accessibles depuis le menu global.",
+ "note": "Navigation revue le 27 novembre 2026 : Groupe, Activités, Solutions clients, Impact, Investisseurs, Ressources ; Contact permanent. Adresses existantes conservées. Les cinq segments relèvent des Activités. Les ressources restent accessibles depuis le menu global. 1er décembre 2026 (décision du DG) : « Impact » devient « Durabilité » et mène au portail /durabilite (cinq piliers) ; la page Impact reste en ligne comme pilier contenu local.",
  "header": {
   "fr": {
    "links": [
@@ -16,8 +16,8 @@
      "/boutique/clients"
     ],
     [
-     "Impact",
-     "/impact"
+     "Durabilité",
+     "/durabilite"
     ],
     [
      "Investisseurs",
@@ -215,8 +215,8 @@
      "/boutique/en/clients"
     ],
     [
-     "Impact",
-     "/impact-en"
+     "Sustainability",
+     "/durabilite-en"
     ],
     [
      "Investors",
@@ -754,12 +754,12 @@
   },
   {
    "id": "e",
-   "label": "Engagements",
+   "label": "Durabilité",
    "description": "Des règles posées avant le premier baril : climat, territoires, transparence.",
    "overview": [
     "Vue d’ensemble",
-    "Engagements & indicateurs",
-    "/engagements"
+    "Les cinq piliers",
+    "/durabilite"
    ],
    "groups": [
     {
@@ -785,6 +785,11 @@
     {
      "title": "Rendre des comptes",
      "links": [
+      [
+       "Impact pour le Tchad",
+       "Contenu local, emploi, formation",
+       "/impact"
+      ],
       [
        "Communautés & territoires",
        "Contenu local, désenclavement",
@@ -1214,12 +1219,12 @@
   },
   {
    "id": "e",
-   "label": "Commitments",
+   "label": "Sustainability",
    "description": "Rules set before the first barrel: climate, territories, transparency.",
    "overview": [
     "Overview",
-    "Commitments & indicators",
-    "/engagements-en"
+    "The five pillars",
+    "/durabilite-en"
    ],
    "groups": [
     {
@@ -1245,6 +1250,11 @@
     {
      "title": "Account for",
      "links": [
+      [
+       "Impact for Chad",
+       "Local content, jobs, training",
+       "/impact-en"
+      ],
       [
        "Communities & territories",
        "Local content, opening up regions",
