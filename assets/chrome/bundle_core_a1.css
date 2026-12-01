@@ -1629,7 +1629,7 @@ html:where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-
   background-image:linear-gradient(180deg,rgba(252,250,246,.56) 0%,rgba(252,250,246,.40) 100%)!important;
   border-color:var(--et-hair-ink,rgba(26,35,48,.16))!important;
   box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 20px 40px -30px rgba(30,24,10,.42)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)!important}
+  -webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3)!important}
 html:not(.et-plight):not(.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-card,.dx-card,.epw-card,.app-card,.app-panel):not(#_):not(#__):not(#___):not(#____){
   background-image:linear-gradient(180deg,rgba(9,15,27,.66) 0%,rgba(9,15,27,.54) 100%)!important;
   border-color:var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)))!important;
@@ -1703,8 +1703,8 @@ header.jtop::before{content:'';position:absolute;inset:0;z-index:-1;pointer-even
    transparence : on tonalise ce que le verre laisse passer, vers la nuit en theme
    sombre, vers le jour en theme clair. La photo reste lisible derriere. */
 html:not(.et-plight):not(.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-card,.dx-card,.epw-card,.app-card,.app-panel):not(#_):not(#__):not(#___):not(#____){
-  -webkit-backdrop-filter:blur(18px) saturate(1.35) brightness(.5);
-  backdrop-filter:blur(18px) saturate(1.35) brightness(.5)!important}
+  -webkit-backdrop-filter:blur(20px) saturate(1.3) brightness(.5);
+  backdrop-filter:blur(20px) saturate(1.3) brightness(.5)!important}
 html:is(.et-plight,.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-kpi,.fp-card,.ct-card,.dx-card,.epw-card,.app-card,.app-panel):not(#_):not(#__):not(#___):not(#____){
   -webkit-backdrop-filter:blur(18px) saturate(1.15) brightness(1.5);
   backdrop-filter:blur(18px) saturate(1.15) brightness(1.5)!important}
