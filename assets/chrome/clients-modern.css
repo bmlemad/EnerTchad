@@ -38,7 +38,7 @@ html:not(.et-plight) .ec-page{--ec-bg:#101b2a!important;--ec-card:#172536!import
 .ec-page #main-content :is(#industriels,#flottes,#operateurs){border:1px solid var(--ec-line)!important;border-radius:20px!important;padding:28px!important;background:var(--ec-card)!important;gap:24px!important;margin-block:24px!important}
 .ec-page #main-content :is(#industriels,#flottes,#operateurs) h3{font-size:clamp(24px,3vw,32px)!important}
 .ec-page #main-content :is(#industriels,#flottes,#operateurs) .pp-prose{min-width:0}
-.ec-page #main-content .pp-fold{border-radius:14px!important;border:1px solid var(--ec-line)!important;padding:0 18px!important}
+.ec-page #main-content .pp-fold{border-radius:18px!important;border:1px solid var(--ec-line)!important;padding:0 18px!important}
 .ec-page #main-content .pp-fold>summary{min-height:56px!important;align-content:center;padding:14px 0!important;box-sizing:border-box}
 .ec-page #main-content :is(#besoin-client,#industriels,#flottes,#operateurs,#orientation,#parcours){scroll-margin-top:165px!important}
 .ec-page :is(.ec-hero,.ec-entry,.ec-directory) a:focus-visible{outline:3px solid var(--ec-gold)!important;outline-offset:5px!important}
@@ -52,7 +52,7 @@ html:not(.et-plight) .ec-page{--ec-bg:#101b2a!important;--ec-card:#172536!import
 .ec-page .ec-offer-path{display:flex;flex-direction:column;min-width:0}
 .ec-page .ec-offer-path .ec-offer{flex:1}
 .ec-page .ec-contact{display:block;padding:14px 18px!important;color:var(--gold-l,var(--et-gold-brand,#E8C36A))!important;text-underline-offset:4px}
-.ec-page .ec-reference{margin:24px auto!important;width:min(1200px,calc(100% - 32px))!important;border:1px solid rgba(160,170,185,.35)!important;border-radius:12px!important}
+.ec-page .ec-reference{margin:24px auto!important;width:min(1200px,calc(100% - 32px))!important;border:1px solid rgba(160,170,185,.35)!important;border-radius:18px!important}
 .ec-page .ec-reference>summary{padding:20px!important;cursor:pointer;font-weight:600;line-height:1.5}
 .ec-page .ec-reference>summary:focus-visible,.ec-page .ec-contact:focus-visible{outline:3px solid #C2922E!important;outline-offset:4px!important}
 }
