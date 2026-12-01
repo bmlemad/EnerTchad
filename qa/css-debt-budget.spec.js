@@ -24,6 +24,10 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // Cascade étape 3, suite (lot 115, 10 novembre 2026) : les 94 sélecteurs prouvés morts restants sont retirés de bundle_core_a1.css,
 // x_cd256286824c.css et bundle_head_b2.css ; 8 à 12 sélecteurs :not(#…) de moins par page, plafonds abaissés d'autant.
 const budgets = [
+  // Couleurs du logo (1er décembre 2026, décision du DG) : feuille <style data-et-logo-colors> écrite en fin de <head> sur
+  // toutes les pages par lib/logo-colors.js (bleu du logo sur les liens, statuts or / bleu / vert). Mesure sur l'export :
+  // +12 !important, +270 :not(#…) (9 sélecteurs × chaîne de 30), +3 952 octets de CSS en ligne par page ; plus longue chaîne 30,
+  // sous tous les plafonds. Plafonds relevés d'autant sur les 12 pages.
   // Verre clair, lots 1 et 2 (#266, #274) et Services aux tiers (#268), 23 novembre 2026 : la QA hebdomadaire de production
   // échouait sur les 10 pages ci-dessous. Mesure (CSS_BUDGET_REPORT=1) sur l'export de main 4993ce8 : +73 !important
   // (surfaces en verre clair, couche et-verre, comptées dans la feuille et dans la CSS critique) et +7 307 à +7 906 octets
@@ -54,8 +58,8 @@ const budgets = [
   // Accueils (21 novembre 2026, correctif) : l'accueil anglais ne chargeait pas modern-home-2026.js et ses six sections restaient
   // invisibles ; sans JavaScript, les deux accueils restaient vides sous le héros. Bloc <noscript><style id="et-reveal-noscript">,
   // 90 octets, lu par ce budget dans le source mais appliqué seulement sans JavaScript : plafonds des deux accueils relevés de 90 octets.
-  ['/', 2696, 9892, 121671, 44], // lot 106-A : accueil refondu (mesure du 8 novembre 2026, hors contrat de design)
-  ['/index-en', 2698, 9894, 121875, 44], // lot 106-B : accueil EN refondu (mesure du 8 novembre 2026, hors contrat de design)
+  ['/', 2708, 10162, 125623, 44], // lot 106-A : accueil refondu (mesure du 8 novembre 2026, hors contrat de design)
+  ['/index-en', 2710, 10164, 125827, 44], // lot 106-B : accueil EN refondu (mesure du 8 novembre 2026, hors contrat de design)
   // Lot 113 (10 novembre 2026, décision du DG) : direction immersive, phase B ; scène « conviction » des pôles posée au build par
   // lib/immersif-poles.js : +7 !important (verre, texte clair, hauteur de la photo ; couche et-verre) et +1 943 octets de CSS en ligne.
   // Lot 145 (17 novembre 2026, décision du DG après mesure, registre 1442) : les 9 pages ci-dessous dépassaient depuis les lots décidés
@@ -79,19 +83,19 @@ const budgets = [
   // /carrieres +15, /carnets +19, /journal-criblage-eor +3, /boutique/ +19, /essentiel +19 ; !important et :not(#…) inchangés.
   // 23 novembre 2026 (refonte des segments, décision du DG) : /amont/ : bande éditoriale de la scène conviction écrite dans la page
   // (bloc et-immersif-poles, 8 pages segments), +1 031 octets, 0 !important (couleurs par variables, surtitres dans un span).
-  ['/amont/', 3662, 20315, 153980, 40],
-  ['/aval/raffinage', 3862, 22016, 217911, 40],
-  ['/carrieres', 3877, 22082, 228790, 40],
+  ['/amont/', 3674, 20585, 157932, 40],
+  ['/aval/raffinage', 3874, 22286, 221863, 40],
+  ['/carrieres', 3889, 22352, 232742, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3767, 21419, 201987, 40],
-  ['/carnets', 3514, 19045, 173020, 40],
-  ['/journal-criblage-eor', 2647, 9995, 160500, 40],
-  ['/atlas/', 3312, 18696, 184301, 46],
-  ['/boutique/', 3109, 17973, 130175, 40],
+  ['/contact', 3779, 21689, 205939, 40],
+  ['/carnets', 3526, 19315, 176972, 40],
+  ['/journal-criblage-eor', 2659, 10265, 164452, 40],
+  ['/atlas/', 3324, 18966, 188253, 46],
+  ['/boutique/', 3121, 18243, 134127, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
-  ['/ar-societe', 2627, 21103, 82398, 40],
-  ['/essentiel', 3350, 18358, 144780, 40],
+  ['/ar-societe', 2639, 21373, 86350, 40],
+  ['/essentiel', 3362, 18628, 148732, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;
