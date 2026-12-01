@@ -95,6 +95,29 @@ jobs:
           EOF
           lftp -f /tmp/upload.lftp
 
+      # 1er décembre 2026 : lftp n'efface rien côté serveur. Les dessins au trait retirés de l'export (assets/img/p/ et
+      # quatre fichiers à la racine d'assets/img) y sont supprimés ici ; les quelques dessins encore cités par une feuille
+      # de style sont renvoyés par le déploiement suivant. L'étape ne bloque jamais le déploiement et ne touche à aucun
+      # autre chemin.
+      - name: Remove the retired line drawings from the server
+        continue-on-error: true
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+        run: |
+          cat > /tmp/prune.lftp <<EOF
+          set cmd:fail-exit no
+          set net:max-retries 2
+          set net:timeout 30
+          set sftp:connect-program "ssh -a -x -o BatchMode=no -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          open --env-password -u "$OVH_USER" "sftp://$OVH_HOST"
+          cd "$OVH_DIR"
+          rm -r -f assets/img/p
+          rm -f assets/img/casques-chantier.webp assets/img/chantier-ferraillage.webp assets/img/code-numerique.webp assets/img/sable-texture.webp
+          mirror -R --no-perms --only-newer site/assets/img/p assets/img/p
+          bye
+          EOF
+          lftp -f /tmp/prune.lftp || true
+
       - name: Check the live site
         env:
           REV: ${{ steps.rev.outputs.rev }}

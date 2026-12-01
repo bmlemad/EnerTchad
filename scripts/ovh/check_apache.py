@@ -124,7 +124,7 @@ DocumentRoot "{OUT}"
                 ("enertchad.com", "/atlas/carte", "atlas/carte.html"),
                 ("enertchad.com", "/atlas/sources-en", "atlas/sources-en.html"),
                 # Lot 32 : the cluster has no avif entry; without AddType the file went out with no Content-Type.
-                ("enertchad.com", "/assets/img/p/chantier-ferraillage-m720.avif", "assets/img/p/chantier-ferraillage-m720.avif"),
+                ("enertchad.com", "/assets/img/collection-20261117/refining-m720.avif", "assets/img/collection-20261117/refining-m720.avif"),
             ]
             for case in cases:
                 content(*case)
