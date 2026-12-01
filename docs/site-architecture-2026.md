@@ -12,7 +12,7 @@ Le site conserve ses URLs publiques stables pendant la phase de modernisation. L
    - Raffinage & distribution
 2. **Nos capacités**
    - GreenTech
-   - TchadiTech
+   - EnerTech
    - Tchaditude
    - EnerConseils
 3. **Entreprise**
@@ -73,7 +73,7 @@ Les chemins déjà utilisés et référencés par le site restent les canoniques
 | Transport & Logistique | `/intermediaire/` |
 | Raffinage & distribution | `/aval/` |
 | GreenTech | `/greentech/` |
-| TchadiTech | `/tchaditech/` |
+| EnerTech | `/enertech/` |
 | Tchaditude | `/tchaditude/` |
 | EnerConseils | `/enerconseils/` |
 | Pétrochimie | `/petrochimie/` |

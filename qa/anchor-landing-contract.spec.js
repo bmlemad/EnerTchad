@@ -34,7 +34,7 @@ const couples = [
   ['/pole-greentech-en', ['transition', 'patrimoine']],
   ['/pole-enerconseils-en', ['conseil']],
   ['/enerconseils/', ['audits']],
-  ['/tchaditech/', ['socle']],
+  ['/enertech/', ['socle']],
   ['/tchaditude/', ['partenariats']],
   ['/pole-tchaditude-en', ['partenariats']],
   ['/petrochimie/', ['carnets-petro']],

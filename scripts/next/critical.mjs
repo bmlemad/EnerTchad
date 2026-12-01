@@ -167,7 +167,8 @@ function latestOf(lang) {
       if (date && title) items.push({ date, title, href: '/' + f.slice(0, -5), type: en ? 'Notebook' : 'Carnet' });
     }
   } catch { return null; }
-  items.sort((a, b) => b.date.localeCompare(a.date) || a.href.localeCompare(b.href));
+  // 1er décembre 2026 : deux pièces le même jour (CP-2026-018 et 019) : la plus récente (adresse la plus haute) passe devant, comme dans le test.
+  items.sort((a, b) => b.date.localeCompare(a.date) || b.href.localeCompare(a.href));
   return items[0] || null;
 }
 const LATEST = { fr: latestOf('fr'), en: latestOf('en') };
@@ -203,12 +204,12 @@ export const deferScripts = html => html.replace(DEFER_RX, '<script defer src="$
 
 // Lot 73 (choix du DG) : le menu « Activités & Ingénierie » présente les quatre capacités intégrées, pas deux.
 // Les entrées Durabilité · GreenTech et Capital humain · Tchaditude sont insérées à l'export autour de
-// Technologies · TchadiTech, dans les 217 pages FR/EN qui portent ce menu (une seule règle au lieu de
+// Technologies · EnerTech, dans les 217 pages FR/EN qui portent ce menu (une seule règle au lieu de
 // 217 sources). Page courante marquée aria-current comme les autres entrées. Idempotent.
 const NAV_CAPS = {
-  fr: { tech: '/tchaditech/', green: ['/greentech/', 'Durabilité', 'GreenTech : eau, torchage, HSE-Q', 'greentech/index.html'],
+  fr: { tech: '/enertech/', green: ['/greentech/', 'Durabilité', 'GreenTech : eau, torchage, HSE-Q', 'greentech/index.html'],
         human: ['/tchaditude/', 'Capital humain', 'Tchaditude : académie, relève', 'tchaditude/index.html'] },
-  en: { tech: '/pole-tchaditech-en', green: ['/pole-greentech-en', 'Sustainability', 'GreenTech: water, flaring, HSE-Q', 'pole-greentech-en.html'],
+  en: { tech: '/pole-enertech-en', green: ['/pole-greentech-en', 'Sustainability', 'GreenTech: water, flaring, HSE-Q', 'pole-greentech-en.html'],
         human: ['/pole-tchaditude-en', 'Human capital', 'Tchaditude: academy, next generation', 'pole-tchaditude-en.html'] },
 };
 export function navCapabilities(html, page = '') {

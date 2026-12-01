@@ -41,6 +41,9 @@ RULES = [
         r'\b8 (?:chantiers phares|dated flagship projects|flagship projects)|>8</b><span>(?:chantiers phares|dated flagship|flagship projects)')),
     ('corridor Doba–Kribi : pas un débouché d’EnerTchad (22/11)', re.compile(
         r'option (?:pour|for) (?:un |a |an )?surplus')),
+    # 1er décembre 2026 : TchadiTech devient EnerTech (marque de STIM SA) ; l’ancien nom ne survit que dans les textes figés
+    # et dans le rappel « la marque TchadiTech … sous le nom EnerTech » du bandeau de lib/stim-brands.js.
+    ('TchadiTech devient EnerTech, marque de STIM SA (01/12)', re.compile(r"(?<!')TchadiTech")),
 ]
 
 
@@ -64,6 +67,8 @@ def main():
         if rel.endswith('.js'):
             # Index de recherche : les entrées des carnets datés reprennent des textes figés.
             text = re.sub(r'\{[^{}]*— (?:Journal|Carnet)[^{}]*\}', '', text)
+            # Commentaires de code (historique des décisions) : non publiés.
+            text = re.sub(r'(?m)^\s*//.*$', '', text)
         for name, rx in RULES:
             for m in rx.finditer(text):
                 extrait = text[max(0, m.start() - 50):m.end() + 30].replace('\n', ' ')

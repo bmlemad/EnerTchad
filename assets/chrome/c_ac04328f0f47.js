@@ -223,7 +223,7 @@ function calcRef(){
     return `<div class="ref-prod"><span class="rp-n">${k}</span><span class="rp-bar"><i style="background:${PCOL[k]};width:${pct*2.2}%"></i></span><span class="rp-v">${v.toLocaleString((document.documentElement.lang==='en'?'en-US':'fr-FR'))} ${document.documentElement.lang==='en'?'b/d':'b/j'}</span></div>`;
   }).join('');
 }
-/* Ch692 -- crude n'existe que sur tchaditech/outils : sans ce garde, l'appel
+/* Ch692 -- crude n'existe que sur enertech/outils : sans ce garde, l'appel
    ci-dessous levait une exception sur toutes les autres pages chargeant ce
    fichier partage (~70), interrompant tout le reste du script via le
    try/catch englobant -- dont, sur aval/reseau, le tableau de bord temps
@@ -262,7 +262,7 @@ const BASINS_L=(document.documentElement.lang||'').toLowerCase().indexOf('en')==
 function showBasin(b){
   const d=BASINS_L[b];const bKEl=document.getElementById('bK');
   /* Ch692 -- meme famille de garde que crude plus haut : bK n'existe que sur
-     tchaditech/outils, ce garde evite de propager le meme type de blocage. */
+     enertech/outils, ce garde evite de propager le meme type de blocage. */
   if(!d||!bKEl)return;
   bKEl.textContent=d.k;
   document.getElementById('bT').textContent=d.t;
@@ -280,7 +280,7 @@ document.querySelectorAll('.bzone').forEach(c=>{
 showBasin('doba');
 
 // APP 4 : B2B FORM
-/* Ch692 -- meme famille de garde : cSubmit n'existe que sur tchaditech/outils. */
+/* Ch692 -- meme famille de garde : cSubmit n'existe que sur enertech/outils. */
 const cSubmitBtn=document.getElementById('cSubmit');
 if(cSubmitBtn)cSubmitBtn.addEventListener('click',()=>{
   const type=document.getElementById('cType').value;

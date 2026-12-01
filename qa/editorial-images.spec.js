@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 const base=process.env.SITE_URL||'https://enertchad.com/';
-const pairs=[['/aval/reseau','/aval/reseau-en','station-service'],['/aval/raffinage','/aval/raffinage-en','projet-modulaire'],['/cadre-hse','/cadre-hse-en','inspection-hse'],['/carrieres','/carrieres-en','formation-talents'],['/tchaditech/','/pole-tchaditech-en','supervision-numerique'],['/communautes','/communautes-en','communautes-eau']];
+const pairs=[['/aval/reseau','/aval/reseau-en','station-service'],['/aval/raffinage','/aval/raffinage-en','projet-modulaire'],['/cadre-hse','/cadre-hse-en','inspection-hse'],['/carrieres','/carrieres-en','formation-talents'],['/enertech/','/pole-enertech-en','supervision-numerique'],['/communautes','/communautes-en','communautes-eau']];
 for(const width of [320,1440]) for(const en of [false,true]) test(`mobile navigation — complementary editorial images ${width} ${en?'en':'fr'}`,async({browser})=>{
   test.setTimeout(180000);
   const page=await browser.newPage({viewport:{width,height:900}});

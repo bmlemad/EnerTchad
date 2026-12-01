@@ -4,8 +4,8 @@ import glob
 import re
 import sys
 
-ORDER = {'fr': ['/greentech/', '/tchaditech/', '/tchaditude/', '/enerconseils/'],
-         'en': ['/pole-greentech-en', '/pole-tchaditech-en', '/pole-tchaditude-en', '/pole-enerconseils-en']}
+ORDER = {'fr': ['/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'],
+         'en': ['/pole-greentech-en', '/pole-enertech-en', '/pole-tchaditude-en', '/pole-enerconseils-en']}
 pages = bad = 0
 for f in glob.glob('out/**/*.html', recursive=True):
     h = open(f, encoding='utf-8').read()
@@ -14,7 +14,7 @@ for f in glob.glob('out/**/*.html', recursive=True):
         continue
     pages += 1
     hrefs = re.findall(r'<a href="([^"]+)"', m.group(1))
-    lang = 'en' if '/pole-tchaditech-en' in hrefs else 'fr'
+    lang = 'en' if '/pole-enertech-en' in hrefs else 'fr'
     caps = [x for x in hrefs if x in ORDER[lang]]
     if caps != ORDER[lang]:
         bad += 1

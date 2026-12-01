@@ -12,7 +12,7 @@ Les images sont ajoutées dans le contenu des douze pages françaises et anglais
 | projet-modulaire | /aval/raffinage | /aval/raffinage-en |
 | inspection-hse | /cadre-hse | /cadre-hse-en |
 | formation-talents | /carrieres | /carrieres-en |
-| supervision-numerique | /tchaditech/ | /pole-tchaditech-en |
+| supervision-numerique | /enertech/ | /pole-enertech-en |
 | communautes-eau | /communautes | /communautes-en |
 
 Les deux pages de crédits présentent les six images et leur nature conceptuelle. Chaque image éditoriale possède une description alternative localisée, une légende visible et un lien vers les crédits.

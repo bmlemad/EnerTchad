@@ -16,7 +16,7 @@ const paths = [
   '/amont/', '/intermediaire/', '/aval/', '/greentech/',
   '/tchaditude/', '/enerconseils/',
   '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-greentech-en',
-  '/pole-tchaditech-en', '/pole-enerchimie-en', '/pole-tchaditude-en', '/pole-enerconseils-en'
+  '/pole-enertech-en', '/pole-enerchimie-en', '/pole-tchaditude-en', '/pole-enerconseils-en'
 ];
 
 // Lot 104 (2 nov. 2026) : depuis le lot 26 les ressources de /assets/chrome portent ?v=<12 hex du SHA-256 du contenu>

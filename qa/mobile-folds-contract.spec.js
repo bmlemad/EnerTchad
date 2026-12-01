@@ -9,10 +9,10 @@ for (const en of [false, true]) {
   const lang = en ? 'en' : 'fr';
   // Lot 136 (17 novembre 2026, choix du DG) : le repli mobile des cas et de la méthode de la page Amont est remplacé par le repli
   // du détail de chaque page de pôle, valable à toutes les largeurs (voir lib/pole-folds.js).
-  // Lot 141 (17 novembre 2026, choix du DG) : GreenTech, EnerConseils, TchadiTech et TchadiTude s'ajoutent (cinq rubriques chacun).
+  // Lot 141 (17 novembre 2026, choix du DG) : GreenTech, EnerConseils, EnerTech et TchadiTude s'ajoutent (cinq rubriques chacun).
   for (const [path, count] of en
-    ? [['/pole-amont-en', 6], ['/pole-aval-en', 7], ['/pole-intermediaire-en', 7], ['/pole-enerchimie-en', 4], ['/pole-greentech-en', 5], ['/pole-enerconseils-en', 4], ['/pole-tchaditech-en', 5], ['/pole-tchaditude-en', 4]]
-    : [['/amont/', 6], ['/aval/', 7], ['/intermediaire/', 7], ['/petrochimie/', 4], ['/greentech/', 5], ['/enerconseils/', 4], ['/tchaditech/', 5], ['/tchaditude/', 4]]) {
+    ? [['/pole-amont-en', 6], ['/pole-aval-en', 7], ['/pole-intermediaire-en', 7], ['/pole-enerchimie-en', 4], ['/pole-greentech-en', 5], ['/pole-enerconseils-en', 4], ['/pole-enertech-en', 5], ['/pole-tchaditude-en', 4]]
+    : [['/amont/', 6], ['/aval/', 7], ['/intermediaire/', 7], ['/petrochimie/', 4], ['/greentech/', 5], ['/enerconseils/', 4], ['/enertech/', 5], ['/tchaditude/', 4]]) {
     test(`mobile navigation — pole detail folds ${path}`, async ({ browser }) => {
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -46,8 +46,8 @@ for (const en of [false, true]) {
   }
   // Identifiants les plus liés depuis le reste du site (lot 141) : chacun ouvre sa rubrique, à 390 et 1440 px.
   for (const [route, enRoute, id, other] of [['/aval/', '/pole-aval-en', 'chiffres', 'approche'], ['/greentech/', '/pole-greentech-en', 'hseq', 'impact'], ['/greentech/', '/pole-greentech-en', 'impact', 'hseq'],
-    ['/enerconseils/', '/pole-enerconseils-en', 'esg', 'cas'], ['/tchaditech/', '/pole-tchaditech-en', 'rd', 'socle'], ['/tchaditech/', '/pole-tchaditech-en', 'socle', 'rd'],
-    ['/tchaditech/', '/pole-tchaditech-en', 'recits', 'innovations'], ['/tchaditech/', '/pole-tchaditech-en', 'innovations', 'recits'],
+    ['/enerconseils/', '/pole-enerconseils-en', 'esg', 'cas'], ['/enertech/', '/pole-enertech-en', 'rd', 'socle'], ['/enertech/', '/pole-enertech-en', 'socle', 'rd'],
+    ['/enertech/', '/pole-enertech-en', 'recits', 'innovations'], ['/enertech/', '/pole-enertech-en', 'innovations', 'recits'],
     ['/tchaditude/', '/pole-tchaditude-en', 'academie', 'partenariats'], ['/tchaditude/', '/pole-tchaditude-en', 'partenariats', 'academie']]) {
     test(`mobile navigation — pole detail opens from a deep link ${lang} ${route}#${id}`, async ({ browser }) => {
       for (const width of [390, 1440]) {

@@ -120,7 +120,7 @@ def activities(text, en):
     def capabilities(section):
         section = re.sub(r'<a href="/(?:petrochimie/|pole-enerchimie-en)">[^<]*</a>', '', section)
         if en:
-            for a, b in [('/greentech/', '/pole-greentech-en'), ('/tchaditech/', '/pole-tchaditech-en'),
+            for a, b in [('/greentech/', '/pole-greentech-en'), ('/enertech/', '/pole-enertech-en'),
                          ('/tchaditude/', '/pole-tchaditude-en'), ('/enerconseils/', '/pole-enerconseils-en')]:
                 section = section.replace(f'href="{a}"', f'href="{b}"')
         return section
@@ -238,9 +238,9 @@ def main():
         institutional = {'societe.html', 'societe-en.html', 'faq.html', 'faq-en.html', 'essentiel.html', 'essentiel-en.html',
                          'presse.html', 'presse-en.html', 'brochure.html', 'brochure-en.html', 'charte.html', 'charte-en.html',
                          'cibles-2030.html', 'cibles-2030-en.html', 'plan-du-site.html', 'plan-du-site-en.html',
-                         'pole-enerchimie-en.html', 'pole-tchaditude-en.html', 'pole-tchaditech-en.html',
+                         'pole-enerchimie-en.html', 'pole-tchaditude-en.html', 'pole-enertech-en.html',
                          'pole-greentech-en.html', 'pole-enerconseils-en.html'}
-        capability_hubs = {'petrochimie/index.html', 'tchaditude/index.html', 'tchaditech/index.html',
+        capability_hubs = {'petrochimie/index.html', 'tchaditude/index.html', 'enertech/index.html',
                            'greentech/index.html', 'enerconseils/index.html'}
         if page.name in institutional or page.as_posix() in capability_hubs:
             # A company timeline contains historical release summaries.

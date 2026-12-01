@@ -3,7 +3,7 @@
 
 1. Restes de commentaires : quatre commentaires de l ancien code (« MINI-RAFFINERIE — foyer
    canonique », « EXPLORATEUR CHAINE DE VALEUR (page autonome) »...) etaient devenus du texte
-   visible a la conversion (aval/produits, tchaditech/outils, FR et EN) ; ils sont retires.
+   visible a la conversion (aval/produits, enertech/outils, FR et EN) ; ils sont retires.
 
 2. Mise en page de « Produits raffines & derives » (aval/produits, FR et EN).
 
@@ -29,8 +29,8 @@ PAGES = ['aval/produits.html', 'aval/produits-en.html']
 REMNANTS = {
     'aval/produits.html': 'MINI-RAFFINERIE — foyer canonique (Raffinage &amp; distribution)',
     'aval/produits-en.html': 'MINI-RAFFINERIE — foyer canonique (Aval)',
-    'tchaditech/outils.html': ('EXPLORATEUR CHAINE DE VALEUR (page autonome)', 'OUTILS DE RENDEZ-VOUS (pages autonomes)'),
-    'tchaditech/outils-en.html': ('EXPLORATEUR CHAINE DE VALEUR (page autonome)', 'OUTILS DE RENDEZ-VOUS (pages autonomes)'),
+    'enertech/outils.html': ('EXPLORATEUR CHAINE DE VALEUR (page autonome)', 'OUTILS DE RENDEZ-VOUS (pages autonomes)'),
+    'enertech/outils-en.html': ('EXPLORATEUR CHAINE DE VALEUR (page autonome)', 'OUTILS DE RENDEZ-VOUS (pages autonomes)'),
 }
 
 

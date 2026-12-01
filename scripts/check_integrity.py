@@ -150,7 +150,7 @@ EXPECTED_ROUTES = [
     'ar-poles.html',
     'amont/index.html', 'intermediaire/index.html', 'aval/index.html',
     'petrochimie/index.html', 'greentech/index.html',
-    'tchaditech/index.html', 'tchaditude/index.html', 'enerconseils/index.html',
+    'enertech/index.html', 'tchaditude/index.html', 'enerconseils/index.html',
 ]
 for route in EXPECTED_ROUTES:
     if not exists(route):
@@ -169,7 +169,7 @@ for route in EXPECTED_HUBS:
 # (cibles hreflang « en » des pages françaises) — elles ne doivent plus être redirigées.
 EXPECTED_EN_POLES = [
     '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en',
-    '/pole-enerchimie-en', '/pole-greentech-en', '/pole-tchaditech-en',
+    '/pole-enerchimie-en', '/pole-greentech-en', '/pole-enertech-en',
     '/pole-tchaditude-en', '/pole-enerconseils-en',
 ]
 redirect_sources = set()

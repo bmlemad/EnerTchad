@@ -29,7 +29,7 @@ PAIRS = [
     ('achats.html', 'achats-en.html'),
     ('enerconseils/index.html', 'pole-enerconseils-en.html'),
     ('amont/services-ep.html', 'amont/services-ep-en.html'),
-    ('tchaditech/index.html', 'pole-tchaditech-en.html'),
+    ('enertech/index.html', 'pole-enertech-en.html'),
     ('brochure.html', 'brochure-en.html'),
     ('projets.html', 'projets-en.html'),
     ('journal-mobile-stations.html', 'journal-mobile-stations-en.html'),
