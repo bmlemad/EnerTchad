@@ -71,3 +71,27 @@ for (const theme of ['clair', 'sombre']) {
     });
   }
 }
+
+// Lot 3 du 1er décembre 2026 (« NEXT ») : les gabarits hérités (journal, boutique, fiches produits, outils, glossaire, contact)
+// prennent les deux mêmes recettes. Seuls les rayons de ces gabarits restent à aligner (lot suivant) : ce test ne vérifie que le flou.
+const HERITES = ['/journal-corridor-doba-kribi', '/journal-atlas-secteur-en', '/boutique/en/', '/petrochimie/produits-en', '/enertech/outils-en', '/glossaire-petrolier-en', '/contact-en', '/nos-activites-en'];
+for (const theme of ['clair', 'sombre']) {
+  for (const path of HERITES) {
+    test(`${path} ${theme} : deux recettes de verre`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(t => { try { localStorage.setItem('et-plight', t === 'clair' ? '1' : '0'); } catch (e) {} }, theme);
+      const page = await ctx.newPage();
+      await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 60000 });
+      const rec = await page.evaluate(() => {
+        const s = new Set();
+        for (const e of document.querySelectorAll('body *')) for (const ps of [null, '::before']) {
+          const c = getComputedStyle(e, ps);
+          if (c.backdropFilter && c.backdropFilter !== 'none' && e.getBoundingClientRect().width >= 60) s.add(c.backdropFilter);
+        }
+        return [...s];
+      });
+      for (const x of rec) expect(RECETTES, `${path} : recette de verre hors charte : ${x}`).toContain(x);
+      await ctx.close();
+    });
+  }
+}

@@ -27,7 +27,7 @@ a{color:inherit}
 img,svg{max-width:100%}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 /* top bar */
-.btop{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px clamp(18px,4vw,40px);background:rgba(14,22,38,.86);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--hair)}
+.btop{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px clamp(18px,4vw,40px);background:rgba(14,22,38,.86);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-bottom:1px solid var(--hair)}
 .bbrand{display:inline-flex;align-items:center;gap:10px;font-family:var(--fd);font-size:1.05rem;text-decoration:none;color:#fff}
 .bbrand .bmk{width:26px;height:26px;flex:0 0 auto}
 .bbrand b{color:var(--gold-l)}
@@ -305,7 +305,7 @@ main > section, .sec, .hx-strip{background:transparent!important}
 html.et-plight .seg button:focus-visible, html.et-plight .chip:focus-visible, html.et-plight .filters button:focus-visible, html.et-plight .shop button:focus-visible, html.et-plight .cart-btn:focus-visible { box-shadow: 0 0 0 3px #FBF9F3, 0 0 0 6px #8A6A12 !important; outline-color: #8A6A12 !important; }
 /* ———— ex-bloc: glass-v3 ———— */
 /* Verre v3 : cette page n a pas de <main>, on vise les bandes de premier niveau. */
-html:not(.et-plight):not(.et-jlight) body>section:not(#_){-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+html:not(.et-plight):not(.et-jlight) body>section:not(#_){-webkit-backdrop-filter:blur(20px) saturate(130%);backdrop-filter:blur(20px) saturate(130%)}
 @media (prefers-reduced-transparency:reduce){html:not(.et-plight):not(.et-jlight) body>section:not(#_){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media (max-width:700px){html:not(.et-plight):not(.et-jlight) main section:not(#_){-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}}
 /* ———— ex-bloc: tuiles-fond ———— */
@@ -362,7 +362,7 @@ html:where([data-eh~=eh10]):not(.ehz) :is(.acq-card,.atc-map,.atc-stat,.avk-card
  background-image:linear-gradient(180deg,rgba(252,250,246,.56) 0%,rgba(252,250,246,.40) 100%)!important;
  border-color:rgba(26,35,48,.12)!important;
  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 20px 40px -30px rgba(30,24,10,.42)!important;
- -webkit-backdrop-filter:blur(18px) saturate(1.35)!important;backdrop-filter:blur(18px) saturate(1.35)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(1.3)!important;backdrop-filter:blur(20px) saturate(1.3)!important;
 }
 html:not(.et-plight):not(.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.acq-card,.atc-map,.atc-stat,.avk-card,.avnet-panel,.b111-c,.biz-card,.card,.card-m,.cdm-frame,.ce-card,.ckpi,.cmap-frame,.cp,.cp-note,.ct-cards,.dch-card,.divc,.duo-card,.epw-c,.esg-card,.esg-head,.eth-c,.f2f,.fam-card,.fid-card,.flip-b,.flip-f,.frm-c,.glm-c,.glow-card,.gov-c,.gtt-c,.hncard,.hxi-card,.innov-c,.isv-e,.isv-s,.it-card,.jkey,.kpi,.mad-card,.mfo-lever,.mrc-c,.ngs-t,.oeco-card,.orgc,.pcard,.pe-c,.plc-card,.pmore-card,.pof-col,.ppj-card,.ppl-tile,.ppt-card,.ppte-tile,.prc-card,.presse-card,.prof,.pub-c,.pubc,.px-card,.refc,.rh-card,.rhe-c,.rhl-c,.rhp-c,.sb-card,.sc-card,.scard,.secc,.sfam,.slac,.svc-head,.tri-c,.tri-kpi,.ttc-card,.ttg-t,.vb-card,.voie-card):not(#_):not(#__):not(#___):not(#____){
  background-image:linear-gradient(180deg,rgba(9,15,27,.66) 0%,rgba(9,15,27,.54) 100%)!important;
@@ -447,8 +447,8 @@ html:where([data-eh~=eh10]):not(.ehz) .biz-grid:not(#_):not(#__):not(#___):not(#
 html:where([data-eh~=eh10]):not(.ehz) #cta-band:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){
   background-color:transparent!important;
   background-image:linear-gradient(180deg,rgba(14,22,38,.30) 0%,rgba(14,22,38,.44) 100%)!important;
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(20px) saturate(130%);
+  backdrop-filter:blur(20px) saturate(130%);
 }
 html.et-plight:where([data-eh~=eh10]):not(.ehz) #cta-band:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______),
 html.et-jlight:where([data-eh~=eh10]):not(.ehz) #cta-band:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){
