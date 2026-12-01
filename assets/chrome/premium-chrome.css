@@ -589,7 +589,7 @@ html:not(.et-plight):not(.et-jlight) .et-evidence-strip span{color:#AEB9C9}
 .et-product-proof .et-proof-k{font:700 .64rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#946d1f}
 .et-product-proof h3{margin:10px 0 8px;font-size:1.35rem;letter-spacing:-.025em}
 .et-product-proof p{margin:0;color:#5d6878;line-height:1.65}
-.et-product-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.12);border-radius:14px;overflow:hidden}
+.et-product-specs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.12);border-radius:18px;overflow:hidden}
 .et-product-specs div{background:rgba(255,255,255,.76);padding:14px}
 .et-product-specs b{display:block;font-size:.9rem}
 .et-product-specs span{display:block;margin-top:4px;color:#667184;font-size:.72rem}

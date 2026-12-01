@@ -727,7 +727,7 @@ main .pubc:not(#_):not(#__),
 main .divc:not(#_):not(#__),
 main .esg-card:not(#_):not(#__),
 main .pj:not(#_):not(#__),
-main article.cp:not(#_):not(#__){border-radius:22px!important}
+main article.cp:not(#_):not(#__){border-radius:18px!important}
 
 /* ---- 1. RAYONS : cran 18 (tuiles standard) ---- */
 main .ttg-t:not(#_):not(#__),

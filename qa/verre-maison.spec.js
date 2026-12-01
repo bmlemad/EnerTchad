@@ -73,11 +73,11 @@ for (const theme of ['clair', 'sombre']) {
 }
 
 // Lot 3 du 1er décembre 2026 (« NEXT ») : les gabarits hérités (journal, boutique, fiches produits, outils, glossaire, contact)
-// prennent les deux mêmes recettes. Seuls les rayons de ces gabarits restent à aligner (lot suivant) : ce test ne vérifie que le flou.
-const HERITES = ['/journal-corridor-doba-kribi', '/journal-atlas-secteur-en', '/boutique/en/', '/petrochimie/produits-en', '/enertech/outils-en', '/glossaire-petrolier-en', '/contact-en', '/nos-activites-en'];
+// prennent les deux mêmes recettes. Lot 4 (même soir) : leurs grandes surfaces passent aussi aux deux rayons 18 et 28 px (images exclues).
+const HERITES = ['/intermediaire/sites-en', '/atlas/bassins-champs', '/cibles-2030', '/aval/reseau-en', '/journal-corridor-doba-kribi', '/journal-atlas-secteur-en', '/boutique/en/', '/petrochimie/produits-en', '/enertech/outils-en', '/glossaire-petrolier-en', '/contact-en', '/nos-activites-en'];
 for (const theme of ['clair', 'sombre']) {
   for (const path of HERITES) {
-    test(`${path} ${theme} : deux recettes de verre`, async ({ browser }) => {
+    test(`${path} ${theme} : deux recettes de verre, deux rayons`, async ({ browser }) => {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       await ctx.addInitScript(t => { try { localStorage.setItem('et-plight', t === 'clair' ? '1' : '0'); } catch (e) {} }, theme);
       const page = await ctx.newPage();
@@ -88,9 +88,17 @@ for (const theme of ['clair', 'sombre']) {
           const c = getComputedStyle(e, ps);
           if (c.backdropFilter && c.backdropFilter !== 'none' && e.getBoundingClientRect().width >= 60) s.add(c.backdropFilter);
         }
-        return [...s];
+        const rad = new Set();
+        for (const e of document.querySelectorAll('main *')) {
+          if (e.closest('aside.et-status') || e.tagName === 'IMG') continue;
+          const c = getComputedStyle(e); const b = e.getBoundingClientRect(); const rr = parseFloat(c.borderTopLeftRadius);
+          if (b.width > 120 && b.height > 60 && rr > 0 && rr < 100 &&
+              (c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(c.borderTopWidth) > 0)) rad.add(c.borderTopLeftRadius);
+        }
+        return { rec: [...s], rad: [...rad] };
       });
-      for (const x of rec) expect(RECETTES, `${path} : recette de verre hors charte : ${x}`).toContain(x);
+      for (const x of rec.rec) expect(RECETTES, `${path} : recette de verre hors charte : ${x}`).toContain(x);
+      for (const x of rec.rad) expect(RAYONS, `${path} : rayon hors charte : ${x}`).toContain(x);
       await ctx.close();
     });
   }

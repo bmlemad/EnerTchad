@@ -1334,7 +1334,7 @@ main .pubc:not(#_):not(#__),
 main .divc:not(#_):not(#__),
 main .esg-card:not(#_):not(#__),
 main .pj:not(#_):not(#__),
-main article.cp:not(#_):not(#__){border-radius:22px!important}
+main article.cp:not(#_):not(#__){border-radius:18px!important}
 
 /* ---- 1. RAYONS : cran 18 (tuiles standard) ---- */
 main .ttg-t:not(#_):not(#__),
@@ -1365,7 +1365,7 @@ main .ckpi:not(#_):not(#__),
 main .mkt-brand:not(#_):not(#__),
 main .stp:not(#_):not(#__),
 main .ppl-tile:not(#_):not(#__),
-main .ngs-t:not(#_):not(#__){border-radius:14px!important}
+main .ngs-t:not(#_):not(#__){border-radius:18px!important}
 
 /* ---- 4. FILETS D'ACCENT : 3px -> 2px ----
    Uniquement les classes dont la mesure donne 3px partout ;
@@ -1511,7 +1511,7 @@ main .acq-door:not(#_):not(#__),
 main .ppte-tile:not(#_):not(#__){border-radius:18px!important}
 
 main .hse-prac .pr:not(#_):not(#__),
-main .ec-tiers .ec-tier:not(#_):not(#__){border-radius:14px!important}
+main .ec-tiers .ec-tier:not(#_):not(#__){border-radius:18px!important}
 
 main .steps .step:not(#_):not(#__),
 main .traj .t:not(#_):not(#__),
