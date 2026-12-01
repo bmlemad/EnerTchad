@@ -24,7 +24,7 @@ def classify(path):
     if p.startswith("intermediaire/") or p.startswith("pole-intermediaire"): return "01 · Transport & Logistique"
     if p.startswith("aval/") or p.startswith("pole-aval"): return "01 · Raffinage & distribution"
     if p.startswith("greentech/") or p.startswith("pole-greentech"): return "02 · GreenTech"
-    if p.startswith("tchaditech/") or p.startswith("pole-tchaditech"): return "02 · TchadiTech"
+    if p.startswith("enertech/") or p.startswith("pole-enertech"): return "02 · EnerTech"
     if p.startswith("tchaditude/") or p.startswith("pole-tchaditude") or p.startswith("enertalents"): return "02 · Tchaditude"
     if p.startswith("enerconseils/") or p.startswith("pole-enerconseils"): return "02 · EnerConseils"
     if p.startswith("petrochimie/") or p.startswith("pole-petrochimie") or p.startswith("pole-enerchimie") or p.startswith("enerchimie"): return "02 · Pétrochimie / support métier"

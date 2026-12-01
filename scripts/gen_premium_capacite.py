@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Refonte premium (phase 4) : pages des quatre fonctions techniques, FR et EN.
 
-GreenTech (durabilite), TchadiTech (technologies), Tchaditude (capital humain) et
+GreenTech (durabilite), EnerTech (technologies), Tchaditude (capital humain) et
 EnerConseils (conseil & atlas) : meme gabarit que les pages de pole
 (scripts/gen_premium_pole.py, dont on reprend l en-tete, le pied de page et les
 fonctions d extraction), mais ces pages ont des sections propres a chacune. Les
@@ -28,11 +28,11 @@ ACT = (('Nos activités', '/nos-activites'), ('What we do', '/nos-activites-en')
 CAPS = [
     # page, langue, heros, (image conviction, largeur, hauteur), rubrique du fil d Ariane (None : la page est le hub)
     ('greentech/index.html', 'fr', 'solaire-champ', ('acacia-couchant', 800, 533), None),
-    ('tchaditech/index.html', 'fr', 'code-numerique', ('datacenter', 800, 449), ACT),
+    ('enertech/index.html', 'fr', 'code-numerique', ('datacenter', 800, 449), ACT),
     ('tchaditude/index.html', 'fr', 'village-sahel', ('casques-chantier', 700, 933), DUR),
     ('enerconseils/index.html', 'fr', 'lac-tchad-espace', ('piste-desert', 800, 640), ACT),
     ('pole-greentech-en.html', 'en', 'solaire-champ', ('acacia-couchant', 800, 533), None),
-    ('pole-tchaditech-en.html', 'en', 'code-numerique', ('datacenter', 800, 449), ACT),
+    ('pole-enertech-en.html', 'en', 'code-numerique', ('datacenter', 800, 449), ACT),
     ('pole-tchaditude-en.html', 'en', 'village-sahel', ('casques-chantier', 700, 933), DUR),
     ('pole-enerconseils-en.html', 'en', 'lac-tchad-espace', ('piste-desert', 800, 640), ACT),
 ]

@@ -43,7 +43,7 @@ ALT.update({'chantier-ferraillage': ('Équipe sur un chantier', 'Crew on a const
             'lac-tchad-espace': ('Le lac Tchad photographié depuis Apollo 7, en octobre 1968', 'Lake Chad photographed from Apollo 7, October 1968')})
 # pages metier (sous-pages des poles) : photographie du pole
 METIER = {'amont': 'chantier-ferraillage', 'intermediaire': 'pipeline', 'aval': 'raffinerie-jour',
-          'petrochimie': 'unite-petrochimie', 'tchaditech': 'code-numerique', 'enerconseils': 'lac-tchad-espace'}
+          'petrochimie': 'unite-petrochimie', 'enertech': 'code-numerique', 'enerconseils': 'lac-tchad-espace'}
 PRELOAD_HERO = {'amont/eor.html'}  # LCP mobile mesure au-dela de 2,5 s sans prechargement de la photo
 METIER_SKIP = {'aval/boutique.html', 'aval/boutique-en.html'}  # boutique : gabarit commerce a part
 ISLANDS = {'explorateur', 'explorer'}  # widgets interactifs gardes tels quels (classes, styles et scripts d origine)

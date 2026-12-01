@@ -85,7 +85,7 @@ if m:
     check(f'~{m.group(1)}' in strings, f'Data Book : taux d’utilisation de l’oléoduc différent de ~{m.group(1)} % (/investisseurs)')
 check(not any('source a confirmer' in s or 'source à confirmer' in s for s in strings), 'Data Book : une ligne reste « source a confirmer »')
 # 25 novembre 2026 (formule validée par le DG) : cinq segments et trois fonctions techniques ;
-# 30 novembre 2026 (décision du DG) : GreenTech et TchadiTech deviennent des marques de STIM SA, organisation « 5 + 1 » (académie Tchaditude)
+# 30 novembre 2026 (décision du DG) : GreenTech et EnerTech deviennent des marques de STIM SA, organisation « 5 + 1 » (académie Tchaditude)
 check(any('5 segments + 1' in s for s in strings), 'Data Book : organisation 5 + 1 absente')
 fiche = rd('docs-sources/fiche_investisseur.html')
 check('8 pôles' not in fiche and '<b>5 + 1</b>' in fiche, 'fiche_investisseur.html : organisation ≠ 5 + 1')

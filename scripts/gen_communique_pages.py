@@ -220,6 +220,12 @@ def build(lang):
         head = head_for(page, lang, it, desc)
         # 30 novembre 2026 : les communiqués publiés gardent le paragraphe « À propos » de leur publication
         about_it = FROZEN[lang] if int(it['num']) <= FROZEN['jusqu_a'] else about
+        # 1er décembre 2026 : paliers suivants (n° 17, publié avant le passage de TchadiTech à EnerTech)
+        if int(it['num']) > FROZEN['jusqu_a']:
+            for palier in FROZEN.get('paliers', []):
+                if int(it['num']) <= palier['jusqu_a']:
+                    about_it = palier[lang]
+                    break
         main = main_for(lang, it, items[i - 1] if i else None, items[i + 1] if i + 1 < len(items) else None, about_it, box, contact)
         main = main.replace('</main>', sub_js + '\n</main>')
         # 20 novembre 2026 : l'en-tête repris de la liste envoyait le sélecteur de langue vers la liste de l'autre langue ; un script

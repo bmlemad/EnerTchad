@@ -45,7 +45,7 @@ FR = [
         ('Transport & Logistique', 'Desserte du pays, réserve distribuée', '/intermediaire/'),
         ('Raffinage & distribution', 'Mini-raffinerie, stations, dernier km', '/aval/'),
         ('Pétrochimie', 'Méthanol, urée, bitume', '/petrochimie/'),
-        ('Technologies', 'TchadiTech : numérique, données', '/tchaditech/'),
+        ('Technologies', 'EnerTech : numérique, données', '/enertech/'),
         ('Conseil', 'EnerConseils : études, audits', '/enerconseils/'),
         ('Solutions par besoin', 'Produire, acheminer, transformer', '/solutions'),
         ('Devenir client', 'Carburants, services, boutique', '/boutique/clients'),
@@ -98,7 +98,7 @@ EN = [
         ('Transport & Logistics', 'Supplying the country, distributed reserve', '/intermediaire/'),
         ('Refining & distribution', 'Mini-refinery, stations, last mile', '/aval/'),
         ('Petrochemicals', 'Methanol, urea, bitumen', '/petrochimie/'),
-        ('Technologies', 'TchadiTech: digital, data', '/tchaditech/'),
+        ('Technologies', 'EnerTech: digital, data', '/enertech/'),
         ('Advisory', 'EnerConseils: studies, audits', '/enerconseils/'),
         ('Solutions by need', 'Produce, move, transform', '/solutions'),
         ('Become a client', 'Fuels, services, shop', '/boutique/clients'),
@@ -159,8 +159,8 @@ UI = {
 # Rubrique de chaque page (pour l etat actif du menu)
 SECTIONS = [
     (0, r'^(societe|gouvernance|ethique|innovation|achats|brochure|faq|contact)(-en)?\.html$'),
-    (1, r'^(nos-activites|solutions|clients)(-en)?\.html$|^(amont|intermediaire|aval|petrochimie|tchaditech)/|^enerconseils/index\.html$'
-        r'|^pole-(amont|intermediaire|aval|enerchimie|tchaditech|enerconseils)-en\.html$|^Calculateur|^Configurateur'),
+    (1, r'^(nos-activites|solutions|clients)(-en)?\.html$|^(amont|intermediaire|aval|petrochimie|enertech)/|^enerconseils/index\.html$'
+        r'|^pole-(amont|intermediaire|aval|enerchimie|enertech|enerconseils)-en\.html$|^Calculateur|^Configurateur'),
     (2, r'^(engagements|cibles-2030|communautes|paiements-etats)(-en)?\.html$|^(greentech|tchaditude)/|^pole-(greentech|tchaditude)-en\.html$'),
     (3, r'^(investisseurs|projets|publications)(-en)?\.html$'),
     (4, r'^(carnets|communiques|presse|glossaire-petrolier)(-en)?\.html$|^journal-|^enerconseils/atlas'),
@@ -168,7 +168,7 @@ SECTIONS = [
 ]
 
 EN_HUB = {'/amont/': '/pole-amont-en', '/intermediaire/': '/pole-intermediaire-en', '/aval/': '/pole-aval-en',
-          '/petrochimie/': '/pole-enerchimie-en', '/tchaditech/': '/pole-tchaditech-en', '/enerconseils/': '/pole-enerconseils-en',
+          '/petrochimie/': '/pole-enerchimie-en', '/enertech/': '/pole-enertech-en', '/enerconseils/': '/pole-enerconseils-en',
           '/greentech/': '/pole-greentech-en', '/tchaditude/': '/pole-tchaditude-en', '/enerconseils/atlas': '/enerconseils/atlas-en'}
 NO_EN = {'/amont/calculateur-baril-additionnel'}
 
