@@ -99,7 +99,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
    (--hm-band*, --et-glass-solid, --et-glass-ink), posees ci-dessus par bande. Restent les flous, les polices, les tailles et quelques
    couleurs d'exception, poses en  par les couches du site : ils sont surcharges dans et-verre. */
 @layer et-verre{
-#main-content.et-home.hm-review :is(.im-glass,.mod-card,.im-board,.hm-figures li,.hm-exits a){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+#main-content.et-home.hm-review :is(.im-glass,.im-board,.hm-figures li,.hm-exits a){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 #main-content.et-home.hm-review :is(.im-feature,.et-segments>article,.im-board){padding:0!important}
 #main-content.et-home.hm-review #gouvernance-accueil .mod-card{padding:28px 0!important;border-bottom:1px solid var(--ed-line)!important}
 #main-content.et-home.hm-review .hm-figures li{border-bottom:1px solid var(--ed-line)!important}
