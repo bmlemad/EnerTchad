@@ -92,7 +92,8 @@ const budgets = [
   // /amont/ en plus : bloc #pp-compact-css de lib/pole-compact.js (lot 3 #374, 17 règles × chaîne de 30, et #377, 1 règle) : +540.
   // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
-  ['/amont/', 3675, 21501, 161145, 40],
+  // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
+  ['/amont/', 3675, 21375, 161145, 40],
   ['/aval/raffinage', 3874, 22662, 221863, 40],
   ['/carrieres', 3889, 22728, 232742, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
