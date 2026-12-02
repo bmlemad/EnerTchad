@@ -85,19 +85,26 @@ const budgets = [
   // (bloc et-immersif-poles, 8 pages segments), +1 031 octets, 0 !important (couleurs par variables, surtitres dans un span).
   // 1er décembre 2026 (#377, audit des couleurs) : +1 !important sur /amont/, étiquettes de la promesse en or clair (#E0BD70) sur
   // la scène sombre en thème clair ; sans lui l'or foncé du thème clair revient (~2,9:1). Vérifié : la règle ne tient pas sans.
-  ['/amont/', 3675, 20585, 157932, 40],
-  ['/aval/raffinage', 3874, 22286, 221863, 40],
-  ['/carrieres', 3889, 22352, 232742, 40],
+  // 2 décembre 2026 (QA du soir) : les plafonds :not(#…) n'avaient pas suivi plusieurs lots fusionnés depuis la revue du 23 novembre
+  // (#277). Écart mesuré en ligne, attribué commit par commit (nombre d'occurrences ajoutées aux feuilles) :
+  // premium-chrome.css +351 (#338 +2, #347 +49, #348 typographie harmonisée +210, #349 images réalistes +60, #358 revue mobile +30),
+  // fond647.css +30 (#349), pole-premium.css +25 (#315) : +376 sur les pages du gabarit commun (+350 sur /ar-societe) ;
+  // /amont/ en plus : bloc #pp-compact-css de lib/pole-compact.js (lot 3 #374, 17 règles × chaîne de 30, et #377, 1 règle) : +540.
+  // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
+  // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
+  ['/amont/', 3675, 21501, 161145, 40],
+  ['/aval/raffinage', 3874, 22662, 221863, 40],
+  ['/carrieres', 3889, 22728, 232742, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3779, 21689, 205939, 40],
-  ['/carnets', 3526, 19315, 176972, 40],
-  ['/journal-criblage-eor', 2659, 10265, 164452, 40],
-  ['/atlas/', 3324, 18966, 188253, 46],
-  ['/boutique/', 3121, 18243, 134127, 40],
+  ['/contact', 3779, 22095, 205939, 40],
+  ['/carnets', 3526, 19691, 176972, 40],
+  ['/journal-criblage-eor', 2659, 10646, 164452, 40],
+  ['/atlas/', 3324, 19342, 188253, 46],
+  ['/boutique/', 3121, 18619, 134127, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
-  ['/ar-societe', 2639, 21373, 86350, 40],
-  ['/essentiel', 3362, 18628, 148732, 40],
+  ['/ar-societe', 2639, 21723, 86350, 40],
+  ['/essentiel', 3362, 19004, 148732, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;
