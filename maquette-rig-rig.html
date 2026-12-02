@@ -401,7 +401,7 @@
   box(gf, 9, 4.5, 7, M.white, 110, 0, 78); box(gf, 9.5, 0.5, 7.5, M.red, 110, 4.5, 78);
   cyl(gf, 0.4, 12, M.red, 119, 1, 78, 'x');
 
-  // Ligne vers Moussoro (étape 2)
+  // Ligne vers les localités (étape 2)
   var gv = part('ville', st2);
   for (var pz = -6; pz >= -330; pz -= 36) { cyl(gv, 0.45, 16, M.pole, -62, 0, pz, undefined, 0.3); box(gv, 7, 0.35, 0.35, M.pole, -62, 14.5, pz); }
   seg(gv, new THREE.Vector3(-65, 14.9, -6), new THREE.Vector3(-65, 14.9, -330), 0.08, M.grille);
@@ -856,11 +856,11 @@
       t1:'Contrôle de la qualité du brut reçu et des produits avant expédition.',
       t2:'Contrôle de la qualité du brut reçu et des produits avant expédition.' },
     { id:'charg', n:'Chargement des camions', c:'#c3ccd6', p:[122, 12, 26], f:[122, 28], hr:24, r:82, st:0,
-      t1:'Le gazole, l\'essence et le fioul quittent le site par camions-citernes, chargés ici puis pesés à l\'entrée, vers les hubs-dépôts visés de N\'Djamena, Moundou et Abéché, et vers un dépôt-relais proposé à Moussoro. S\'y ajoutent le GPL en bouteilles, le bitume en fûts et les stations mobiles.',
-      t2:'Le gazole, l\'essence et le fioul quittent le site par camions-citernes, chargés ici puis pesés à l\'entrée, vers les hubs-dépôts visés de N\'Djamena, Moundou et Abéché, et vers un dépôt-relais proposé à Moussoro. S\'y ajoutent le GPL en bouteilles, le bitume en fûts et les stations mobiles.' },
+      t1:'Le gazole, l\'essence et le fioul quittent le site par camions-citernes, chargés ici puis pesés à l\'entrée, vers les hubs-dépôts visés de N\'Djamena, Moundou et Abéché. S\'y ajoutent le GPL en bouteilles, le bitume en fûts et les stations mobiles.',
+      t2:'Le gazole, l\'essence et le fioul quittent le site par camions-citernes, chargés ici puis pesés à l\'entrée, vers les hubs-dépôts visés de N\'Djamena, Moundou et Abéché. S\'y ajoutent le GPL en bouteilles, le bitume en fûts et les stations mobiles.' },
     { id:'brut', n:'Réception du brut', c:'#4c525e', p:[28, 15, -66], f:[22, -66], hr:28, r:90, st:0,
-      t1:'Bacs de brut et poste de déchargement. Le site est au champ : Le brut des champs de Sédigui et de Rig-Rig arriverait par des conduites de collecte courtes, les camions servant d\'appoint. L\'Atlas d\'EnerTchad cote le condensat de Sédigui à 45–55° API et moins de 0,02 % de soufre, données à confirmer par analyse.',
-      t2:'Bacs de brut et poste de déchargement. Le site est au champ : Le brut des champs de Sédigui et de Rig-Rig arriverait par des conduites de collecte courtes, les camions servant d\'appoint. L\'Atlas d\'EnerTchad cote le condensat de Sédigui à 45–55° API et moins de 0,02 % de soufre, données à confirmer par analyse.' },
+      t1:'Bacs de brut et poste de déchargement. Le site est au champ : le brut des champs de Sédigui et de Rig-Rig arriverait par des conduites de collecte courtes, les camions servant d\'appoint. L\'Atlas d\'EnerTchad cote le condensat de Sédigui à 45–55° API et moins de 0,02 % de soufre, données à confirmer par analyse.',
+      t2:'Bacs de brut et poste de déchargement. Le site est au champ : le brut des champs de Sédigui et de Rig-Rig arriverait par des conduites de collecte courtes, les camions servant d\'appoint. L\'Atlas d\'EnerTchad cote le condensat de Sédigui à 45–55° API et moins de 0,02 % de soufre, données à confirmer par analyse.' },
     { id:'util', n:'Utilités et eau', c:'#3b7fb0', p:[-34, 12, -67], f:[-32, -67], hr:20, r:74, st:0,
       t1:'Forage, traitement et réserve d\'eau, air comprimé et azote pour le procédé et les turbines.',
       t2:'Forage, traitement et réserve d\'eau, air comprimé et azote pour le procédé et les turbines.' },
