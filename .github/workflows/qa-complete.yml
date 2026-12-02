@@ -14,7 +14,9 @@ jobs:
   browser:
     # Playwright 1.55 n'installe pas Chromium sur Ubuntu 26 (« does not support chromium on ubuntu26.04 ») : image épinglée.
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 2 décembre 2026 : la suite compte 888 tests ; lancée sur demande (exécution 46916796366), elle a été coupée à 30 minutes
+    # au test 738, sans échec relevé jusque-là. Plafond porté à 50 minutes.
+    timeout-minutes: 50
     env:
       SITE_URL: https://enertchad.com/
     steps:
