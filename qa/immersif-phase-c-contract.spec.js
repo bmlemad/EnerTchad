@@ -31,6 +31,8 @@ function luminance(color) {
   return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2];
 }
 
+// 2 décembre 2026 (remise à niveau de la suite) : depuis le 30 novembre (décision du DG, lib/realistic-images.js) la scène porte une
+// photo de synthèse des collections ; un bandeau n'est jamais plus haut qu'un écran (premium-chrome.css).
 test.describe('immersive phase C — aval, petrochimie, intermediaire, enertech', () => {
   for (const width of [390, 1440]) {
     for (const [route, id, photo] of picks) {
@@ -79,8 +81,8 @@ test.describe('immersive phase C — aval, petrochimie, intermediaire, enertech'
           expect(report.bg.hidden, path + ' decorative image').toBe('true');
           expect(report.bg.alt, path + ' decorative image alt').toBe('');
           expect(report.bg.loading, path + ' lazy image').toBe('lazy');
-          expect(report.bg.src, path + ' published photo').toBe(photo.includes('/') ? `/assets/img/${photo}-1400.webp` : `/assets/img/p/${photo}-1400.webp`);
-          expect(report.cover[0], path + ' photo covers the scene').toBeGreaterThanOrEqual(report.cover[1] - 1);
+          expect(report.bg.src, path + ' published photo').toMatch(/^\/assets\/img\/collection-2026\d{4}\/[a-z-]+-1400\.webp$/);
+          expect(report.cover[0], path + ' photo covers the scene').toBeGreaterThanOrEqual(Math.min(report.cover[1], 900) - 1);
           expect(report.dark, path + ' no dark text left on the glass card').toEqual([]);
           expect(luminance(report.h2Color), path + ' light title on the glass card').toBeGreaterThan(0.7);
           if (report.textColor) expect(luminance(report.textColor), path + ' light first paragraph').toBeGreaterThan(0.3);

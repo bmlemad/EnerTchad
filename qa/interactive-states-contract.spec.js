@@ -40,7 +40,7 @@ test.describe('interactive states — hub controls and CTA integrity', () => {
 
       // Lot 124 : cinq liens simples, sans déroulant ni aria-expanded ; chacun garde une cible valide.
       const triggers = page.locator('#navLinks .nav-item > a.nx-direct');
-      await expect(triggers, path + ' nav link count').toHaveCount(await page.locator('#nav[data-et-space="centre"]').count() ? 7 : 5); // 20 nov. 2026 : deux espaces
+      await expect(triggers, path + ' nav link count').toHaveCount(await page.locator('#nav[data-et-space="centre"]').count() ? 7 : 6); // 2 déc. 2026 : six entrées depuis le menu du 1ᵉʳ décembre (Le Groupe, Activités, Solutions clients, Durabilité, Investisseurs, Ressources) ; 20 nov. 2026 : deux espaces
       // 21 nov. 2026 (décision du DG, #228) : un seul déroulant, le bouton du panneau « Activités » sur le site principal ; aucun dans le Centre.
       await expect(page.locator('#navLinks [aria-expanded]'), path + ' only the Activities panel toggle expands').toHaveCount(await page.locator('#navLinks .et-has-sub > .et-sub-tog').count());
       await expect(page.locator('#navLinks [aria-expanded]:not(.et-sub-tog)'), path + ' no other expandable entry').toHaveCount(0);
