@@ -35,7 +35,7 @@ RULES = [
     ('deux cibles nommées : 80 % d’achats locaux, 80 % de personnel tchadien (20/11)', re.compile(
         r'80 ?% (?:de contenu local|local content)(?! by)|80 ?%</span><span>(?:de contenu local|Chadian local content)'
         r'|<b>80 ?%</b><span>De contenu local')),
-    ('libellés des segments : Raffinage & Distribution, Ingénierie & Services (24-26/11)', re.compile(
+    ('libellés des segments : Raffinage & Pétrochimie, Distribution & Commercialisation (2/12), Ingénierie & Services (24-26/11)', re.compile(
         r'P[ôo]le Distribution|EnerConseils — ing[ée]nierie & conseil|EnerConseils — engineering & advisory'
         r'|[Ll]e segment Aval\b|[Tt]he Downstream segment'
         # 28/11 (inspection visuelle) : fil d’Ariane et surtitres des pages du segment

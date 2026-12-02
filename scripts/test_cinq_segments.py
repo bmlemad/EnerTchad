@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Organisation en cinq segments (25 novembre 2026). Depuis les décisions du DG des 24 et 25 novembre (#300, #306),
-EnerTchad compte cinq segments — Exploration & Production, Transport & Logistique, Raffinage & Distribution,
-Pétrochimie, Ingénierie & Services — et trois fonctions techniques. L'inspection visuelle du 25 novembre a trouvé
-des restes de l'ancienne organisation (« 4 segments », « Raffinage & pétrochimie » comme nom de segment) et un
-compteur animé qui finissait sur 4 alors que le texte disait 5.
+"""Organisation en cinq segments. Décision du DG du 2 décembre 2026, qui remplace celle du 25 novembre (#300, #306) :
+EnerTchad compte cinq segments — Exploration & Production, Transport & Logistique, Raffinage & Pétrochimie
+(accueil /petrochimie/), Distribution & Commercialisation (accueil /aval/), Ingénierie & Services — et trois
+fonctions techniques. Le raffinage quitte la distribution pour rejoindre la pétrochimie ; les adresses ne changent pas.
 
 Échoue si une page, une donnée ou un index de recherche publié :
-  1. nomme encore le segment « Raffinage & pétrochimie » / « Refining & Petrochemicals » ;
+  1. nomme encore le segment « Raffinage & Distribution » / « Refining & Distribution » ;
   2. annonce « 4 / quatre / four » segments ;
   3. porte un compteur data-count dont la valeur diffère du nombre affiché.
-Exceptions : communiqués et articles datés (jamais réécrits), étiquettes de catégorie d'articles datés reprises
-dans les listes, notes « formulation corrigée le 23 octobre 2026 », pages arabes (en attente de relecture native).
+Exceptions : communiqués et articles datés (jamais réécrits), listes Communiqués et Presse qui reprennent leur texte,
+étiquettes de catégorie d'articles datés reprises dans les listes, notes « formulation corrigée le 23 octobre 2026 »,
+pages arabes (en attente de relecture native).
 """
 import html, re, subprocess, sys
 
-EXEMPT = re.compile(r'^(communique/|docs/|docs-sources/|carnets/|_subsites/|out/|node_modules/|scripts/|lib/|qa/|ar[-.])|journal-')
-OLD_NAME = re.compile(r'(?i)Raffinage[\s ]*(?:&amp;|&)[\s ]*p[ée]trochimie|Refining[\s ]*(?:&amp;|&)[\s ]*petrochemicals')
+EXEMPT = re.compile(r'^(communique/|communiques(-en)?\.html$|presse(-en)?\.html$|docs/|docs-sources/|carnets/|_subsites/|out/|node_modules/|scripts/|lib/|qa/|ar[-.])|journal-')
+OLD_NAME = re.compile(r'(?i)Raffinage[\s\u00a0]*(?:&amp;|&)[\s\u00a0]*Distribution|Refining[\s\u00a0]*(?:&amp;|&)[\s\u00a0]*Distribution')
 # étiquette « date · catégorie » ou « rubrique · catégorie » d'un article daté, reprise telle quelle dans une liste
 DATED_TAG = re.compile(r'(?:\d{4}|Industrie|Industry)[\s ]*·[\s ]*$|class="jn-kick">$')
 FOUR = re.compile(r'(?i)(?<![\d.,])(?:4|quatre|four)(?:\s|&nbsp;|&#160;| |<[^>]+>)*(?:industrial\s+)?segments?\b')
@@ -30,13 +30,13 @@ for f in files:
     s = open(f, encoding='utf-8', errors='ignore').read()
     n += 1
     for m in OLD_NAME.finditer(s):
-        if DATED_TAG.search(s[max(0, m.start() - 30):m.start()]):
+        if DATED_TAG.search(s[max(0, m.start() - 30):m.start()]) or re.match(r'[\s\u00a0]*·[\s\u00a0]*(?:Économie|Economy)', s[m.end():m.end() + 16]):
             continue
-        gaps.append(f'{f}: « {m.group(0)} » — le segment s’appelle Raffinage & Distribution (/aval/) ou Pétrochimie (/petrochimie/)')
+        gaps.append(f'{f}: « {m.group(0)} » — le segment s’appelle Raffinage & Pétrochimie (/petrochimie/) ou Distribution & Commercialisation (/aval/)')
     for m in FOUR.finditer(s):
         if FOUR_OK.search(s[max(0, m.start() - 160):m.end() + 40]):
             continue
-        gaps.append(f'{f}: « {re.sub(r"<[^>]+>", " ", m.group(0))} » — cinq segments depuis le 25 novembre 2026')
+        gaps.append(f'{f}: « {re.sub(r"<[^>]+>", " ", m.group(0))} » — cinq segments (organisation du 2 décembre 2026)')
     for m in re.finditer(r'<(\w+)[^>]*\bdata-count="([^"]+)"[^>]*>(.*?)</\1>', s, re.S):
         txt = html.unescape(re.sub(r'<[^>]+>', '', m.group(3))).replace(' ', ' ').replace(' ', ' ')
         num = re.search(r'\d[\d ]*(?:[.,]\d+)?', txt)
