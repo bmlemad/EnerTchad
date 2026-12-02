@@ -25,7 +25,7 @@ HERO_IMG = ('<picture><source type="image/avif" media="(max-width:440px) and (or
 FR = {
     'src': 'impact.html', 'out': 'durabilite.html', 'path': '/durabilite', 'alt_path': '/durabilite-en',
     'old_path': '/impact', 'home': '/',
-    'title': 'Durabilité — Émissions, sécurité, biodiversité, contenu local, gouvernance | EnerTchad',
+    'title': 'Durabilité — Émissions, sécurité, contenu local | EnerTchad',
     'og_title': 'Durabilité | EnerTchad',
     'desc': 'Cinq piliers de durabilité : émissions, sécurité, biodiversité, contenu local et gouvernance. '
             'Ce qui est visé, comment ce sera mesuré, où ce sera publié. Société en constitution : aucun indicateur à ce jour.',
@@ -116,7 +116,7 @@ FR = {
 EN = {
     'src': 'impact-en.html', 'out': 'durabilite-en.html', 'path': '/durabilite-en', 'alt_path': '/durabilite',
     'old_path': '/impact-en', 'home': '/index-en',
-    'title': 'Sustainability — Emissions, safety, biodiversity, local content, governance | EnerTchad',
+    'title': 'Sustainability — Emissions, safety, local content | EnerTchad',
     'og_title': 'Sustainability | EnerTchad',
     'desc': 'Five sustainability pillars: emissions, safety, biodiversity, local content and governance. What is '
             'targeted, how it will be measured, where it will be published. Company in formation: no indicator to date.',
