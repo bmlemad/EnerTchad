@@ -83,7 +83,9 @@ const budgets = [
   // /carrieres +15, /carnets +19, /journal-criblage-eor +3, /boutique/ +19, /essentiel +19 ; !important et :not(#…) inchangés.
   // 23 novembre 2026 (refonte des segments, décision du DG) : /amont/ : bande éditoriale de la scène conviction écrite dans la page
   // (bloc et-immersif-poles, 8 pages segments), +1 031 octets, 0 !important (couleurs par variables, surtitres dans un span).
-  ['/amont/', 3674, 20585, 157932, 40],
+  // 1er décembre 2026 (#377, audit des couleurs) : +1 !important sur /amont/, étiquettes de la promesse en or clair (#E0BD70) sur
+  // la scène sombre en thème clair ; sans lui l'or foncé du thème clair revient (~2,9:1). Vérifié : la règle ne tient pas sans.
+  ['/amont/', 3675, 20585, 157932, 40],
   ['/aval/raffinage', 3874, 22286, 221863, 40],
   ['/carrieres', 3889, 22352, 232742, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
