@@ -465,7 +465,7 @@ html:not(.et-plight) body.hm #vision#vision .hm-brief dt{color:#e3e8f0}
    (règle x_cd « main div {background-image:none!important} ») et son flou par nav_a : texte posé à nu sur la photo.
    Voile dense restauré dans les deux thèmes, panneaux de même hauteur (sur-titres alignés), liens en pied, sur-titre à 12,5 px. */
 body.hm #chaine#chaine .hm-seg .hm-seg-body{background-image:linear-gradient(180deg,rgba(8,14,26,.76),rgba(8,14,26,.9))!important}
-body.hm #chaine#chaine .hm-groupe .hm-seg-k{font-size:12.5px;letter-spacing:.1em;line-height:1.5}
+body.hm #chaine#chaine .hm-groupe .hm-seg-k{font-size:12.5px;letter-spacing:.1em;line-height:1.5;text-wrap:balance}
 body.hm #chaine#chaine .hm-groupe .hm-seg-body>a{margin-top:auto}
 @media (min-width:821px) and (max-width:1180px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:345px}}
 @media (min-width:821px) and (max-width:899px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:370px}}
