@@ -401,7 +401,7 @@ Maquette validée par le DG (canevas « EnerTchad — refonte de l'accueil »), 
 l'accueil arabe garde ses six blocs jusqu'à son lot.
 
 - Ordre : héros pleine largeur sur l'illustration de la raffinerie → vision et quatre chiffres clés → quatre métiers en grandes
-  cartes illustrées, numérotées 01 à 04 (première implantation retenue : Moussoro) → Actualités (trois derniers communiqués,
+  cartes illustrées, numérotées 01 à 04 (première implantation retenue : Rig-Rig) → Actualités (trois derniers communiqués,
   écrits au build depuis la liste officielle par `withLatestNews`, `lib/latest-release.js`) → Impact et engagements (bande
   illustrée ; Environnement remplace Formation) → Leadership (monogrammes, aucun portrait publié) → Investisseurs et Carrières
   côte à côte → Contact.
