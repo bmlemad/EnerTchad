@@ -33,9 +33,13 @@ for(const en of [false,true])for(const width of [320,1440])test(`mobile navigati
     const toggle=page.locator('.et-theme-hdr');
     if((await toggle.getAttribute('aria-pressed'))!==(dark?'true':'false'))await toggle.click();
     await expect(clientImage).toHaveCSS('object-fit','cover');
-    const frame=await clientImage.evaluate(e=>{const i=e.getBoundingClientRect(),s=e.closest('.im-scene').getBoundingClientRect();return{imageWidth:i.width,imageHeight:i.height,sceneWidth:s.width,sceneHeight:s.height};});
+    // 30 novembre 2026 (décision du DG, premium-chrome.css) : une image de fond n'occupe plus que la hauteur d'un écran
+    // (au moins 640 px) et s'efface en fondu dans la section ; elle couvre toute la largeur et part du haut de la scène.
+    const frame=await clientImage.evaluate(e=>{const i=e.getBoundingClientRect(),s=e.closest('.im-scene').getBoundingClientRect();return{top:i.top-s.top,imageWidth:i.width,imageHeight:i.height,sceneWidth:s.width,sceneHeight:s.height,cap:Math.max(innerHeight,640),mask:getComputedStyle(e).maskImage||getComputedStyle(e).webkitMaskImage};});
+    expect(Math.abs(frame.top)).toBeLessThanOrEqual(2);
     expect(Math.abs(frame.imageWidth-frame.sceneWidth)).toBeLessThanOrEqual(2);
-    expect(Math.abs(frame.imageHeight-frame.sceneHeight)).toBeLessThanOrEqual(2);
+    expect(Math.abs(frame.imageHeight-Math.min(frame.sceneHeight,frame.cap))).toBeLessThanOrEqual(2);
+    expect(frame.mask).toContain('linear-gradient');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.screenshot({path:`artifacts/collection-clients-${en?'en':'fr'}-${width}-${dark?'dark':'light'}.png`,animations:'disabled'});
   }
@@ -46,11 +50,14 @@ for(const en of [false,true])for(const width of [320,1440])test(`mobile navigati
   await page.close();
 });
 
-// 23 novembre 2026 (refonte des segments, décision du DG) : les quatre segments ouvrent sur un dessin au trait, sans image de synthèse.
-for(const path of ['/amont/','/pole-amont-en','/intermediaire/','/pole-intermediaire-en','/petrochimie/','/pole-enerchimie-en','/aval/','/pole-aval-en'])test(`mobile navigation — segment hero uses the drawn illustration ${path}`,async({page})=>{
+// 23 novembre 2026 : les quatre segments ouvraient sur un dessin au trait. 30 novembre 2026 (décision du DG, « utilise uniquement
+// les images réalistes », lib/realistic-images.js) : le dessin est remplacé au build par l'illustration de synthèse du sujet,
+// avec la mention « illustration de synthèse générée par IA » et le lien vers les crédits.
+for(const path of ['/amont/','/pole-amont-en','/intermediaire/','/pole-intermediaire-en','/petrochimie/','/pole-enerchimie-en','/aval/','/pole-aval-en'])test(`mobile navigation — segment hero uses a realistic illustration ${path}`,async({page})=>{
   await page.goto(new URL(path,base).href,{waitUntil:'load'});
-  await expect(page.locator('#top-pole [data-et-collection]')).toHaveCount(0);
-  await expect(page.locator('[data-et-image-credit]')).toHaveCount(0);
+  const en=/-en$/.test(path);
   const src=await page.locator('#top-pole img').first().evaluate(e=>e.currentSrc||e.src);
-  expect(src).toMatch(/\/assets\/img\/p\//);
+  expect(src).toMatch(/\/assets\/img\/collection-(20261117|20261125)\//);
+  expect(src).not.toMatch(/\/assets\/img\/p\//);
+  await expect(page.locator('[data-et-image-credit] a').first()).toHaveAttribute('href',new RegExp(`^/credits-photos${en?'-en':''}#collection-(20261117|20261125)$`));
 });

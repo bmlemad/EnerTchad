@@ -11,8 +11,10 @@ for (const en of [false, true]) {
   // du détail de chaque page de pôle, valable à toutes les largeurs (voir lib/pole-folds.js).
   // Lot 141 (17 novembre 2026, choix du DG) : GreenTech, EnerConseils, EnerTech et TchadiTude s'ajoutent (cinq rubriques chacun).
   for (const [path, count] of en
-    ? [['/pole-amont-en', 6], ['/pole-aval-en', 7], ['/pole-intermediaire-en', 7], ['/pole-enerchimie-en', 4], ['/pole-greentech-en', 5], ['/pole-enerconseils-en', 4], ['/pole-enertech-en', 5], ['/pole-tchaditude-en', 4]]
-    : [['/amont/', 6], ['/aval/', 7], ['/intermediaire/', 7], ['/petrochimie/', 4], ['/greentech/', 5], ['/enerconseils/', 4], ['/enertech/', 5], ['/tchaditude/', 4]]) {
+    // 1er décembre 2026 (lot 3, #374) : l'index des pages du segment rejoint le détail replié (+1 sur les quatre segments) ;
+    // sur l'Exploration & Production, l'offre technique aussi (+1).
+    ? [['/pole-amont-en', 8], ['/pole-aval-en', 8], ['/pole-intermediaire-en', 8], ['/pole-enerchimie-en', 5], ['/pole-greentech-en', 5], ['/pole-enerconseils-en', 4], ['/pole-enertech-en', 5], ['/pole-tchaditude-en', 4]]
+    : [['/amont/', 8], ['/aval/', 8], ['/intermediaire/', 8], ['/petrochimie/', 5], ['/greentech/', 5], ['/enerconseils/', 4], ['/enertech/', 5], ['/tchaditude/', 4]]) {
     test(`mobile navigation — pole detail folds ${path}`, async ({ browser }) => {
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });

@@ -38,6 +38,9 @@ for(const en of [false,true])for(const width of [320,1440]){
     await open(page,en?'/pole-amont-en':'/amont/');
     await expect(page.locator('.pp-sub a')).toHaveCount(5);
     const folds=page.locator('[data-upstream-details] > details');await expect(folds).toHaveCount(3);
+    // 1er décembre 2026 (lot 3, #374) : l'offre technique de l'Amont est rangée dans le détail replié ; on ouvre d'abord sa rubrique.
+    const parent=page.locator('details[data-detail-fold]').filter({has:page.locator('[data-upstream-details]')});
+    if(await parent.count()&&!(await parent.first().getAttribute('open')!==null))await parent.first().locator('> summary').click();
     for(let i=0;i<3;i++){
       await expect(folds.nth(i)).not.toHaveAttribute('open','');
       await folds.nth(i).locator('summary').click();
@@ -48,7 +51,8 @@ for(const en of [false,true])for(const width of [320,1440]){
     await page.locator('.pp-sub a[href="#offre"]').click();
     await page.locator('#offre').scrollIntoViewIfNeeded();
     await themes(page,'upstream',lang,width);
-    const enquiry=page.locator('#offre a[href*="activite=amont"]');
+    // 1er décembre 2026 (lot 3, #374) : les liens d'action de l'offre technique passent sous les offres (#solutions).
+    const enquiry=page.locator('#solutions a[href*="activite=amont"]').first();
     await expect(enquiry).toHaveAttribute('href',new RegExp(`^/contact${suffix}\\?activite=amont.*#ctForm$`));
     await open(page,'/contact'+suffix);
     const hero=page.locator('#top-pole');expect((await hero.boundingBox()).height).toBeLessThan(700);

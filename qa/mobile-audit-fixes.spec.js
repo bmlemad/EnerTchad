@@ -35,10 +35,11 @@ for (const path of ['/gouvernance', '/gouvernance-en', '/leadership', '/engageme
       const measure = () => bands.nth(i).evaluate(band => {
         const image = band.querySelector('.vi-band-img');
         const b = band.getBoundingClientRect(), r = image.getBoundingClientRect();
-        return { gap: Math.abs(r.top - b.top), short: Math.max(0, b.height - r.height) };
+        // 30 novembre 2026 (décision du DG) : l'image n'occupe que la hauteur d'un écran (au moins 640 px), puis s'efface en fondu.
+        return { gap: Math.abs(r.top - b.top), short: Math.max(0, Math.min(b.height, Math.max(innerHeight, 640)) - r.height) };
       });
       await expect.poll(async () => (await measure()).gap, { message: `${path} band ${i} image starts with the band`, timeout: 5000 }).toBeLessThanOrEqual(1);
-      await expect.poll(async () => (await measure()).short, { message: `${path} band ${i} image covers the band`, timeout: 5000 }).toBeLessThanOrEqual(1);
+      await expect.poll(async () => (await measure()).short, { message: `${path} band ${i} image covers the band, up to one screen`, timeout: 5000 }).toBeLessThanOrEqual(1);
     }
     await page.close();
   });
