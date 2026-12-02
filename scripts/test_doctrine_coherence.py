@@ -23,8 +23,11 @@ RULES = [
         r'|p[ée]troli[èe]re n[ée]e autrement|p[ée]trolier tchadien en construction'
         r'|Int[ée]gr[ée]e\. \| Soci[ée]t[ée] p[ée]troli[èe]re|Integrated\. \| Oil company'
         r'|شركة نفط متكاملة')),
-    ('premier site de raffinage : Moussoro, pas Djermaya (22/11)', re.compile(
-        r'انجمينا–جرمايا|(?:premier site|premi[èe]re mini-raffinerie|first mini-refinery|first site)[^.<]{0,60}Djermaya')),
+    ('premier site de raffinage : Rig-Rig (2/12, CP-2026-020), ni Djermaya (22/11) ni Moussoro', re.compile(
+        r'انجمينا–جرمايا|في موسورو'
+        r'|(?:premier site|premi[èe]re mini-raffinerie|premi[èe]re implantation|first mini-refinery|first site)[^.<]{0,60}(?:Djermaya|Moussoro)'
+        r'|mini-raffinerie (?:vis[ée]e |cible )?(?:[àa]|de) Moussoro|Moussoro mini-refinery|mini-refinery at Moussoro'
+        r'|(?:par|via) Moussoro|raffin[ée] [àa] Moussoro|refined at Moussoro')),
     ('Douala–N’Djamena : 1 842 km, Banque mondiale (22/11)', re.compile(
         r'(?:environ|about|≈|plus de|more than) 1[ ,]?800 km'
         r'|1[ ,]?(?!842)\d{3} km</b><span>(?:Route |Corridor )?Douala'
