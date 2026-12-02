@@ -93,16 +93,7 @@
        "Transporter",
        "/intermediaire/"
       ],
-      [
-       "Raffinage & Distribution",
-       "Raffiner, distribuer",
-       "/aval/"
-      ],
-      [
-       "Pétrochimie",
-       "Transformer",
-       "/petrochimie/"
-      ],
+      [ "Raffinage & Pétrochimie", "Raffiner, transformer", "/petrochimie/" ], [ "Distribution & Commercialisation", "Distribuer, vendre", "/aval/" ],
       [
        "Ingénierie & Services",
        "Développer",
@@ -292,16 +283,7 @@
        "Transport",
        "/pole-intermediaire-en"
       ],
-      [
-       "Refining & Distribution",
-       "Refine, distribute",
-       "/pole-aval-en"
-      ],
-      [
-       "Petrochemicals",
-       "Transform",
-       "/pole-enerchimie-en"
-      ],
+      [ "Refining & Petrochemicals", "Refine, transform", "/pole-enerchimie-en" ], [ "Distribution & Marketing", "Distribute, sell", "/pole-aval-en" ],
       [
        "Engineering & Services",
        "Develop",
@@ -604,16 +586,7 @@
        "Transporter",
        "/intermediaire/"
       ],
-      [
-       "Raffinage & Distribution",
-       "Raffiner, distribuer",
-       "/aval/"
-      ],
-      [
-       "Pétrochimie",
-       "Transformer",
-       "/petrochimie/"
-      ],
+      [ "Raffinage & Pétrochimie", "Raffiner, transformer", "/petrochimie/" ], [ "Distribution & Commercialisation", "Distribuer, vendre", "/aval/" ],
       [
        "Ingénierie & Services",
        "Développer",
@@ -1069,16 +1042,7 @@
        "Transport",
        "/pole-intermediaire-en"
       ],
-      [
-       "Refining & Distribution",
-       "Refine, distribute",
-       "/pole-aval-en"
-      ],
-      [
-       "Petrochemicals",
-       "Transform",
-       "/pole-enerchimie-en"
-      ],
+      [ "Refining & Petrochemicals", "Refine, transform", "/pole-enerchimie-en" ], [ "Distribution & Marketing", "Distribute, sell", "/pole-aval-en" ],
       [
        "Engineering & Services",
        "Develop",
