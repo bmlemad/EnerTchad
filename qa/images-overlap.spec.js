@@ -1,0 +1,43 @@
+const { test, expect } = require('@playwright/test');
+
+// 2 décembre 2026 (QA images, demande du DG) : aucune photo posée sur une autre photo.
+// Depuis les images réalistes (30 novembre), le dessin au trait placé à côté de la carte en verre des scènes « conviction »
+// devenait une seconde photo sur la photo de fond (EnerConseils, GreenTech, EnerTech, TchadiTude, FR et EN) ;
+// lib/immersif-poles.js retire désormais cette figure. Relevé du même jour sur les 293 pages du plan du site, 390 et 1440 px :
+// 8 pages en défaut avant correctif, 0 après. Ce contrat garde les pages d'entrée des pôles et quelques gabarits à scène.
+
+const base = process.env.SITE_URL || 'https://enertchad.com/';
+const pages = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/',
+  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/pole-greentech-en', '/pole-enertech-en',
+  '/pole-tchaditude-en', '/pole-enerconseils-en', '/gouvernance', '/boutique/clients', '/aval/raffinage', '/carrieres', '/cadre-hse'];
+
+for (const width of [390, 1440]) {
+  test(`images — no photo over another photo at ${width}px`, async ({ browser }) => {
+    test.setTimeout(240000);
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    const faults = [];
+    for (const path of pages) {
+      await page.goto(new URL(path, base).href, { waitUntil: 'load', timeout: 45000 });
+      const found = await page.evaluate(async () => {
+        window.scrollTo(0, document.body.scrollHeight);
+        await new Promise(r => setTimeout(r, 300));
+        window.scrollTo(0, 0);
+        const photo = i => /\/assets\/img\/collection-/.test(i.currentSrc || i.src || '');
+        const visible = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 40 && r.height > 40 && c.display !== 'none' && c.visibility !== 'hidden' && +c.opacity > 0.05; };
+        const share = (a, b) => { const r = a.getBoundingClientRect(), q = b.getBoundingClientRect(); const x = Math.max(0, Math.min(r.right, q.right) - Math.max(r.left, q.left)), y = Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top)); return x * y / (r.width * r.height); };
+        const all = [...document.querySelectorAll('img')].filter(i => photo(i) && visible(i));
+        const backs = all.filter(i => i.matches('.im-bg, .vi-band-img, .pp-hero-img, [aria-hidden="true"]'));
+        const content = all.filter(i => !backs.includes(i) && i.closest('main'));
+        const out = [];
+        for (const c of content) {
+          for (const b of backs) if (share(c, b) > 0.15) out.push(`${(c.currentSrc || '').split('/').pop()} sur ${(b.currentSrc || '').split('/').pop()}`);
+          for (const d of content) if (d !== c && c.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING && share(c, d) > 0.15) out.push(`${(c.currentSrc || '').split('/').pop()} et ${(d.currentSrc || '').split('/').pop()}`);
+        }
+        return out;
+      });
+      for (const f of found) faults.push(`${path} : ${f}`);
+    }
+    expect(faults, 'photos superposées').toEqual([]);
+    await page.close();
+  });
+}
