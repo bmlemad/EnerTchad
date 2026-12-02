@@ -92,7 +92,7 @@ class HomepageReview(unittest.TestCase):
   self.assertIn('company in formation' if en else 'société en constitution',vision)
   # refonte du 23 novembre 2026 : la chaîne de valeur se lit dans les quatre grandes cartes des métiers, numérotées
   chain=re.search(r'<section id="chaine".*?</section>',main,re.S)[0]
-  self.assertEqual(re.findall(r'<p class="hm-seg-k">([^<]+)</p>',chain),['01 · Produce','02 · Transport','03 · Refine, distribute','04 · Transform','05 · Develop'] if en else ['01 · Produire','02 · Transporter','03 · Raffiner, distribuer','04 · Transformer','05 · Développer'])
+  self.assertEqual(re.findall(r'<p class="hm-seg-k">([^<]+)</p>',chain),['01 · Produce','02 · Transport','03 · Refine, transform','04 · Distribute, sell','05 · Develop'] if en else ['01 · Produire','02 · Transporter','03 · Raffiner, transformer','04 · Distribuer, vendre','05 · Développer'])
   # refonte « verre institutionnel » du 24 novembre 2026 : communiqués et carrières quittent le corps de l'accueil
   # (communiqués → Centre de connaissances, carrières → barre utilitaire et pied de page)
   self.assertNotIn('id="actualites-accueil"',main)
