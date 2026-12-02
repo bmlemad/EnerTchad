@@ -1,6 +1,9 @@
 const {test,expect}=require('@playwright/test');
 const base=process.env.SITE_URL||'https://enertchad.com/';
-const pairs=[['/aval/reseau','/aval/reseau-en','station-service'],['/aval/raffinage','/aval/raffinage-en','projet-modulaire'],['/cadre-hse','/cadre-hse-en','inspection-hse'],['/carrieres','/carrieres-en','formation-talents'],['/enertech/','/pole-enertech-en','supervision-numerique'],['/communautes','/communautes-en','communautes-eau']];
+// 30 novembre 2026 (#349) : sur Carrières, EnerTech et Communautés, le héros reprend l'illustration ; la figure ne la double plus
+// (lib/editorial-images.js, HERO_REPLACES_EDITORIAL). Contrôlé par le dernier test de ce fichier.
+const pairs=[['/aval/reseau','/aval/reseau-en','station-service'],['/aval/raffinage','/aval/raffinage-en','projet-modulaire'],['/cadre-hse','/cadre-hse-en','inspection-hse']];
+const heroPairs=[['/carrieres','/carrieres-en','formation-talents'],['/enertech/','/pole-enertech-en','supervision-numerique'],['/communautes','/communautes-en','communautes-eau']];
 for(const width of [320,1440]) for(const en of [false,true]) test(`mobile navigation — complementary editorial images ${width} ${en?'en':'fr'}`,async({browser})=>{
   test.setTimeout(180000);
   const page=await browser.newPage({viewport:{width,height:900}});
@@ -24,4 +27,12 @@ for(const width of [320,1440]) for(const en of [false,true]) test(`mobile naviga
   await expect(page.locator('#collection-20261125 .cr-item')).toHaveCount(6);
   await expect(page.locator('#collection-20261117 .cr-item')).toHaveCount(7);
   await page.close();
+});
+
+for(const en of [false,true])test(`mobile navigation — editorial image becomes the hero ${en?'en':'fr'}`,async({page})=>{
+  for(const [fr,english,key] of heroPairs){
+    await page.goto(new URL(en?english:fr,base).href,{waitUntil:'load'});
+    await expect(page.locator('main [data-et-editorial-collection="20261125"]')).toHaveCount(0);
+    expect(await page.locator('#top-pole img').first().evaluate(e=>e.currentSrc||e.src)).toContain(`/collection-20261125/${key}-`);
+  }
 });
