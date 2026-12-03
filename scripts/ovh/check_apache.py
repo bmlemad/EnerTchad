@@ -109,8 +109,8 @@ DocumentRoot "{OUT}"
             cases = [
                 ("enertchad.com", "/", "index.html"),
                 ("enertchad.com", "/index-en", "index-en.html"),
-                ("enertchad.com", "/essentiel", "essentiel.html"),
-                ("enertchad.com", "/essentiel/", "essentiel.html"),
+                ("enertchad.com", "/en-bref", "en-bref.html"),
+                ("enertchad.com", "/en-bref/", "en-bref.html"),
                 ("enertchad.com", "/investisseurs-en", "investisseurs-en.html"),
                 ("enertchad.com", "/amont/", "amont/index.html"),
                 ("enertchad.com", "/amont/calculateur-baril-additionnel", "Calculateur_Baril_Additionnel.html"),
