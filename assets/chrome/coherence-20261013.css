@@ -90,3 +90,8 @@ html.sp-dark .sp-top.et-al{--al-bg:rgba(13,22,38,.94);--al-line:rgba(255,255,255
 :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #C9A24A;outline-offset:2px;box-shadow:0 0 0 4px var(--et-ink-900,#0A1A2F)}
 html:not(.sp-dark) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#FAF8F3);outline-color:var(--et-gold-700,#7A5A12)}
 /* et-lot29-focus:end */
+
+/* QA du 3 décembre 2026 : mêmes zones tactiles dans le footer des outils
+   que dans celui du site principal, sans changer les accordéons. */
+@media(max-width:760px){footer.pft{--et-footer-link-min:44px}}
+
