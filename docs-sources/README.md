@@ -61,4 +61,5 @@ Activation (FR et EN ensemble) :
 - 22 novembre 2026 : brochures FR et EN et fiches Intermédiaire FR et EN régénérées ; le corridor Doba–Kribi n’est plus une option pour un surplus : aucun brut d’EnerTchad n’y transiterait, un éventuel surplus partirait en produits finis.
 - 22 novembre 2026 : fiches Intermédiaire FR et EN régénérées ; corridor Douala–N’Djamena à 1 842 km (Banque mondiale) au lieu de 1 700 km.
 - 2 décembre 2026 : source du point d’étape mise à jour ; premier site de mini-raffinerie : Rig-Rig (Kanem), au lieu de Moussoro (CP-2026-020). PDF régénéré le même jour.
+- 3 décembre 2026 : point d’étape régénéré ; allocation cible alignée sur les cinq segments : Raffinage & Pétrochimie 20 %, Distribution & Commercialisation 10 % (au lieu de « Mini-raffinerie et réseau de distribution » 25 % et « Pétrochimie » 5 %), autres postes inchangés, total 100 %.
 - 22 novembre 2026 : point d’étape régénéré ; premier site de mini-raffinerie : Moussoro (Barh El Gazel), au lieu de « axe N’Djamena–Djermaya ».
