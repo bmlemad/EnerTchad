@@ -63,3 +63,25 @@ test('public contact pages receive safe localized context data once; Arabic rema
   }
   assert.equal(withBusinessJourneys(read('ar-contact.html')),read('ar-contact.html'));
 });
+
+test('client public-sector and closing actions reach the form without promising active nationwide service',()=>{
+  for(const page of commercialPages.filter(p=>p.kind==='clients')){
+    const source=read(page.source),decorated=withBusinessJourneys(source);
+    assert.equal(withBusinessJourneys(decorated),decorated);
+    for(const html of [decorated,renderSubsite(withYouTubeBadge(source),page,'boutique')]){
+      const all=nodes(html),suffix=page.language==='en'?'-en':'';
+      const inBlock=(node,id)=>{for(let p=node.parent;p;p=p.parent)if(p.attribs?.id===id)return true;return false;};
+      for(const id of ['collectivites','b2g']){
+        const exits=all.filter(n=>n.name==='a'&&inBlock(n,id)&&/^\/contact/.test(n.attribs?.href||''));
+        assert.equal(exits.length,1);
+        assert.equal(exits[0].attribs.href,`/contact${suffix}?profil=b2g#ctForm`);
+      }
+      const closing=all.find(n=>n.attribs?.id==='ensemble');
+      assert(closing);
+      assert(!/partout au Tchad|everywhere in Chad/.test(text(closing)));
+      assert.match(text(closing),page.language==='en'?/company in formation/:/société en constitution/);
+      assert(all.some(n=>n.name==='a'&&inBlock(n,'ensemble')&&n.attribs?.href===`/contact${suffix}#ctForm`));
+      assert(all.some(n=>n.name==='a'&&inBlock(n,'ensemble')&&n.attribs?.href==='#orientation'));
+    }
+  }
+});
