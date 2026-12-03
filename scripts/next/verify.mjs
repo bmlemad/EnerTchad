@@ -79,6 +79,15 @@ let pruned = 0;
 for(const asset of manifest.assets) {
   // 1er décembre 2026 : un dessin au trait que plus rien ne cite est retiré de l'export (harden-export.mjs).
   if (PRUNABLE.test(asset) && !existsSync('out/'+asset)) { pruned++; continue; }
+  // 3 décembre 2026 : les index de recherche sont recalculés sur les pages du jour en fin de construction
+  // (finalize.mjs) ; l'export n'est donc plus tenu d'être identique à la copie suivie, seulement d'être un index valide
+  // et au moins aussi fourni.
+  if (/^assets\/(?:chrome\/ftx_(?:fr|en)|data\/recherche-(?:fr|en))\.json$/.test(asset)) {
+    const built = JSON.parse(await readFile('out/'+asset, 'utf8'));
+    const tracked = JSON.parse(await readFile(builtSource(asset), 'utf8'));
+    assert(Array.isArray(built) && built.length >= tracked.length && built.every(entry => entry.u && entry.t), asset+' must be a complete search index');
+    continue;
+  }
   let original = await readFile(builtSource(asset));
   if (/^assets\/chrome\/[^/]+\.(?:css|js)$/.test(asset)) original = Buffer.from(rewriteRefs(original.toString(), versions));
   const expected = asset === 'sitemap.xml' ? commercialSitemap(original.toString()) : asset.endsWith('.css') ? minifyCss(original.toString()) : original;
