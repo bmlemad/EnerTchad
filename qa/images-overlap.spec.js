@@ -11,6 +11,30 @@ const pages = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/greent
   '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/pole-greentech-en', '/pole-enertech-en',
   '/pole-tchaditude-en', '/pole-enerconseils-en', '/gouvernance', '/boutique/clients', '/aval/raffinage', '/carrieres', '/cadre-hse'];
 
+for (const width of [390, 1440]) test(`mobile navigation — secondary scene artwork and frame ${width}`, async ({browser}) => {
+  test.setTimeout(180000);
+  const page=await browser.newPage({viewport:{width,height:900}});
+  for(const path of ['/journal-former-avant-extraire','/journal-former-avant-extraire-en','/journal-criblage-eor','/journal-criblage-eor-en','/gouvernance','/gouvernance-en','/amont/developpement','/amont/developpement-en','/aval/reseau','/aval/reseau-en','/enerconseils/','/pole-enerconseils-en']){
+    await page.goto(new URL(path,base).href,{waitUntil:'networkidle'});
+    const images=page.locator('picture[data-et-bg-portrait]>img');
+    expect(await images.count(),path).toBeGreaterThan(0);
+    for(const image of await images.all()){
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(()=>image.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
+      const frame=await image.evaluate(e=>{const r=e.getBoundingClientRect(),s=e.closest('section').getBoundingClientRect();return{src:e.currentSrc,width:r.width,sceneWidth:s.width,height:r.height,sceneHeight:s.height,position:getComputedStyle(e).position,wrapper:getComputedStyle(e.parentElement).display,photoRatio:e.naturalWidth/e.naturalHeight}});
+      expect(frame.wrapper).toBe('contents');
+      expect(frame.position).toBe('absolute');
+      expect(Math.abs(frame.width-frame.sceneWidth),path).toBeLessThan(2);
+      expect(Math.abs(frame.height-Math.min(frame.sceneHeight,900)),path).toBeLessThan(2);
+      expect(frame.src,path).toMatch(width===390?/-m720\.(avif|webp)$/:/-(800|1400)\.webp$/);
+      if(width===390)expect(frame.photoRatio).toBeLessThan(1);
+    }
+    if(path.startsWith('/journal-'))expect(await page.locator('.im-journal .jbody>p').first().evaluate(e=>getComputedStyle(e,'::first-letter').color),path+' scene drop cap').toBe('rgb(232, 205, 127)');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBe(true);
+  }
+  await page.close();
+});
+
 for (const width of [390, 1440]) {
   test(`images — no photo over another photo at ${width}px`, async ({ browser }) => {
     test.setTimeout(240000);

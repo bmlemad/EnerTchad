@@ -47,3 +47,24 @@ test('bounded hero photos preserve copy, focal points and a single matching prel
     for(const n of nodes(source).filter(n=>/^h[1-6]$/.test(n.name||''))){const txt=n=>n.data||(n.children||[]).map(txt).join('');assert(all.some(a=>a.name===n.name&&txt(a)===txt(n)),file+' lost a heading')}
   }
 });
+
+test('secondary scenes use existing portrait artwork without changing their content or desktop image',()=>{
+  const walk=html=>{const all=[],visit=n=>{all.push(n);(n.children||[]).forEach(visit)};htmlToDOM(html).forEach(visit);return all};
+  for(const [key,[dir,,,focus]] of Object.entries(PHOTOS)){
+    const src=dir+key+'-1400.webp';
+    const source=`<html lang="fr"><head><style>.im-scene>.im-bg{height:100%!important}</style></head><body><main class="ppl"><section class="im-scene"><img class="im-bg" src="${src}" alt="" aria-hidden="true" loading="lazy" width="1400" height="788" style="object-position:${focus}"><h2>Un sujet conservé</h2><a href="/contact#ctForm">Contact</a></section></main></body></html>`;
+    const out=withRealisticImages(source),all=walk(out);
+    assert.equal(withRealisticImages(out),out,key+' remains idempotent');
+    const image=all.find(n=>n.name==='img');
+    assert.equal(image.attribs.src,src,key+' desktop fallback');
+    assert.equal(image.attribs.loading,'lazy');assert.equal(image.attribs.alt,'');assert.equal(image.attribs['aria-hidden'],'true');
+    assert.equal(image.attribs.style.match(/object-position:([^;!]+)/)[1].trim(),focus);
+    assert.equal(image.parent.name,'picture');
+    const variants=image.parent.children.filter(n=>n.name==='source');
+    assert.equal(variants.length,2);
+    for(const variant of variants){assert.match(variant.attribs.media,/max-width:900px/);assert.match(variant.attribs.media,/orientation:portrait/);assert(fs.existsSync(variant.attribs.srcset.slice(1)),key+' portrait asset');}
+    assert(out.includes('<h2>Un sujet conservé</h2>'));assert(out.includes('href="/contact#ctForm"'));
+    assert(out.includes(':is(.im-scene,.im-scene>:where(picture[data-et-bg-portrait]))>.im-bg{height:100%!important}'));
+    assert(!withRealisticImages(source.replace('class="ppl"','class="et-home"')).includes('data-et-bg-portrait'),'home treatment preserved');
+  }
+});
