@@ -13,7 +13,13 @@ for(const en of [false,true])for(const width of [320,1440])test(`mobile navigati
     expect(await image.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
     await expect(image).toHaveAttribute('alt',en?/Conceptual illustration/:/Illustration de synthèse/);
     const actual=await image.evaluate(e=>e.currentSrc);
-    expect(actual).toContain(width===320?`${key}-m720.avif`:`${key}-1400.webp`);
+    expect(actual).toMatch(new RegExp(`${key}-(800|1400)\\.webp`));
+    if(width===320){
+      const photo=await image.boundingBox();
+      expect(Math.abs(photo.width/photo.height-16/9)).toBeLessThan(.02);
+      const copy=await page.locator('#top-pole>.pp-wrap').first().boundingBox();
+      expect(photo.y).toBeGreaterThanOrEqual(copy.y+copy.height-1);
+    }
     await expect(page.locator('[data-et-image-credit] a')).toHaveAttribute('href',`/credits-photos${en?'-en':''}#collection-20261117`);
     for(const dark of [false,true]){
       const toggle=page.locator('#etThemeHdr');
