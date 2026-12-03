@@ -85,3 +85,37 @@ function init(){
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 /* et-visual:end */
 
+
+/* Revue visuelle bureau, 3 décembre 2026 — dernière rangée des grilles de cartes.
+   Les grilles .pp-grid et .pp-cards sont en colonnes automatiques : selon le nombre de cartes, la dernière
+   rangée restait à une ou deux cartes devant un vide (5 cartes sur 4 colonnes, 6 sur 4, 4 sur 3…).
+   Ici, on mesure la grille telle qu'elle est rendue ; si les cartes de la dernière rangée divisent le nombre
+   de colonnes, elles s'étalent pour la remplir. Les grilles dont une carte porte déjà un placement d'auteur
+   sont laissées telles quelles. À partir de 1000 px de large seulement ; rien ne change en dessous. */
+(function(){try{
+  if(!window.matchMedia||!window.ResizeObserver)return;
+  var mq=matchMedia('(min-width:1000px)'),busy=false;
+  function top(k){return Math.round(k.getBoundingClientRect().top)}
+  function fit(g){
+    var all=[].slice.call(g.children),i,k,cs;
+    for(i=0;i<all.length;i++){k=all[i];if(k.hasAttribute('data-et-fill')){k.style.gridColumn='';k.removeAttribute('data-et-fill')}}
+    if(!mq.matches)return;
+    var ks=all.filter(function(k){return k.offsetWidth>0&&getComputedStyle(k).position!=='absolute'});
+    if(ks.length<3||getComputedStyle(g).display.indexOf('grid')<0)return;
+    for(i=0;i<ks.length;i++){cs=getComputedStyle(ks[i]);if(cs.gridColumnStart!=='auto'||cs.gridColumnEnd!=='auto')return}
+    var t0=top(ks[0]),tn=top(ks[ks.length-1]);if(t0===tn)return;
+    var cols=ks.filter(function(k){return top(k)===t0}).length;
+    var last=ks.filter(function(k){return top(k)===tn});
+    if(!cols||last.length>=cols||cols%last.length)return;
+    var span=cols/last.length;
+    for(i=0;i<last.length;i++){last[i].style.gridColumn='span '+span;last[i].setAttribute('data-et-fill','')}
+  }
+  function init(){
+    var gs=document.querySelectorAll('main .pp-grid,main .pp-cards');if(!gs.length)return;
+    function run(){if(busy)return;busy=true;for(var i=0;i<gs.length;i++){try{fit(gs[i])}catch(e){}}busy=false}
+    var ro=new ResizeObserver(function(es){var w=false;for(var i=0;i<es.length;i++){var g=es[i].target,cw=Math.round(es[i].contentRect.width);if(g.__etw!==cw){g.__etw=cw;w=true}}if(w)run()});
+    for(var i=0;i<gs.length;i++)ro.observe(gs[i]);
+    run();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+}catch(e){}})();
