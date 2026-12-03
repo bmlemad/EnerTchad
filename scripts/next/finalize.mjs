@@ -36,3 +36,14 @@ if (await exists('out/sw.js')) {
 const { restoreSources } = await import('./sources.mjs');
 const restored = await restoreSources();
 console.log(`Restored ${restored.restored} source files transformed for the build` + (restored.kept.length ? `; kept ${restored.kept.length} edited during the build: ${restored.kept.join(', ')}` : '') + '.');
+
+// Recherche du menu (Ctrl+K) : l'index plein texte est recalculé sur les pages du jour et écrit dans l'export.
+// Tenu à la main, il avait décroché (58 pages françaises sur 148 absentes au 3 décembre 2026). Les sources sont
+// déjà restaurées à ce stade. En cas d'échec, l'export garde les index suivis par git.
+try {
+  console.log(execFileSync('python3', ['scripts/gen_ftx_index.py', '--out', 'out'], {encoding:'utf8'}).trim());
+  // Page Recherche : les pages du sitemap absentes de l'index tenu à la main y sont ajoutées dans l'export.
+  console.log(execFileSync('python3', ['scripts/complete_search_index.py', '--out', 'out'], {encoding:'utf8'}).trim());
+} catch (error) {
+  console.warn('Search index not rebuilt, tracked copies kept: ' + String(error.message).split('\n')[0]);
+}
