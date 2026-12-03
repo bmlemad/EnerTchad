@@ -109,6 +109,8 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .et-hero h1 em{color:var(--ed-gold)!important}
 #main-content.et-home.hm-review section h2{font-size:clamp(2.375rem,4.6vw,4rem)!important;letter-spacing:-.01em!important;line-height:1.04!important}
 #main-content.et-home.hm-review .et-segments h3{font-size:1.875rem!important;letter-spacing:0!important;line-height:1.1!important}
+/* 2 dec. 2026 : a cinq colonnes, « Commercialisation » depassait la carte de 25 a 53 px ; corps regle sur la largeur. */
+@media (min-width:1181px){#main-content.et-home.hm-review .et-segments.hm-groupe h3{font-size:clamp(1.3rem,1.6vw,1.6rem)!important}}
 #main-content.et-home.hm-review #gouvernance-accueil .mod-card h3{font-size:clamp(2rem,3vw,2.5rem)!important;letter-spacing:0!important;line-height:1.1!important}
 #main-content.et-home.hm-review :is(.im-data span,.mod-eyebrow,.im-board h3){font-family:var(--ed-mono)!important;font-weight:400!important;font-size:.75rem!important;letter-spacing:.1em!important;color:var(--ed-muted)!important}
 #main-content.et-home.hm-review section .hm-eyebrow{color:var(--ed-accent)!important}
