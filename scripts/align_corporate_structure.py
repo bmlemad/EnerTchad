@@ -235,7 +235,7 @@ def main():
         def footer(block):
             return block.replace(f'href="/investisseurs{suffix}"', f'href="/investisseurs{suffix}"')
         text = replace_block(text, r'<footer.*?</footer>', footer)
-        institutional = {'societe.html', 'societe-en.html', 'faq.html', 'faq-en.html', 'essentiel.html', 'essentiel-en.html',
+        institutional = {'societe.html', 'societe-en.html', 'faq.html', 'faq-en.html',
                          'presse.html', 'presse-en.html', 'brochure.html', 'brochure-en.html', 'charte.html', 'charte-en.html',
                          'cibles-2030.html', 'cibles-2030-en.html', 'plan-du-site.html', 'plan-du-site-en.html',
                          'pole-enerchimie-en.html', 'pole-tchaditude-en.html', 'pole-enertech-en.html',
