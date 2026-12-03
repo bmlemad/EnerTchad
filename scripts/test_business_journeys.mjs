@@ -85,3 +85,27 @@ test('client public-sector and closing actions reach the form without promising 
     }
   }
 });
+
+test('careers and investor email actions retain their recipient and expose a localized web alternative',()=>{
+  for(const kind of ['carrieres','investisseurs'])for(const en of [false,true]){
+    const source=read(`${kind}${en?'-en':''}.html`),output=withBusinessJourneys(source),all=nodes(output);
+    assert.equal(withBusinessJourneys(output),output);
+    const id=kind==='carrieres'?'et-careers-web-contact':'et-investor-web-contact';
+    const actions=all.filter(n=>n.attribs?.id===id);assert.equal(actions.length,1);
+    assert.equal(actions[0].attribs.href,`/contact${en?'-en':''}?profil=${kind==='carrieres'?'talents':'invest'}#ctForm`);
+    const originalEmail=nodes(source).find(n=>n.name==='a'&&(n.attribs?.href||'').startsWith('mailto:')&&/candidature spontanée|unsolicited application|demander le mémorandum|request the memorandum/i.test(text(n)));
+    const email=all.find(n=>n.name==='a'&&text(n)===text(originalEmail));
+    assert.equal(new URL(email.attribs.href).pathname,new URL(originalEmail.attribs.href).pathname);
+    if(kind==='carrieres'){
+      assert(all.some(n=>n.name==='a'&&n.attribs?.href===`/contact${en?'-en':''}#ctForm`));
+      if(en){
+        const url=new URL(email.attribs.href);
+        assert.equal(url.searchParams.get('subject'),'Unsolicited application — EnerTchad');
+        assert.match(url.searchParams.get('body'),/Full name:.*\r\nJob family:.*\r\nPhone:/);
+        assert(!/Candidature|Nom:|Téléphone/.test(url.search));
+      }
+    }
+    for(const node of nodes(source).filter(n=>n.attribs?.id))assert(all.some(n=>n.attribs?.id===node.attribs.id));
+  }
+  const supplier=read('achats.html');assert(!withBusinessJourneys(supplier).includes('et-careers-web-contact'));
+});
