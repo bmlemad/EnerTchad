@@ -2,31 +2,8 @@ const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 
-const strategicPages = [
-  ['/essentiel', 'https://enertchad.com/essentiel'],
-  ['/essentiel-en', 'https://enertchad.com/essentiel-en']
-];
-
-test('strategic pages — canonical, title and primary content are present', async ({ page }) => {
-  for (const [path, canonical] of strategicPages) {
-    await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).not.toHaveText('');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
-    const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect((description || '').trim().length, path + ' substantive description').toBeGreaterThanOrEqual(40);
-  }
-});
-
-test('strategic overview — signature chain keeps eight named links in both languages', async ({ page }) => {
-  for (const path of ['/essentiel', '/essentiel-en']) {
-    await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    const nodes = page.locator('.sp-chain .sp-node');
-    await expect(nodes).toHaveCount(8);
-    const names = await nodes.locator('b').allTextContents();
-    expect(new Set(names.map(x => x.trim())).size, path + ' unique chain labels').toBe(8);
-  }
-});
+// 3 décembre 2026 (décision du DG) : /essentiel est fondue dans /en-bref. Les deux contrôles propres à la page
+// (canonique, chaîne à huit maillons) sont retirés ; la redirection permanente est vérifiée plus bas.
 
 test('project roadmap — all eight flagship projects expose an explicit target status', async ({ page }) => {
   for (const path of ['/projets', '/projets-en']) {
@@ -47,18 +24,24 @@ test('investor page — evidence and risk exits remain visible', async ({ page }
   }
 });
 
-test('shared navigation — lot 124: the header carries no 90-second shortcut, /essentiel stays reachable', async ({ page }) => {
+test('shared navigation — no 90-second shortcut in the header; /essentiel redirects to /en-bref', async ({ page }) => {
   for (const path of ['/societe', '/gouvernance', '/aval/reseau']) {
     await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(300);
     await expect(page.locator('#nav a[href="/essentiel"]'), path + ' header has no 90-second shortcut').toHaveCount(0);
+    await expect(page.locator('a[href="/essentiel"], a[href="/essentiel-en"]'), path + ' no link to the retired page').toHaveCount(0);
   }
-  const response = await page.goto(new URL('/essentiel', base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  expect(response && response.status(), '/essentiel still exists').toBe(200);
+  for (const [from, to] of [['/essentiel', '/en-bref'], ['/essentiel-en', '/en-bref-en'], ['/essentiel.html', '/en-bref']]) {
+    const response = await page.goto(new URL(from, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    expect(response && response.status(), from + ' resolves').toBe(200);
+    expect(new URL(page.url()).pathname, from + ' redirects').toBe(to);
+    await expect(page.locator('#reperes h2'), to + ' carries the reference points taken over from /essentiel').toHaveCount(1);
+    await expect(page.locator('#documents a[href="/Data_Book_EnerTchad.xlsx"]'), to + ' Data book').toHaveCount(1);
+  }
 });
 
 test('strategic SVGs — exposed vectors have a semantic name or are hidden', async ({ page }) => {
-  const paths = ['/essentiel', '/essentiel-en', '/projets', '/projets-en', '/aval/reseau', '/aval/reseau-en'];
+  const paths = ['/en-bref', '/en-bref-en', '/projets', '/projets-en', '/aval/reseau', '/aval/reseau-en'];
   for (const path of paths) {
     await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
     const report = await page.locator('svg').evaluateAll(nodes => nodes.map((svg, index) => {

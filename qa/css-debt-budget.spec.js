@@ -116,7 +116,6 @@ const budgets = [
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   ['/ar-societe', 2668, 21912, 87743, 40],
-  ['/essentiel', 3362, 18980, 148732, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;

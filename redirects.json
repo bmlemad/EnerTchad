@@ -971,6 +971,36 @@
       "destination": "/Fiche_Investisseur_EnerTchad.pdf",
       "permanent": true,
       "statusCode": 301
+    },
+    {
+      "source": "/essentiel",
+      "destination": "/en-bref",
+      "permanent": true
+    },
+    {
+      "source": "/essentiel.html",
+      "destination": "/en-bref",
+      "permanent": true
+    },
+    {
+      "source": "/essentiel/",
+      "destination": "/en-bref",
+      "permanent": true
+    },
+    {
+      "source": "/essentiel-en",
+      "destination": "/en-bref-en",
+      "permanent": true
+    },
+    {
+      "source": "/essentiel-en.html",
+      "destination": "/en-bref-en",
+      "permanent": true
+    },
+    {
+      "source": "/essentiel-en/",
+      "destination": "/en-bref-en",
+      "permanent": true
     }
   ],
   "headers": [
