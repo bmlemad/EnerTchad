@@ -109,3 +109,26 @@ test('careers and investor email actions retain their recipient and expose a loc
   }
   const supplier=read('achats.html');assert(!withBusinessJourneys(supplier).includes('et-careers-web-contact'));
 });
+
+test('media contacts retain the press profile and English media resources use the English RSS feed',()=>{
+  for(const kind of ['presse','communiques'])for(const en of [false,true]){
+    const source=read(`${kind}${en?'-en':''}.html`),output=withBusinessJourneys(source),all=nodes(output),suffix=en?'-en':'';
+    assert.equal(withBusinessJourneys(output),output);
+    const inMain=n=>{for(let p=n.parent;p;p=p.parent)if(p.name==='main')return true;return false;};
+    assert(all.some(n=>n.name==='a'&&inMain(n)&&n.attribs?.href===`/contact${suffix}?profil=presse#ctForm`));
+    assert(!all.some(n=>n.name==='a'&&inMain(n)&&n.attribs?.href===`/contact${suffix}`));
+    if(en){assert(!all.some(n=>n.name==='a'&&inMain(n)&&n.attribs?.href==='/feed.xml'));assert(all.some(n=>n.name==='a'&&inMain(n)&&n.attribs?.href==='/feed-en.xml'));}
+    for(const n of nodes(source).filter(n=>n.name==='a'&&/\.(?:zip|pdf|md)(?:[?#]|$)/i.test(n.attribs?.href||'')))assert(all.some(a=>a.name==='a'&&a.attribs?.href===n.attribs.href));
+  }
+});
+
+test('group partner section exposes one industrial contact without changing existing partner destinations',()=>{
+  for(const en of [false,true]){
+    const source=read(`groupe${en?'-en':''}.html`),output=withBusinessJourneys(source),all=nodes(output);
+    assert.equal(withBusinessJourneys(output),output);
+    const contacts=all.filter(n=>n.attribs?.id==='et-industrial-partner-contact');assert.equal(contacts.length,1);
+    assert.equal(contacts[0].attribs.href,`/contact${en?'-en':''}?profil=partenariat#ctForm`);
+    let inside=false;for(let p=contacts[0].parent;p;p=p.parent)if(p.attribs?.id==='partenaires')inside=true;assert(inside);
+    for(const n of nodes(source).filter(n=>n.name==='a'&&n.attribs?.href))assert(all.some(a=>a.name==='a'&&a.attribs?.href===n.attribs.href));
+  }
+});
