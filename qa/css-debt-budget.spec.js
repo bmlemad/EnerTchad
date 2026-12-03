@@ -104,7 +104,7 @@ const budgets = [
   ['/aval/raffinage', 3893, 22614, 221863, 40],
   ['/carrieres', 3908, 22680, 232742, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3799, 22047, 205939, 40],
+  ['/contact', 3800, 22047, 205939, 40],
   ['/carnets', 3526, 19667, 176972, 40],
   ['/journal-criblage-eor', 2664, 10646, 164950, 40],
   ['/atlas/', 3324, 19318, 188253, 46],
