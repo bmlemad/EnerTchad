@@ -49,6 +49,11 @@
   var tog=document.querySelector('#nav details.et-al-tog,.sp-top details.sp-mobile-menu');
   if(tog&&!tog.getAttribute('data-et-bound')){
     tog.setAttribute('data-et-bound','1');
+    // Le summary est dessiné hors du contenu de details : exposer le même
+    // rôle et le même état que le bouton du menu principal.
+    var menuSummary=tog.querySelector('summary');
+    function syncMenu(){if(menuSummary)menuSummary.setAttribute('aria-expanded',tog.open?'true':'false')}
+    if(menuSummary){menuSummary.setAttribute('role','button');syncMenu();tog.addEventListener('toggle',syncMenu)}
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tog.open){tog.open=false;tog.querySelector('summary').focus()}});
     tog.parentNode.addEventListener('click',function(e){if(tog.open&&e.target.closest&&e.target.closest('a'))tog.open=false});
   }
@@ -79,3 +84,4 @@ function init(){
  layout();media.addEventListener('change',layout);matchMedia('(max-width:760px)').addEventListener('change',layout);
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 /* et-visual:end */
+
