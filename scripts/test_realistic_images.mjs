@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {htmlToDOM} from 'html-react-parser';
 import { withRealisticImages, PHOTOS } from '../lib/realistic-images.js';
 import { withImmersifJournal } from '../lib/immersif-journal.js';
 
@@ -30,4 +31,19 @@ test('les planches au trait des carnets sont retirées, le texte reste', () => {
 test('chaque photo a ses quatre variantes', () => {
   for (const [key, [dir]] of Object.entries(PHOTOS)) for (const v of ['1400.webp', '800.webp', 'm720.webp', 'm720.avif'])
     assert.ok(fs.statSync(`${dir.slice(1)}${key}-${v}`).size > 1000, `${key}-${v}`);
+});
+
+test('bounded hero photos preserve copy, focal points and a single matching preload',()=>{
+  const nodes=html=>{const all=[],walk=n=>{all.push(n);(n.children||[]).forEach(walk)};htmlToDOM(html).forEach(walk);return all};
+  for(const file of ['index.html','index-en.html','groupe.html','groupe-en.html','carrieres.html','contact-en.html','tchadium.html','amont/index.html']){
+    const source=fs.readFileSync(file,'utf8'),out=withRealisticImages(source),all=nodes(out);
+    assert.equal(withRealisticImages(out),out,file);
+    assert.equal(all.filter(n=>n.attribs?.['data-et-bg-layout']).length,1,file);
+    const image=all.find(n=>n.name==='img'&&/^(pp-hero-img|et-hero-bg)\b/.test(n.attribs?.class||''));
+    assert(image,file);assert.match(image.attribs.style,/object-position:/);assert.equal(image.attribs.sizes,'100vw');
+    const picture=image.parent;assert.equal(picture.name,'picture');assert(!picture.children.some(n=>n.name==='source'),'landscape photo area must not select a portrait source');
+    assert.equal(all.filter(n=>n.attribs?.id==='et-bg-hero-preload').length,1,file);
+    for(const n of nodes(source).filter(n=>n.name==='a'&&n.attribs?.href))assert(all.some(a=>a.name==='a'&&a.attribs?.href===n.attribs.href),file+' lost an existing link');
+    for(const n of nodes(source).filter(n=>/^h[1-6]$/.test(n.name||''))){const txt=n=>n.data||(n.children||[]).map(txt).join('');assert(all.some(a=>a.name===n.name&&txt(a)===txt(n)),file+' lost a heading')}
+  }
 });

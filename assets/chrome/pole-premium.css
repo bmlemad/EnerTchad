@@ -50,7 +50,7 @@ html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not
 
 /* Heros */
 html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero{position:relative;min-height:clamp(640px,88svh,880px)!important;display:grid!important;align-items:end;padding:0!important;margin:0!important;background:var(--et-abyss,#07111F)!important;color:var(--et-white,#fff)!important;overflow:hidden;border:0!important;border-radius:0!important;box-shadow:none!important}
-html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero-img{position:absolute;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 45%!important}
+html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero-img{position:absolute;inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
 html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero::before{content:"";position:absolute;inset:0!important;z-index:1;background:
   linear-gradient(90deg,rgba(7,17,31,.86) 0%,rgba(7,17,31,.5) 48%,rgba(7,17,31,.08) 78%),
   linear-gradient(180deg,rgba(7,17,31,.5) 0%,rgba(7,17,31,0) 30%,rgba(7,17,31,.25) 62%,rgba(7,17,31,.95) 100%)!important}
@@ -330,7 +330,6 @@ html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not
   html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl{font-size:16.5px!important}
   html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero{min-height:clamp(560px,92svh,760px)!important}
   html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero .pp-wrap{padding-top:140px!important}
-  html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero-img{object-position:60% 50%!important}
   html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-sublead{font-size:1.08rem!important}
   html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-figs{grid-template-columns:minmax(0,1fr)!important}
   html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-figs>div{padding:14px 0!important;display:flex!important;gap:14px!important;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.16)!important}
@@ -585,3 +584,13 @@ html body main.vi .vi-band .pp-cell div,html body main.vi .vi-band .pp-cell i,ht
 
 /* Sous-menu « Dans cette page » sur mobile (inspection du 25 novembre 2026, constat 13) : la rangée défile mais rien ne l’indiquait, le dernier lien visible était coupé net au bord. Fondu sur le bord droit ; la marge de fin (40 px) laisse le dernier lien entier une fois la rangée défilée jusqu’au bout. */
 @media (max-width:900px){html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23):not(#q24) body main.ppl .pp-sub .pp-wrap{padding-right:40px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}}
+
+/* Background QA, 3 December 2026: bounded mobile photo; copy stays on solid ink. */
+@layer et-verre{@media(max-width:900px){
+main.ppl header[data-et-bg-layout]{display:flex!important;flex-direction:column;align-items:stretch;min-height:0!important;padding:0!important;background:#07111F!important}
+main.ppl header[data-et-bg-layout]>.pp-wrap{order:0;box-sizing:border-box;padding:var(--ct-pt,112px) 24px var(--ct-pb,32px)!important}
+main.ppl header[data-et-bg-layout]>.ct-hero-wrap{gap:12px!important}
+main.ppl header[data-et-bg-layout]>.ct-hero-wrap .pp-sublead{font-size:1rem!important;line-height:1.45!important}
+main.ppl header[data-et-bg-layout]>picture{order:1;display:block!important;position:relative;flex:none;width:100%;aspect-ratio:16/9;overflow:hidden}
+main.ppl header[data-et-bg-layout]::before,main.ppl header[data-et-bg-layout]::after{content:none!important}
+}}
