@@ -11,6 +11,7 @@ Exceptions voulues, parce que le texte est publié et daté :
 - les sources des PDF (docs-sources/), à régénérer avec les PDF ;
 - les scripts de migration historiques (align_*.py) et la documentation (docs/).
 """
+import json
 import re, subprocess, sys
 
 OLD = re.compile(r'capacit[ée]s?\s+(?:sont\s+)?int[ée]gr[ée]es?|capacit[ée]s? transversales?|'
@@ -43,6 +44,9 @@ for f in files:
             s = open(f, encoding='utf-8').read()
         except (UnicodeDecodeError, FileNotFoundError):
             continue
+        if re.match(r'assets/data/recherche-(fr|en)\.json$', f):
+            # index de la page Recherche : les entrées des communiqués reprennent leur titre publié, tel quel
+            s = json.dumps([e for e in json.loads(s) if not e['u'].startswith('/communique/')], ensure_ascii=False)
     for m in OLD.finditer(s):
         line = base + s.count('\n', 0, m.start()) + 1
         gaps.append(f'{f}:{line}: « {m.group(0)} » → « fonctions techniques » / « technical functions »')

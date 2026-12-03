@@ -42,6 +42,8 @@ console.log(`Restored ${restored.restored} source files transformed for the buil
 // déjà restaurées à ce stade. En cas d'échec, l'export garde les index suivis par git.
 try {
   console.log(execFileSync('python3', ['scripts/gen_ftx_index.py', '--out', 'out'], {encoding:'utf8'}).trim());
+  // Page Recherche : les pages du sitemap absentes de l'index tenu à la main y sont ajoutées dans l'export.
+  console.log(execFileSync('python3', ['scripts/complete_search_index.py', '--out', 'out'], {encoding:'utf8'}).trim());
 } catch (error) {
   console.warn('Search index not rebuilt, tracked copies kept: ' + String(error.message).split('\n')[0]);
 }

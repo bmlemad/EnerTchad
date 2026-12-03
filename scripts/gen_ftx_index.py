@@ -65,7 +65,7 @@ def entry(route, src):
     body = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     ws = sorted(words(title + ' ' + desc + ' ' + body))[:MAX_WORDS]
     # Séparateur « | » et non l'espace : triés par ordre alphabétique, deux mots voisins formeraient des expressions
-    # que la page ne contient pas (« built-in capabilities »), prises pour du texte par les contrôles de doctrine.
+    # que la page ne contient pas, prises pour du texte par les contrôles de doctrine.
     return lang, {'u': route, 't': title, 'b': '|'.join(ws)}
 
 

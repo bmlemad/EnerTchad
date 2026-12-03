@@ -12,6 +12,7 @@ Exceptions : communiqués et articles datés (jamais réécrits), listes Communi
 étiquettes de catégorie d'articles datés reprises dans les listes, notes « formulation corrigée le 23 octobre 2026 »,
 pages arabes (en attente de relecture native).
 """
+import json
 import html, re, subprocess, sys
 
 EXEMPT = re.compile(r'^(communique/|communiques(-en)?\.html$|presse(-en)?\.html$|docs/|docs-sources/|carnets/|_subsites/|out/|node_modules/|scripts/|lib/|qa/|ar[-.])|journal-')
@@ -28,6 +29,9 @@ for f in files:
     if EXEMPT.search(f):
         continue
     s = open(f, encoding='utf-8', errors='ignore').read()
+    if re.match(r'assets/data/recherche-(fr|en)\.json$', f):
+        # index de la page Recherche : les entrées des communiqués reprennent leur titre publié, tel quel
+        s = json.dumps([e for e in json.loads(s) if not e['u'].startswith('/communique/')], ensure_ascii=False)
     n += 1
     for m in OLD_NAME.finditer(s):
         if DATED_TAG.search(s[max(0, m.start() - 30):m.start()]) or re.match(r'[\s\u00a0]*·[\s\u00a0]*(?:Économie|Economy)', s[m.end():m.end() + 16]):
