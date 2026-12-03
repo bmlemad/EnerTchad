@@ -119,3 +119,20 @@ function init(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 }catch(e){}})();
+
+/* Audit de navigation, 3 décembre 2026 — barre de progression de lecture sur toutes les pages.
+   Elle n'avançait que là où l'ancien script de page était chargé (accueil, pages de segment) : inerte sur Groupe et
+   Carnets, absente des 68 articles du journal. Ici : l'élément est créé s'il manque, stylé s'il ne l'est pas, et
+   suit le défilement. Là où l'ancien script tourne encore, les deux écrivent la même largeur. */
+(function(){try{
+  function init(){
+    var bar=document.getElementById('readbar');
+    if(!bar){bar=document.createElement('div');bar.id='readbar';bar.setAttribute('aria-hidden','true');document.body.insertBefore(bar,document.body.firstChild)}
+    if(getComputedStyle(bar).position!=='fixed')bar.style.cssText='position:fixed;top:0;left:0;height:3px;width:0;z-index:1000;pointer-events:none;background:linear-gradient(90deg,var(--blue,#2E7BD6),var(--gold-l,#D9B567) 60%,var(--amber-l,#E0A040))';
+    var wait=false;
+    function set(){wait=false;var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?Math.min(100,Math.max(0,window.scrollY/h*100)):0)+'%'}
+    function ask(){if(!wait){wait=true;window.requestAnimationFrame(set)}}
+    window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask,{passive:true});set();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+}catch(e){}})();
