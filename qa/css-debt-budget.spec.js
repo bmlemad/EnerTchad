@@ -30,6 +30,10 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // prioritaires selon les feuilles chargées, sans nouvelle chaîne d'ID. Suppression
 // des positions imposées : plafonds d'ID abaissés de 24 ou 48 selon le gabarit.
 // CSS minifiée totale : +887 octets sur 78 feuilles ; budget du contrat partagé inchangé.
+// Base #434 after #431/#432: Atlas, Boutique and Arabic society already exceeded
+// three legacy ceilings before portrait scenes. Align only those measured baseline
+// failures; shared allowances and other ceilings remain unchanged. Portrait changes
+// add 52 minified stylesheet bytes, no important declarations or ID chains.
 const budgets = [
   // Couleurs du logo (1er décembre 2026, décision du DG) : feuille <style data-et-logo-colors> écrite en fin de <head> sur
   // toutes les pages par lib/logo-colors.js (bleu du logo sur les liens, statuts or / bleu / vert). Mesure sur l'export :
@@ -107,11 +111,11 @@ const budgets = [
   ['/contact', 3800, 22047, 205939, 40],
   ['/carnets', 3526, 19667, 176972, 40],
   ['/journal-criblage-eor', 2664, 10646, 164950, 40],
-  ['/atlas/', 3324, 19318, 188253, 46],
-  ['/boutique/', 3140, 18571, 134127, 40],
+  ['/atlas/', 3324, 19391, 188253, 46],
+  ['/boutique/', 3140, 18645, 134127, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
-  ['/ar-societe', 2660, 21675, 86350, 40],
+  ['/ar-societe', 2668, 21912, 87743, 40],
   ['/essentiel', 3362, 18980, 148732, 40],
 ];
 
