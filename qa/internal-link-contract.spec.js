@@ -17,7 +17,7 @@ const paths = [
   '/brochure', '/brochure-en',
   '/carrieres', '/carrieres-en',
   '/communiques', '/communiques-en',
-  '/essentiel', '/essentiel-en',
+  '/en-bref', '/en-bref-en',
 ];
 
 for (const path of paths) {

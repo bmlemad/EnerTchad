@@ -22,8 +22,8 @@ test('sitemap — canonical URL inventory is unique, same-origin and indexable',
   expect(new Set(urls).size, 'sitemap URLs must be unique').toBe(urls.length);
 
   const requiredStrategic = [
-    new URL('/essentiel', base).href,
-    new URL('/essentiel-en', base).href,
+    new URL('/en-bref', base).href,
+    new URL('/en-bref-en', base).href,
   ];
   for (const href of requiredStrategic) {
     expect(urls, 'strategic sitemap URL ' + href).toContain(href);
