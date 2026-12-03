@@ -6,8 +6,9 @@ Décision du DG : « Impact » devient « Durabilité » dans le menu ; le porta
 comme pilier « contenu local ». Biodiversité : uniquement ce qui est déjà publié sur le site.
 Aucun chiffre ni engagement nouveau : chaque phrase reprend une page existante, qui est liée.
 
-Gabarit : impact.html / impact-en.html (tête, en-tête, pied de page) ; seul <main> et les
-métadonnées changent. Relancer ce script régénère les deux pages à l'identique.
+Gabarit : la page elle-même (tête, en-tête, pied de page) ; seul <main> et les métadonnées changent.
+3 décembre 2026 : /impact est fondue dans /communautes ; le gabarit était impact.html, il devient
+durabilite.html (vérifié : sortie identique avant ce changement). Relancer ce script régénère les deux pages à l'identique.
 """
 from pathlib import Path
 import html
@@ -23,7 +24,7 @@ HERO_IMG = ('<picture><source type="image/avif" media="(max-width:440px) and (or
             'sizes="100vw" alt="{alt}" width="1400" height="934" fetchpriority="high"></picture>')
 
 FR = {
-    'src': 'impact.html', 'out': 'durabilite.html', 'path': '/durabilite', 'alt_path': '/durabilite-en',
+    'src': 'durabilite.html', 'out': 'durabilite.html', 'path': '/durabilite', 'alt_path': '/durabilite-en',
     'old_path': '/impact', 'home': '/',
     'title': 'Durabilité — Émissions, sécurité, contenu local | EnerTchad',
     'og_title': 'Durabilité | EnerTchad',
@@ -89,7 +90,7 @@ FR = {
           ('Méthode', 'Clauses de contenu local et de transfert',
            'Une clause de contenu local visée dans les achats, des clauses de formation et de transfert visées dans '
            'les partenariats techniques.')],
-         [('/impact', 'Impact pour le Tchad'), ('/communautes', 'Communautés')]),
+         [('/communautes', 'Impact & communautés')]),
         ('gouvernance', 'Gouvernance', '05 · Gouvernance',
          'Les règles publiées avant les chiffres.',
          'Une société anonyme de droit OHADA, en constitution : les organes se mettent en place au rythme de la '
@@ -114,7 +115,7 @@ FR = {
 }
 
 EN = {
-    'src': 'impact-en.html', 'out': 'durabilite-en.html', 'path': '/durabilite-en', 'alt_path': '/durabilite',
+    'src': 'durabilite-en.html', 'out': 'durabilite-en.html', 'path': '/durabilite-en', 'alt_path': '/durabilite',
     'old_path': '/impact-en', 'home': '/index-en',
     'title': 'Sustainability — Emissions, safety, local content | EnerTchad',
     'og_title': 'Sustainability | EnerTchad',
@@ -176,7 +177,7 @@ EN = {
           ('Method', 'Local-content and transfer clauses',
            'A local-content clause targeted in purchasing, training and transfer clauses targeted in technical '
            'partnerships.')],
-         [('/impact-en', 'Impact for Chad'), ('/communautes-en', 'Communities')]),
+         [('/communautes-en', 'Impact & communities')]),
         ('gouvernance', 'Governance', '05 · Governance',
          'Rules published before figures.',
          'A public limited company under OHADA law, in formation: governing bodies are set up as incorporation '
