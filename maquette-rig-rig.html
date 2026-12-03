@@ -1139,6 +1139,7 @@
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', size); size();
+  window.addEventListener('resize', function () { ITEMS.forEach(function (it) { it.lw = 0; }); });
 
   var v = new THREE.Vector3(), last = performance.now(), clock = 0;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1171,12 +1172,25 @@
     flame.scale.y = 1 + 0.18 * Math.sin(clock * 9);
     if (mark.visible) mark.material.opacity = 0.6 + 0.35 * Math.sin(clock * 3.2);
     renderer.render(scene, camera);
+    // Étiquettes : la sélection d'abord, puis les grands repères, puis les plus proches ; une étiquette qui en chevaucherait une déjà placée est masquée
+    var cand = [], placed = [];
     ITEMS.forEach(function (it) {
       if (!shown(it)) return;
       v.copy(it.v).project(camera);
       var ok = (it.major || sel === it.id || cam.r < 250) && v.z < 1 && v.x > -1.1 && v.x < 1.1 && v.y > -1.1 && v.y < 1.1;
-      it.lab.style.visibility = ok ? 'visible' : 'hidden';
-      if (ok) it.lab.style.transform = 'translate(' + ((v.x + 1) / 2 * w).toFixed(1) + 'px,' + ((1 - v.y) / 2 * h).toFixed(1) + 'px) translate(-50%,-100%) translateY(-14px)';
+      if (!ok) { it.lab.style.visibility = 'hidden'; return; }
+      if (!it.lw) { it.lw = it.lab.offsetWidth; it.lh = it.lab.offsetHeight; }
+      cand.push({ it: it, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, z: v.z });
+    });
+    cand.sort(function (a, b) { return ((b.it.id === sel) - (a.it.id === sel)) || ((b.it.major ? 1 : 0) - (a.it.major ? 1 : 0)) || (a.z - b.z); });
+    cand.forEach(function (c) {
+      var lw = c.it.lw || 90, lh = c.it.lh || 24;
+      var r = { l: c.x - lw / 2 - 3, r: c.x + lw / 2 + 3, t: c.y - 14 - lh - 2, b: c.y - 12 };
+      var hit = c.it.id !== sel && placed.some(function (p) { return r.l < p.r && r.r > p.l && r.t < p.b && r.b > p.t; });
+      c.it.lab.style.visibility = hit ? 'hidden' : 'visible';
+      if (hit) return;
+      placed.push(r);
+      c.it.lab.style.transform = 'translate(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px) translate(-50%,-100%) translateY(-14px)';
     });
     requestAnimationFrame(frame);
   }
