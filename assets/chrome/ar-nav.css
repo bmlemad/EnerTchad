@@ -17,6 +17,10 @@
   .arh-drawer .arh-tools{order:4;justify-content:center;flex-wrap:wrap;padding-top:8px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
   /* Lot 128 : le bouton « إبداء الاهتمام » occupe une ligne entière sous les langues et le thème (couleurs : home-inline-ar-premium.css). */
   .arh-drawer .arh-cta{flex:1 1 100%;justify-content:center;margin-top:4px}
+  /* QA iOS du 3 decembre 2026 : tiroir ouvert, la page ne defile plus derriere (comme le menu francais) ;
+     le tiroir defile seul s'il depasse l'ecran (iPhone en paysage). */
+  html.arh-locked{overflow:hidden}
+  html.arh-locked .arh-drawer[data-open]{max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
 }
 /* Lot 143 (17 novembre 2026) : pied de page arabe à deux colonnes, comme en français (la colonne qui répétait l'en-tête est retirée ; le bloc de marque occupe la place libérée). */
 @media(min-width:561px){footer.pft[data-et-footer-columns="2"] .foot-grid>:first-child{grid-column:span 2}}
