@@ -19,7 +19,7 @@ test('every English share image exists next to its French original, at 1200 x 63
 
 test('an English page gets the English image in og, twitter and JSON-LD', () => {
   const out = withEnShareImages(`<html lang="en"><head>${head('og-amont')}</head></html>`);
-  assert.equal((out.match(/og-amont-en\.jpg\?v=20261201/g) || []).length, 3);
+  assert.equal((out.match(/og-amont-en\.jpg\?v=20261203/g) || []).length, 3);
   assert(!/og-amont\.jpg/.test(out));
   assert.equal(withEnShareImages(out), out);
 });
