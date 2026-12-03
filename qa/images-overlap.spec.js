@@ -29,6 +29,7 @@ for (const width of [390, 1440]) test(`mobile navigation — secondary scene art
       expect(frame.src,path).toMatch(width===390?/-m720\.(avif|webp)$/:/-(800|1400)\.webp$/);
       if(width===390)expect(frame.photoRatio).toBeLessThan(1);
     }
+    if(path.startsWith('/journal-'))expect(await page.locator('.im-journal .jbody>p').first().evaluate(e=>getComputedStyle(e,'::first-letter').color),path+' scene drop cap').toBe('rgb(232, 205, 127)');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBe(true);
   }
   await page.close();
