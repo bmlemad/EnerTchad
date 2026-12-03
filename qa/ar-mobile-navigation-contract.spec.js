@@ -72,6 +72,31 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
       });
     }
 
+    // QA iOS du 3 décembre 2026 : tiroir ouvert, la page défilait derrière (le menu français la bloque) et,
+    // iPhone en paysage, le bas du tiroir (bouton « اتصل بنا ») sortait de l'écran sous l'en-tête collant.
+    test(`${path} — tiroir ouvert : page figée, tiroir dans l'écran, Échap libère`, async ({ page }) => {
+      await page.setViewportSize({ width: 667, height: 375 });
+      await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 45000 });
+      await page.evaluate(() => window.scrollTo(0, 400));
+      await page.locator('header.arh #arh-tog').click();
+      const y0 = await page.evaluate(() => window.scrollY);
+      await page.mouse.move(200, 300);
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(300);
+      const open = await page.evaluate(() => {
+        const w = document.getElementById('arh-drawer');
+        return { y: window.scrollY, overflow: getComputedStyle(document.documentElement).overflow, bottom: w.getBoundingClientRect().bottom, vh: window.innerHeight, scrolls: w.scrollHeight > w.clientHeight };
+      });
+      expect(open.y, path + ' page must not scroll behind the open drawer').toBe(y0);
+      expect(open.overflow, path + ' page locked').toBe('hidden');
+      expect(open.bottom, path + ' drawer fits the screen').toBeLessThanOrEqual(open.vh + 1);
+      const cta = page.locator('header.arh #arh-drawer .arh-cta');
+      await cta.scrollIntoViewIfNeeded();
+      await expect(cta, path + ' contact button reachable').toBeInViewport();
+      await page.keyboard.press('Escape');
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow), path + ' page released after Escape').not.toBe('hidden');
+    });
+
     test(`${path} — 1280px — desktop header, five plain links`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 45000 });
@@ -91,6 +116,17 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
       await expect(page.locator('footer a[href="/recherche"]').first(), path + ' search stays in the footer').toBeAttached();
     });
   }
+
+  test('/ar — « الأثر » ferme le tiroir et mène à la section #impact', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(new URL('/ar', base).href, { waitUntil: 'networkidle', timeout: 45000 });
+    await page.locator('header.arh #arh-tog').click();
+    await page.locator('header.arh #arh-drawer a[href="/ar#impact"]').click();
+    await expect(page.locator('header.arh #arh-tog')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('header.arh #arh-drawer')).toBeHidden();
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
+    await expect(page.locator('#impact')).toBeInViewport();
+  });
 });
 
 // Lot 143 (17 novembre 2026, décision du DG) : le pied de page arabe n'a plus que deux colonnes, comme le français ; la colonne qui répétait
