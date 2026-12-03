@@ -58,7 +58,7 @@ body.nx-clear .hero{padding-top:72px}
   .nx-util{display:none}
   .nx .nav-links{margin-left:0;min-height:calc(100dvh - var(--nav-h,72px));
     max-height:calc(100dvh - var(--nav-h,72px));overflow-y:auto;overscroll-behavior:contain;
-    padding-bottom:120px;background:rgba(6,11,20,.74);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
+    padding-bottom:120px;background:#0F1B2C;-webkit-backdrop-filter:none;backdrop-filter:none}
   .nx .nav-item{border-bottom:1px solid var(--hair)}
   .nx .nav-trigger{font-family:var(--fd);font-weight:700;font-size:1.06rem;padding:16px 10px}
   .nx-mega{position:static;min-width:0;max-width:none;display:none;opacity:1;visibility:visible;
@@ -137,7 +137,7 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 .foot-legal-links:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
 .nx-util-in:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
 .crumb:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
-.foot-col:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
+.foot-col:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:var(--et-footer-link-min,24px)}
 .rootland:not(#_):not(#__){
   background:
     radial-gradient(46% 50% at 12% 16%, rgba(219,174,74,.44), transparent 64%),
@@ -1118,3 +1118,4 @@ html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabin
    epaisseur de verre, la barre interne ne floute pas. */
 html:not(:has(link#premium-chrome)) #nav.nx .nx-bar{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important}
 /* et-lot29-verre:end */
+
