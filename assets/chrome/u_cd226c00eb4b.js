@@ -76,12 +76,17 @@ var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(pose,220
    donc une barre bleu nuit au-dessus d'une page ivoire. Une variante statique
    media="(prefers-color-scheme:light)" ne suffirait pas — le mode clair du site
    est un choix memorise, qui peut contredire la preference du systeme. On suit
-   donc la classe reellement posee sur <html> (et-plight ou et-jlight). */
+   donc la classe reellement posee sur <html> (et-plight ou et-jlight).
+   QA iOS du 3 decembre 2026 : le script en ligne tcol-js a deja reecrit la
+   balise quand ce fichier s'execute. Lire SOMBRE dans la balise recuperait
+   donc l'ivoire des qu'une page s'ouvrait en mode clair, et le passage en
+   sombre laissait la barre de Safari ivoire au-dessus d'une page bleu nuit.
+   Les deux valeurs sont desormais fixes, et identiques a celles de tcol-js,
+   pour que les deux observateurs ne se contredisent plus. */
 try{(function(){
-  var SOMBRE=null, CLAIR='#FAF7F1';
+  var SOMBRE='#111D33', CLAIR='#FBF9F3';
   var m=document.querySelector('meta[name="theme-color"]');
   if(!m)return;
-  SOMBRE=m.getAttribute('content')||'#060B14';
   function sync(){
     var c=document.documentElement.classList;
     var v=(c.contains('et-plight')||c.contains('et-jlight'))?CLAIR:SOMBRE;
