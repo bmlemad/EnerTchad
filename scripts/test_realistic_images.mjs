@@ -6,9 +6,11 @@ import { withImmersifJournal } from '../lib/immersif-journal.js';
 
 // 30 novembre 2026 (décision du DG) : uniquement des images réalistes.
 const LINE = /\/assets\/img\/p\/|\/assets\/img\/(chantier-ferraillage|casques-chantier|code-numerique)\.webp/;
+// 3 décembre 2026 : investisseurs.html ouvre sur « engineering » depuis #383 (1er décembre, accord du DG « les deux » :
+// la photo de raffinerie ouvrait 39 pages, répartition par sujet via FIRST) ; le test attendait encore « refining ».
 const cases = [
   ['amont/index.html', 'upstream'], ['pole-amont-en.html', 'upstream'], ['achats.html', 'clients'],
-  ['investisseurs.html', 'refining'], ['communautes.html', 'communautes-eau'], ['tchaditude/index.html', 'formation-talents'],
+  ['investisseurs.html', 'engineering'], ['communautes.html', 'communautes-eau'], ['tchaditude/index.html', 'formation-talents'],
   ['intermediaire/index.html', 'transport'], ['petrochimie/index.html', 'petrochemicals'], ['aval/produits.html', 'station-service']
 ];
 for (const [file, photo] of cases) test(`photo réaliste en héros : ${file}`, () => {

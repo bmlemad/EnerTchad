@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { withButtonCoherence, MOD_BUTTON_STYLE, SUBMIT_STYLE, HOME_PRIMARY_STYLE, POLE_GOLD_STYLE, ISV_STYLE, ATLAS_STYLE,
+import { withButtonCoherence, MOD_BUTTON_STYLE, SUBMIT_STYLE, HOME_PRIMARY_STYLE, HOME_SECONDARY_STYLE, POLE_GOLD_STYLE, ISV_STYLE, ATLAS_STYLE,
   SUPPLIER_SUBMIT_STYLE, PILL_STYLE, LABELS } from '../lib/button-coherence.js';
 
 // Audit design du 20 novembre 2026, étendu par l'audit « boutons face aux majors » du 22 novembre 2026.
@@ -18,10 +18,14 @@ test('button coherence — contact submit becomes the gold primary', () => {
   assert.equal(withButtonCoherence(out), out, 'idempotent');
 });
 
+// 3 décembre 2026 : depuis #328 (27 novembre, accès clients et projets alignés sur mobile), le bouton secondaire du héros
+// reçoit HOME_SECONDARY_STYLE (56 px, comme le primaire) ; le test attendait encore le bouton sans style.
 test('button coherence — home primary button only on the home page, secondary arrows removed', () => {
   const link = '<a class="et-primary" href="/societe#vision">Découvrir la vision</a><a class="et-secondary" href="/projets">Projets <span aria-hidden="true">→</span></a>';
-  assert.equal(withButtonCoherence(`<main id="main-content" class="et-home hm-review">${link}</main>`),
-    `<main id="main-content" class="et-home hm-review"><a class="et-primary" style="${HOME_PRIMARY_STYLE}" href="/societe#vision">Découvrir la vision</a><a class="et-secondary" href="/projets">Projets</a></main>`);
+  const home = withButtonCoherence(`<main id="main-content" class="et-home hm-review">${link}</main>`);
+  assert.equal(home,
+    `<main id="main-content" class="et-home hm-review"><a class="et-primary" style="${HOME_PRIMARY_STYLE}" href="/societe#vision">Découvrir la vision</a><a class="et-secondary" style="${HOME_SECONDARY_STYLE}" href="/projets">Projets</a></main>`);
+  assert.equal(withButtonCoherence(home), home, 'idempotent');
   assert.equal(withButtonCoherence(`<main class="pp">${link}</main>`).includes(HOME_PRIMARY_STYLE), false);
 });
 
