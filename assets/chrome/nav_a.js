@@ -189,13 +189,13 @@ try{(function(){
   var u=document.querySelector('.nx-util-in');if(!u)return;
   /* Lot 124 : en-tête minimaliste, pas de raccourci « 90 secondes » */
   if(document.querySelector('#nav[data-et-header="minimal"]'))return;
-  if(u.querySelector('[data-et-short="essentiel"],a[href="/essentiel"],a[href="/essentiel-en"]'))return;
+  if(u.querySelector('[data-et-short="essentiel"],a[href="/en-bref"],a[href="/en-bref-en"]'))return;
   var lang=(document.documentElement.getAttribute('lang')||'fr').slice(0,2);
   var a=document.createElement('a');
   a.setAttribute('data-et-short','essentiel');
-  if(lang==='en'){a.href='/essentiel-en';a.textContent='90 seconds';a.setAttribute('aria-label','EnerTchad in 90 seconds');}
+  if(lang==='en'){a.href='/en-bref-en';a.textContent='In brief';a.setAttribute('aria-label','EnerTchad in brief');}
   else if(lang==='ar'){a.href='/ar';a.textContent='لمحة';a.setAttribute('aria-label','لمحة عن EnerTchad');}
-  else{a.href='/essentiel';a.textContent='90 secondes';a.setAttribute('aria-label','EnerTchad en 90 secondes');}
+  else{a.href='/en-bref';a.textContent='En bref';a.setAttribute('aria-label','EnerTchad en bref');}
 
   var links=u.querySelectorAll('a');u.insertBefore(a,links[2]||null);
 })()}catch(e){}
@@ -212,7 +212,7 @@ try{(function(){
     if(!u||!c)return;
     if(mq.matches){
       if(moved.length)return;
-      ['[data-et-short="essentiel"],a[href="/essentiel"],a[href="/essentiel-en"]','.nx-lang','.nx-langx','.nx-invest'].forEach(function(sel){
+      ['[data-et-short="essentiel"],a[href="/en-bref"],a[href="/en-bref-en"]','.nx-lang','.nx-langx','.nx-invest'].forEach(function(sel){
         var a=u.querySelector(sel);if(!a)return;
         moved.push({a:a,next:a.nextSibling,tab:a.getAttribute('tabindex')});
         a.removeAttribute('tabindex');a.classList.add('nx-fused');c.insertBefore(a,tog&&tog.parentNode===c?tog:null);

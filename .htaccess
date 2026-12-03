@@ -1064,6 +1064,24 @@ RewriteRule ^solutions\-en$ https://%{HTTP_HOST}/nos-activites-en#besoins [R=308
 # /Dossier_Investisseur_EnerTchad.pptx /Fiche_Investisseur_EnerTchad.pdf 301!
 RewriteRule ^Dossier_Investisseur_EnerTchad\.pptx$ https://%{HTTP_HOST}/Fiche_Investisseur_EnerTchad.pdf [R=301,END,NE]
 
+# /essentiel /en-bref 308!
+RewriteRule ^essentiel$ https://%{HTTP_HOST}/en-bref [R=308,END,NE]
+
+# /essentiel.html /en-bref 308!
+RewriteRule ^essentiel\.html$ https://%{HTTP_HOST}/en-bref [R=308,END,NE]
+
+# /essentiel/ /en-bref 308!
+RewriteRule ^essentiel/$ https://%{HTTP_HOST}/en-bref [R=308,END,NE]
+
+# /essentiel-en /en-bref-en 308!
+RewriteRule ^essentiel\-en$ https://%{HTTP_HOST}/en-bref-en [R=308,END,NE]
+
+# /essentiel-en.html /en-bref-en 308!
+RewriteRule ^essentiel\-en\.html$ https://%{HTTP_HOST}/en-bref-en [R=308,END,NE]
+
+# /essentiel-en/ /en-bref-en 308!
+RewriteRule ^essentiel\-en/$ https://%{HTTP_HOST}/en-bref-en [R=308,END,NE]
+
 # /boutique /aval/boutique.html 200
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
