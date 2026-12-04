@@ -363,6 +363,10 @@ body.hm #vision#vision .hm-lead,body.hm #impact#impact .hm-lead,body.hm #contact
 body.hm #vision#vision a,body.hm #impact#impact a,body.hm #contact-accueil#contact-accueil a,body.hm #chaine#chaine a{color:var(--hv-txt)}
 body.hm #vision#vision .hm-eyebrow,body.hm #impact#impact .hm-eyebrow,body.hm #contact-accueil#contact-accueil .hm-eyebrow,body.hm #chaine#chaine .hm-eyebrow,body.hm #chaine#chaine .hm-seg-k,body.hm #impact#impact .hm-flag{color:var(--hv-gold)}
 body.hm #vision#vision .hm-brief>div,body.hm #impact#impact .hm-impact>li{border-radius:18px;padding:26px;background-image:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(20px) saturate(130%);backdrop-filter:blur(20px) saturate(130%);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .35s ease,border-color .35s ease}
+/* Cartes Impact en verre : la grille heritee des blocs a plat avait un ecart de rangee nul, les cartes empilees se touchaient */
+body.hm #impact#impact .hm-impact{row-gap:24px}
+@media (max-width:520px){body.hm #impact#impact .hm-impact{row-gap:16px}}
+body.hm #gouvernance-accueil#gouvernance-accueil#gouvernance-accueil .mod-grid{row-gap:16px}
 body.hm #vision#vision .hm-brief dd{color:var(--hv-gold)}
 body.hm #vision#vision .hm-brief dt{color:var(--hv-soft)}
 /* Activités : chaque segment sur sa scène, le texte dans un verre flottant */
