@@ -65,3 +65,32 @@ for (const width of [390, 1440]) {
     await page.close();
   });
 }
+
+for (const width of [320,390,600,1440]) test(`mobile navigation — home background portraits and readable copy ${width}`,async({browser})=>{
+  test.setTimeout(120000);
+  const page=await browser.newPage({viewport:{width,height:900}});
+  for(const path of ['/','/index-en']){
+    await page.goto(new URL(path,base).href,{waitUntil:'networkidle'});
+    for(const dark of [false,true]){
+      if(await page.locator('#etThemeHdr').getAttribute('aria-pressed')!==String(dark))await page.locator('#etThemeHdr').click();
+      for(const id of ['vision','impact','contact-accueil']){
+        const section=page.locator('#'+id),image=section.locator('picture[data-et-bg-portrait]>img');
+        await section.locator('h2').click();
+        await expect.poll(()=>image.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
+        const frame=await image.evaluate(e=>{const r=e.getBoundingClientRect(),s=e.closest('section').getBoundingClientRect(),c=getComputedStyle(e);return{src:e.currentSrc,width:r.width,height:r.height,sceneWidth:s.width,sceneHeight:s.height,position:c.position,focus:c.objectPosition}});
+        expect(Math.abs(frame.width-frame.sceneWidth),path+' '+id).toBeLessThan(2);
+        expect(Math.abs(frame.height-Math.min(frame.sceneHeight,900)),path+' '+id).toBeLessThan(2);
+        expect(frame.position).toBe('absolute');
+        expect(frame.src).toMatch(width<=900?/-m720\.(avif|webp)$/:/-(800|1400)\.webp$/);
+        if(width<=900)expect(frame.focus).toBe('50% 50%');
+      }
+      expect(await page.locator('#impact .hm-flag').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(14);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      if(width<=900){
+        const hero=await page.locator('.et-hero-bg').evaluate(e=>{const r=e.getBoundingClientRect(),copy=e.closest('header').querySelector('.et-inner').getBoundingClientRect();return{ratio:r.width/r.height,photoTop:r.top,copyBottom:copy.bottom}});
+        expect(hero.ratio).toBeCloseTo(16/9,1);expect(hero.photoTop).toBeGreaterThanOrEqual(hero.copyBottom-2);
+      }
+    }
+  }
+  await page.close();
+});

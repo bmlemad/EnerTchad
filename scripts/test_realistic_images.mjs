@@ -65,6 +65,6 @@ test('secondary scenes use existing portrait artwork without changing their cont
     for(const variant of variants){assert.match(variant.attribs.media,/max-width:900px/);assert.match(variant.attribs.media,/orientation:portrait/);assert(fs.existsSync(variant.attribs.srcset.slice(1)),key+' portrait asset');}
     assert(out.includes('<h2>Un sujet conservé</h2>'));assert(out.includes('href="/contact#ctForm"'));
     assert(out.includes(':is(.im-scene,.im-scene>:where(picture[data-et-bg-portrait]))>.im-bg{height:100%!important}'));
-    assert(!withRealisticImages(source.replace('class="ppl"','class="et-home"')).includes('data-et-bg-portrait'),'home treatment preserved');
+    assert(withRealisticImages(source.replace('class="ppl"','class="et-home"')).includes('data-et-bg-portrait'),'home secondary scenes also receive portrait artwork');
   }
 });
