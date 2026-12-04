@@ -68,3 +68,13 @@ test('secondary scenes use existing portrait artwork without changing their cont
     assert(withRealisticImages(source.replace('class="ppl"','class="et-home"')).includes('data-et-bg-portrait'),'home secondary scenes also receive portrait artwork');
   }
 });
+
+test('both home pages receive exactly three portrait backgrounds while preserving the separate landscape hero',()=>{
+  for(const file of ['index.html','index-en.html']){
+    const source=fs.readFileSync(file,'utf8'),out=withRealisticImages(source);
+    assert.equal((out.match(/<picture data-et-bg-portrait/g)||[]).length,3,file);
+    assert.equal((out.match(/class="et-hero-pic"/g)||[]).length,1,file);
+    assert.match(out,/<picture class="et-hero-pic"><img[^>]*sizes="100vw"/,file);
+    assert.equal(withRealisticImages(out),out,file+' idempotent');
+  }
+});
