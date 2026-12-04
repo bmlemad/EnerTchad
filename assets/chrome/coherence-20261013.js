@@ -98,6 +98,7 @@ function init(){
   function top(k){return Math.round(k.getBoundingClientRect().top)}
   function fit(g){
     var all=[].slice.call(g.children),i,k,cs;
+    if(g.hasAttribute('data-et-cols')){g.style.removeProperty('grid-template-columns');g.removeAttribute('data-et-cols')}
     for(i=0;i<all.length;i++){k=all[i];if(k.hasAttribute('data-et-fill')){k.style.gridColumn='';k.removeAttribute('data-et-fill')}}
     if(!mq.matches)return;
     var ks=all.filter(function(k){return k.offsetWidth>0&&getComputedStyle(k).position!=='absolute'});
@@ -106,15 +107,49 @@ function init(){
     var t0=top(ks[0]),tn=top(ks[ks.length-1]);if(t0===tn)return;
     var cols=ks.filter(function(k){return top(k)===t0}).length;
     var last=ks.filter(function(k){return top(k)===tn});
-    if(!cols||last.length>=cols||cols%last.length)return;
+    if(!cols||last.length>=cols)return;
+    /* QA des tuiles, 4 décembre 2026 : une carte seule sur la dernière rangée n'est plus étirée sur toute la
+       largeur, ce qui laissait une grande carte à moitié vide. La grille se rééquilibre avec une colonne de moins :
+       9 cartes sur 4 colonnes → 3 × 3 ; 5 sur 4 → 3 + 2 ; 4 sur 3 → 2 × 2. Repli sur l'étirement si cela ne suffit pas. */
+    if(last.length===1&&cols>=3){
+      var n=ks.length,c2=cols-1,r2=n%c2;
+      if(r2!==1){
+        var g2=function(a,b){return b?g2(b,a%b):a},T=r2?c2*r2/g2(c2,r2):c2;
+        g.style.setProperty('grid-template-columns','repeat('+T+',minmax(0,1fr))','important');g.setAttribute('data-et-cols','');
+        for(i=0;i<n;i++){ks[i].style.gridColumn='span '+(T/c2);ks[i].setAttribute('data-et-fill','')}
+        if(r2)for(i=n-r2;i<n;i++)ks[i].style.gridColumn='span '+(T/r2);
+        return;
+      }
+    }
+    if(cols%last.length)return;
     var span=cols/last.length;
     for(i=0;i<last.length;i++){last[i].style.gridColumn='span '+span;last[i].setAttribute('data-et-fill','')}
   }
+  /* Carnets : le filet entre deux rangées ne va qu'aux cartes qui ne sont pas sur la première rangée réelle
+     (la règle CSS supposait 3 colonnes ; la 4e carte d'une rangée de 4 descendait de 17 px). */
+  function rows(g){
+    var ks=[].slice.call(g.children).filter(function(k){return k.offsetWidth>0}),i;if(!ks.length)return;
+    var t0=top(ks[0]);g.setAttribute('data-et-rows','');
+    for(i=0;i<ks.length;i++){if(top(ks[i])===t0)ks[i].setAttribute('data-et-r1','');else ks[i].removeAttribute('data-et-r1')}
+  }
   function init(){
-    var gs=document.querySelectorAll('main .pp-grid,main .pp-cards,main .jn-cols');if(!gs.length)return;
-    function run(){if(busy)return;busy=true;for(var i=0;i<gs.length;i++){try{fit(gs[i])}catch(e){}}busy=false}
+    if(!document.getElementById('et-tiles-qa')){var st=document.createElement('style');st.id='et-tiles-qa';
+      st.textContent='html body main .jn-cols[data-et-rows]>*:not([data-et-r1]){border-top:1px solid var(--hair,rgba(255,255,255,.10))!important;padding-top:16px!important}'
+        +'html:is(.et-plight,.et-jlight) body main .jn-cols[data-et-rows]>*:not([data-et-r1]){border-top-color:rgba(26,35,48,.18)!important}'
+        +'html body main .jn-cols[data-et-rows]>[data-et-r1]{border-top:0!important;padding-top:0!important}'
+;
+      document.head.appendChild(st)}
+    var gs=document.querySelectorAll('main .pp-grid,main .pp-cards,main .jn-cols,main .pp-domains');if(!gs.length)return;
+    function run(){if(busy)return;busy=true;for(var i=0;i<gs.length;i++){try{fit(gs[i])}catch(e){}try{if(gs[i].classList.contains('jn-cols'))rows(gs[i])}catch(e){}}busy=false}
     var ro=new ResizeObserver(function(es){var w=false;for(var i=0;i<es.length;i++){var g=es[i].target,cw=Math.round(es[i].contentRect.width);if(g.__etw!==cw){g.__etw=cw;w=true}}if(w)run()});
     for(var i=0;i<gs.length;i++)ro.observe(gs[i]);
+    /* Les grilles d'une section rendue plus tard (content-visibility) n'ont pas encore de rangées au chargement :
+       on les reprend quand elles approchent de l'écran. */
+    if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){for(var j=0;j<es.length;j++){if(!es[j].isIntersecting)continue;(function(g){requestAnimationFrame(function(){requestAnimationFrame(function(){try{fit(g)}catch(e){}try{if(g.classList.contains('jn-cols'))rows(g)}catch(e){}})})})(es[j].target)}},{rootMargin:'0px'});for(var j=0;j<gs.length;j++)io.observe(gs[j])}
+    /* Carnets : pied en deux colonnes à partir de 900 px — le kit média à droite, les trois autres cartes empilées à gauche. */
+    var foot=document.querySelector('main .pp-grid.jn-foot'),tall=foot&&foot.querySelector('.jn-foot-tall'),fm=matchMedia('(min-width:900px)');
+    function setFoot(){if(!tall)return;if(fm.matches){foot.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');tall.style.setProperty('grid-column','2','important');tall.style.setProperty('grid-row','1 / span 3','important')}else{foot.style.removeProperty('grid-template-columns');tall.style.removeProperty('grid-column');tall.style.removeProperty('grid-row')}}
+    if(tall){setFoot();if(fm.addEventListener)fm.addEventListener('change',setFoot)}
     run();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
