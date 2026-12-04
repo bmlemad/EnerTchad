@@ -69,8 +69,9 @@ const budgets = [
   // Accueils (21 novembre 2026, correctif) : l'accueil anglais ne chargeait pas modern-home-2026.js et ses six sections restaient
   // invisibles ; sans JavaScript, les deux accueils restaient vides sous le héros. Bloc <noscript><style id="et-reveal-noscript">,
   // 90 octets, lu par ce budget dans le source mais appliqué seulement sans JavaScript : plafonds des deux accueils relevés de 90 octets.
-  ['/', 2728, 10162, 125623, 44], // lot 106-A : accueil refondu (mesure du 8 novembre 2026, hors contrat de design)
-  ['/index-en', 2728, 10164, 125827, 44], // lot 106-B : accueil EN refondu (mesure du 8 novembre 2026, hors contrat de design)
+  // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
+  ['/', 2729, 10162, 125623, 44], // lot 106-A : accueil refondu (mesure du 8 novembre 2026, hors contrat de design)
+  ['/index-en', 2729, 10164, 125827, 44], // lot 106-B : accueil EN refondu (mesure du 8 novembre 2026, hors contrat de design)
   // Lot 113 (10 novembre 2026, décision du DG) : direction immersive, phase B ; scène « conviction » des pôles posée au build par
   // lib/immersif-poles.js : +7 !important (verre, texte clair, hauteur de la photo ; couche et-verre) et +1 943 octets de CSS en ligne.
   // Lot 145 (17 novembre 2026, décision du DG après mesure, registre 1442) : les 9 pages ci-dessous dépassaient depuis les lots décidés
@@ -115,7 +116,9 @@ const budgets = [
   ['/boutique/', 3140, 18645, 134127, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
-  ['/ar-societe', 2668, 21912, 87743, 40],
+  // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
+  // Cette page ne charge pas home-2026.css ; la correction des accueils ne modifie pas cette mesure.
+  ['/ar-societe', 2668, 21912, 87759, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;

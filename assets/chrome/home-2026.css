@@ -353,7 +353,7 @@ body.hm #top#top .hm-verre .et-secondary{background-image:linear-gradient(rgba(2
 body.hm #top#top .hm-verre .et-primary{border-radius:14px}
 /* Scènes de fond (Vision, Impact, Contact) */
 body.hm #vision#vision,body.hm #impact#impact,body.hm #contact-accueil#contact-accueil{position:relative;overflow:hidden;isolation:isolate}
-body.hm #vision#vision>.im-bg,body.hm #impact#impact>.im-bg,body.hm #contact-accueil#contact-accueil>.im-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:1}
+body.hm :is(#vision#vision,#vision#vision>:where(picture[data-et-bg-portrait]))>.im-bg,body.hm :is(#impact#impact,#impact#impact>:where(picture[data-et-bg-portrait]))>.im-bg,body.hm :is(#contact-accueil#contact-accueil,#contact-accueil#contact-accueil>:where(picture[data-et-bg-portrait]))>.im-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:1}
 body.hm #vision#vision::before,body.hm #impact#impact::before,body.hm #contact-accueil#contact-accueil::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--hv-ink) 0%,rgba(7,13,24,.58) 30%,rgba(7,13,24,.7) 100%)}
 /* Cartes de verre */
 body.hm #vision#vision .hm-head,body.hm #impact#impact .hm-verre-tete,body.hm #gouvernance-accueil#gouvernance-accueil .et-inner,body.hm #investisseurs-accueil#investisseurs-accueil .hm-inv,body.hm #contact-accueil#contact-accueil .et-inner>div:first-of-type{border-radius:28px;padding:40px 44px;background-image:linear-gradient(rgba(8,14,26,.46),rgba(8,14,26,.46));-webkit-backdrop-filter:blur(24px) saturate(130%);backdrop-filter:blur(24px) saturate(130%);border:1px solid rgba(255,255,255,.15);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -487,3 +487,7 @@ body.hm #top[data-et-bg-layout]>picture.et-hero-pic{order:1;display:block!import
 body.hm #top[data-et-bg-layout] .hm-verre{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 body.hm #top[data-et-bg-layout]::before{content:none!important}
 }}
+
+/* 4 décembre 2026 : cadrage portrait des fonds secondaires des accueils FR/EN. */
+@media(max-width:900px) and (orientation:portrait){body.hm :is(#vision,#impact,#contact-accueil)>picture[data-et-bg-portrait]>.im-bg{object-position:50% 50%}}
+@layer et-verre{body.hm #impact .hm-flag{font-size:.875rem!important}}
