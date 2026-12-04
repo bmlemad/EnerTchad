@@ -84,6 +84,8 @@ jobs:
       - name: Check search focus, selection and background restoration
         run: node --test scripts/test_search_accessibility.mjs
       - run: npm ci
+      - name: Check priority image subjects and bilingual content preservation
+        run: node --test scripts/test_priority_imagery.mjs scripts/test_realistic_images.mjs
       - name: Check homepage review acceptance
         run: python3 scripts/test_home_major_review.py
       - name: Check comparative QA acceptance

@@ -4,7 +4,7 @@ const base=process.env.SITE_URL||'https://enertchad.com/';
 // 30 novembre 2026 (#349) : sur Carrières, EnerTech et Communautés, le héros reprend l'illustration ; la figure ne la double plus
 // (lib/editorial-images.js, HERO_REPLACES_EDITORIAL). Contrôlé par le dernier test de ce fichier.
 const pairs=[['/aval/raffinage','/aval/raffinage-en','projet-modulaire'],['/cadre-hse','/cadre-hse-en','inspection-hse']];
-const heroPairs=[['/aval/reseau','/aval/reseau-en','station-service'],['/carrieres','/carrieres-en','formation-talents'],['/enertech/','/pole-enertech-en','supervision-numerique'],['/communautes','/communautes-en','communautes-eau']];
+const heroPairs=[['/aval/reseau','/aval/reseau-en','tchadium'],['/carrieres','/carrieres-en','formation-talents'],['/enertech/','/pole-enertech-en','supervision-numerique'],['/communautes','/communautes-en','communautes-eau']];
 for(const width of [320,1440]) for(const en of [false,true]) test(`mobile navigation — complementary editorial images ${width} ${en?'en':'fr'}`,async({browser})=>{
   test.setTimeout(180000);
   const page=await browser.newPage({viewport:{width,height:900}});
@@ -34,6 +34,6 @@ for(const en of [false,true])test(`mobile navigation — editorial image becomes
   for(const [fr,english,key] of heroPairs){
     await page.goto(new URL(en?english:fr,base).href,{waitUntil:'load'});
     await expect(page.locator('main [data-et-editorial-collection="20261125"]')).toHaveCount(0);
-    expect(await page.locator('#top-pole img').first().evaluate(e=>e.currentSrc||e.src)).toContain(`/collection-20261125/${key}-`);
+    expect(await page.locator('#top-pole img').first().evaluate(e=>e.currentSrc||e.src)).toContain(`/collection-${key==='tchadium'?'20261204':'20261125'}/${key}-`);
   }
 });
