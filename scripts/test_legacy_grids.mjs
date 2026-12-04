@@ -7,7 +7,8 @@ import { withLegacyGrids } from '../lib/legacy-grids.js';
 // Lot 146 : leurs chapitres se replient sous leur titre. Dans les deux cas le contenu ne change pas.
 const sorted = list => [...list].sort();
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<summary[\s\S]*?<\/summary>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-const pages = { 'aval/distribution.html': 5, 'aval/distribution-en.html': 5, 'amont/eor.html': 3, 'amont/eor-en.html': 3 };
+// 4 décembre 2026 : Logistique et Produits pétrochimiques rejoignent la réparation.
+const pages = { 'aval/distribution.html': 5, 'aval/distribution-en.html': 5, 'amont/eor.html': 3, 'amont/eor-en.html': 3, 'intermediaire/logistique.html': 2, 'intermediaire/logistique-en.html': 2, 'petrochimie/produits.html': 1, 'petrochimie/produits-en.html': 1 };
 
 for (const [file, folds] of Object.entries(pages)) test(`legacy grid — ${file}`, () => {
   const before = readFileSync(file, 'utf8'), after = withLegacyGrids(before);
@@ -20,7 +21,8 @@ for (const [file, folds] of Object.entries(pages)) test(`legacy grid — ${file}
     assert.ok(detail.includes('grid-column:1/-1!important') && detail.includes('display:grid!important'), 'the detail chapter spans the full width as a grid');
   }
   assert.ok((after.match(/display:grid!important/g) || []).length >= 8, 'inner card lists are grids again');
-  assert.ok(!/<article[^>]*style=/.test(after), 'cards keep their own column');
+  // Sur Logistique, des cartes longues (70 mots et plus) ou seules sur leur ligne prennent toute la largeur : la règle ne s'y applique pas.
+  if (!file.includes('logistique')) assert.ok(!/<article[^>]*style=/.test(after), 'cards keep their own column');
   // Chapitres repliés : fermés par défaut, sans lien d'action à l'intérieur, et le premier chapitre de la section reste ouvert.
   const opened = after.split('<details class="pp-bfold" data-block-fold').slice(1);
   assert.equal(opened.length, folds);
@@ -33,6 +35,8 @@ test('legacy grid — same chapters fold in French and English', () => {
   const labels = file => (withLegacyGrids(readFileSync(file, 'utf8')).match(/data-block-fold/g) || []).length;
   assert.equal(labels('aval/distribution.html'), labels('aval/distribution-en.html'));
   assert.equal(labels('amont/eor.html'), labels('amont/eor-en.html'));
+  assert.equal(labels('intermediaire/logistique.html'), labels('intermediaire/logistique-en.html'));
+  assert.equal(labels('petrochimie/produits.html'), labels('petrochimie/produits-en.html'));
 });
 
 test('legacy grid — other pages are untouched', () => {
