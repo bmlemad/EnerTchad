@@ -111,7 +111,7 @@ function init(){
     for(i=0;i<last.length;i++){last[i].style.gridColumn='span '+span;last[i].setAttribute('data-et-fill','')}
   }
   function init(){
-    var gs=document.querySelectorAll('main .pp-grid,main .pp-cards');if(!gs.length)return;
+    var gs=document.querySelectorAll('main .pp-grid,main .pp-cards,main .jn-cols');if(!gs.length)return;
     function run(){if(busy)return;busy=true;for(var i=0;i<gs.length;i++){try{fit(gs[i])}catch(e){}}busy=false}
     var ro=new ResizeObserver(function(es){var w=false;for(var i=0;i<es.length;i++){var g=es[i].target,cw=Math.round(es[i].contentRect.width);if(g.__etw!==cw){g.__etw=cw;w=true}}if(w)run()});
     for(var i=0;i<gs.length;i++)ro.observe(gs[i]);
