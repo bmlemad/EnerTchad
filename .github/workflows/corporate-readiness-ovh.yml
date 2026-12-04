@@ -126,7 +126,22 @@ jobs:
       - name: Check the performance budget
         run: |
           python3 scripts/bench/static_budget.py --root . --out /tmp/readiness-current.json
+          set +e
           python3 scripts/bench/static_budget.py --compare /tmp/readiness-baseline.json /tmp/readiness-current.json --md /tmp/readiness-budget.md
+          budget_rc=$?
+          set -e
+          cat /tmp/readiness-budget.md >> "$GITHUB_STEP_SUMMARY"
+          # Same explicit acceptance policy as perf-budget.yml; measurement stays mandatory.
+          commit_message=$(git log -1 --format=%B)
+          case "$commit_message" in
+            *"[budget]"*)
+              if [ "$budget_rc" -eq 1 ] && [ -s /tmp/readiness-budget.md ]; then
+                echo "::notice::Measured budget increase explicitly accepted in the commit."
+                exit 0
+              fi
+              ;;
+          esac
+          exit "$budget_rc"
       - name: Package for OVH Apache
         run: python3 scripts/ovh/package.py --output /tmp/EnerTchad-OVH.zip
       - name: Publish verified static files to the existing hosting branch
