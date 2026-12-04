@@ -5,6 +5,37 @@ from apply_site_audit import ROOT, transform
 
 
 class SiteAuditTests(unittest.TestCase):
+    def test_bilingual_strategy_has_execution_gates_and_six_measures(self):
+        for suffix in ('', '-en'):
+            source = (ROOT / f'strategie{suffix}.html').read_text()
+            for anchor in ('priorites', 'decisions', 'mesure', 'structure'):
+                self.assertIn(f'href="#{anchor}"', source)
+                self.assertEqual(source.count(f'id="{anchor}"'), 1)
+                if anchor in ('priorites', 'decisions'):
+                    self.assertIn(f'aria-labelledby="{anchor}-title"', source)
+            measures = re.search(r'<section id="mesure"[\s\S]*?</section>', source)[0]
+            self.assertEqual(measures.count('class="pp-cell"'), 6)
+            for link in (f'/projets{suffix}', f'/investisseurs{suffix}', f'/tchadium{suffix}', f'/cibles-2030{suffix}'):
+                self.assertIn(f'href="{link}"', source)
+            self.assertIn('aucun export tant que le pays importe' if not suffix else 'no export as long as the country imports', source)
+
+    def test_investor_copy_does_not_guarantee_self_funding_or_zero_currency_risk(self):
+        for suffix in ('', '-en'):
+            source = (ROOT / f'investisseurs{suffix}.html').read_text()
+            self.assertNotIn('financements en euros n’exposeraient pas', source)
+            self.assertNotIn('euro financing would not expose', source)
+            self.assertNotIn('Un capital qui se finance lui-même', source)
+            self.assertNotIn('Capital that funds itself', source)
+            self.assertIn(f'/strategie{suffix}#decisions', source)
+            self.assertIn('besoin en fonds de roulement' if not suffix else 'working capital', source)
+
+    def test_tchadium_scope_excludes_refining_in_pages_and_build_source(self):
+        for path in ('tchadium.html', 'tchadium-en.html', 'lib/tchadium-positioning.js'):
+            source = (ROOT / path).read_text()
+            self.assertNotIn('Commercialisation couvre le raffinage', source, path)
+            self.assertNotIn('Marketing segment covers refining', source, path)
+            self.assertIn('filiale' if not path.endswith('-en.html') else 'subsidiary', source)
+
     def test_tool_presets_and_existing_disclosures_survive(self):
         source = '<a href="/configurateur-service-integre#p=operateur&amp;d=geo" aria-label="Configure"><strong>Configure</strong></a><a href="/amont/calculateur-baril-additionnel">Calculator (in French)</a><script>const x="/atlas/";</script>'
         result = transform(source, 'example-en.html')
