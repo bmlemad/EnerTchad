@@ -168,6 +168,19 @@ for (const [path, id] of [['/amont/eor', 'eor'], ['/amont/eor-en', 'eor'], ['/av
   });
 }
 
+// Preserve authored minimum widths after multiple resize/intersection passes.
+for(const path of ['/amont/eor','/amont/eor-en'])test(`mobile navigation — authored EOR grid survives viewport round trip ${path}`,async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  await page.goto(new URL(path,base).href,{waitUntil:'networkidle'});
+  for(const summary of await page.locator('#eor details[data-block-fold]>summary').all())await summary.click();
+  for(const width of [1440,390,1024,1440]){
+    await page.setViewportSize({width,height:1000});
+    await page.locator('#eor details[data-block-fold]').last().scrollIntoViewIfNeeded();
+    await expect.poll(()=>page.locator('#eor .pp-cell').evaluateAll(cells=>cells.filter(c=>{const r=c.getBoundingClientRect();return r.width<200&&r.height>400}).length)).toBe(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+});
+
 // Lot 147 (17 novembre 2026) : chapitres repliés sur Produits raffinés (2) et Réseau de stations (5).
 for (const [path, count, anchor] of [['/aval/produits', 2, 'gpl'], ['/aval/produits-en', 2, 'gpl'], ['/aval/reseau', 5, 'modele-distribution'], ['/aval/reseau-en', 5, 'modele-distribution']]) {
   test(`mobile navigation — page chapter folds ${path}`, async ({ browser }) => {

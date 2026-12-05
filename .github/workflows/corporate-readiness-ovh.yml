@@ -65,7 +65,7 @@ jobs:
           python3 scripts/test_catalogue_quantity.py
       - name: Check visual theme regressions
         run: |
-          node --test scripts/test_visual_polish.cjs
+          node --test scripts/test_visual_polish.cjs scripts/test_grid_template_restore.cjs
           python3 scripts/test_visual_polish.py
       - name: Check mobile activities keyboard focus
         run: |
