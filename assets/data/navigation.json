@@ -744,6 +744,11 @@
        "/engagements"
       ],
       [
+       "Cadre HSE",
+       "Sécurité : indicateurs et règles",
+       "/cadre-hse"
+      ],
+      [
        "Cibles 2030",
        "Tableau de bord",
        "/cibles-2030"
@@ -759,13 +764,8 @@
      "title": "Rendre des comptes",
      "links": [
       [
-       "Impact pour le Tchad",
-       "Contenu local, emploi, formation",
-       "/impact"
-      ],
-      [
-       "Communautés & territoires",
-       "Contenu local, désenclavement",
+       "Impact & communautés",
+       "Emploi, achats, formation, territoires",
        "/communautes"
       ],
       [
@@ -1200,6 +1200,11 @@
        "/engagements-en"
       ],
       [
+       "HSE framework",
+       "Safety: indicators and rules",
+       "/cadre-hse-en"
+      ],
+      [
        "2030 targets",
        "Dashboard",
        "/cibles-2030-en"
@@ -1215,13 +1220,8 @@
      "title": "Account for",
      "links": [
       [
-       "Impact for Chad",
-       "Local content, jobs, training",
-       "/impact-en"
-      ],
-      [
-       "Communities & territories",
-       "Local content, opening up regions",
+       "Impact & communities",
+       "Jobs, purchasing, training, regions",
        "/communautes-en"
       ],
       [

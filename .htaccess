@@ -1082,6 +1082,24 @@ RewriteRule ^essentiel\-en\.html$ https://%{HTTP_HOST}/en-bref-en [R=308,END,NE]
 # /essentiel-en/ /en-bref-en 308!
 RewriteRule ^essentiel\-en/$ https://%{HTTP_HOST}/en-bref-en [R=308,END,NE]
 
+# /impact /communautes 308!
+RewriteRule ^impact$ https://%{HTTP_HOST}/communautes [R=308,END,NE]
+
+# /impact.html /communautes 308!
+RewriteRule ^impact\.html$ https://%{HTTP_HOST}/communautes [R=308,END,NE]
+
+# /impact/ /communautes 308!
+RewriteRule ^impact/$ https://%{HTTP_HOST}/communautes [R=308,END,NE]
+
+# /impact-en /communautes-en 308!
+RewriteRule ^impact\-en$ https://%{HTTP_HOST}/communautes-en [R=308,END,NE]
+
+# /impact-en.html /communautes-en 308!
+RewriteRule ^impact\-en\.html$ https://%{HTTP_HOST}/communautes-en [R=308,END,NE]
+
+# /impact-en/ /communautes-en 308!
+RewriteRule ^impact\-en/$ https://%{HTTP_HOST}/communautes-en [R=308,END,NE]
+
 # /boutique /aval/boutique.html 200
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
