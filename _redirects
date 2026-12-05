@@ -287,6 +287,12 @@ https://enertchad.netlify.app/* https://enertchad.com/:splat 301!
 /essentiel-en /en-bref-en 308!
 /essentiel-en.html /en-bref-en 308!
 /essentiel-en/ /en-bref-en 308!
+/impact /communautes 308!
+/impact.html /communautes 308!
+/impact/ /communautes 308!
+/impact-en /communautes-en 308!
+/impact-en.html /communautes-en 308!
+/impact-en/ /communautes-en 308!
 /boutique /aval/boutique.html 200
 /boutique/en/clients /clients-en.html 200
 /boutique/clients /clients.html 200

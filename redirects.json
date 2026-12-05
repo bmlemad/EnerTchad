@@ -1001,6 +1001,36 @@
       "source": "/essentiel-en/",
       "destination": "/en-bref-en",
       "permanent": true
+    },
+    {
+      "source": "/impact",
+      "destination": "/communautes",
+      "permanent": true
+    },
+    {
+      "source": "/impact.html",
+      "destination": "/communautes",
+      "permanent": true
+    },
+    {
+      "source": "/impact/",
+      "destination": "/communautes",
+      "permanent": true
+    },
+    {
+      "source": "/impact-en",
+      "destination": "/communautes-en",
+      "permanent": true
+    },
+    {
+      "source": "/impact-en.html",
+      "destination": "/communautes-en",
+      "permanent": true
+    },
+    {
+      "source": "/impact-en/",
+      "destination": "/communautes-en",
+      "permanent": true
     }
   ],
   "headers": [
