@@ -10,6 +10,8 @@ for(const file of pages)test('map system — geometry, names and links preserved
  const before=fs.readFileSync(file,'utf8'),out=withMapSystem(before),all=nodes(out);
  assert.equal(withMapSystem(out),out,'idempotent');
  assert(out.includes('data-et-map-system="20261205"'));
+ assert(out.includes('<style data-et-map-style>'));
+ assert.equal((out.match(/<link[^>]+rel="stylesheet"/g)||[]).length,(before.match(/<link[^>]+rel="stylesheet"/g)||[]).length,'critical stylesheet order preserved');
  for(const geom of geometry(before))assert(geometry(out).includes(geom),'unchanged coordinates');
  for(const href of before.match(/href="[^"]*"/g)||[])assert(out.includes(href),'existing destination preserved');
  for(const n of nodes(before).filter(n=>n.name==='svg'&&n.attribs?.['aria-label']))assert(all.some(x=>x.name==='svg'&&x.attribs?.['aria-label']===n.attribs['aria-label']));
