@@ -1,0 +1,7 @@
+/* Audit navigation mobile (5 decembre 2026) : zones de toucher >= 44 px, sans rien deplacer a l'ecran.
+   Feuille chargee par u_cd226c00eb4b.js apres le premier affichage : elle n'ajoute que des pseudo-elements
+   transparents, donc le CSS critique n'a pas a la connaitre. */
+.et-theme-hdr:not(#_t1){position:relative}
+.et-theme-hdr:not(#_t1)::after{content:"";position:absolute;inset:-2px;border-radius:inherit}
+.pp-crumb a:not(#_t1){position:relative}
+.pp-crumb a:not(#_t1)::after{content:"";position:absolute;inset:-6px -2px}
