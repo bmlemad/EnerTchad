@@ -236,8 +236,14 @@ btn.addEventListener('click',function(){toggle();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);try{btn.focus({preventScroll:true})}catch(_){}}});
 document.addEventListener('click',function(e){if(!panel.hidden&&!(e.target.closest&&e.target.closest('#lum-ctl')))toggle(false);});
 })()}catch(e){}
-/* Ch-nav-mobile : zones de toucher (bouton theme, fil d'Ariane) - feuille hors CSS critique. */
-try{(function(){if(document.getElementById('et-tap-css'))return;var l=document.createElement('link');l.id='et-tap-css';l.rel='stylesheet';l.href='/assets/chrome/tap-targets.css?v=831b6c44ae96';document.head.appendChild(l);})()}catch(e){}
+/* Ch-nav-mobile : zones de toucher (bouton theme, fil d'Ariane) >= 44 px, sans rien deplacer.
+   6 dec. 2026 : regles posees en feuille construite (adoptedStyleSheets), plus par un <link> :
+   la feuille tap-targets.css portait /amont/ a 13 feuilles, au-dela des 12 du contrat qa/performance-budget-contract. */
+try{(function(){var T='.et-theme-hdr:not(#_t1){position:relative}.et-theme-hdr:not(#_t1)::after{content:"";position:absolute;inset:-2px;border-radius:inherit}'
+ +'.pp-crumb a:not(#_t1){position:relative}.pp-crumb a:not(#_t1)::after{content:"";position:absolute;inset:-6px -2px}';
+ if(document.documentElement.hasAttribute('data-et-tap'))return;document.documentElement.setAttribute('data-et-tap','');
+ try{var k=new CSSStyleSheet();k.replaceSync(T);document.adoptedStyleSheets=document.adoptedStyleSheets.concat([k]);return}catch(_){}
+ var st=document.createElement('style');st.id='et-tap-css';st.textContent=T;document.head.appendChild(st);})()}catch(e){}
 /* Ch231c : barre d'application mobile (#nezBar) - etat actif inter-pages.
    L'IntersectionObserver existant ne marque que les liens d'ancre (#...) : sur toute
    page interieure, aucun des 5 onglets n'indiquait la position courante. Ici on marque
