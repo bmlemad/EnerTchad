@@ -38,7 +38,7 @@
       var targets=[].slice.call(svg.querySelectorAll('[role="button"][aria-label],.cdm-blk'));
       // Reuse the labels already present in the vector artwork. The picker makes
       // small annotations reachable without changing geography or adding claims.
-      if(root.dataset.etMap==='energy')targets=[].slice.call(svg.querySelectorAll('.tc-lb'));
+      if(root.dataset.etMap==='energy')targets=[].slice.call(svg.querySelectorAll('.tc-lb')).filter(function(el){return !el.closest('.tc-corr')});
       if(root.dataset.etMap==='pipeline')targets=[].slice.call(svg.querySelectorAll('text[font-weight="800"]')).filter(function(el){return !el.closest('[aria-hidden="true"]')});
       if(targets.length){
         var picker=root.querySelector('.et-map-picker'),select=picker.querySelector('select');picker.hidden=false;

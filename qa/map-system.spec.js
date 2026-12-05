@@ -35,6 +35,17 @@ for (const width of [320, 1440]) {
           const kind = await map.getAttribute('data-et-map');
           await expect(map.locator('output')).toHaveText(width <= 600 && ['energy', 'pipeline'].includes(kind) ? '300 %' : '200 %');
           await expect(map.locator('.is-map-target')).toHaveCount(1);
+          if (['energy', 'pipeline'].includes(kind)) {
+            for (const value of await picker.locator('option').evaluateAll(els => els.map(o => o.value).filter(Boolean))) {
+              await map.locator('[data-map-action="reset"]').click();
+              await picker.selectOption(value);
+              const bounds = await map.evaluate(el => {
+                const t=el.querySelector('.is-map-target').getBoundingClientRect(),v=el.querySelector('.et-map-viewport').getBoundingClientRect();
+                return {left:t.left-v.left,right:v.right-t.right,top:t.top-v.top,bottom:v.bottom-t.bottom};
+              });
+              for (const edge of Object.values(bounds)) expect(edge).toBeGreaterThanOrEqual(-2);
+            }
+          }
         }
         const report = await map.evaluate(el => ({
           width: el.clientWidth, scroll: el.scrollWidth,
