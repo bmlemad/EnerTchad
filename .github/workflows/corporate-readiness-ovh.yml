@@ -86,6 +86,8 @@ jobs:
       - run: npm ci
       - name: Check priority image subjects and bilingual content preservation
         run: node --test scripts/test_priority_imagery.mjs scripts/test_realistic_images.mjs
+      - name: Check cartographic geometry and accessible map frames
+        run: node --test scripts/test_map_system.mjs
       - name: Check homepage review acceptance
         run: python3 scripts/test_home_major_review.py
       - name: Check comparative QA acceptance
