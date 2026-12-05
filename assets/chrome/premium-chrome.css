@@ -840,8 +840,8 @@ html:not(#ps0):not(#ps1):not(#ps2):not(#ps3):not(#ps4):not(#ps5):not(#ps6):not(#
 
 
 @layer verre{
-body:has(#nav) a.et-skip,body:has(#nav) a.skip-link{position:fixed!important;z-index:10000!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;display:inline-block!important;margin:0!important;padding:10px 16px!important;border-radius:10px!important;background:var(--et-gold-brand,#E8C36A)!important;color:#101B2E!important;font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;opacity:1!important;transform:translateY(calc(-100% - 24px))!important}
-body:has(#nav) a.et-skip:focus,body:has(#nav) a.et-skip:focus-visible,body:has(#nav) a.skip-link:focus,body:has(#nav) a.skip-link:focus-visible{transform:none!important;outline:3px solid #101B2E!important;outline-offset:2px!important}
+body:has(#nav) a.et-skip,body:has(#nav) a.skip-link{position:fixed!important;z-index:10000!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;display:inline-block!important;margin:0!important;padding:10px 16px!important;border-radius:10px!important;background:var(--et-gold-brand,#E8C36A)!important;color:#101B2E!important;font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;opacity:0!important;transform:translateY(calc(-100% - 24px))!important}
+body:has(#nav) a.et-skip:focus,body:has(#nav) a.et-skip:focus-visible,body:has(#nav) a.skip-link:focus,body:has(#nav) a.skip-link:focus-visible{transform:none!important;outline:3px solid #101B2E!important;outline-offset:2px!important;opacity:1!important}
 }
 
 
