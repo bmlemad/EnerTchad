@@ -105,7 +105,7 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
       // 20 novembre 2026 (décision du DG, deux espaces) : les cinq entrées du site principal ; le logo mène à l'accueil.
       expect(await links.count(), path).toBe(5);
       const expected = ['/ar-societe', '/ar-poles', '/ar#impact', '/ar-leadership', '/ar-investisseurs'];
-      const labels = ['الرؤية', 'الأنشطة', 'الأثر', 'القيادة', 'المستثمرون'];
+      const labels = ['الرؤية', 'الأنشطة', 'الاستدامة', 'القيادة', 'المستثمرون']; // 5 décembre 2026 : « الأثر » devient « الاستدامة »
       for (let i = 0; i < 5; i++) {
         await expect(links.nth(i), path + ' link ' + i).toBeVisible();
         await expect(links.nth(i), path + ' href ' + i).toHaveAttribute('href', expected[i]);
@@ -117,7 +117,7 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
     });
   }
 
-  test('/ar — « الأثر » ferme le tiroir et mène à la section #impact', async ({ page }) => {
+  test('/ar — « الاستدامة » ferme le tiroir et mène à la section #impact', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(new URL('/ar', base).href, { waitUntil: 'networkidle', timeout: 45000 });
     await page.locator('header.arh #arh-tog').click();
