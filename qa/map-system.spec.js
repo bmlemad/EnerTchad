@@ -17,6 +17,8 @@ for (const width of [320, 1440]) {
       expect(await maps.count()).toBeGreaterThan(0);
       for (const map of await maps.all()) {
         await expect(map).toHaveAttribute('data-map-ready', 'true');
+        await expect(map.locator('.et-map-legend')).toHaveCount(1);
+        expect(await map.locator('.et-map-legend').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(14);
         const svg = map.locator('.et-map-viewport > svg');
         const initial = await svg.getAttribute('viewBox');
         await map.locator('[data-map-action="in"]').click();
@@ -32,7 +34,20 @@ for (const width of [320, 1440]) {
         const picker = map.locator('select');
         if (await picker.isVisible()) {
           await picker.selectOption('0');
-          await expect(map.locator('output')).toHaveText('200 %');
+          const kind = await map.getAttribute('data-et-map');
+          await expect(map.locator('output')).toHaveText(width <= 600 && ['energy', 'pipeline'].includes(kind) ? '300 %' : '200 %');
+          await expect(map.locator('.is-map-target')).toHaveCount(1);
+          if (['energy', 'pipeline'].includes(kind)) {
+            for (const value of await picker.locator('option').evaluateAll(els => els.map(o => o.value).filter(Boolean))) {
+              await map.locator('[data-map-action="reset"]').click();
+              await picker.selectOption(value);
+              const bounds = await map.evaluate(el => {
+                const t=el.querySelector('.is-map-target').getBoundingClientRect(),v=el.querySelector('.et-map-viewport').getBoundingClientRect();
+                return {left:t.left-v.left,right:v.right-t.right,top:t.top-v.top,bottom:v.bottom-t.bottom};
+              });
+              for (const edge of Object.values(bounds)) expect(edge).toBeGreaterThanOrEqual(-2);
+            }
+          }
         }
         const report = await map.evaluate(el => ({
           width: el.clientWidth, scroll: el.scrollWidth,
@@ -51,11 +66,18 @@ for (const width of [320, 1440]) {
           await theme.click();
           const colors = await maps.evaluateAll(els => els.map(el => ({
             background: getComputedStyle(el).backgroundColor,
-            heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor
+            heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor,
+            picker: getComputedStyle(el.querySelector('select')).backgroundColor,
+            expectedPicker: getComputedStyle(el).getPropertyValue('--map-wash').trim(),
+            ink: getComputedStyle(el.querySelector('select')).color,
+            expectedInk: getComputedStyle(el).getPropertyValue('--map-ink').trim()
           })));
           for (const color of colors) {
             expect(color.background).not.toBe('rgba(0, 0, 0, 0)');
             expect(color.heading).not.toBe('rgba(0, 0, 0, 0)');
+            const rgb = hex => 'rgb(' + hex.replace('#', '').match(/../g).map(n => parseInt(n,16)).join(', ') + ')';
+            expect(color.picker).toBe(rgb(color.expectedPicker));
+            expect(color.ink).toBe(rgb(color.expectedInk));
           }
         }
       }
