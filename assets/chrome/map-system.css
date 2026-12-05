@@ -11,7 +11,7 @@
   .et-map-controls button:not(:disabled):hover{border-color:var(--map-accent)!important}
   .et-map-controls button:focus-visible,.et-map select:focus-visible,.et-map-viewport:focus-visible{outline:3px solid var(--map-blue)!important;outline-offset:-3px}
   .et-map-zoom{margin-left:auto;font:600 13px/1.4 Inter,system-ui,sans-serif;color:var(--map-muted)}
-  .et-map-pan{display:flex;gap:8px;width:100%;padding-top:4px}
+  .et-map-pan{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-top:4px}
   .et-map [hidden]{display:none!important}
   .et-map-viewport{height:clamp(380px,62vh,640px);overflow:hidden;background:var(--map-bg)!important;position:relative;isolation:isolate}
   .et-map-viewport>svg{display:block!important;width:100%!important;height:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;margin:0!important}
