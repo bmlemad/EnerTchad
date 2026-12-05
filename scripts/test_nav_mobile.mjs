@@ -28,10 +28,12 @@ test('l onglet de la rubrique s allume sur ses pages interieures', () => {
   assert.match(u, /MutationObserver/);
 });
 
-test('zones de toucher du bouton theme et du fil d Ariane', () => {
-  assert.ok(existsSync(new URL('assets/chrome/tap-targets.css', root)));
-  const css = read('assets/chrome/tap-targets.css');
-  assert.match(css, /\.et-theme-hdr:not\(#_t1\)::after\{[^}]*inset:-2px/);
-  assert.match(css, /\.pp-crumb a:not\(#_t1\)::after\{[^}]*inset:-6px -2px/);
-  assert.match(read(U), /\/assets\/chrome\/tap-targets\.css'/);
+test('zones de toucher du bouton theme et du fil d Ariane, sans feuille de style en plus', () => {
+  const u = read(U);
+  assert.match(u, /\.et-theme-hdr:not\(#_t1\)::after\{[^}]*inset:-2px/);
+  assert.match(u, /\.pp-crumb a:not\(#_t1\)::after\{[^}]*inset:-6px -2px/);
+  assert.match(u, /adoptedStyleSheets/);
+  // 6 dec. 2026 : un <link> de plus portait /amont/ a 13 feuilles (contrat qa/performance-budget-contract : 12 au plus).
+  assert.ok(!u.includes("l.href='/assets/chrome/tap-targets.css'"));
+  assert.ok(!existsSync(new URL('assets/chrome/tap-targets.css', root)));
 });
