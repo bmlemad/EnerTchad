@@ -32,7 +32,9 @@ for (const width of [320, 1440]) {
         const picker = map.locator('select');
         if (await picker.isVisible()) {
           await picker.selectOption('0');
-          await expect(map.locator('output')).toHaveText('200 %');
+          const kind = await map.getAttribute('data-et-map');
+          await expect(map.locator('output')).toHaveText(width <= 600 && ['energy', 'pipeline'].includes(kind) ? '300 %' : '200 %');
+          await expect(map.locator('.is-map-target')).toHaveCount(1);
         }
         const report = await map.evaluate(el => ({
           width: el.clientWidth, scroll: el.scrollWidth,
@@ -51,11 +53,18 @@ for (const width of [320, 1440]) {
           await theme.click();
           const colors = await maps.evaluateAll(els => els.map(el => ({
             background: getComputedStyle(el).backgroundColor,
-            heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor
+            heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor,
+            picker: getComputedStyle(el.querySelector('select')).backgroundColor,
+            expectedPicker: getComputedStyle(el).getPropertyValue('--map-wash').trim(),
+            ink: getComputedStyle(el.querySelector('select')).color,
+            expectedInk: getComputedStyle(el).getPropertyValue('--map-ink').trim()
           })));
           for (const color of colors) {
             expect(color.background).not.toBe('rgba(0, 0, 0, 0)');
             expect(color.heading).not.toBe('rgba(0, 0, 0, 0)');
+            const rgb = hex => 'rgb(' + hex.replace('#', '').match(/../g).map(n => parseInt(n,16)).join(', ') + ')';
+            expect(color.picker).toBe(rgb(color.expectedPicker));
+            expect(color.ink).toBe(rgb(color.expectedInk));
           }
         }
       }
