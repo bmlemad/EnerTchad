@@ -236,6 +236,8 @@ btn.addEventListener('click',function(){toggle();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){toggle(false);try{btn.focus({preventScroll:true})}catch(_){}}});
 document.addEventListener('click',function(e){if(!panel.hidden&&!(e.target.closest&&e.target.closest('#lum-ctl')))toggle(false);});
 })()}catch(e){}
+/* Ch-nav-mobile : zones de toucher (bouton theme, fil d'Ariane) - feuille hors CSS critique. */
+try{(function(){if(document.getElementById('et-tap-css'))return;var l=document.createElement('link');l.id='et-tap-css';l.rel='stylesheet';l.href='/assets/chrome/tap-targets.css?v=831b6c44ae96';document.head.appendChild(l);})()}catch(e){}
 /* Ch231c : barre d'application mobile (#nezBar) - etat actif inter-pages.
    L'IntersectionObserver existant ne marque que les liens d'ancre (#...) : sur toute
    page interieure, aucun des 5 onglets n'indiquait la position courante. Ici on marque
@@ -260,6 +262,15 @@ if(!hit){
     return false});
 }
 if(hit){hit.classList.add('nz-on');hit.setAttribute('aria-current','page');}
+/* Ch-nav-mobile : page interieure d'une rubrique (ex. /amont dans Activites) - aucun onglet
+   ne correspond au chemin ; on allume l'onglet dont le libelle est celui de la rubrique que
+   le menu marque aria-current="true" (le menu est construit apres coup : on l'attend 8 s). */
+else{var grp=function(){if(bar.querySelector('a.nz-on'))return true;var g=document.querySelector('#nav [aria-current="true"]');if(!g)return false;
+  var t=(g.getAttribute('aria-label')||g.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+  [].slice.call(bar.querySelectorAll('a[aria-label]')).some(function(a){if(a.getAttribute('aria-label').trim().toLowerCase()!==t)return false;a.classList.add('nz-on');a.setAttribute('aria-current','true');return true;});
+  return true;};
+  if(!grp()&&window.MutationObserver){var nv=document.getElementById('nav')||document.body;var mo=new MutationObserver(function(){if(grp())mo.disconnect();});
+    mo.observe(nv,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current']});setTimeout(function(){mo.disconnect();},8000);}}
 })()}catch(e){}
 
 /* Ch236 : avis cookies universel. Le bandeau n'existait en dur que sur 40 pages sur 159 :
