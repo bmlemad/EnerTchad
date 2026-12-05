@@ -94,11 +94,14 @@ function init(){
    sont laissées telles quelles. À partir de 1000 px de large seulement ; rien ne change en dessous. */
 (function(){try{
   if(!window.matchMedia||!window.ResizeObserver)return;
-  var mq=matchMedia('(min-width:1000px)'),busy=false;
+  var mq=matchMedia('(min-width:1000px)'),busy=false,authoredColumns=new WeakMap();
   function top(k){return Math.round(k.getBoundingClientRect().top)}
   function fit(g){
     var all=[].slice.call(g.children),i,k,cs;
-    if(g.hasAttribute('data-et-cols')){g.style.removeProperty('grid-template-columns');g.removeAttribute('data-et-cols')}
+    // Repeated resize/intersection passes must restore the authored responsive
+    // template, including its priority, before measuring a new last row.
+    if(!authoredColumns.has(g))authoredColumns.set(g,{value:g.style.getPropertyValue('grid-template-columns'),priority:g.style.getPropertyPriority('grid-template-columns')});
+    if(g.hasAttribute('data-et-cols')){var original=authoredColumns.get(g);if(original.value)g.style.setProperty('grid-template-columns',original.value,original.priority);else g.style.removeProperty('grid-template-columns');g.removeAttribute('data-et-cols')}
     for(i=0;i<all.length;i++){k=all[i];if(k.hasAttribute('data-et-fill')){k.style.gridColumn='';k.removeAttribute('data-et-fill')}}
     if(!mq.matches)return;
     var ks=all.filter(function(k){return k.offsetWidth>0&&getComputedStyle(k).position!=='absolute'});
