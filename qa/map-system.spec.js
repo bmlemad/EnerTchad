@@ -17,6 +17,8 @@ for (const width of [320, 1440]) {
       expect(await maps.count()).toBeGreaterThan(0);
       for (const map of await maps.all()) {
         await expect(map).toHaveAttribute('data-map-ready', 'true');
+        await expect(map.locator('.et-map-legend')).toHaveCount(1);
+        expect(await map.locator('.et-map-legend').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(14);
         const svg = map.locator('.et-map-viewport > svg');
         const initial = await svg.getAttribute('viewBox');
         await map.locator('[data-map-action="in"]').click();
