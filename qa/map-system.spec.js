@@ -1,0 +1,65 @@
+const { test, expect } = require('@playwright/test');
+const base = process.env.SITE_URL || 'https://enertchad.com/';
+const routes = ['/', '/index-en', '/tchad', '/tchad-en', '/atlas/carte', '/atlas/carte-en', '/atlas/infrastructures', '/atlas/infrastructures-en', '/aval/reseau', '/aval/reseau-en'];
+
+for (const width of [320, 1440]) {
+  for (const route of routes) {
+    test(`mobile navigation — geographic map ${route} at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(new URL(route, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      const consent = page.getByRole('button', { name: /^(Refuser la mesure d’audience|Refuse audience measurement)$/ });
+      if (await consent.isVisible()) await consent.click();
+      // Some Atlas maps intentionally live in expandable editorial chapters.
+      for (const detail of await page.locator('details:has(.et-map)').all()) {
+        if (!(await detail.getAttribute('open'))) await detail.locator(':scope > summary').click();
+      }
+      const maps = page.locator('[data-et-map]');
+      expect(await maps.count()).toBeGreaterThan(0);
+      for (const map of await maps.all()) {
+        await expect(map).toHaveAttribute('data-map-ready', 'true');
+        const svg = map.locator('.et-map-viewport > svg');
+        const initial = await svg.getAttribute('viewBox');
+        await map.locator('[data-map-action="in"]').click();
+        await expect(map.locator('output')).toHaveText('150 %');
+        const enlarged = await svg.getAttribute('viewBox');
+        expect(enlarged).not.toBe(initial);
+        await map.locator('[data-map-action="right"]').click();
+        expect(await svg.getAttribute('viewBox')).not.toBe(enlarged);
+        await map.locator('.et-map-viewport').press('Home');
+        await expect(svg).toHaveAttribute('viewBox', initial);
+        await expect(map.locator('output')).toHaveText('100 %');
+        await expect(map.locator('[data-map-action="out"]')).toBeDisabled();
+        const picker = map.locator('select');
+        if (await picker.isVisible()) {
+          await picker.selectOption('0');
+          await expect(map.locator('output')).toHaveText('200 %');
+        }
+        const report = await map.evaluate(el => ({
+          width: el.clientWidth, scroll: el.scrollWidth,
+          rootPadding: parseFloat(getComputedStyle(el).paddingTop),
+          padding: parseFloat(getComputedStyle(el.querySelector('.et-map-heading')).paddingLeft),
+          buttons: [...el.querySelectorAll('[data-map-action]')].filter(b => b.getClientRects().length).map(b => ({w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height}))
+        }));
+        expect(report.scroll).toBeLessThanOrEqual(report.width + 2);
+        expect(report.padding).toBeGreaterThanOrEqual(10);
+        expect(report.rootPadding).toBe(0);
+        for (const button of report.buttons) { expect(button.w).toBeGreaterThanOrEqual(44); expect(button.h).toBeGreaterThanOrEqual(44); }
+      }
+      const theme = page.getByRole('button', { name: /^(Mode sombre|Dark mode)$/ });
+      if (await theme.isVisible()) {
+        for (let pass = 0; pass < 2; pass++) {
+          await theme.click();
+          const colors = await maps.evaluateAll(els => els.map(el => ({
+            background: getComputedStyle(el).backgroundColor,
+            heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor
+          })));
+          for (const color of colors) {
+            expect(color.background).not.toBe('rgba(0, 0, 0, 0)');
+            expect(color.heading).not.toBe('rgba(0, 0, 0, 0)');
+          }
+        }
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 2);
+    });
+  }
+}

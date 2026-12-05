@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { htmlToDOM } from 'html-react-parser';
+import { withMapSystem } from '../lib/map-system.js';
+const nodes=html=>{let all=[];const visit=n=>{all.push(n);(n.children||[]).forEach(visit)};htmlToDOM(html).forEach(visit);return all};
+const geometry=html=>nodes(html).filter(n=>['path','polygon','polyline','circle','ellipse','rect'].includes(n.name)).map(n=>JSON.stringify(Object.fromEntries(Object.entries(n.attribs||{}).filter(([k])=>['d','points','cx','cy','rx','ry','r','x','y','width','height','transform'].includes(k)).sort())));
+const pages=['index.html','index-en.html','tchad.html','tchad-en.html','atlas/carte.html','atlas/carte-en.html','atlas/infrastructures.html','atlas/infrastructures-en.html','aval/reseau.html','aval/reseau-en.html'];
+for(const file of pages)test('map system — geometry, names and links preserved: '+file,()=>{
+ const before=fs.readFileSync(file,'utf8'),out=withMapSystem(before),all=nodes(out);
+ assert.equal(withMapSystem(out),out,'idempotent');
+ assert(out.includes('data-et-map-system="20261205"'));
+ assert(out.includes('<style data-et-map-style>'));
+ assert.equal((out.match(/<link[^>]+rel="stylesheet"/g)||[]).length,(before.match(/<link[^>]+rel="stylesheet"/g)||[]).length,'critical stylesheet order preserved');
+ for(const geom of geometry(before))assert(geometry(out).includes(geom),'unchanged coordinates');
+ for(const href of before.match(/href="[^"]*"/g)||[])assert(out.includes(href),'existing destination preserved');
+ for(const n of nodes(before).filter(n=>n.name==='svg'&&n.attribs?.['aria-label']))assert(all.some(x=>x.name==='svg'&&x.attribs?.['aria-label']===n.attribs['aria-label']));
+ const frames=all.filter(n=>n.attribs?.['data-et-map']);assert.equal(frames.length,file.startsWith('atlas/carte')?2:1);
+ const ids=all.map(n=>n.attribs?.id).filter(Boolean);assert.equal(new Set(ids).size,ids.length,'unique IDs');
+ for(const node of all.filter(n=>n.attribs?.['data-map-action']))assert(node.name==='button'&&node.attribs.type==='button'&&node.attribs['aria-label']);
+ assert.equal(all.filter(n=>n.name==='h1').length,nodes(before).filter(n=>n.name==='h1').length);
+});
+test('non-map pages remain untouched',()=>{for(const file of ['carrieres.html','amont/eor.html','atlas/bassins-champs.html']){const html=fs.readFileSync(file,'utf8');assert.equal(withMapSystem(html),html)}});
+test('energy map paths and descriptions are reused from the original files',()=>{for(const en of [false,true]){const file='index'+(en?'-en':'')+'.html';const out=withMapSystem(fs.readFileSync(file,'utf8')),original=fs.readFileSync('assets/img/tchad/carte-energetique'+(en?'-en':'')+'.svg','utf8');for(const geom of geometry(original))assert(geometry(out).includes(geom));assert(out.includes(original.match(/<desc>([\s\S]*?)<\/desc>/)[1]));}});
