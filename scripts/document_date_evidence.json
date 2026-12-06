@@ -10,13 +10,13 @@
     "date_source": "PDF page 1"
   },
   "/Brochure_EnerTchad.pdf": {
-    "git_blob_sha": "8ad37428d29a8ee53546fcf565c40692d47a8fd7",
+    "git_blob_sha": "6ec36d568f0f7651f715d22e78822adbdaf477e2",
     "document_date": "2026-09",
     "document_updated": "2026-12",
     "date_source": "PDF page 1"
   },
   "/Brochure_EnerTchad_EN.pdf": {
-    "git_blob_sha": "1bdaf69b18a9addf3d3d01d680e6c954f2bd523f",
+    "git_blob_sha": "7895f679b55cb9bfad7db35c4e50cb08ee2f11bc",
     "document_date": "2026-09",
     "document_updated": "2026-12",
     "date_source": "PDF page 1"
@@ -48,15 +48,15 @@
     "date_source": "PDF page 1"
   },
   "/Fiche_Technique_Intermediaire_EnerTchad.pdf": {
-    "git_blob_sha": "75f44f30fa0b075c693a3aee3a2a5b6d7cef3f82",
+    "git_blob_sha": "33c43ec0f6ed716aa4ad31f459f53a7532e1b667",
     "document_date": "2026-10",
-    "document_updated": "2026-11",
+    "document_updated": "2026-12",
     "date_source": "PDF page 1"
   },
   "/Fiche_Technique_Intermediaire_EnerTchad_EN.pdf": {
-    "git_blob_sha": "de3e8b3a62fec204362e0570e2dc8d763bcfc3a1",
+    "git_blob_sha": "debe12e172e69d92e91247a235b09b26312b8c7e",
     "document_date": "2026-10",
-    "document_updated": "2026-11",
+    "document_updated": "2026-12",
     "date_source": "PDF page 1"
   },
   "/Fiche_Technique_Aval_EnerTchad_EN.pdf": {
