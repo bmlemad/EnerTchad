@@ -209,7 +209,7 @@
     const d=data[i];
     panel.style.borderLeftColor=d.c;
     ttl.textContent=d.t; txt.textContent=d.d;
-    tagWrap.innerHTML=d.tags.map(t=>`<span style="font-family:var(--fm);font-size:.7rem;color:${d.cl};border:1px solid ${d.cl};opacity:.9;padding:4px 10px;border-radius:999px">${t}</span>`).join('');
+    tagWrap.innerHTML=d.tags.map(t=>`<span style="font-family:var(--fm);font-size:.75rem;color:${d.cl};border:1px solid ${d.cl};opacity:.9;padding:4px 10px;border-radius:999px">${t}</span>`).join('');
     btns.forEach((b,j)=>{b.style.transform=j===i?'translateY(-4px)':'none';b.style.boxShadow=j===i?'0 8px 24px rgba(0,0,0,.3)':'none';});
   }
   btns.forEach((b,i)=>{b.addEventListener('click',()=>select(i));});
