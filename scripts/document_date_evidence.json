@@ -27,8 +27,9 @@
     "date_source": "PDF page 1"
   },
   "/Data_Book_EnerTchad.xlsx": {
-    "git_blob_sha": "10fd612aec9458ee68326a36c645f726c5d9f200",
+    "git_blob_sha": "aebf999111ea085f3355374dce731756e7c55c24",
     "document_date": "2026-11",
+    "document_updated": "2026-12",
     "date_source": "Onglet Lisez-moi"
   },
   "/Fiche_EnerTchad_AR.pdf": {
@@ -48,14 +49,14 @@
     "date_source": "PDF page 1"
   },
   "/Fiche_Technique_Intermediaire_EnerTchad.pdf": {
-    "git_blob_sha": "33c43ec0f6ed716aa4ad31f459f53a7532e1b667",
-    "document_date": "2026-10",
+    "git_blob_sha": "0aed12540858fee4419bb0d9ae3e9477bfeda683",
+    "document_date": "2026-12",
     "document_updated": "2026-12",
     "date_source": "PDF page 1"
   },
   "/Fiche_Technique_Intermediaire_EnerTchad_EN.pdf": {
-    "git_blob_sha": "debe12e172e69d92e91247a235b09b26312b8c7e",
-    "document_date": "2026-10",
+    "git_blob_sha": "59e1ad88bea6ac6049cf56ea1a9dcf92a13544d4",
+    "document_date": "2026-12",
     "document_updated": "2026-12",
     "date_source": "PDF page 1"
   },
