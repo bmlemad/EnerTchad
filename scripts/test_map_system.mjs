@@ -15,6 +15,7 @@ for(const file of pages)test('map system — geometry, names and links preserved
  for(const geom of geometry(before))assert(geometry(out).includes(geom),'unchanged coordinates');
  for(const href of before.match(/href="[^"]*"/g)||[])assert(out.includes(href),'existing destination preserved');
  for(const n of nodes(before).filter(n=>n.name==='svg'&&n.attribs?.['aria-label']))assert(all.some(x=>x.name==='svg'&&x.attribs?.['aria-label']===n.attribs['aria-label']));
+ assert.equal(all.filter(n=>(n.attribs?.class||'').split(/\s+/).includes('et-map-legend')).length,file.startsWith('atlas/carte')?2:1,'one legend per map');
  const frames=all.filter(n=>n.attribs?.['data-et-map']);assert.equal(frames.length,file.startsWith('atlas/carte')?2:1);
  const ids=all.map(n=>n.attribs?.id).filter(Boolean);assert.equal(new Set(ids).size,ids.length,'unique IDs');
  for(const node of all.filter(n=>n.attribs?.['data-map-action']))assert(node.name==='button'&&node.attribs.type==='button'&&node.attribs['aria-label']);
