@@ -64,8 +64,12 @@ for (const width of [320, 1440]) {
       if (await theme.isVisible()) {
         for (let pass = 0; pass < 2; pass++) {
           await theme.click();
-          // Le sélecteur change de fond en 0,2 s (transition) : lire après la fin de la transition.
-          await page.waitForTimeout(350);
+          // Le fond du sélecteur suit le thème par une transition (jusqu'à 0,6 s mesuré) : attendre qu'elle soit finie.
+          await expect.poll(() => maps.evaluateAll(els => els.every(el => {
+            const hex = getComputedStyle(el).getPropertyValue('--map-wash').trim();
+            const want = 'rgb(' + hex.replace('#', '').match(/../g).map(n => parseInt(n, 16)).join(', ') + ')';
+            return getComputedStyle(el.querySelector('select')).backgroundColor === want;
+          })), { timeout: 5000 }).toBe(true);
           const colors = await maps.evaluateAll(els => els.map(el => ({
             background: getComputedStyle(el).backgroundColor,
             heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor,
