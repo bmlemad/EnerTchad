@@ -50,7 +50,7 @@ test('published editorial copy and evidence match the six QA decisions in both l
   const shop=read('aval/boutique'+suffix+'.html');
   assert(!shop.includes('My order'));assert(!shop.includes('Ma commande'));
   const projects=read('projets'+suffix+'.html').match(/<section id="avancement"[\s\S]*?<\/section>/)[0];
-  assert.equal((projects.match(/data-project-evidence="unpublished"/g)||[]).length,16);
+  assert.equal((projects.match(/data-project-evidence="unpublished"/g)||[]).length,14);
   assert(projects.includes(en?'22 October 2026':'22 octobre 2026'));
  }
 });
