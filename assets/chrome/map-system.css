@@ -29,7 +29,8 @@
   .et-map .cdm-blk:hover{transform:none!important}
   .et-map :is(.avnet-halo,.ppflow){animation:none!important}
   .et-map :is(.atc-caplab,.atc-flab,.atc-zlab,.atc-zsub,.avnet-lab,.tc-lb){fill:var(--map-ink)!important;paint-order:stroke;stroke:var(--map-halo)!important;stroke-width:2px;stroke-linejoin:round}
-  .et-map .tc-zone{fill:var(--map-muted)!important;opacity:.5}
+  .et-map .tc-zone{fill:var(--map-muted)!important;opacity:1}
+  .et-map .tc-lb{stroke-width:3.5px}
   .et-map .tc-lb.s{fill:var(--map-muted)!important}
   .et-map .tc-basins ellipse{fill:color-mix(in srgb,var(--map-accent) 16%,transparent)!important;stroke:var(--map-accent)!important}
   .et-map .tc-pipe{stroke:var(--map-accent)!important}.et-map .tc-road{stroke:var(--map-blue)!important}.et-map .tc-link{stroke:var(--map-accent)!important}
@@ -44,3 +45,5 @@
   [data-et-map-system] .ppmap-hint{display:none!important}
   @media(max-width:600px){.et-map-heading{padding:14px!important;align-items:flex-start;flex-direction:column;gap:8px}.et-map-controls{padding:10px!important;gap:6px}.et-map .et-map-title{font-size:17px!important}.et-map-viewport{height:420px}.et-map--pipeline .et-map-viewport{background:#0c1626!important;height:310px}.et-map .et-map-controls button{padding:9px 10px!important}.et-map-zoom{font-size:12px}.et-map-pan{gap:6px}.et-map .et-map-hint{font-size:13px!important}.et-map-picker{padding-inline:12px!important}.et-map .et-map-foot{padding:12px!important}}
 }
+/* Etiquettes du panneau de detail du reseau : le script les pose en .7rem (11,2 px) ; plancher de 12 px */
+#dist-detail #dd-tags>span{font-size:.75rem!important}
