@@ -461,20 +461,19 @@ sv.addEventListener('mousemove',mv);sv.addEventListener('mouseleave',function(){
 })();</script>
 <p class="lead2">The digital mining registry lists 57 blocks; 38 remain open for award — considerable ground for expansion.</p><!-- BARRE DE RÉPARTITION VISUELLE -->
 <div class="reveal" style="margin-top:26px">
-<div class="atl-dbar" style="display:flex;height:48px;border-radius:12px;overflow:hidden;border:1px solid var(--hair)">
+<div class="atl-dbar" role="img" aria-label="Breakdown of the 57 registry blocks: 11 awarded, 38 open, 8 changing hands" style="display:flex;height:48px;border-radius:12px;overflow:hidden;border:1px solid var(--hair)">
 <div style="width:19.3%;background:linear-gradient(135deg,#E8C36A,#A8832F);display:flex;align-items:center;justify-content:center;gap:8px;min-width:0" title="11 blocks awarded">
 <span style="font-family:var(--fd);font-weight:700;color:#080E1A;font-size:1.05rem">11</span>
-<span style="font-family:var(--fm);font-size:.75rem;letter-spacing:.05em;color:rgba(8,14,26,.8);text-transform:uppercase;white-space:nowrap">awarded</span>
 </div>
-<div style="width:66.7%;background:linear-gradient(135deg,#5AA7F0,#1C63B4);display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;border-left:2px solid var(--navy)" title="38 open blocks">
+<div style="width:66.7%;background:linear-gradient(135deg,#2A72C4,#1C63B4);display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;border-left:2px solid var(--navy)" title="38 open blocks">
 <span style="font-family:var(--fd);font-weight:700;color:#fff;font-size:1.05rem">38</span>
-<span style="font-family:var(--fm);font-size:.75rem;letter-spacing:.05em;color:rgba(255,255,255,.88);text-transform:uppercase;white-space:nowrap">open</span>
 </div>
-<div style="width:14.0%;background:linear-gradient(135deg,#8B5CF6,#6D3FC0);display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border-left:2px solid var(--navy)" title="5 blocs en changement">
+<div style="width:14.0%;background:linear-gradient(135deg,#7C4FE0,#6D3FC0);display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border-left:2px solid var(--navy)" title="8 blocks changing hands">
 <span style="font-family:var(--fd);font-weight:700;color:#fff;font-size:1.05rem">8</span>
 </div>
 </div>
-<div style="display:flex;justify-content:space-between;margin-top:10px;font-family:var(--fm);font-size:.75rem;color:var(--muted)">
+<ul class="atl-dleg" style="display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:10px 0 0;padding:0;font-family:var(--fm);font-size:.75rem;line-height:1.4"><li style="display:flex;align-items:center;gap:7px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:3px;background:#C9A23F;flex:0 0 auto"></span><b style="font-weight:700">11</b> awarded</li><li style="display:flex;align-items:center;gap:7px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:3px;background:#2A72C4;flex:0 0 auto"></span><b style="font-weight:700">38</b> open</li><li style="display:flex;align-items:center;gap:7px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:3px;background:#7C4FE0;flex:0 0 auto"></span><b style="font-weight:700">8</b> changing hands</li></ul>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-family:var(--fm);font-size:.75rem;color:var(--muted)">
 <span>0</span>
 <span class="qx3_3">↑ 67% of the registry remains open to new entrants</span>
 <span>57 blocks</span>
@@ -566,7 +565,8 @@ html.et-plight .cad631-go,html.et-jlight .cad631-go{color:#3A4657}
 </style>
 <style>@media(max-width:760px){.ia-grid{grid-template-columns:1fr!important}}</style>
 <style>.ppmap{position:relative}.ppmap-svg{display:block;width:100%;height:auto}.ppmap .ppflow{animation:ppflow 2.6s linear infinite}@keyframes ppflow{to{stroke-dashoffset:-280}}@media(prefers-reduced-motion:reduce){.ppmap .ppflow{animation:none}}.ppmap:not(#_):not(#__):not(#___) figcaption,.ppmap:not(#_):not(#__):not(#___) figcaption span{color:rgba(232,238,246,.74)!important}.ppmap:not(#_):not(#__):not(#___) figcaption span:first-child{color:#fff!important}</style>
-<style id="atl-maps-fix">/* atl-dbar : barre de repartition, mobile */@media(max-width:640px){.atl-dbar>div{position:relative!important;gap:0!important;padding:0 2px!important}.atl-dbar>div{flex-direction:column!important;gap:3px!important}.atl-dbar>div>span{line-height:1!important}.atl-dbar>div>span+span{font-size:.5625rem!important;letter-spacing:0!important;white-space:nowrap!important}}/* 26 novembre 2026 (inspection du 25 novembre, constat 12) : les libellés étaient masqués sous 640 px et la barre ne montrait que des nombres ; ils passent sous le nombre, en plus petit. */
+<style id="atl-maps-fix">html.et-plight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(1),html.et-jlight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(1){background:linear-gradient(135deg,#E8C36A,#A8832F)!important}html.et-plight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(2),html.et-jlight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(2){background:linear-gradient(135deg,#2A72C4,#1C63B4)!important}html.et-plight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(3),html.et-jlight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(3){background:linear-gradient(135deg,#7C4FE0,#6D3FC0)!important}html.et-plight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(1)>span,html.et-jlight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(1)>span{color:#080E1A!important;-webkit-text-fill-color:#080E1A!important}html.et-plight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(n+2)>span,html.et-jlight .atl-dbar:not(#d0):not(#d1):not(#d2):not(#d3)>div:nth-child(n+2)>span{color:#fff!important;-webkit-text-fill-color:#fff!important}/* thème clair : les règles générales effaçaient les fonds de la barre (trois cases blanches) ; couleurs rétablies, bleu et violet assombris pour un chiffre blanc à plus de 4,5:1. */
+/* 6 décembre 2026 : la barre ne porte plus que les nombres ; les libellés passent dans une légende à 12 px sous la barre (à 9 px dans un segment de 59 px, ils étaient illisibles sur téléphone, et le troisième segment n’avait pas de libellé). */
 /* Carte A : bassins au clavier, badge « en developpement », mobile lisible */
 .atc-zone:focus{outline:none}
 .atc-zone:focus-visible{opacity:1;stroke-width:2.6;filter:drop-shadow(0 0 7px var(--zc))}html.et-plight .atc-zone:focus-visible,html.et-jlight .atc-zone:focus-visible{opacity:1;stroke-width:3;stroke:#1a2330}html.et-plight .atc-field:focus-visible .atc-fp,html.et-jlight .atc-field:focus-visible .atc-fp{stroke:#1a2330}
