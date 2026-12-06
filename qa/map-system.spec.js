@@ -64,6 +64,8 @@ for (const width of [320, 1440]) {
       if (await theme.isVisible()) {
         for (let pass = 0; pass < 2; pass++) {
           await theme.click();
+          // Le sélecteur change de fond en 0,2 s (transition) : lire après la fin de la transition.
+          await page.waitForTimeout(350);
           const colors = await maps.evaluateAll(els => els.map(el => ({
             background: getComputedStyle(el).backgroundColor,
             heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor,
