@@ -5,7 +5,7 @@ Contrôle sur les sources (pas besoin de out/) :
    bandeau des Carnets = date du dernier carnet (datePublished) et nombre de carnets ;
  - CP-2026-007 : même nombre de carnets sur la page Communiqués et dans le flux RSS (FR, EN) ;
  - CSV ESG ouvert = tableau de /cibles-2030 (indicateur et cible 2030) ;
- - Data Book : taux d'utilisation de l'oléoduc égal à celui de /investisseurs, aucune « source a confirmer »,
+ - Data Book : aucune « source a confirmer »,
    organisation « 5 segments + 1 académie » (depuis le 30 novembre 2026) ; fiche investisseur et point d'étape (docs-sources) alignés.
 Exit 1 au premier groupe d'écarts."""
 import glob
@@ -78,11 +78,8 @@ with zipfile.ZipFile(os.path.join(ROOT, 'Data_Book_EnerTchad.xlsx')) as z:
     for name in z.namelist():
         if name == 'xl/sharedStrings.xml' or name.startswith('xl/worksheets/sheet'):
             strings += [text(s) for s in re.findall(r'<t[^>]*>(.*?)</t>', z.read(name).decode('utf-8'), re.S)]
-inv = text(rd('investisseurs.html'))
-m = re.search(r'~(\d+) %taux d’utilisation du pipeline', inv) or re.search(r'~(\d+) % taux d’utilisation du pipeline', inv)
-check(m, 'investisseurs.html : taux d’utilisation du pipeline introuvable')
-if m:
-    check(f'~{m.group(1)}' in strings, f'Data Book : taux d’utilisation de l’oléoduc différent de ~{m.group(1)} % (/investisseurs)')
+# 6 décembre 2026 (décision du DG) : l’oléoduc Doba–Kribi ne figure que dans l’Atlas ; son taux d’utilisation
+# a quitté /investisseurs et le Data Book, le rapprochement des deux n’a plus d’objet.
 check(not any('source a confirmer' in s or 'source à confirmer' in s for s in strings), 'Data Book : une ligne reste « source a confirmer »')
 # 25 novembre 2026 (formule validée par le DG) : cinq segments et trois fonctions techniques ;
 # 30 novembre 2026 (décision du DG) : GreenTech et EnerTech deviennent des marques de STIM SA, organisation « 5 + 1 » (académie Tchaditude)
