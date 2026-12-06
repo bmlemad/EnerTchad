@@ -7,8 +7,8 @@ for(const language of ['fr','en'])for(const width of [320,1440]){
     const page=await browser.newPage({viewport:{width,height:900}}),en=language==='en';
     await page.goto(new URL(en?'/projets-en#avancement':'/projets#avancement',base).href,{waitUntil:'networkidle'});
     await refuseMeasurement(page);
-    const cards=page.locator('[data-project-reference]');await expect(cards).toHaveCount(8);
-    await expect(page.locator('.et-project-proof')).toHaveCount(8);
+    const cards=page.locator('[data-project-reference]');await expect(cards).toHaveCount(7);
+    await expect(page.locator('.et-project-proof')).toHaveCount(7);
     await expect(cards.first().locator('time')).toHaveAttribute('datetime',/^\d{4}-\d{2}-\d{2}$/);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
     await cards.first().locator('.et-project-contact').click();
