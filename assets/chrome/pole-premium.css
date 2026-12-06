@@ -458,7 +458,7 @@ html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not
 
 /* Lien de retour en tete de section (« ↩ Levier 03 ») */
 html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-back{margin:0 0 20px!important;font-size:.86rem!important}
-html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-back a{color:var(--pp-ink2)!important;text-decoration:none!important;border-bottom:1px solid var(--pp-line)!important}
+html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-back a{color:var(--pp-ink2)!important;text-decoration:none!important;border-bottom:1px solid var(--pp-line)!important;display:inline-block!important;padding-top:7px!important}
 html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-back a:hover{color:var(--pp-gold-ink)!important}
 
 /* Encart « Continuer dans <pole> » des pages metier */

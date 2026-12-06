@@ -497,7 +497,7 @@ footer.pft .foot-social a svg{width:15px!important;height:15px!important}
 
 
 .et-quick-entry{display:flex;align-items:center;gap:10px;margin:18px 0 0;padding:12px 14px;border:1px solid color-mix(in srgb,var(--pn-gold,var(--et-gold-500,#B8913A)) 22%,rgba(128,128,128,.2));border-radius:18px;background:color-mix(in srgb,var(--pn-gold,var(--et-gold-500,#B8913A)) 5%,transparent);font-size:.84rem;line-height:1.5}
-.et-quick-entry strong{font-weight:750}.et-quick-entry a{margin-left:auto;white-space:nowrap;font-weight:750;text-decoration:none}.et-quick-entry a:hover{text-decoration:underline;text-underline-offset:3px}
+.et-quick-entry strong{font-weight:750}.et-quick-entry a{margin-left:auto;white-space:nowrap;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;min-height:24px}.et-quick-entry a:hover{text-decoration:underline;text-underline-offset:3px}
 .et-proj-legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}.et-proj-legend span,.et-proj-state{display:inline-flex;align-items:center;gap:6px;width:max-content;border-radius:999px;border:1px solid rgba(184,145,58,.28);background:rgba(184,145,58,.06);color:var(--et-gold-700,#7A5A12);padding:6px 9px;font:700 .64rem/1.2 var(--fm,ui-monospace,monospace);letter-spacing:.04em;text-transform:uppercase}
 html:not(.et-plight):not(.et-jlight) .et-proj-legend span,html:not(.et-plight):not(.et-jlight) .et-proj-state{color:var(--et-gold-brand,#E8C36A);border-color:rgba(232,195,106,.24);background:rgba(232,195,106,.06)}
 .et-proj-state{margin:10px 0 4px}
