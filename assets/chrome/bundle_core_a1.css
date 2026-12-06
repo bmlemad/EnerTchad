@@ -1553,7 +1553,7 @@ html:not(.et-plight) main .ppl-sel .ppl-f{
 @media (prefers-reduced-motion:reduce){.btn.btn-p::after{display:none}}
 
 /* Ch217 : placeholder lisible en theme clair (etait blanc a 38% sur fond clair) */
-html.et-plight main ::placeholder,html.et-plight form ::placeholder,html.et-jlight main ::placeholder,html.et-jlight form ::placeholder{color:rgba(42,54,72,.55)}
+html.et-plight main ::placeholder,html.et-plight form ::placeholder,html.et-jlight main ::placeholder,html.et-jlight form ::placeholder{color:rgba(42,54,72,.75)}
 
 /* Ch218 : sous le seuil 1241px le panneau nx-mega restait peint en sombre par la regle non gardee -> en theme clair le tiroir montrait du texte sombre sur fond nuit. Derogation mobile claire. */
 @media(max-width:1240px){
