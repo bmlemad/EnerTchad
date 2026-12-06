@@ -28,8 +28,8 @@
   canvas.drag { cursor:grabbing; }
   .glass { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%); box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 18px 44px rgba(8,12,20,.3); }
 
-  #labels { position:fixed; left:0; right:0; top:0; bottom:128px; pointer-events:none; overflow:hidden; }
-  .lab { position:absolute; left:0; top:0; display:flex; align-items:center; gap:6px; padding:4px 10px 4px 8px; border-radius:999px; background:rgba(13,18,28,.78); border:1px solid var(--hair); color:var(--text); font:500 11.5px/1.2 var(--body); white-space:nowrap; pointer-events:auto; cursor:pointer; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:background .15s, border-color .15s; }
+  #labels { position:fixed; left:0; right:0; top:0; bottom:calc(var(--fh) + 90px); pointer-events:none; overflow:hidden; }
+  .lab { position:absolute; left:0; top:0; display:flex; align-items:center; gap:6px; padding:4px 10px 4px 8px; border-radius:999px; background:rgba(13,18,28,.78); border:1px solid var(--hair); color:var(--text); font:500 12px/1.2 var(--body); white-space:nowrap; pointer-events:auto; cursor:pointer; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:background .15s, border-color .15s; }
   .lab:hover { background:rgba(13,18,28,.95); border-color:rgba(255,255,255,.28); }
   .lab::after { content:""; position:absolute; left:50%; top:100%; width:1px; height:14px; background:linear-gradient(rgba(13,18,28,.8), rgba(13,18,28,0)); }
   .dot { width:8px; height:8px; border-radius:50%; flex:0 0 auto; background:var(--c,#fff); box-shadow:0 0 0 3px color-mix(in srgb, var(--c,#fff) 22%, transparent); }
@@ -38,7 +38,7 @@
   header { position:fixed; left:16px; top:14px; right:16px; display:flex; gap:12px; align-items:flex-start; justify-content:space-between; pointer-events:none; }
   header > * { pointer-events:auto; }
   .brand { padding:11px 18px 12px 16px; display:flex; flex-direction:column; gap:3px; }
-  .brand p { margin:0; font:600 10.5px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+  .brand p { margin:0; font:600 12px/1.1 var(--body); letter-spacing:.1em; text-transform:uppercase; color:var(--gold); }
   h1 { margin:0; font:700 20px/1.15 var(--display); font-stretch:112%; letter-spacing:-.005em; }
   .ctrl { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
   .seg { display:flex; padding:4px; gap:2px; border-radius:999px; }
@@ -50,7 +50,7 @@
 
   #card { position:fixed; left:16px; top:92px; width:min(380px, calc(100vw - 32px)); padding:16px 16px 14px; display:flex; flex-direction:column; gap:12px; }
   .cardhead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-  .eyebrow { font:600 10.5px/1 var(--body); letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+  .eyebrow { font:600 12px/1 var(--body); letter-spacing:.1em; text-transform:uppercase; color:var(--gold); }
   #card h2 { margin:7px 0 0; font:700 21px/1.15 var(--display); font-stretch:112%; letter-spacing:-.005em; text-wrap:balance; }
   .step { display:flex; gap:4px; flex:0 0 auto; }
   .step button { width:32px; height:32px; padding:0; border:1px solid var(--line); font-size:16px; line-height:1; }
@@ -58,32 +58,36 @@
   .stats { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1.15fr); gap:6px; }
   .stat { min-width:0; padding:9px 9px 8px; border-radius:11px; background:rgba(255,255,255,.055); border:1px solid var(--hair); }
   .stat b { display:block; text-wrap:balance; font:700 14px/1.15 var(--display); font-stretch:106%; font-variant-numeric:tabular-nums; color:var(--text); }
-  .stat span { display:block; margin-top:3px; font-size:10.5px; line-height:1.3; color:var(--mute); }
-  .flows { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; color:var(--mute); }
+  .stat span { display:block; margin-top:3px; font-size:12px; line-height:1.3; color:var(--mute); }
+  .flows { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--mute); }
   .flows span { display:flex; align-items:center; gap:7px; }
   .flows .dot { width:14px; height:4px; border-radius:2px; box-shadow:none; }
-  .hint { font-size:11.5px; color:var(--mute); padding-top:10px; border-top:1px solid var(--hair); }
+  .hint { font-size:12px; color:var(--mute); padding-top:10px; border-top:1px solid var(--hair); }
 
-  #fams { position:fixed; left:0; right:0; bottom:92px; display:flex; gap:2px; padding:0 16px; overflow-x:auto; scrollbar-width:none; }
+  #fams { position:fixed; left:0; right:0; bottom:calc(var(--fh) + 54px); display:flex; gap:2px; padding:0 16px; overflow-x:auto; scrollbar-width:none; }
   #fams::-webkit-scrollbar { display:none; }
-  .fam { flex:0 0 auto; position:relative; border-radius:10px 10px 0 0; background:rgba(13,18,28,.6); color:var(--mute); padding:9px 13px 10px; font:600 11px/1 var(--body); letter-spacing:.09em; text-transform:uppercase; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  .fam { flex:0 0 auto; position:relative; border-radius:10px 10px 0 0; background:rgba(13,18,28,.6); color:var(--mute); padding:9px 13px 10px; font:600 12px/1 var(--body); letter-spacing:.07em; text-transform:uppercase; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
   .fam:hover { background:rgba(13,18,28,.82); color:var(--text); }
   .fam[aria-pressed="true"] { color:var(--text); background:rgba(13,18,28,.9); }
   .fam[aria-pressed="true"]::after { content:""; position:absolute; left:10px; right:10px; bottom:3px; height:2px; border-radius:2px; background:var(--gold); }
-  .fam small { margin-left:6px; font:500 10.5px/1 var(--body); letter-spacing:0; color:var(--mute); font-variant-numeric:tabular-nums; }
-  #chips { position:fixed; left:0; right:0; bottom:38px; display:flex; gap:6px; padding:8px 16px; overflow-x:auto; scrollbar-width:none; }
+  .fam small { margin-left:6px; font:500 12px/1 var(--body); letter-spacing:0; color:var(--mute); font-variant-numeric:tabular-nums; }
+  #chips { position:fixed; left:0; right:0; bottom:var(--fh); display:flex; gap:6px; padding:8px 16px; overflow-x:auto; scrollbar-width:none; }
   #chips::-webkit-scrollbar { display:none; }
   .chip { flex:0 0 auto; display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; background:var(--panel); padding:9px 14px 9px 11px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
   .chip:hover { background:rgba(13,18,28,.94); border-color:rgba(255,255,255,.24); }
   .chip[aria-pressed="true"] { border-color:var(--gold); color:var(--gold-ink); background:var(--gold); font-weight:600; }
   .chip[aria-pressed="true"] .dot { background:var(--gold-ink); box-shadow:none; }
-  footer { position:fixed; left:0; right:0; bottom:0; padding:9px 16px 10px; font-size:11.5px; color:var(--mute); background:rgba(11,17,28,.86); border-top:1px solid var(--hair); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  :root { --fh:38px; }
+  footer { position:fixed; left:0; right:0; bottom:0; box-sizing:border-box; height:var(--fh); padding:9px 16px 10px; font-size:12px; line-height:18px; color:var(--mute); background:rgba(11,17,28,.86); border-top:1px solid var(--hair); overflow:hidden; }
+  @media (max-width:960px) { :root { --fh:56px; } }
+  @media (max-width:520px) { :root { --fh:74px; } }
+  @media (max-width:350px) { :root { --fh:92px; } #card #cp { max-height:12vh; } }
   #nogl { position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:24px; text-align:center; background:var(--ink); }
 
   @media (max-width:700px) {
-    h1 { font-size:16px; } .brand { padding:8px 13px 9px; } .brand p { font-size:9.5px; }
+    h1 { font-size:16px; } .brand { padding:8px 13px 9px; } .brand p { font-size:12px; letter-spacing:.06em; }
     .ghost { padding:10px 12px; } button { padding:8px 11px; }
-    #card { top:auto; bottom:136px; gap:8px; padding:12px 14px; }
+    #card { top:auto; bottom:calc(var(--fh) + 98px); gap:8px; padding:12px 14px; }
     #cp { max-height:22vh; }
     .lab:not(.on) { display:none !important; }
     #card h2 { font-size:18px; } .hint, .flows { display:none; } .stat { padding:7px 7px 6px; } .stat b { font-size:12.5px; }
