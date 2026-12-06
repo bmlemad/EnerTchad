@@ -36,9 +36,13 @@
         if(action){event.preventDefault();act(action)}
       });
       var targets=[].slice.call(svg.querySelectorAll('[role="button"][aria-label],.cdm-blk'));
+      // Reuse the labels already present in the vector artwork. The picker makes
+      // small annotations reachable without changing geography or adding claims.
+      if(root.dataset.etMap==='energy')targets=[].slice.call(svg.querySelectorAll('.tc-lb')).filter(function(el){return !el.closest('.tc-corr')});
+      if(root.dataset.etMap==='pipeline')targets=[].slice.call(svg.querySelectorAll('text[font-weight="800"]')).filter(function(el){return !el.closest('[aria-hidden="true"]')});
       if(targets.length){
         var picker=root.querySelector('.et-map-picker'),select=picker.querySelector('select');picker.hidden=false;
-        targets.forEach(function(target,index){var label=target.getAttribute('aria-label')||target.querySelector('title')?.textContent;if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;select.appendChild(option);});
+        targets.forEach(function(target,index){var label=target.getAttribute('aria-label')||target.querySelector('title')?.textContent||target.textContent.trim();if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;select.appendChild(option);});
         select.addEventListener('change',function(){
           if(select.value==='')return;var target=targets[Number(select.value)];if(!target)return;
           if(root.dataset.etMap==='basins'){
@@ -49,8 +53,10 @@
             var frame=root.closest('.cdm-frame'),all=frame&&frame.querySelector('.cdm-chip[data-f="all"]');if(all)all.click();
             svg.querySelectorAll('.cdm-blk.hl').forEach(function(el){el.classList.remove('hl')});target.classList.add('hl');
           }
+          svg.querySelectorAll('.is-map-target').forEach(function(el){el.classList.remove('is-map-target')});target.classList.add('is-map-target');
           var r=target.getBoundingClientRect(),matrix=svg.getScreenCTM();
-          if(matrix){var point=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform(matrix.inverse());cx=point.x;cy=point.y;zoom=Math.max(zoom,2);render();}
+          var detailZoom=/^(energy|pipeline)$/.test(root.dataset.etMap)&&window.matchMedia('(max-width:600px)').matches?3:2;
+          if(matrix){var point=new DOMPoint(r.left+r.width/2,r.top+r.height/2).matrixTransform(matrix.inverse());cx=point.x;cy=point.y;zoom=Math.max(zoom,detailZoom);render();}
           var rect=target.getBoundingClientRect();target.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2}));
         });
         targets.forEach(function(target,index){target.addEventListener('click',function(){select.value=String(index)})});
