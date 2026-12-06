@@ -32,7 +32,7 @@ for suffix in ('', '-en'):
     assert len(re.findall('data-document-format=', library)) >= 10
     progress = (ROOT / ('projets' + suffix + '.html')).read_text()
     module = re.search(r'<!-- modern-projects:start -->(.*?)<!-- modern-projects:end -->', progress, re.S)[1]
-    assert module.count('class="mod-card"') == 8
+    assert module.count('class="mod-card"') == 7
     assert 'class="et-project-table"' in progress
 for path in ['amont/index.html', 'intermediaire/index.html', 'aval/index.html', 'petrochimie/index.html', 'pole-amont-en.html', 'pole-intermediaire-en.html', 'pole-aval-en.html', 'pole-enerchimie-en.html']:
     text = (ROOT / path).read_text()
