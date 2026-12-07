@@ -315,6 +315,9 @@ Question reposée : un « ultra méga-menu » et un pied de page moderne ? Les d
   devise, à droite, sauf sur les accueils et Contact ; sur ordinateur, le bouton pause et « Préférences de mesure d'audience »
   sur la ligne légale (pied de 1 049 à 844 px à 1 440 px). Aucun `!important` ajouté ; deux forcés morts retirés de
   `premium-chrome.css`.
+- Mobile (même jour, lot suivant) : pause et préférences côte à côte, centrées, au-dessus de la barre du bas (≤ 900 px en
+  portrait) ; réserve du bas de pied 88 → 110 px ; pied de 1 207 à 1 093 px à 390 px. Valeurs forcées existantes modifiées
+  sur place dans `premium-chrome.css`, sans nouvelle déclaration forcée ; pages arabes inchangées (pas de bouton pause).
 
 Contrôles : `qa/verre-maison.spec.js` (panneau en chaîne, pied resserré, pas d'invitation en double), `qa/activities-panel.spec.js`.
 
