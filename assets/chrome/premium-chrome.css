@@ -721,7 +721,8 @@ html:is(.et-plight,.et-jlight):not(#c1):not(#c2) main [class*="hero"] .et-proofl
 
 html body{--fab-bg:var(--et-white,#FFFFFF);--fab-ink:var(--et-ink-900,#0A1A2F);--fab-line:var(--et-line-light,#E3E6EB);--fab-gold:var(--et-gold-500,#B8913A);--fab-ring:var(--et-line-light,#E3E6EB);--fab-shadow:0 1px 2px rgba(10,26,47,.06),0 10px 24px -8px rgba(10,26,47,.22)}
 html:not(.et-plight):not(.et-jlight):not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) body{--fab-bg:#0F1E33;--fab-ink:#F3F1EC;--fab-line:rgba(243,241,236,.16);--fab-gold:var(--et-gold-300,#D9B567);--fab-ring:rgba(243,241,236,.14);--fab-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -8px rgba(0,0,0,.65)}
-html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) .lum-ctl{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none!important;padding:0!important;right:20px!important;bottom:76px!important}
+html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) .lum-ctl{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none!important;padding:0!important}
+/* 7 décembre 2026 : « right:20px;bottom:76px » forcés retirés : le bouton est toujours rangé dans le pied (.et-display-footer, relevé sur les gabarits), placé par corporate-architecture.css. */
 html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) .lum-btn,html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) #toTop{width:44px!important;height:44px!important;padding:0!important;border-radius:50%!important;background:var(--fab-bg)!important;color:var(--fab-ink)!important;border:1px solid var(--fab-line)!important;box-shadow:var(--fab-shadow)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important;display:grid!important;place-items:center;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,color .2s ease,opacity .3s ease,visibility .3s ease!important}
 html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) .lum-btn{color:var(--fab-gold)!important}
 html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) .lum-btn svg{width:20px!important;height:20px!important}
@@ -1051,7 +1052,8 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 @layer et-glass {
   #nav #mLang,#nav #mLang b {color:var(--et-glass-ink)!important;-webkit-text-fill-color:var(--et-glass-ink)!important}
   body:has(.et-theme-hdr) #plightBtn {display:none}
-  footer #lum-ctl.et-display-footer {position:relative!important;inset:auto!important;margin:20px auto!important;width:fit-content!important;z-index:10!important}
+  /* 7 décembre 2026 (pied de page « version mesurée ») : sous 1 241 px seulement ; au-delà, le bouton se range à droite de la ligne légale (corporate-architecture.css). */
+  @media(max-width:1240px){footer #lum-ctl.et-display-footer {position:relative!important;inset:auto!important;margin:20px auto!important;width:fit-content!important;z-index:10!important}}
   /* La marge basse de ce bouton, dernier enfant du pied, traversait le pied et laissait une bande de 20 px sous la page (inspection du 25 novembre, constat 8) : le pied la contient désormais. */
   footer.pft {display:flow-root}
   footer .et-display-footer #lum-btn {position:static!important;inset:auto!important;min-width:44px!important;min-height:44px}

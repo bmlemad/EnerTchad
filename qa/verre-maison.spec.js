@@ -199,3 +199,37 @@ for (const path of ['/', '/index-en']) {
     });
   }
 }
+
+// Menu et pied de page, « version mesurée » (7 décembre 2026, décision du DG ; pas de méga-menu, cf. 21 novembre).
+for (const theme of ['clair', 'sombre']) {
+  test(`/amont/ ${theme} : panneau Activités en chaîne et pied resserré`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await ctx.addInitScript(t => { try { localStorage.setItem('et-plight', t === 'clair' ? '1' : '0'); } catch (e) {} }, theme);
+    const page = await ctx.newPage();
+    await page.goto(new URL('/amont/', base).href, { waitUntil: 'networkidle', timeout: 60000 });
+    await page.evaluate(() => document.querySelector('#et-consent')?.remove());
+    await page.click('[aria-controls="et-sub-activites"]');
+    const r = await page.evaluate(() => {
+      const p = document.getElementById('et-sub-activites'), c = getComputedStyle(p);
+      const tops = [...p.querySelectorAll('a.et-sub-link b')].map(b => Math.round(b.getBoundingClientRect().top));
+      const f = document.querySelector('footer.pft'), fr = f.getBoundingClientRect();
+      const legal = f.querySelector('.foot-legal').getBoundingClientRect();
+      const inRow = ['lum-ctl', 'et-consent-settings'].map(id => { const r2 = document.getElementById(id).getBoundingClientRect(); return r2.top >= legal.top - 4 && r2.bottom <= fr.bottom; });
+      return { bg: c.backgroundColor, radius: c.borderBottomLeftRadius, tops, right: p.getBoundingClientRect().right, footerH: Math.round(fr.height), inRow, cta: !!f.querySelector('.pft-cta a[href="/contact#ctForm"]') };
+    });
+    expect(['rgb(250, 248, 243)', 'rgb(15, 27, 44)']).toContain(r.bg);
+    expect(r.radius).toBe('18px');
+    expect(new Set(r.tops).size, 'cinq segments sur une ligne').toBe(1);
+    expect(r.right).toBeLessThanOrEqual(1440);
+    expect(r.footerH, 'pied sans grand vide').toBeLessThanOrEqual(900);
+    expect(r.inRow, 'pause et préférences sur la ligne légale').toEqual([true, true]);
+    expect(r.cta).toBe(true);
+    await ctx.close();
+  });
+}
+for (const path of ['/', '/index-en', '/contact', '/contact-en']) {
+  test(`${path} : pas d'invitation en double dans le pied`, async ({ page }) => {
+    await page.goto(new URL(path, base).href, { waitUntil: 'load', timeout: 60000 });
+    await expect(page.locator('footer .pft-cta')).toHaveCount(0);
+  });
+}

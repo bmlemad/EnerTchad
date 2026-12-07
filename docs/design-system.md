@@ -302,6 +302,22 @@ ni les actifs qui justifient un méga-menu. Option retenue par le DG : **un seul
 Contrôles : `scripts/test_main_nav.mjs`, `qa/activities-panel.spec.js` (préfixe « mega-menu — », tourne sur chaque PR),
 `qa/mega-menu-contract.spec.js`.
 
+## Menu et pied de page, « version mesurée » (7 décembre 2026, décision du DG)
+
+Question reposée : un « ultra méga-menu » et un pied de page moderne ? Les décisions du 21 novembre (pas de méga-menu) et du
+17 novembre (pas de colonne qui répète l'en-tête) sont maintenues ; option retenue : **version mesurée**.
+
+- Panneau « Activités » (≥ 1 241 px, `lib/main-nav.js`) : 900 px, les cinq segments sur une ligne reliés par un filet or, le
+  verbe de l'étape en surtitre ; « Projets & jalons » et la vue d'ensemble côte à côte. Mêmes liens, même balisage.
+- Les quatre panneaux : coins bas de 18 px, filet, reflet, ombre douce. Fond opaque : essayé à 96 %, le titre du héros se lisait
+  à travers (la barre floutée est la racine du flou de ses enfants).
+- Pied de page (`lib/navigation-review.js`, `corporate-architecture.css`) : « Un besoin, un projet ? Présenter un besoin » sous la
+  devise, à droite, sauf sur les accueils et Contact ; sur ordinateur, le bouton pause et « Préférences de mesure d'audience »
+  sur la ligne légale (pied de 1 049 à 844 px à 1 440 px). Aucun `!important` ajouté ; deux forcés morts retirés de
+  `premium-chrome.css`.
+
+Contrôles : `qa/verre-maison.spec.js` (panneau en chaîne, pied resserré, pas d'invitation en double), `qa/activities-panel.spec.js`.
+
 ## Crème unique (21 novembre 2026)
 
 Les bandes papier des deux accueils (`#vision`, `#impact`, `#investisseurs-accueil`) passent de #F5F0E6 à #FAF8F3, le crème
