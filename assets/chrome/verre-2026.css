@@ -75,8 +75,47 @@ html:not(.et-plight) canvas[id^="uni54"]{opacity:.18!important}
    - contact : l'encadré « Et ensuite ? » (#et-enquiry-next-steps) prend la teinte des surfaces (50 %) ;
    - restent opaques, volontairement : la carte blanche à texte sombre de la bande Impact (.mod-card dans .hm-dark), les
      encadrés de statut (.et-status) et l'encadré « Comment lire un statut » (.et-readiness) : leur texte est écrit pour
-     leur fond, un voile le ferait passer sous 4,5:1. */
+     leur fond, un voile le ferait passer sous 4,5:1. (L'encadré de statut passe au verre en clair au lot A ci-dessous,
+     avec un texte recoloré, pas un voile.) */
 #main-content :is(.hm-dark,.et-ed) .hm-seg{background-color:rgba(255,255,255,.06)!important;background-image:none!important;border-color:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
 #main-content .hm-inv{background-color:rgba(10,18,32,.86)!important}
 #main-content #et-enquiry-next-steps{background-color:var(--vc-verre)!important;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
+/*
+   Lot A (7 décembre 2026, audit « thème clair contre verre clair », 297 pages à 1 440 px et 75 à 390 px) : en thème clair,
+   les derniers blocs sombres ou pleins posés hors des bandes volontaires passent au verre des surfaces (blanc 50 %, reflet
+   1 px, ombre douce, sans flou), et leur texte prend l'encre des pages claires. Le thème sombre ne change pas.
+   - encadré de statut (#et-status : /gouvernance, /nos-activites, /projets) : resté plein et bleu nuit à l'étape 2 parce
+     que son texte clair était écrit pour ce fond ; en clair, le texte passe à l'encre sombre (titre #0A1A2F, texte
+     #2A3648, liens #155FA8) ;
+   - fil des chantiers (#chantiers-nav, /projets) : dégradé bleu nuit sous un texte déjà prévu pour le clair (intitulé or
+     122,90,18 sur bleu nuit, moins de 3:1) ;
+   - cadres de carte (figure.ppmap : /atlas/infrastructures ; figure.tp-map : /tchad) : bleu nuit autour d'une carte déjà
+     claire ; l'indication sous la carte (.ppmap-hint) passe à l'encre secondaire ;
+   - explorateur « Le parcours du baril » (figure.vcx, /nos-activites) : intitulés or et légendes recolorés ; dans le
+     dessin, les textes presque blancs (rgba(245,247,250,.55)) et les quatre couleurs de segment prennent leur version
+     foncée (4,5:1 au moins sur le verre clair) ;
+   - bandeau de mesure d'audience (#et-consent, toutes les pages) : verre du chrome (80 %, flou 16 px) au lieu du bleu
+     nuit, texte à l'encre sombre, boutons blancs cernés ;
+   - surfaces pleines : note de l'Atlas (.atlas-note), titres d'accordéon de l'Atlas (summary.atl-h), « Pour aller plus
+     loin » des Carnets (.jfoot, thème clair des Carnets : html.et-jlight), panneau de devis de la Boutique (#order),
+     offres de l'Espace clients (.ec-offer).
+   Valeurs écrites en clair, pas en variables : les Carnets portent html.et-jlight, pas html.et-plight, et n'ont donc pas
+   les jetons --vc-* du clair. Hors lot : le Configurateur (application à part, cartes crème pleines) et les Carnets
+   (lot B : deuxième recette de verre avec flou). */
+html.et-plight #et-status,html.et-plight #chantiers-nav,html.et-plight figure:is(.ppmap,.tp-map,.vcx),html.et-plight .atlas-note,html.et-plight summary.atl-h,html.et-plight #order,html.et-plight .ec-offer,html.et-jlight .jfoot{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.et-plight #et-status :is(p,small,li,span,strong,em){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
+html.et-plight #et-status :is(h2,h3){color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important}
+html.et-plight #et-status a{color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
+html.et-plight figure.ppmap .ppmap-hint{color:#435a70!important;-webkit-text-fill-color:#435a70!important}
+html.et-plight figure.vcx :is(.vcx-k,.vcx-hint){color:#7a5a12!important;-webkit-text-fill-color:#7a5a12!important}
+html.et-plight figure.vcx :is(.vcx-l,.vcx-cap){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
+html.et-plight figure.vcx svg text[fill^="rgba(245,247,250"]{fill:#435a70!important}
+html.et-plight figure.vcx svg text[fill="#E8C36A"]{fill:#7a5a12!important}
+html.et-plight figure.vcx svg text[fill="#5AA7F0"]{fill:#155fa8!important}
+html.et-plight figure.vcx svg text[fill="#F2B45A"]{fill:#8a4b08!important}
+html.et-plight figure.vcx svg text[fill="#D889BE"]{fill:#8e2f6f!important}
+html.et-plight #et-consent{background:rgba(250,248,243,.8)!important;background-image:none!important;-webkit-backdrop-filter:blur(16px) saturate(1.2)!important;backdrop-filter:blur(16px) saturate(1.2)!important;border-top:1px solid rgba(16,26,44,.14)!important;box-shadow:0 -12px 32px -16px rgba(16,26,44,.22)!important}
+html.et-plight #et-consent :is(p,span,strong,em){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
+html.et-plight #et-consent a{color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
+html.et-plight #et-consent button{border:1px solid rgba(16,26,44,.28)!important}
 }
