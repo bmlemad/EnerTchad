@@ -29,7 +29,7 @@ test.describe('immersive pole hubs — conviction scene and status pills', () =>
         // La section est en content-visibility:auto : hors écran, son contenu n'est pas mis en page et la photo mesure 0.
         // On l'amène à l'écran et on attend deux images avant de mesurer (contrat instable sinon, relevé au lot 116).
         if (scene) { scene.scrollIntoView(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
-        const bg = scene && scene.querySelector(':scope > img.im-bg');
+        const bg = scene && scene.querySelector(':scope > img.im-bg, :scope > picture > img.im-bg') /* 7 décembre 2026 : depuis le lot portrait mobile (#436), l’image peut être enveloppée dans un <picture> en display:contents */;
         // 23 novembre 2026 (refonte des segments, décision du DG) : sur les quatre segments, la scène est une bande éditoriale
         // encre (.et-ed) et le bloc n'est plus une carte en verre ; les autres pôles gardent la carte.
         const edito = !!scene && scene.classList.contains('et-ed');

@@ -5,11 +5,12 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // 3 décembre 2026 (décision du DG) : /essentiel est fondue dans /en-bref. Les deux contrôles propres à la page
 // (canonique, chaîne à huit maillons) sont retirés ; la redirection permanente est vérifiée plus bas.
 
-test('project roadmap — all eight flagship projects expose an explicit target status', async ({ page }) => {
+// 7 décembre 2026 : sept projets depuis le retrait de l'oléoduc Doba–Kribi de la page (55feeb9a3, 6 décembre).
+test('project roadmap — all seven flagship projects expose an explicit target status', async ({ page }) => {
   for (const path of ['/projets', '/projets-en']) {
     await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await expect(page.locator('.et-proj-legend')).toHaveCount(1);
-    await expect(page.locator('.et-proj-state')).toHaveCount(8);
+    await expect(page.locator('.et-proj-state')).toHaveCount(7);
   }
 });
 
