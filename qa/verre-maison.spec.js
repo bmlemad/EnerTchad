@@ -134,3 +134,38 @@ for (const theme of ['clair', 'sombre']) {
     });
   }
 }
+
+// Lot B de l'audit du verre (7 décembre 2026, choix du DG : « encadrés en verre de contenu » sur les pages de lecture).
+// Glossaire et Atlas : chaque encadré porte le verre des surfaces (voile 50 %, reflet, rayon 18 px). Un trait de plus de
+// 1 px n'est admis que s'il garde sa couleur de catégorie : un trait épais à la couleur du filet est un reste d'accent effacé.
+const LECTURE = { '/glossaire-petrolier': 79, '/atlas/carte': 10, '/atlas/bassins-champs': 10, '/atlas/infrastructures': 7, '/atlas/cadre-sectoriel': 15, '/atlas/sources': 4 };
+const ENCADRES = '.term,.atc-panel,.atc-stat,.atlas-method,.atl-note,.card-m,.atlas-blue-panel,.atlas-gold-panel,.qx3_39,.qx3_54,.qx3_66,.qx3_68,.qx3_71,.qx3_76,.stoiip-wrap>div,.atl-dc div.reveal[style*="border-radius"],.atlas-note';
+for (const theme of ['clair', 'sombre']) {
+  for (const [path, min] of Object.entries(LECTURE)) {
+    test(`${path} ${theme} : encadrés en verre de contenu`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(t => { try { localStorage.setItem('et-plight', t === 'clair' ? '1' : '0'); } catch (e) {} }, theme);
+      const page = await ctx.newPage();
+      await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 60000 });
+      const r = await page.evaluate(sel => {
+        const bad = []; let n = 0;
+        const filet = getComputedStyle(document.documentElement).getPropertyValue('--vc-filet').replace(/\s/g, '');
+        for (const e of document.querySelectorAll('#main-content :is(' + sel + ')')) {
+          const c = getComputedStyle(e); n++;
+          const id = `${e.tagName}.${(e.className + '').split(' ')[0]}`;
+          const a = c.backgroundColor.match(/rgba\([^)]*,\s*([\d.]+)\)/);
+          if (!a || a[1] !== '0.5') bad.push(`${id} voile ${c.backgroundColor}`);
+          if (c.borderTopLeftRadius !== '18px') bad.push(`${id} rayon ${c.borderTopLeftRadius}`);
+          if (!/inset/.test(c.boxShadow)) bad.push(`${id} sans reflet`);
+          for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
+            if (parseFloat(c['border' + s + 'Width']) > 1 && c['border' + s + 'Color'].replace(/\s/g, '').replace('0.12', '.12').replace('0.1)', '.10)') === filet.replace('0.', '.')) bad.push(`${id} trait ${s} épais sans couleur`);
+          }
+        }
+        return { n, bad: [...new Set(bad)] };
+      }, ENCADRES);
+      expect(r.n, `${path} : encadrés trouvés`).toBeGreaterThanOrEqual(min);
+      expect(r.bad, `${path} : encadrés hors du verre de contenu`).toEqual([]);
+      await ctx.close();
+    });
+  }
+}
