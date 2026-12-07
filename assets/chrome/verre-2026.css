@@ -172,3 +172,6 @@ html.et-plight footer.pft .pft-contact a.pft-addr::before{background-color:rgba(
 html.et-plight footer.pft #et-consent-settings{background:#fff!important;color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important;border:1px solid rgba(16,26,44,.28)!important}
 html.et-plight footer.pft :is(.foot-legal,.foot-col,.pft-grid,h3,.pft-acc-panel){border-color:var(--vc-filet)!important}
 }
+
+/* 7 décembre 2026 : en haut de page, la barre de navigation claire est pleine (verre plein) et non translucide — posée sur un héros sombre, la version translucide virait au gris. Le verre translucide revient dès le défilement (.scrolled). Variable redéfinie, sans !important ; logo inchangé. */
+html.et-plight #nav.nx:not(.scrolled){--et-verre:var(--et-verre-plein)}
