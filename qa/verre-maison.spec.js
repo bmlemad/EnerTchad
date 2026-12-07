@@ -103,3 +103,33 @@ for (const theme of ['clair', 'sombre']) {
     });
   }
 }
+
+// 7 décembre 2026 (audit verre, choix du DG : filet 1 px) : une seule épaisseur de filet sur les surfaces de verre hors scènes
+// (les liserés or de 2 px des bandes et scènes restent des accents), un seul voile pour le verre posé sur photo (58 %).
+const MATIERE = ['/investisseurs', '/amont/services-ep-en', '/enertech/outils-en', '/gouvernance', '/journal-corridor-doba-kribi', '/carrieres'];
+for (const theme of ['clair', 'sombre']) {
+  for (const path of MATIERE) {
+    test(`${path} ${theme} : filet de 1 px, voile de scène unique`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(t => { try { localStorage.setItem('et-plight', t === 'clair' ? '1' : '0'); } catch (e) {} }, theme);
+      const page = await ctx.newPage();
+      await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 60000 });
+      const r = await page.evaluate(() => {
+        const thick = [], veils = new Set();
+        for (const e of document.querySelectorAll('main *')) {
+          const c = getComputedStyle(e), b = e.getBoundingClientRect();
+          if (b.width < 80 || b.height < 30) continue;
+          const glass = /inset/.test(c.boxShadow) || (c.backdropFilter && c.backdropFilter !== 'none');
+          if (!glass || /^(TD|TH)$/.test(e.tagName)) continue;
+          const inScene = e.closest('.vi-band, .im-scene, .hm-dark, .et-ed');
+          if (inScene) { const m = c.backgroundColor.match(/rgba\(10, 20, 36, ([\d.]+)\)|rgba\(12, 22, 38, ([\d.]+)\)/); if (m) veils.add(m[1] || m[2]); continue; }
+          for (const side of ['Top', 'Right', 'Bottom', 'Left']) { const w = parseFloat(c['border' + side + 'Width']); if (w > 1) thick.push(`${e.tagName}.${(e.className + '').split(' ')[0]} ${side} ${w}px`); }
+        }
+        return { thick: [...new Set(thick)], veils: [...veils] };
+      });
+      expect(r.thick, `${path} : filets plus épais que 1 px hors scènes`).toEqual([]);
+      for (const v of r.veils) expect(v, `${path} : voile de scène`).toBe('0.58');
+      await ctx.close();
+    });
+  }
+}
