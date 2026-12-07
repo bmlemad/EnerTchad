@@ -524,3 +524,8 @@ html.et-plight body.hm #main-content .hm-inv .hm-eyebrow{color:#7a5a12!important
 html.et-plight body.hm #main-content .hm-inv a{color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
 html.et-plight body.hm #main-content .hm-inv :is(hr,dl,dl>div,tr){border-color:rgba(16,26,44,.14)!important}
 }
+
+/* 7 décembre 2026 : chaque chiffre de l’accueil mène à sa page de preuve. Le lien du libellé couvre toute la carte. */
+.hm-brief div{position:relative}
+.hm-brief dt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.hm-brief dt a::after{content:"";position:absolute;inset:0}
