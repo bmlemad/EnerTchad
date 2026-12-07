@@ -121,6 +121,7 @@ for (const theme of ['clair', 'sombre']) {
           if (b.width < 80 || b.height < 30) continue;
           const glass = /inset/.test(c.boxShadow) || (c.backdropFilter && c.backdropFilter !== 'none');
           if (!glass || /^(TD|TH)$/.test(e.tagName)) continue;
+          if (e.closest('aside.et-status')) continue; // encadré daté : filet or de 4 px, accent voulu
           const inScene = e.closest('.vi-band, .im-scene, .hm-dark, .et-ed');
           if (inScene) { const m = c.backgroundColor.match(/rgba\(10, 20, 36, ([\d.]+)\)|rgba\(12, 22, 38, ([\d.]+)\)/); if (m) veils.add(m[1] || m[2]); continue; }
           for (const side of ['Top', 'Right', 'Bottom', 'Left']) { const w = parseFloat(c['border' + side + 'Width']); if (w > 1) thick.push(`${e.tagName}.${(e.className + '').split(' ')[0]} ${side} ${w}px`); }
