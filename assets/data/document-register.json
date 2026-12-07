@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "catalog_updated": "2026-12-01",
+  "catalog_updated": "2026-12-07",
   "publisher": "EnerTchad S.A.",
   "company_status": "in_formation",
   "source_registry": "/assets/data/document-registry.json",
@@ -17,8 +17,9 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-11",
-      "bytes": 79294,
-      "git_blob_sha": "b5f1040b0123b96a6df0b2a7ca29b6d154dfb444"
+      "document_updated": "2026-12",
+      "bytes": 70419,
+      "git_blob_sha": "1b7e2806126d959f66a203bac8b8bcd06849cb3e"
     },
     {
       "id": "data-book",
@@ -32,8 +33,9 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-11",
-      "bytes": 13253,
-      "git_blob_sha": "10fd612aec9458ee68326a36c645f726c5d9f200"
+      "document_updated": "2026-12",
+      "bytes": 12946,
+      "git_blob_sha": "aebf999111ea085f3355374dce731756e7c55c24"
     },
     {
       "id": "progress-2026",
@@ -47,9 +49,10 @@
       "status": "published",
       "evidence_status": "progress-update",
       "document_date": "2026-11",
+      "document_updated": "2026-12",
       "version": "2026",
-      "bytes": 58405,
-      "git_blob_sha": "69501d17111fa16796afb0ccae911d0b14af797d"
+      "bytes": 58707,
+      "git_blob_sha": "230793b5b3e4dd81bfb67c8c4eb3c095ace9ca74"
     },
     {
       "id": "investor-calendar-fr",
@@ -178,10 +181,10 @@
       ],
       "status": "published",
       "evidence_status": "published",
-      "document_date": "2026-10",
-      "document_updated": "2026-11",
-      "bytes": 74719,
-      "git_blob_sha": "5f53b0a5aab41ebb2a8deffdf217af808f02cf4f"
+      "document_date": "2026-12",
+      "document_updated": "2026-12",
+      "bytes": 65567,
+      "git_blob_sha": "0aed12540858fee4419bb0d9ae3e9477bfeda683"
     },
     {
       "id": "technical-midstream-en",
@@ -194,10 +197,10 @@
       ],
       "status": "published",
       "evidence_status": "published",
-      "document_date": "2026-10",
-      "document_updated": "2026-11",
-      "bytes": 73520,
-      "git_blob_sha": "58744df0314d5b17c4e049a90a112665d2314c47"
+      "document_date": "2026-12",
+      "document_updated": "2026-12",
+      "bytes": 65355,
+      "git_blob_sha": "59e1ad88bea6ac6049cf56ea1a9dcf92a13544d4"
     },
     {
       "id": "technical-downstream",
@@ -243,9 +246,9 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-09",
-      "document_updated": "2026-11",
-      "bytes": 103350,
-      "git_blob_sha": "3533135f4e682ff483f059e9108fad402222bfc1"
+      "document_updated": "2026-12",
+      "bytes": 93433,
+      "git_blob_sha": "c1f0212aaae67e95a4d6a652be1f277b7c5ca4bc"
     },
     {
       "id": "brochure-en",
@@ -259,9 +262,9 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-09",
-      "document_updated": "2026-11",
-      "bytes": 101387,
-      "git_blob_sha": "71865f59a30d03a718020f6c329d3aaea1935d1e"
+      "document_updated": "2026-12",
+      "bytes": 91014,
+      "git_blob_sha": "d7b52a15b60bf2af89ad3f2328436d0c82cf93da"
     },
     {
       "id": "factsheet-ar",
@@ -275,8 +278,8 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-11",
-      "bytes": 213374,
-      "git_blob_sha": "c2a99123b6ced3a0c674a7283174a5ada24c9730"
+      "bytes": 228096,
+      "git_blob_sha": "dcbf908716ed1c75bf013907fbcc4e6bdaf8e316"
     }
   ]
 }
