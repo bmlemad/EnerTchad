@@ -66,7 +66,7 @@ const PIED = LINES.filter(l => l.startsWith('html.et-plight footer.pft'));
 
 test('pied : verre des surfaces en thème clair', () => {
   const base = PIED.find(l => l.startsWith('html.et-plight footer.pft{'));
-  assert.ok(base && base.includes('background-color:var(--vc-verre)!important') && base.includes('background-image:none!important'), 'règle de verre du pied absente');
+  assert.ok(base && base.includes('background-color:var(--vc-verre)!important') && /background-image:none(!important)?[;}]/.test(base), 'règle de verre du pied absente'); // 7 décembre 2026 : !important retiré là où aucune règle concurrente ne pose d'image
 });
 
 test('pied : logo clair en thème clair, fichier présent', () => {
