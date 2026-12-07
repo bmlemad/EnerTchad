@@ -28,5 +28,20 @@ class InvestorJourneyTests(unittest.TestCase):
             self.assertEqual(transform(text), text)
 
 
+    def test_status_said_once_with_badges(self):
+        # 7 décembre 2026 (décision du DG, validée par le juriste) : statut dit une fois dans le héros, mention formelle
+        # conservée dans l'encadré « Montants et échéances », pastilles « Visé » à la place des parenthèses répétées.
+        for f, status, formal, word in (
+            ('investisseurs.html', 'Société en constitution</strong> · aucun actif en exploitation',
+             'objectifs visés · société de droit OHADA en constitution — non des résultats acquis', 'en constitution'),
+            ('investisseurs-en.html', 'Company in formation</strong> · no asset in operation',
+             'targeted objectives · an OHADA-law company in formation — not achieved results', 'in formation')):
+            html = open(f, encoding='utf-8').read()
+            body = html[html.index('<main'):html.index('</main>')]
+            self.assertIn(status, body)
+            self.assertIn(formal, body)
+            self.assertGreaterEqual(body.count('im-status-vise'), 7)
+            self.assertLessEqual(body.count(word), 6)
+
 if __name__ == '__main__':
     unittest.main()
