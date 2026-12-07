@@ -41,9 +41,9 @@ test('business, group and resource pages mark their owning section',()=>{
  }
 });
 test('footer legal links are deduplicated; Arabic fallback is explicit',()=>{
- const source='<html lang="fr"><head><link rel="canonical" href="https://enertchad.com/savoirs"></head><main><h1>Ressources</h1></main><footer><a href="/cookies">Cookies</a><a href="/cookies">Cookies</a><a href="/contact">Contact</a></footer></html>';
+ const source='<html lang="fr"><head><link rel="canonical" href="https://enertchad.com/groupe"></head><main><h1>Le Groupe</h1></main><footer><a href="/cookies">Cookies</a><a href="/cookies">Cookies</a><a href="/contact">Contact</a></footer></html>';
  const out=withStructureReview(source);
- assert.equal((out.match(/href="\/cookies"/g)||[]).length,1);assert(out.includes('href="/publications"'));assert(out.includes('href="/contact"'));assert.equal(withStructureReview(out),out);
+ assert.equal((out.match(/href="\/cookies"/g)||[]).length,1);assert(out.includes('href="/nos-activites"'));assert(out.includes('href="/contact"'));assert(!withStructureReview(source.replace('/groupe"','/savoirs"')).includes('data-et-page-role'));assert.equal(withStructureReview(out),out);
  const ar=withStructureReview(read('ar.html'));assert(ar.includes('hreflang="en">Resources (EN)'));assert(ar.includes('hreflang="fr">Solutions clients (FR)'));
 });
 test('search data deduplicates hub aliases and uses segment labels',()=>{
