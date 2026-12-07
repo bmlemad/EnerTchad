@@ -29,7 +29,7 @@ test.describe('immersive amont sub-pages — implementation scene', () => {
           const scene = document.querySelector('main section.im-scene');
           // Section en content-visibility:auto : hors écran, la photo mesure 0. On amène la scène à l'écran et on attend deux images.
           if (scene) { scene.scrollIntoView(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
-          const bg = scene && scene.querySelector(':scope > img.im-bg');
+          const bg = scene && scene.querySelector(':scope > img.im-bg, :scope > picture > img.im-bg') /* 7 décembre 2026 : depuis le lot portrait mobile (#436), l’image peut être enveloppée dans un <picture> en display:contents */;
           const glass = scene && scene.querySelector('.im-glass');
           const h2 = glass && glass.querySelector('h2');
           const cells = glass ? [...glass.querySelectorAll('.pp-grid > .pp-cell')] : [];
@@ -103,7 +103,7 @@ test.describe('immersive amont sub-pages — step 2, six pages with their own te
             const target = document.getElementById(id);
             const scene = target && target.closest('main section.im-scene');
             if (scene) { scene.scrollIntoView(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
-            const bg = scene && scene.querySelector(':scope > img.im-bg');
+            const bg = scene && scene.querySelector(':scope > img.im-bg, :scope > picture > img.im-bg') /* 7 décembre 2026 : depuis le lot portrait mobile (#436), l’image peut être enveloppée dans un <picture> en display:contents */;
             const glass = scene && scene.querySelector('.im-glass');
             const h2 = glass && glass.querySelector('h2');
             const labelledBy = scene && document.getElementById(scene.getAttribute('aria-labelledby'));

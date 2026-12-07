@@ -16,8 +16,8 @@
         cy=Math.max(base[1]+h/2,Math.min(base[1]+base[3]-h/2,cy));
         svg.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '));
         output.textContent=Math.round(zoom*100)+' %';pan.hidden=zoom===1;
-        root.querySelector('[data-map-action="out"]').disabled=zoom===1;
-        root.querySelector('[data-map-action="in"]').disabled=zoom===4;
+        // 7 décembre 2026 : l'état désactivé est aussi annoncé aux lecteurs d'écran (aria-disabled), contrat des boutons.
+        [['out',zoom===1],['in',zoom===4]].forEach(function(x){var el=root.querySelector('[data-map-action="'+x[0]+'"]');el.disabled=x[1];if(x[1])el.setAttribute('aria-disabled','true');else el.removeAttribute('aria-disabled')});
       }
       function act(action){
         if(action==='in')zoom=Math.min(4,zoom+.5);

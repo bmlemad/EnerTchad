@@ -12,7 +12,8 @@ const picks = [
   ['/aval/raffinage', 'mini-raffinerie-modele', 'complexe-industriel'], ['/aval/reseau', 'reseau-services', 'dunes-sahara'],
   ['/petrochimie/chimie-eor', 'chimie-eor', 'complexe-industriel'], ['/petrochimie/complexe', 'phasage', 'raffinerie-jour'],
   ['/petrochimie/marches', 'substitution', 'camion-route'], ['/petrochimie/produits', 'petrochimie', 'flamme-gaz'],
-  ['/intermediaire/collecte', 'engagements', 'pompe-petrole'], ['/intermediaire/logistique', 'corridor-flux', 'camion-route'],
+  // 7 décembre 2026 : /intermediaire/collecte n'a plus de scène — sa section « engagements » a été retirée le 4 décembre (ec1033c13).
+  ['/intermediaire/logistique', 'corridor-flux', 'camion-route'],
   ['/intermediaire/services', 'inter-services', 'complexe-industriel'], ['/intermediaire/sites', 'sit-jalons', 'village-sahel'],
   ['/enertech/outils', 'out-usages', 'lac-tchad-espace'],
   // Lot 133 : pages racine
@@ -46,7 +47,7 @@ test.describe('immersive phase C — aval, petrochimie, intermediaire, enertech'
             const target = document.getElementById(id);
             const scene = target && target.closest('main section.im-scene');
             if (scene) { scene.scrollIntoView(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
-            const bg = scene && scene.querySelector(':scope > img.im-bg');
+            const bg = scene && scene.querySelector(':scope > img.im-bg, :scope > picture > img.im-bg') /* 7 décembre 2026 : depuis le lot portrait mobile (#436), l’image peut être enveloppée dans un <picture> en display:contents */;
             const glass = scene && scene.querySelector('.im-glass');
             const h2 = glass && glass.querySelector('h2, h3');
             const labelId = scene && scene.getAttribute('aria-labelledby');
