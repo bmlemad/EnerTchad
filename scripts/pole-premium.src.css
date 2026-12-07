@@ -565,3 +565,6 @@
 /* Fil d'Ariane : zone de pointage d'au moins 24 px, soulignement conservé (2026-10-08) */
 @M .pp-crumb a{display:inline-block;padding:6px 0;margin:-6px 0;border-bottom:0;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-decoration-thickness:1px;text-underline-offset:4px}
 @M .pp-crumb a:hover{text-decoration-color:var(--et-white,#fff)}
+/* 7 décembre 2026 : pastille « Visé » dans le texte courant (Investisseurs d'abord), même forme que l'accueil
+   (immersif-2026.css) ; couleur et bordure or : logo-colors.css. */
+@M .im-status{display:inline-block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:4px 8px;margin:0 .15em;border-radius:999px;white-space:nowrap;border-width:1px;border-style:dashed;vertical-align:.12em}
