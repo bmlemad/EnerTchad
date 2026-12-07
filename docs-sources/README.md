@@ -66,4 +66,5 @@ Activation (FR et EN ensemble) :
 - 2 décembre 2026 : source du point d’étape mise à jour ; premier site de mini-raffinerie : Rig-Rig (Kanem), au lieu de Moussoro (CP-2026-020). PDF régénéré le même jour.
 - 3 décembre 2026 : point d’étape régénéré ; allocation cible alignée sur les cinq segments : Raffinage & Pétrochimie 20 %, Distribution & Commercialisation 10 % (au lieu de « Mini-raffinerie et réseau de distribution » 25 % et « Pétrochimie » 5 %), autres postes inchangés, total 100 %.
 - 3 décembre 2026 : point d’étape régénéré ; 34 carnets pédagogiques au lieu de 33 (carnet « Étudier avant de construire »).
+- 7 décembre 2026 : point d’étape régénéré ; 35 carnets pédagogiques au lieu de 34 (carnet « HSE : se préparer aux exigences des bailleurs »). Impression Chromium headless 157 (Playwright), fonds imprimés, DejaVu Sans et DejaVu Sans Mono imposées ; 4 pages, texte identique à la version précédente hors ce chiffre.
 - 22 novembre 2026 : point d’étape régénéré ; premier site de mini-raffinerie : Moussoro (Barh El Gazel), au lieu de « axe N’Djamena–Djermaya ».
