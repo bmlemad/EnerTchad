@@ -64,6 +64,8 @@ html:not(.et-plight) canvas[id^="uni54"]{opacity:.18!important}
 #main-content section.hm-dark,#main-content section.et-ed{background-color:var(--vc-bande)!important}
 #main-content :is(.pp-cell,.pp-box,.pp-step,.mod-card,.hm-car,blockquote,td,th):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){background-color:var(--vc-verre)!important;background-image:none!important;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 #main-content :is(td,th){box-shadow:none!important}
+/* 7 décembre 2026 (audit verre, choix du DG : filet 1 px) : l'or des liserés de 2 px (haut des cellules, gauche des encadrés) a pris la couleur du filet ci-dessus ; leur épaisseur restait. Cellules, encadrés et cartes d'outils (haut de 2 et 3 px) passent au filet de 1 px sur tout le pourtour, comme les autres surfaces. Les filets or des bandes et scènes ne sont pas concernés. */
+#main-content :is(.pp-cell,.pp-box,.tool-card,.tool-feature-card,.glow-card):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){border-width:1px!important;border-style:solid!important}
 @media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#faf8f3}html:not(.et-plight){--vc-verre:#121e34;--vc-fond:#0c1626}}
 @media print{html{background:#fff!important}}
 @media (forced-colors:active){html{background-image:none!important}}
