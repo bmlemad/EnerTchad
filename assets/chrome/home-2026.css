@@ -497,7 +497,6 @@ body.hm #top[data-et-bg-layout]::before{content:none!important}
 @layer et-verre{body.hm #impact .hm-flag{font-size:.875rem!important}}
 
 /* 7 décembre 2026 (critique de design) : sur l'accueil, la carte Vision place le titre et le texte côte à côte en grand écran, au lieu de laisser sa moitié droite vide. */
-#main-content.et-home.hm-review #vision .hm-head{gap:40px}
 #main-content.et-home.hm-review #vision .hm-head>div{flex:1 1 380px}
 #main-content.et-home.hm-review #vision .hm-head>.hm-lead{flex:1 1 520px;max-width:none}
 
@@ -527,5 +526,5 @@ html.et-plight body.hm #main-content .hm-inv :is(hr,dl,dl>div,tr){border-color:r
 
 /* 7 décembre 2026 : chaque chiffre de l’accueil mène à sa page de preuve. Le lien du libellé couvre toute la carte. */
 .hm-brief div{position:relative}
-.hm-brief dt a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.hm-brief dt a{color:inherit}
 .hm-brief dt a::after{content:"";position:absolute;inset:0}
