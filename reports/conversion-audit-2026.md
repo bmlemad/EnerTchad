@@ -4,12 +4,12 @@ Audit descriptif : présence de libellés/liens correspondant à des intentions 
 
 | Intention | Détection | Exemples de liens |
 |---|---|---|
-| Investir | Présente | Manifester son intérêt, Manifester son intérêt, Thèse, capital et jalons, Documents investisseurs |
-| Clients | Présente | Clients, Clients, Présenter un besoin professionnel, Découvrir l’ingénierie et les services |
-| Fournisseurs | Présente | Fournisseurs, Fournisseurs, Déposer un dossier, Fournisseurs |
+| Investir | Présente | Manifester son intérêt, Manifester son intérêt, Capital fondateur · 100 % tchadien, Thèse, capital et jalons |
+| Clients | Présente | Clients, Clients, Présenter un besoin professionnel, Prix à la pompe visé · rapport au barème officiel  |
+| Fournisseurs | Présente | Fournisseurs, Fournisseurs, D’achats locaux visés · horizon 2030, Déposer un dossier |
 | Carrières | Présente | Carrières, Carrières, Ingénieurs, Géoscientifiques |
 | Contact | Présente | Contact, Manifester son intérêt, Contact, Manifester son intérêt |
-| Documentation | Présente | Atlas du secteur, Bassins et champs, Infrastructures et export, Documents investisseurs |
+| Documentation | Présente | Prix à la pompe visé · rapport au barème officiel , Atlas du secteur, Bassins et champs, Infrastructures et export |
 
 
 ## Règle
