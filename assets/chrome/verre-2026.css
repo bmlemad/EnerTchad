@@ -66,6 +66,20 @@ html:not(.et-plight) canvas[id^="uni54"]{opacity:.18!important}
 #main-content :is(td,th){box-shadow:none!important}
 /* 7 décembre 2026 (audit verre, choix du DG : filet 1 px) : l'or des liserés de 2 px (haut des cellules, gauche des encadrés) a pris la couleur du filet ci-dessus ; leur épaisseur restait. Cellules, encadrés et cartes d'outils (haut de 2 et 3 px) passent au filet de 1 px sur tout le pourtour, comme les autres surfaces. Les filets or des bandes et scènes ne sont pas concernés. */
 #main-content :is(.pp-cell,.pp-box,.tool-card,.tool-feature-card,.glow-card):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){border-width:1px!important;border-style:solid!important}
+/* 7 décembre 2026 (audit verre, lot B, choix du DG : « encadrés en verre de contenu » sur les pages de lecture) : Glossaire
+   (.term, 79 fiches) et Atlas (notes, panneaux et chiffres de la carte, encadrés des accordéons, fiches de méthode) étaient
+   transparents en clair et voilés à 3–10 % en sombre, avec des rayons de 10 à 22 px. Ils prennent le verre des surfaces
+   (voile, reflet, ombre, rayon 18 px) dans les deux thèmes. Les liserés de couleur (haut de 3 px des fiches du Glossaire et
+   des cartes de l'Atlas, gauche de 3 px des lignes d'infrastructures) restent : ils codent une catégorie ; les autres côtés
+   prennent le filet. Les cartes à liseré de l'Atlas se repèrent par leur grille (.atlas-grid, .expand-grid) et non par leur attribut style, que le script d'apparition réécrit (espaces, propriétés longues). La note d'en-tête de l'Atlas perd son trait gauche de 4 px (gris depuis le lot A du verre clair) au
+   profit du filet de 1 px, et ses titres d'accordéon prennent en sombre le verre qu'ils ont déjà en clair. Pages plates,
+   sans photo : rien d'autre ne change. Carnets hors lot (thème propre, html.et-jlight). */
+#main-content :is(.term,.atc-panel,.atc-stat,.atlas-method,.atl-note,.card-m,.atlas-blue-panel,.atlas-gold-panel,.qx3_39,.qx3_54,.qx3_66,.qx3_68,.qx3_71,.qx3_76,.stoiip-wrap>div,.atl-dc div.reveal[style*="border-radius"],.atl-dc div[style*="background:rgba(255,255,255,.03)"]){background-color:var(--vc-verre)!important;background-image:none!important;border-right-color:var(--vc-filet)!important;border-bottom-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important;border-radius:18px!important}
+#main-content :is(.atc-panel,.atc-stat,.atlas-method,.atl-note,.card-m,.atlas-blue-panel,.atlas-gold-panel,.qx3_39,.qx3_54,.qx3_71,.qx3_76,.stoiip-wrap>div,.atl-dc>div.reveal[style*="border-radius"],.atl-dc div[style*="background:rgba(255,255,255,.03)"]:not([style*="border-top:3px"])){border-top-color:var(--vc-filet)!important}
+#main-content :is(.term,.atc-panel,.atc-stat,.atlas-method,.atl-note,.card-m,.atlas-blue-panel,.atlas-gold-panel,.qx3_39,.qx3_54,.qx3_71,.qx3_76,.stoiip-wrap>div,.atl-dc div.reveal[style*="border-radius"],.atl-dc div[style*="background:rgba(255,255,255,.03)"]:not([style*="border-left:3px"])){border-left-color:var(--vc-filet)!important}
+#main-content .atc-map{border-radius:18px!important}
+#main-content :is(.atlas-note,summary.atl-h){background-color:var(--vc-verre)!important;background-image:none!important;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
+#main-content .atlas-note{border-width:1px!important;border-style:solid!important;border-radius:18px!important}
 @media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#faf8f3}html:not(.et-plight){--vc-verre:#121e34;--vc-fond:#0c1626}}
 @media print{html{background:#fff!important}}
 @media (forced-colors:active){html{background-image:none!important}}
