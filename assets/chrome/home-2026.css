@@ -495,3 +495,8 @@ body.hm #top[data-et-bg-layout]::before{content:none!important}
 /* 4 décembre 2026 : cadrage portrait des fonds secondaires des accueils FR/EN. */
 @media(max-width:900px) and (orientation:portrait){body.hm :is(#vision,#impact,#contact-accueil)>picture[data-et-bg-portrait]>.im-bg{object-position:50% 50%}}
 @layer et-verre{body.hm #impact .hm-flag{font-size:.875rem!important}}
+
+/* 7 décembre 2026 (critique de design) : sur l'accueil, la carte Vision place le titre et le texte côte à côte en grand écran, au lieu de laisser sa moitié droite vide. */
+#main-content.et-home.hm-review #vision .hm-head{gap:40px}
+#main-content.et-home.hm-review #vision .hm-head>div{flex:1 1 380px}
+#main-content.et-home.hm-review #vision .hm-head>.hm-lead{flex:1 1 520px;max-width:none}
