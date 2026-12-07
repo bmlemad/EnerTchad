@@ -500,3 +500,27 @@ body.hm #top[data-et-bg-layout]::before{content:none!important}
 #main-content.et-home.hm-review #vision .hm-head{gap:40px}
 #main-content.et-home.hm-review #vision .hm-head>div{flex:1 1 380px}
 #main-content.et-home.hm-review #vision .hm-head>.hm-lead{flex:1 1 520px;max-width:none}
+
+/* 7 décembre 2026 (audit verre, proposition 7, choix du DG : « préparer une version claire », maquette validée) : en thème
+   clair, l'accueil n'est plus une vitrine sombre. Les bandes sans photo (#tchad, #chaine, #equipes-accueil) et le panneau
+   investisseurs (.hm-inv) prennent le verre clair du reste du site : fond de lumières, cartes en blanc 50 % avec reflet et
+   ombre, encre des pages claires (titres #0A1A2F, texte #2A3648, liens #155FA8, surtitres or foncé #7A5A12). Restent
+   sombres, comme les scènes des pôles : le haut de page, les cartes à photo des cinq segments (.hm-seg), les bandes à photo
+   Impact (#impact) et Contact (#contact-accueil). La carte du Tchad (.et-map) est déjà claire. Thème sombre inchangé.
+   Couche et-verre : la bande sombre (section.hm-dark) y est posée avec !important par verre-2026.css. */
+@layer et-verre{
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil){background-color:transparent!important;background-image:none!important;border-color:transparent!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil)::before{content:none!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) :is(h2,h3,strong):not(:is(.hm-seg,.et-map) *){color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) :is(p,li,span,em,small,figcaption):not(:is(.hm-seg,.et-map,.tc-legend) *):not(.tc-legend>li){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) a:not(:is(.hm-seg,.et-map) *){color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) .hm-eyebrow{color:#7a5a12!important;-webkit-text-fill-color:#7a5a12!important}
+html.et-plight body.hm #main-content :is(#tchad .tc-list,#equipes-accueil .eq-list)>li::before{color:#7a5a12!important;-webkit-text-fill-color:#7a5a12!important}
+html.et-plight body.hm #main-content :is(#tchad .tc-list,#equipes-accueil .eq-list)>li::after,html.et-plight body.hm #main-content #tchad figure.tc-map::before{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.et-plight body.hm #main-content .hm-inv{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important}
+html.et-plight body.hm #main-content .hm-inv :is(h2,h3,strong,dt,dd,th,td){color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important}
+html.et-plight body.hm #main-content .hm-inv :is(p,span,li,small,em){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
+html.et-plight body.hm #main-content .hm-inv .hm-eyebrow{color:#7a5a12!important;-webkit-text-fill-color:#7a5a12!important}
+html.et-plight body.hm #main-content .hm-inv a{color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
+html.et-plight body.hm #main-content .hm-inv :is(hr,dl,dl>div,tr){border-color:rgba(16,26,44,.14)!important}
+}
