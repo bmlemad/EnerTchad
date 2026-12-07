@@ -23,7 +23,7 @@ html footer.pft .foot-resources a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):n
 html footer.pft .foot-brand .pft-contact{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 /* 28 nov. 2026 (inspection visuelle) : la règle du thème clair « header nav » de nav_a.css donnait un fond blanc à 58 % à ce bloc posé sur le héros sombre (texte blanc, contraste 2,8:1). */
 .pp-hero nav.et-architecture-context{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* 7 déc. 2026, pied « version mesurée » (DG) : invitation sous la devise ; pause et préférences sur la ligne légale (docs/design-system.md). */
+/* 7 déc. 2026, pied « version mesurée » (DG) : invitation sous la devise ; pause et préférences sur la ligne légale ; sur mobile, côte à côte au-dessus de la barre du bas (docs/design-system.md). */
 html body footer.pft .pft-cta{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin:-56px 0 12px}
 html body footer.pft .pft-cta p{margin:0;font:500 15px/1.4 Inter,system-ui,sans-serif;color:inherit}
 html body footer.pft .pft-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid currentColor;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;background:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
