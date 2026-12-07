@@ -38,7 +38,12 @@ class HomepageReview(unittest.TestCase):
    self.assertNotIn(gone,main)
   self.assertNotIn('class="et-metrics"',main)
   self.assertIn('80%',main) if en else self.assertIn('80 %',main)
-  self.assertIn('not a measured result' if en else 'pas un résultat mesuré',main)
+  # 7 décembre 2026 (décision du DG, maquette validée) : la réserve « pas un résultat mesuré » quitte les cartes ; elle est portée
+  # par une ligne de statut unique dans le héros, le badge or « Visé » et les drapeaux « Cible publiée · non mesurée ».
+  self.assertIn('Company in formation · no asset in operation' if en else 'Société en constitution · aucun actif en exploitation',main)
+  self.assertIn('Target published · not measured' if en else 'Cible publiée · non mesurée',main)
+  self.assertGreaterEqual(main.count('im-status-vise'),9)
+  self.assertIn('homologation des prix' if not en else 'price approval by the State',main)
   # refonte du 23 novembre 2026 (maquette validée par le DG) : sept sections — les six blocs plus « Actualités » —, dans l'ordre
   self.assertEqual(re.findall(r'<section id="([^"]+)"',main),[x[4:-1] for x in NEW_ORDER])
   # contact : quatre sorties, dont le besoin professionnel et le formulaire
@@ -89,7 +94,8 @@ class HomepageReview(unittest.TestCase):
   self.assertNotIn('class="hm-card"',main)  # les cartes .hm-card relèvent du contrat de design partagé (rayon 16 px) : l'accueil éditorial n'en porte pas
   self.assertEqual(home_impact.count('class="hm-flag'),4)
   self.assertIn('Building an integrated energy group with Chadian capital.' if en else 'Construire un groupe énergétique intégré à capitaux tchadiens.',vision)
-  self.assertIn('company in formation' if en else 'société en constitution',vision)
+  # 7 décembre 2026 : le statut est dit une fois dans le héros ; le bloc Vision garde le chiffre « 0 actif en exploitation à ce jour »
+  self.assertIn('Operating assets to date' if en else 'Actif en exploitation à ce jour',vision)
   # refonte du 23 novembre 2026 : la chaîne de valeur se lit dans les quatre grandes cartes des métiers, numérotées
   chain=re.search(r'<section id="chaine".*?</section>',main,re.S)[0]
   self.assertEqual(re.findall(r'<p class="hm-seg-k">([^<]+)</p>',chain),['01 · Produce','02 · Transport','03 · Refine, transform','04 · Distribute, sell','05 · Develop'] if en else ['01 · Produire','02 · Transporter','03 · Raffiner, transformer','04 · Distribuer, vendre','05 · Développer'])
