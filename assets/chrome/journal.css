@@ -342,3 +342,6 @@ html:is(.et-plight,.et-jlight)[data-pl="colonne"] .jn-fig .jn-band{background-im
 :root{--jl-body-bg:var(--et-white,#FFFFFF);--jl-halos:none;--jl-paper:var(--et-white,#FFFFFF);--jl-gold-ink:var(--et-gold-700,#7A5A12);--jl-page-dark:var(--et-night,#0A1422);--jl-root-dark:var(--et-night,#0A1422)}
 html:not(.et-plight):not(.et-jlight){--jl-gold:var(--et-gold-300,#D9B567)}
 .jfoot{--jl-foot:var(--et-mist,#F4F5F7);--jl-foot-img:none}
+
+/* 7 décembre 2026 (critique de design) : titres des colonnes latérales des Carnets (Le fil daté, Les chiffres, Ce qui vient) ramenés de 48 à 32 px au plus, pour tenir sur une ligne dans des colonnes étroites. La taille vient de la variable --et-ui-h2 : elle est redéfinie ici, sans !important. */
+.jn-fil,.jn-rep{--et-ui-h2:clamp(1.6rem,2.2vw,2rem)}
