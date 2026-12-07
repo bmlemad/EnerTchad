@@ -4,7 +4,12 @@ appliqué à ses pages exportées. La garde de scripts/next/critical.mjs laisse 
 feuille change d'empreinte (?v=) sans ré-extraction : la page redevient bloquante sans qu'aucun contrôle
 ne le signale (constaté sur /boutique/clients après le lot 81, mesure du 1er novembre 2026).
 Contrôle après « npm run build » : pour chaque jeu, chaque page listée porte un <style data-et-crit>,
-chaque feuille du jeu a l'empreinte publiée (.generated/fingerprints.json), et la page existe dans out/."""
+chaque feuille du jeu a l'empreinte publiée (.generated/fingerprints.json), et la page existe dans out/.
+7 décembre 2026 (dérive) : l'empreinte ne suffit pas. Recaler ?v= à la main sans recopier la règle modifiée laisse
+une règle périmée peinte avant la feuille (pole.json gardait .72rem quand pole-premium.css était passée à .75rem ;
+les jeux arabes portaient un !important absent de premium-chrome.css). Chaque bloc de déclarations du jeu doit
+donc figurer tel quel dans la feuille publiée (out/assets/chrome/) ; le sélecteur n'est pas comparé, Chrome le
+renvoie normalisé à l'extraction."""
 import json
 import os
 import re
@@ -14,6 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, 'scripts/next/critical.mjs'), encoding='utf-8').read()
 files = re.findall(r"'(scripts/critical/[^']+\.json)'", src.split('CRITICAL_FILES')[1].split(';')[0])
 fp = json.load(open(os.path.join(ROOT, '.generated/fingerprints.json'), encoding='utf-8'))
+BLOCK = re.compile(r'\{([^{}]*)\}')
+published, rules = {}, 0
 errors, pages = [], 0
 for f in files:
     path = os.path.join(ROOT, f)
@@ -24,6 +31,20 @@ for f in files:
     for name, sheet in s['sheets'].items():
         if fp.get(name) != sheet['v']:
             errors.append(f'{f} : {name} extrait avec ?v={sheet["v"]}, feuille publiée ?v={fp.get(name)} — ré-extraire le jeu')
+        pub = os.path.join(ROOT, 'out/assets/chrome', name)
+        if name not in published:
+            published[name] = open(pub, encoding='utf-8').read() if os.path.exists(pub) else None
+        text = published[name]
+        if text is None:
+            errors.append(f'{f} : {name} absente de out/assets/chrome')
+            continue
+        for body in BLOCK.findall(sheet['css']):
+            body = body.strip()
+            if not body:
+                continue
+            rules += 1
+            if body not in text:
+                errors.append(f'{f} : {name} — règle périmée, absente de la feuille publiée : {body[:90]}')
     for page in s['pages']:
         out = os.path.join(ROOT, 'out', page)
         if not os.path.exists(out):
@@ -34,5 +55,5 @@ for f in files:
             errors.append(f'{f} : {page} sans CSS critique en ligne')
 for e in errors:
     print('KO', e)
-print(f'{len(files)} jeux, {pages} pages, {len(errors)} défaut(s)')
-sys.exit(1 if errors or pages < 100 else 0)
+print(f'{len(files)} jeux, {pages} pages, {rules} règles comparées, {len(errors)} défaut(s)')
+sys.exit(1 if errors or pages < 100 or rules < 5000 else 0)
