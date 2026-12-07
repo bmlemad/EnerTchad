@@ -118,4 +118,19 @@ html.et-plight #et-consent{background:rgba(250,248,243,.8)!important;background-
 html.et-plight #et-consent :is(p,span,strong,em){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
 html.et-plight #et-consent a{color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
 html.et-plight #et-consent button{border:1px solid rgba(16,26,44,.28)!important}
+/*
+   Lot B (7 décembre 2026, même audit) : en thème clair, la deuxième recette de verre, héritée des gabarits « et-glass »
+   (dégradés blancs de 22 à 88 %, flou de 20 px saturé à 130 % sur le contenu, 10 px saturé à 125 % sous 760 px, 7 px sur
+   les chiffres du calculateur), s'aligne sur celle des surfaces : blanc 50 %, reflet 1 px, ombre douce, sans flou.
+   Relevé en ligne du 6 décembre : 808 éléments de contenu floutés sur 72 pages à 1 440 px (Carnets, calculateur du baril
+   additionnel, outils EnerTech, produits de la pétrochimie). Surfaces visées : bande d'appel (#cta-band, son intérieur
+   .cb-in devient transparent), liens « précédent · Carnets · suivant » (.pgr a), « Pour aller plus loin » (.jfoot .more a,
+   filets clairs au lieu de blancs, filet or de gauche conservé), « À retenir » (.jkey), cartes de rubrique (.lie558-c,
+   .lie560-c), tuiles de la pétrochimie (.ppl-tile), cartes d'outils (.app-card, .tool-card, .tool-feature-card, .card-m), cartes
+   de navigation (.pp-navcards), chiffres du calculateur (.res .kpi) ; tableaux des Carnets : flou retiré. Gardent leur flou, comme le chrome, parce qu'ils glissent
+   sur le contenu : la rampe de sections (#secrail) et le bouton de défilement (.scrollcue). Thème sombre inchangé. */
+html.et-plight :is(#cta-band,.pgr a,.jfoot .more a,.jkey,.lie558-c,.lie560-c,.ppl-tile,.app-card,.tool-card,.tool-feature-card,.card-m,.pp-navcards,.res .kpi):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){background-color:var(--vc-verre)!important;background-image:none!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.et-plight #cta-band .cb-in{background:transparent!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.et-plight .jfoot .more a{border-top-color:var(--vc-filet)!important;border-right-color:var(--vc-filet)!important;border-bottom-color:var(--vc-filet)!important}
+html.et-plight :is(table.jtab,article table){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 }
