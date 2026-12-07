@@ -19,6 +19,16 @@
   html[data-et-visual="config"] footer.pft .pft-acc-btn[aria-expanded="true"] i::after {content:'−'}
   html[data-et-visual="config"] footer #et-consent-settings {background:#fff!important;color:#142138!important;-webkit-text-fill-color:#142138!important}
   html[data-et-visual="config"] #root a.fixed.left-3.top-3 {display:none!important}
+  /* Verre clair (7 décembre 2026, audit « thème clair contre verre clair ») : en thème clair, le Configurateur, application
+     compilée à part qui ne reçoit pas assets/chrome/verre-2026.css, rejoint la recette du site : fond de lumières (mêmes
+     arrêts que verre-2026.css), cartes et pied en verre (blanc 50 %, reflet 1 px, ombre douce, sans flou). Les filets
+     des cartes (--cfg-line) restent : ils signalent les choix cliquables. Les menus déroulants restent opaques, comme
+     le méga-menu du site. Thème sombre inchangé. */
+  html.et-plight[data-et-visual="config"] {--cfg-card:rgba(255,255,255,.5)!important;--cfg-menu:#fffdf8!important;--cfg-selected:rgba(251,242,222,.85)!important;background-color:#f6f4ee!important;background-image:radial-gradient(42% 32% at 10% 14%,rgb(248,231,192),transparent 72%),radial-gradient(40% 30% at 92% 40%,rgb(220,233,250),transparent 72%),radial-gradient(46% 34% at 30% 82%,rgb(214,240,222),transparent 72%)!important;background-size:100% 1800px!important;background-repeat:repeat-y!important}
+  html.et-plight[data-et-visual="config"] body {background:transparent!important}
+  html.et-plight[data-et-visual="config"] #root :is(section.rounded-2xl,div.rounded-2xl,button.rounded-2xl,[role="tablist"],[role="combobox"]) {box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important}
+  html.et-plight[data-et-visual="config"] [data-radix-popper-content-wrapper] [role] {background:var(--cfg-menu)!important}
+  html.et-plight[data-et-visual="config"] footer.pft {border-top:1px solid rgba(16,26,44,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)!important}
   @media(max-width:767px) {
     html[data-et-visual="config"] body {padding-top:0!important}
     html[data-et-visual="config"] #root {padding-top:24px!important}

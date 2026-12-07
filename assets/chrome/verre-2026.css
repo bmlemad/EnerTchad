@@ -144,7 +144,7 @@ html.et-plight :is(table.jtab,article table){-webkit-backdrop-filter:none!import
    d'audience » : blanc cerné. Le panneau d'affichage (.lum-panel, déjà clair) ne change pas. Thème sombre inchangé. */
 html.et-plight footer.pft{background-color:var(--vc-verre)!important;background-image:none!important;border-top:1px solid var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet)!important;color:#2a3648!important}
 html.et-plight footer.pft :is(p,small,span,li,strong,em,h3):not(.lum-panel *){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
-html.et-plight footer.pft .pft-motto{color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important}
+html.et-plight footer.pft p.pft-motto.pft-motto:not(.lum-panel *){color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important}
 html.et-plight footer.pft :is(.pft-acc-btn,.pft-acc-btn span,.pft-acc-lab){color:#435a70!important;-webkit-text-fill-color:#435a70!important}
 html.et-plight footer.pft a:not(.lum-panel *){color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
 html.et-plight footer.pft img.et-logo{content:url(/assets/brand/enertchad-logo-h.svg)}
