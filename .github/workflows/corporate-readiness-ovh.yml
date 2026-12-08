@@ -37,6 +37,8 @@ jobs:
         run: node --test scripts/test_page_share.mjs
       - name: Liens sortants (rel et target)
         run: node --test scripts/test_external_links.mjs
+      - name: Format et poids des fichiers liés
+        run: node --test scripts/test_download_labels.mjs
       - name: Check contact request recovery
         run: node --test scripts/test_contact_delivery.mjs
       - name: Check contact language context
