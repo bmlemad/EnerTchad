@@ -136,7 +136,7 @@ for (const theme of ['clair', 'sombre']) {
 }
 
 // Lot B de l'audit du verre (7 décembre 2026, choix du DG : « encadrés en verre de contenu » sur les pages de lecture).
-// Glossaire et Atlas : chaque encadré porte le verre des surfaces (voile 50 %, reflet, rayon 18 px). Un trait de plus de
+// Glossaire et Atlas : chaque encadré porte le verre des surfaces (voile 92 % depuis le 8 décembre 2026, 50 % avant ; reflet, rayon 18 px). Un trait de plus de
 // 1 px n'est admis que s'il garde sa couleur de catégorie : un trait épais à la couleur du filet est un reste d'accent effacé.
 const LECTURE = { '/glossaire-petrolier': 79, '/atlas/carte': 10, '/atlas/bassins-champs': 10, '/atlas/infrastructures': 7, '/atlas/cadre-sectoriel': 15, '/atlas/sources': 4 };
 const ENCADRES = '.term,.atc-panel,.atc-stat,.atlas-method,.atl-note,.card-m,.atlas-blue-panel,.atlas-gold-panel,.qx3_39,.qx3_54,.qx3_66,.qx3_68,.qx3_71,.qx3_76,.stoiip-wrap>div,.atl-dc div.reveal[style*="border-radius"],.atlas-note';
@@ -154,7 +154,7 @@ for (const theme of ['clair', 'sombre']) {
           const c = getComputedStyle(e); n++;
           const id = `${e.tagName}.${(e.className + '').split(' ')[0]}`;
           const a = c.backgroundColor.match(/rgba\([^)]*,\s*([\d.]+)\)/);
-          if (!a || a[1] !== '0.5') bad.push(`${id} voile ${c.backgroundColor}`);
+          if (!a || a[1] !== '0.92') bad.push(`${id} voile ${c.backgroundColor}`);
           if (c.borderTopLeftRadius !== '18px') bad.push(`${id} rayon ${c.borderTopLeftRadius}`);
           if (!/inset/.test(c.boxShadow)) bad.push(`${id} sans reflet`);
           for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
@@ -190,7 +190,7 @@ for (const path of ['/', '/index-en']) {
       if (theme === 'clair') {
         for (const k of ['tchad', 'chaine', 'equipes']) expect(r[k], `${path} : bande ${k} en clair`).toBe('rgba(0, 0, 0, 0)');
         expect(r.carte, `${path} : cartes des équipes`).toBe('rgba(255, 255, 255, 0.5)');
-        expect(r.inv, `${path} : panneau investisseurs`).toBe('rgba(255, 255, 255, 0.5)');
+        expect(r.inv, `${path} : panneau investisseurs`).toBe('rgba(255, 255, 255, 0.92)');
         expect(r.titre, `${path} : titre de bande`).toBe('rgb(10, 26, 47)');
       } else {
         for (const k of ['tchad', 'chaine', 'equipes']) expect(r[k], `${path} : bande ${k} en sombre`).toBe(sombre);
