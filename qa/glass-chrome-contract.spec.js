@@ -49,7 +49,7 @@ test.describe('glass chrome — one rule for every sliding surface', () => {
             return { chrome: chrome.map(pick).filter(Boolean), solid: solid.map(pick).filter(Boolean) };
           }, [chrome, solid]);
 
-          const blur = width < 760 ? 'blur(10px) saturate(1.2)' : 'blur(16px) saturate(1.2)';
+          const blur = width < 760 ? 'blur(10px) saturate(1.2)' : 'blur(12px) saturate(1.2)';
           const check = report => {
             expect(report.chrome.length, `${path} : aucune surface de chrome trouvée`).toBeGreaterThan(0);
             for (const s of report.chrome) {
@@ -65,9 +65,9 @@ test.describe('glass chrome — one rule for every sliding surface', () => {
 
           const figs = await page.evaluate(sel => { const el = document.querySelector(sel); if (!el) return null; const cs = getComputedStyle(el); return { background: cs.backgroundColor, filter: cs.backdropFilter }; }, FIGS);
           if (figs) {
-            expect(alphaOf(figs.background), `${path} ${theme.name} ${width}px : teinte de la bande de chiffres`).toBeCloseTo(width < 761 ? 0.86 : 0.72, 2);
-            // 1er décembre 2026 (QA verre, « next ») : une seule recette pour les surfaces de contenu, blur(20px) saturate(1.3), comme l'accueil (#376).
-            expect(figs.filter, `${path} ${theme.name} ${width}px : flou de la bande de chiffres`).toBe(width < 761 ? 'none' : 'blur(20px) saturate(1.3)');
+            expect(alphaOf(figs.background), `${path} ${theme.name} ${width}px : teinte de la bande de chiffres`).toBeCloseTo(width < 761 ? 0.96 : 0.88, 2);
+            // 8 décembre 2026 (verre architectural, « Applique ») : recette des surfaces de contenu ramenée à blur(10px) saturate(1.3), teinte 88 %.
+            expect(figs.filter, `${path} ${theme.name} ${width}px : flou de la bande de chiffres`).toBe(width < 761 ? 'none' : 'blur(10px) saturate(1.3)');
           }
 
           const scene = await page.evaluate(sel => [...document.querySelectorAll(sel)].map(el => {
@@ -81,11 +81,11 @@ test.describe('glass chrome — one rule for every sliding surface', () => {
               expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : pas de verre de contenu (accueil, segments)`).toBe(0);
               expect(s.filter, `${path} ${theme.name} ${width}px : pas de flou de contenu (accueil, segments)`).toBe('none');
             } else if (width < 760) {
-              expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : verre de contenu sur mobile`).toBeCloseTo(0.88, 2);
+              expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : verre de contenu sur mobile`).toBeCloseTo(0.96, 2);
               expect(s.filter, `${path} ${theme.name} ${width}px : pas de flou de contenu sur mobile`).toBe('none');
             } else {
-              expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : teinte du verre de contenu`).toBeCloseTo(0.58, 2);
-              expect(s.filter, `${path} ${theme.name} ${width}px : flou du verre de contenu`).toBe('blur(20px) saturate(1.3)');
+              expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : teinte du verre de contenu`).toBeCloseTo(0.88, 2);
+              expect(s.filter, `${path} ${theme.name} ${width}px : flou du verre de contenu`).toBe('blur(10px) saturate(1.3)');
             }
           }
 
