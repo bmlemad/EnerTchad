@@ -18,9 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}loc'
 IDX = {'fr': ROOT / 'assets/data/recherche-fr.json', 'en': ROOT / 'assets/data/recherche-en.json'}
 SECTIONS = (
-    ('/communique/', ('Communiqués', 'Press releases')), ('/atlas/', ('Atlas', 'Atlas')), ('/amont/', ('Amont', 'Upstream')),
-    ('/intermediaire/', ('Intermediaire', 'Midstream')), ('/aval/', ('Aval', 'Downstream')),
-    ('/petrochimie/', ('Petrochimie', 'Petrochemicals')), ('/greentech/', ('GreenTech', 'GreenTech')),
+    ('/communique/', ('Communiqués', 'Press releases')), ('/atlas/', ('Atlas', 'Atlas')), ('/amont/', ('Exploration & Production', 'Exploration & Production')),
+    ('/intermediaire/', ('Transport & Logistique', 'Transport & Logistics')), ('/aval/raffinage', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/aval/rig-rig', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')),
+    ('/aval/', ('Distribution & Commercialisation', 'Distribution & Marketing')),
+    ('/petrochimie/', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/greentech/', ('GreenTech', 'GreenTech')),
     ('/enertech/', ('EnerTech', 'EnerTech')), ('/enerconseils/', ('EnerConseils', 'EnerConseils')),
     ('/tchaditude/', ('Tchaditude', 'Tchaditude')), ('/boutique/', ('Solutions clients', 'Client solutions')),
     ('/journal-', ('Carnets', 'Notebooks')),
