@@ -1252,3 +1252,10 @@ html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#
 /* 1er decembre 2026 (revue mobile) : sur telephone, l’en-tete des pages secondaires (.pp-hero-s) ne reserve plus 92 % de l’ecran ;
    le titre suit le fil d’Ariane au lieu d’etre pousse sous la photo (Communiques, Cibles 2030, Carrieres, Reseau, Gouvernance, Projets...). */
 @media (max-width:760px){html:not(#hs0):not(#hs1):not(#hs2):not(#hs3):not(#hs4):not(#hs5):not(#hs6):not(#hs7):not(#hs8):not(#hs9):not(#hs10):not(#hs11):not(#hs12):not(#hs13):not(#hs14):not(#hs15):not(#hs16):not(#hs17):not(#hs18):not(#hs19):not(#hs20):not(#hs21):not(#hs22):not(#hs23):not(#hs24):not(#hs25):not(#hs26):not(#hs27):not(#hs28):not(#hs29) body main.ppl header.pp-hero-s{min-height:0!important}}
+
+/* 8 décembre 2026 (revue mobile, zones tactiles ≥ 44 × 44 px) : sur téléphone, le bouton de thème, les liens du fil d’Ariane et les liens « tout voir » atteignent 44 px de haut. Sans !important ; les liens « tout voir » gagnent leur hauteur par un remplissage compensé, sans déplacer la mise en page. */
+@media (max-width:768px){
+#nav .et-theme-hdr{width:44px;height:44px}
+html body nav.pp-crumb a{display:inline-flex;align-items:center;min-height:44px}
+.hm-latest-all,.jn-all,.et-cp-all,.topic-chip{display:inline-block;padding-block:11px;margin-block:-11px}
+}
