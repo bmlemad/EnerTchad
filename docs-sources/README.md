@@ -70,4 +70,5 @@ Activation (FR et EN ensemble) :
 - 7 décembre 2026 : point d’étape régénéré ; 35 carnets pédagogiques au lieu de 34 (carnet « HSE : se préparer aux exigences des bailleurs »). Impression Chromium headless 157 (Playwright), fonds imprimés, DejaVu Sans et DejaVu Sans Mono imposées ; 4 pages, texte identique à la version précédente hors ce chiffre.
 - 8 décembre 2026 : point d’étape régénéré ; 36 carnets pédagogiques au lieu de 35 (carnet « Structurer un projet énergétique au Tchad »). Même procédé d’impression ; texte identique à la version précédente hors ce chiffre, 4 pages.
 - 8 décembre 2026 : point d’étape régénéré ; 37 carnets pédagogiques au lieu de 36 (carnet « Méthane : ce que le cadre OGMP 2.0 change »). Même procédé d’impression ; texte identique hormis ce nombre.
+- 8 décembre 2026 : point d’étape régénéré ; 38 carnets pédagogiques au lieu de 37 (carnet « Inspecter là où le risque se trouve »). Même procédé d’impression ; texte identique hormis ce nombre.
 - 22 novembre 2026 : point d’étape régénéré ; premier site de mini-raffinerie : Moussoro (Barh El Gazel), au lieu de « axe N’Djamena–Djermaya ».
