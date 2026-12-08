@@ -1257,5 +1257,6 @@ html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#
 @media (max-width:768px){
 #nav .et-theme-hdr{width:44px;height:44px}
 html body nav.pp-crumb a{display:inline-flex;align-items:center;min-height:44px}
-.hm-latest-all,.jn-all,.et-cp-all,.topic-chip{display:inline-block;padding-block:11px;margin-block:-11px}
+.hm-latest-all,.jn-all,.et-cp-all{display:inline-block;padding-block:11px;margin-block:-11px}
+html body main .topic-chip{display:inline-flex;align-items:center;min-height:44px}
 }
