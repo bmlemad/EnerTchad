@@ -214,9 +214,9 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-10",
-      "document_updated": "2026-11",
-      "bytes": 67301,
-      "git_blob_sha": "64fff998343f16cbe625f7b2093d203bfd1ba99b"
+      "document_updated": "2026-12",
+      "bytes": 67395,
+      "git_blob_sha": "81bf260ff3552f67ac4d85a2ba65dcd3e88ae3d8"
     },
     {
       "id": "technical-downstream-en",
@@ -230,9 +230,9 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-10",
-      "document_updated": "2026-11",
-      "bytes": 65938,
-      "git_blob_sha": "0d32814acd852c682ba7a4b8113feb32b64fd5c1"
+      "document_updated": "2026-12",
+      "bytes": 66031,
+      "git_blob_sha": "7bf70799271f535e0140435c14bee5390ede753d"
     },
     {
       "id": "brochure-fr",
@@ -247,8 +247,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 93433,
-      "git_blob_sha": "c1f0212aaae67e95a4d6a652be1f277b7c5ca4bc"
+      "bytes": 93438,
+      "git_blob_sha": "f7ef9621c2b9483148f280433a25688f5bfe937b"
     },
     {
       "id": "brochure-en",
@@ -263,8 +263,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 91014,
-      "git_blob_sha": "d7b52a15b60bf2af89ad3f2328436d0c82cf93da"
+      "bytes": 91002,
+      "git_blob_sha": "28d605a55762d590472132de767abceeb7f6719b"
     },
     {
       "id": "factsheet-ar",
