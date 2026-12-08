@@ -35,7 +35,7 @@ html[data-et-space] body{padding-top:0!important}
 html[data-et-space] #main-content.atlas-space{padding-top:28px!important}
 html[data-et-space] #main-content{scroll-margin-top:160px}
 @media(max-width:900px){
-html[data-et-space] #nav.et-al{--al-display:grid;position:relative!important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:64px;grid-template-areas:"brand theme menu" "util util util" "links links links";align-items:center;column-gap:8px}
+html[data-et-space] #nav.et-al{--al-display:grid;position:relative!important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:63px;grid-template-areas:"brand theme menu" "util util util" "links links links";align-items:center;column-gap:8px}
 html[data-et-space] #nav .et-al-bar{display:contents}
 html[data-et-space] #nav .et-al-brand{grid-area:brand;min-width:0;margin-left:16px}
 html[data-et-space] #nav.et-al .et-theme-hdr{grid-area:theme;width:44px;height:44px}
