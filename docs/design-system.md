@@ -478,6 +478,8 @@ de chiffres (`.vi-band .pp-cell`, `.pp-box`) à 58 % d'opacité et 20 px de flou
 - Verre de contenu sur photo : teinte 88 %, flou 10 px, filet 1 px conservé ; sous 760 px, aucun flou et teinte 96 %.
 - Navigation, sous-navigation, bandeau de consentement : teinte 80 % inchangée (contrat glass-chrome), flou 12 px (10 px sous 760 px).
 - Lecture longue (Carnets, formulaires, tableaux, mentions) : surfaces pleines, sans flou (déjà le cas).
+- Surfaces de contenu sans photo (`--vc-verre` : cellules, encadrés, citations, tableaux, glossaire, atlas) : voile 50 % → 92 %
+  dans les deux thèmes (lot suivant, « Next » du même jour). Contraste mesuré avant : 5,9:1 à 6,8:1 en thème clair.
 - Pas de classe `.et-glass-card` ajoutée : les réglages portent sur les éléments existants.
 
 Contrôles : `qa/glass-chrome-contract.spec.js`, `qa/verre-maison.spec.js`.
