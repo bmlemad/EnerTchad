@@ -162,7 +162,8 @@ def build(lang):
             f'<div class="pp-prose pp-prose-w"><p>{t["releases_p"]}</p><ol class="pp-releases pp-releases-short">{lis}</ol>'
             f'<div class="pp-rel-links"><a class="pp-link" href="{t["list"]}">{t["all"]}</a><a class="pp-link" href="/feed{"-en" if lang == "en" else ""}.xml">{t["rss"]}</a></div></div></div></section>\n'
             + sub_js + '\n</main>')
-    put(t['out'], head + pre + main + post)
+    # 8 décembre 2026 (QA-02) : le lien « العربية » du menu mène à la page presse arabe, pas à l'accueil arabe.
+    put(t['out'], (head + pre + main + post).replace('<a href="/ar" lang="ar">العربية</a>', '<a href="/ar-presse" lang="ar">العربية</a>').replace('<a href="/ar" class="nx-langx"', '<a href="/ar-presse" class="nx-langx"'))
     return items
 
 
