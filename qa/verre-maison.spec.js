@@ -3,7 +3,7 @@
 // liens posés sur la photo de la Vision en boîte de verre en thème clair et en simple lien en thème sombre.
 const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com';
-const RECETTES = ['blur(16px) saturate(1.2)', 'blur(20px) saturate(1.3)']; // barre de navigation, surfaces de contenu
+const RECETTES = ['blur(12px) saturate(1.2)', 'blur(10px) saturate(1.3)']; // barre de navigation, surfaces de contenu
 const RAYONS = ['18px', '28px']; // cartes, panneaux
 
 for (const theme of ['clair', 'sombre']) {
@@ -34,7 +34,7 @@ for (const theme of ['clair', 'sombre']) {
     for (const x of r.rad) expect(RAYONS, `rayon hors charte : ${x}`).toContain(x);
     expect(r.lead).toBe('18px');
     expect(r.lien && r.lien.pad).toBe('10px 18px');
-    expect(r.lien && r.lien.filtre).toBe('blur(20px) saturate(1.3)');
+    expect(r.lien && r.lien.filtre).toBe('blur(10px) saturate(1.3)');
     await ctx.close();
   });
 }
@@ -105,7 +105,7 @@ for (const theme of ['clair', 'sombre']) {
 }
 
 // 7 décembre 2026 (audit verre, choix du DG : filet 1 px) : une seule épaisseur de filet sur les surfaces de verre hors scènes
-// (les liserés or de 2 px des bandes et scènes restent des accents), un seul voile pour le verre posé sur photo (58 %).
+// (les liserés or de 2 px des bandes et scènes restent des accents), un seul voile pour le verre posé sur photo (88 % depuis le verre architectural du 8 décembre 2026, 58 % avant).
 const MATIERE = ['/investisseurs', '/amont/services-ep-en', '/enertech/outils-en', '/gouvernance', '/journal-corridor-doba-kribi', '/carrieres'];
 for (const theme of ['clair', 'sombre']) {
   for (const path of MATIERE) {
@@ -129,7 +129,7 @@ for (const theme of ['clair', 'sombre']) {
         return { thick: [...new Set(thick)], veils: [...veils] };
       });
       expect(r.thick, `${path} : filets plus épais que 1 px hors scènes`).toEqual([]);
-      for (const v of r.veils) expect(v, `${path} : voile de scène`).toBe('0.58');
+      for (const v of r.veils) expect(v, `${path} : voile de scène`).toBe('0.88');
       await ctx.close();
     });
   }
