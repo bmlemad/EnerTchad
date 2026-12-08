@@ -1256,6 +1256,9 @@ html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#
 /* 8 décembre 2026 (revue mobile, zones tactiles ≥ 44 × 44 px) : sur téléphone, le bouton de thème, les liens du fil d’Ariane et les liens « tout voir » atteignent 44 px de haut. Sans !important ; les liens « tout voir » gagnent leur hauteur par un remplissage compensé, sans déplacer la mise en page. */
 @media (max-width:768px){
 #nav .et-theme-hdr{width:44px;height:44px}
-html body nav.pp-crumb a{display:inline-flex;align-items:center;min-height:44px}
-.hm-latest-all,.jn-all,.et-cp-all,.topic-chip{display:inline-block;padding-block:11px;margin-block:-11px}
+/* Fil d’Ariane : la zone de toucher est étendue à 44 px par un pseudo-élément, sans changer la hauteur de la ligne (le formulaire de contact ne descend pas). */
+html body nav.pp-crumb a{position:relative}
+html body nav.pp-crumb a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.hm-latest-all,.jn-all,.et-cp-all{display:inline-block;padding-block:11px;margin-block:-11px}
+html body main .topic-chip{display:inline-flex;align-items:center;min-height:44px}
 }
