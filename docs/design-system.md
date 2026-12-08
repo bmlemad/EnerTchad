@@ -458,8 +458,9 @@ Mesure (site en ligne, 12 pages × 2 thèmes × 1 440 / 390 px) : lisibilité r�
 aucun texte sous WCAG AA ; sur l'accueil, quatre recettes de flou en thème clair, six rayons, cartes Leadership à 0, liens sur la
 photo de la Vision de forme différente selon le thème.
 
-- Deux recettes de flou seulement : barre de navigation `blur(16px) saturate(1.2)` (10 px sous 760 px, verre-2026.css) ;
-  surfaces de contenu `blur(20px) saturate(1.3)` (home-2026.css, pseudo-éléments compris).
+- Deux recettes de flou seulement : barre de navigation `blur(12px) saturate(1.2)` (10 px sous 760 px, verre-2026.css) ;
+  surfaces de contenu `blur(10px) saturate(1.3)` (home-2026.css, pseudo-éléments compris). Valeurs du lot « verre architectural »
+  du 8 décembre 2026 (avant : 16 px et 20 px).
 - Deux rayons : cartes 18 px (chiffres, Impact, segments, équipes, Leadership `.mod-card`), panneaux 28 px (titres en verre,
   carte du Tchad, cartes de segment). Les boutons restent à 0 (règle maison).
 - Thème clair, Vision : verre blanc à 88 % (au lieu de 78 %, effet gris sur la photo de nuit), filet et reflet.
@@ -467,3 +468,16 @@ photo de la Vision de forme différente selon le thème.
 - Choix retenu sans réponse du DG : l'accueil reste une vitrine sombre dans les deux thèmes (pas de bandes claires ajoutées).
 
 Contrôle : `qa/verre-maison.spec.js` (recettes, rayons, cartes Leadership, liens sur photo, deux thèmes).
+
+## Verre architectural (8 décembre 2026)
+
+Demande du DG : passer du verre léger à un verre dépoli dense, plus institutionnel, puis « Applique ».
+Mesure avant travaux (site en ligne, 15 pages, deux thèmes, 1 280 et 390 px) : cartes posées sur photo (`.im-glass`) et cellules
+de chiffres (`.vi-band .pp-cell`, `.pp-box`) à 58 % d'opacité et 20 px de flou, bande de chiffres (`.pp-figs`) à 72 %.
+
+- Verre de contenu sur photo : teinte 88 %, flou 10 px, filet 1 px conservé ; sous 760 px, aucun flou et teinte 96 %.
+- Navigation, sous-navigation, bandeau de consentement : teinte 80 % inchangée (contrat glass-chrome), flou 12 px (10 px sous 760 px).
+- Lecture longue (Carnets, formulaires, tableaux, mentions) : surfaces pleines, sans flou (déjà le cas).
+- Pas de classe `.et-glass-card` ajoutée : les réglages portent sur les éléments existants.
+
+Contrôles : `qa/glass-chrome-contract.spec.js`, `qa/verre-maison.spec.js`.
