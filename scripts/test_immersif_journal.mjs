@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { withImmersifJournal } from '../lib/immersif-journal.js';
 
-// Lot 138 : une scène immersive par article du journal (35 FR, 35 EN) ; aucun texte, lien ni identifiant ne disparaît, rien n'est ajouté.
+// Lot 138 : une scène immersive par article du journal (36 FR, 36 EN) ; aucun texte, lien ni identifiant ne disparaît, rien n'est ajouté.
 const files = readdirSync('.').filter(f => /^journal-.*\.html$/.test(f)).sort();
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const sorted = list => [...list].sort();
 const indexOfScene = html => (html.slice(0, html.indexOf('id="im-journal-h"')).match(/<h2\b/g) || []).length;
 
-test('journal scene — 35 articles in each language', () => {
-  assert.equal(files.filter(f => !f.endsWith('-en.html')).length, 35);
-  assert.equal(files.filter(f => f.endsWith('-en.html')).length, 35);
+test('journal scene — 36 articles in each language', () => {
+  assert.equal(files.filter(f => !f.endsWith('-en.html')).length, 36);
+  assert.equal(files.filter(f => f.endsWith('-en.html')).length, 36);
 });
 
 for (const file of files) test(`journal scene — ${file}`, () => {
