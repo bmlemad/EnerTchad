@@ -1264,3 +1264,8 @@ html body nav.pp-crumb a::after{content:"";position:absolute;left:0;right:0;top:
 .hm-latest-all,.jn-all,.et-cp-all{display:inline-block;padding-block:11px;margin-block:-11px}
 html body main .topic-chip{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* QA #566: explicit utility-bar contrast in both theme states. */
+#nav .et-utility-bar { background-color: #faf8f3 !important; }
+#nav .et-utility-bar .et-utility-inner > a:is(.et-brief,.nx-search,.nx-lang),
+#nav .et-utility-bar .et-utility-inner > a.nx-lang b { color: #243044 !important; }
