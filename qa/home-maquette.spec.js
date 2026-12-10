@@ -1,12 +1,15 @@
 const {test, expect} = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const cases = [
-  ['fr', '/', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client'],
-  ['en', '/index-en', '/pole-enerconseils-en#ingenierie', '/boutique/en/clients#besoin-client'],
-  ['ar', '/ar', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client']
+  ['fr', '/', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client',
+    '/gouvernance', '/groupe#modele-integre', ['/amont/', '/intermediaire/', '/petrochimie/', '/aval/', '/ingenierie-services'], '/carnets'],
+  ['en', '/index-en', '/pole-enerconseils-en#ingenierie', '/boutique/en/clients#besoin-client',
+    '/gouvernance-en', '/groupe-en#modele-integre', ['/pole-amont-en', '/pole-intermediaire-en', '/pole-enerchimie-en', '/pole-aval-en', '/pole-enerconseils-en'], '/carnets-en'],
+  ['ar', '/ar', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client',
+    '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/ingenierie-services'], '/carnets']
 ];
 
-for (const [lang, path, engineering, client] of cases) for (const width of [320, 390, 1440]) {
+for (const [lang, path, engineering, client, governance, model, poles, journal] of cases) for (const width of [320, 390, 1440]) {
   test(`forms, anchors and interactive — homepage mockup ${lang} ${width}`, async ({page, request}) => {
     await page.setViewportSize({width, height:900});
     await page.goto(new URL(path, base).href, {waitUntil:'load'});
@@ -17,17 +20,27 @@ for (const [lang, path, engineering, client] of cases) for (const width of [320,
 
     const home = page.locator('main.et-home');
     await expect(home.locator('h1')).toHaveCount(1);
-    await expect(home.locator('.hm-home-status')).toHaveAttribute('href', '#gouvernance-accueil');
+    await expect(home.locator('.hm-home-status')).toHaveAttribute('href', governance);
     await expect(home.locator('.et-hero .et-primary')).toHaveAttribute('href', engineering);
+    await expect(home.locator('.et-hero .et-secondary')).toHaveAttribute('href', model);
     await expect(home.locator('#hm-reperes article')).toHaveCount(3);
-    await expect(home.locator('#chaine .et-segments article')).toHaveCount(5);
+    const segments = home.locator('#chaine .et-segments article');
+    await expect(segments).toHaveCount(5);
+    for (const [index, href] of poles.entries()) {
+      await expect(segments.nth(index).locator('a').first()).toHaveAttribute('href', href);
+      await expect(segments.nth(index).locator('.hm-seg-description')).toBeVisible();
+    }
+    await expect(segments.last()).toHaveAttribute('data-et-featured-pole', '');
+    await expect(segments.last().locator('.hm-seg-journal')).toHaveAttribute('href', journal);
+    await segments.last().locator('a').first().click({trial:true});
+    await segments.last().locator('.hm-seg-journal').click({trial:true});
     await expect(home.locator('#hm-carnets article')).toHaveCount(3);
     await expect(home.locator('#hm-framework article')).toHaveCount(3);
     await expect(home.locator('#contact-accueil .hm-maquette-routing article')).toHaveCount(4);
     await expect(home.locator(`#contact-accueil a[href="${client}"]`)).toHaveCount(1);
     if (lang === 'ar') await expect(page.locator('html')).toHaveAttribute('dir','rtl');
 
-    const links = await home.locator(':is(#hm-reperes,#hm-carnets,#hm-framework,.hm-maquette-routing,.et-hero) a[href]').evaluateAll(items =>
+    const links = await home.locator(':is(#hm-reperes,#chaine,#hm-carnets,#hm-framework,.hm-maquette-routing,.et-hero) a[href]').evaluateAll(items =>
       items.map(a => [a.getAttribute('href'), a.getAttribute('hreflang')]));
     const paths = new Set();
     for (const [href, targetLang] of links) {
@@ -36,7 +49,7 @@ for (const [lang, path, engineering, client] of cases) for (const width of [320,
         await expect(page.locator(href)).toHaveCount(1);
         continue;
       }
-      if (lang === 'ar' && /^(?:\/boutique|\/journal|\/ingenierie-services|\/gouvernance|\/ethique|\/cadre-hse|\/carnets)/.test(href)) expect(targetLang, href).toBe('fr');
+      if (lang === 'ar' && /^(?:\/boutique|\/journal|\/ingenierie-services|\/gouvernance|\/ethique|\/cadre-hse|\/carnets|\/petrochimie)/.test(href)) expect(targetLang, href).toBe('fr');
       paths.add(href);
     }
     for (const href of paths) {
