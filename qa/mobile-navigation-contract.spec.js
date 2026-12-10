@@ -1,10 +1,10 @@
 const { test, expect } = require('@playwright/test');
 
-// Lot 124 : le tiroir mobile affiche les cinq liens simples (plus de rubriques à déplier) et le bouton « Investisseurs ».
+// Contrat du tiroir principal et de son raccourci vers le formulaire de contact.
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/contact'];
 
-test.describe('mobile navigation — drawer, five links and keyboard state', () => {
+test.describe('mobile navigation — drawer, main links and keyboard state', () => {
   for (const path of paths) {
     test(path + ' — drawer states stay truthful', async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
@@ -21,11 +21,11 @@ test.describe('mobile navigation — drawer, five links and keyboard state', () 
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
       const items = page.locator('#navLinks .nav-item > a.nx-direct');
-      await expect(items).toHaveCount(6); // Global navigation, including client solutions and resources
+      await expect(items).toHaveCount(6);
       for (let i = 0; i < 6; i++) await expect(items.nth(i)).toBeVisible();
       await expect(page.locator('#navLinks .nav-trigger[aria-controls]')).toHaveCount(0);
       await expect(page.locator('#navLinks .nx-util-m a.cta')).toBeVisible();
-      await expect(page.locator('#navLinks .nx-util-m a.cta')).toHaveText(/^Contact$/); // 17 nov. 2026 : le bouton ne double plus l'entrée Investisseurs
+      await expect(page.locator('#navLinks .nx-util-m a.cta')).toHaveText("Présenter un besoin");
 
       await page.keyboard.press('Escape');
       await expect(links).not.toHaveClass(/open/);

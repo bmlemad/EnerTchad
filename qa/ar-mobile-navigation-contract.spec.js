@@ -30,7 +30,7 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
 
         const toggle = page.locator('header.arh #arh-tog');
         const drawer = page.locator('header.arh #arh-drawer');
-        const links = page.locator('header.arh .arh-nav a');
+        const links = page.locator('header.arh .arh-nav > a');
         await expect(toggle, path).toBeVisible();
         await expect(toggle, path).toHaveAttribute('aria-expanded', 'false');
         await expect(toggle, path).toHaveAttribute('aria-controls', 'arh-drawer');
@@ -45,15 +45,12 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
         await toggle.click();
         await expect(toggle, path).toHaveAttribute('aria-expanded', 'true');
         await expect(drawer, path).toBeVisible();
-        // Lot 125 : cinq liens simples (الرئيسية، الرؤية، الأنشطة، المستثمرون، اتصل بنا), plus de « بحث (FR) » dans l'en-tête.
-        // 17 novembre 2026 : quatre liens, « اتصل بنا » devient le bouton (il ne double plus « المستثمرون »).
-        expect(await links.count(), path + ' arabic links').toBe(5);
-        for (let i = 0; i < 5; i++) await expect(links.nth(i), path + ' link ' + i).toBeVisible();
-        // Lot 128 : le tiroir porte le bouton « إبداء الاهتمام » (comme le tiroir français son bouton « Investisseurs »), sur une ligne entière.
+        expect(await links.count(), path + ' direct links').toBe(4);
+        for (let i = 0; i < 4; i++) await expect(links.nth(i), path + ' link ' + i).toBeVisible();
         const cta = page.locator('header.arh #arh-drawer .arh-cta');
         await expect(cta, path + ' investor button in the drawer').toBeVisible();
         await expect(cta, path + ' investor button target').toHaveAttribute('href', '/ar-contact');
-        await expect(cta, path + ' investor button label').toHaveText('اتصل بنا');
+        await expect(cta, path + ' investor button label').toHaveText('قدّم طلبك');
         const ctaBox = await cta.boundingBox();
         expect(ctaBox.height, path + ' investor button height').toBeGreaterThanOrEqual(44);
         expect(ctaBox.width, path + ' investor button width').toBeGreaterThanOrEqual(240);
@@ -97,16 +94,16 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
       expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow), path + ' page released after Escape').not.toBe('hidden');
     });
 
-    test(`${path} — 1280px — desktop header, five plain links`, async ({ page }) => {
+    test(`${path} — 1280px — desktop header, main links and two panels`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 45000 });
       await expect(page.locator('header.arh #arh-tog'), path).toBeHidden();
-      const links = page.locator('header.arh .arh-nav a');
-      // 20 novembre 2026 (décision du DG, deux espaces) : les cinq entrées du site principal ; le logo mène à l'accueil.
-      expect(await links.count(), path).toBe(5);
-      const expected = ['/ar-societe', '/ar-poles', '/ar#impact', '/ar-leadership', '/ar-investisseurs'];
-      const labels = ['الرؤية', 'الأنشطة', 'الاستدامة', 'القيادة', 'المستثمرون']; // 5 décembre 2026 : « الأثر » devient « الاستدامة »
-      for (let i = 0; i < 5; i++) {
+      const links = page.locator('header.arh .arh-nav > a');
+      await expect(links, path).toHaveCount(4);
+      await expect(page.locator('.arh-nav > details > summary'), path).toHaveText(['المجموعة', 'الهندسة والخدمات']);
+      const expected = ['/ar-poles', '/ar#impact', '/ar-investisseurs', '/carnets'];
+      const labels = ['الأنشطة', 'الالتزامات', 'المستثمرون', 'الدفاتر (بالفرنسية)']; // 5 décembre 2026 : « الأثر » devient « الاستدامة »
+      for (let i = 0; i < 4; i++) {
         await expect(links.nth(i), path + ' link ' + i).toBeVisible();
         await expect(links.nth(i), path + ' href ' + i).toHaveAttribute('href', expected[i]);
         await expect(links.nth(i), path + ' label ' + i).toHaveText(labels[i]);
@@ -117,7 +114,7 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
     });
   }
 
-  test('/ar — « الاستدامة » ferme le tiroir et mène à la section #impact', async ({ page }) => {
+  test('/ar — « الالتزامات » ferme le tiroir et mène à la section #impact', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(new URL('/ar', base).href, { waitUntil: 'networkidle', timeout: 45000 });
     await page.locator('header.arh #arh-tog').click();
