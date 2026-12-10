@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const routes = ['/', '/index-en', '/tchad', '/tchad-en', '/atlas/carte', '/atlas/carte-en', '/atlas/infrastructures', '/atlas/infrastructures-en', '/aval/reseau', '/aval/reseau-en'];
+const routes = ['/', '/index-en', '/tchad', '/tchad-en', '/atlas/carte', '/atlas/carte-en', '/atlas/infrastructures', '/atlas/infrastructures-en', '/aval/reseau', '/aval/reseau-en', '/cibles-2030', '/cibles-2030-en', '/enertech/outils', '/enertech/outils-en', '/petrochimie/chimie-eor', '/petrochimie/chimie-eor-en'];
 
 for (const width of [320, 1440]) {
   for (const route of routes) {
@@ -9,6 +9,9 @@ for (const width of [320, 1440]) {
       await page.goto(new URL(route, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
       const consent = page.getByRole('button', { name: /^(Refuser la mesure d’audience|Refuse audience measurement)$/ });
       if (await consent.isVisible()) await consent.click();
+      const notice = page.getByRole('button', { name: /^(J’ai compris|Got it|I understand)$/i });
+      if (await notice.isVisible()) await notice.click();
+      if (route.startsWith('/enertech/outils')) await page.locator('button[data-app="basins"]').click();
       // Some Atlas maps intentionally live in expandable editorial chapters.
       for (const detail of await page.locator('details:has(.et-map)').all()) {
         if (!(await detail.getAttribute('open'))) await detail.locator(':scope > summary').click();
@@ -31,7 +34,7 @@ for (const width of [320, 1440]) {
         await expect(svg).toHaveAttribute('viewBox', initial);
         await expect(map.locator('output')).toHaveText('100 %');
         await expect(map.locator('[data-map-action="out"]')).toBeDisabled();
-        const picker = map.locator('select');
+        const picker = map.locator('.et-map-picker select');
         if (await picker.isVisible()) {
           await picker.selectOption('0');
           const kind = await map.getAttribute('data-et-map');
@@ -68,14 +71,14 @@ for (const width of [320, 1440]) {
           await expect.poll(() => maps.evaluateAll(els => els.every(el => {
             const hex = getComputedStyle(el).getPropertyValue('--map-wash').trim();
             const want = 'rgb(' + hex.replace('#', '').match(/../g).map(n => parseInt(n, 16)).join(', ') + ')';
-            return getComputedStyle(el.querySelector('select')).backgroundColor === want;
+            return getComputedStyle(el.querySelector('.et-map-picker select')).backgroundColor === want;
           })), { timeout: 5000 }).toBe(true);
           const colors = await maps.evaluateAll(els => els.map(el => ({
             background: getComputedStyle(el).backgroundColor,
             heading: getComputedStyle(el.querySelector('.et-map-heading')).backgroundColor,
-            picker: getComputedStyle(el.querySelector('select')).backgroundColor,
+            picker: getComputedStyle(el.querySelector('.et-map-picker select')).backgroundColor,
             expectedPicker: getComputedStyle(el).getPropertyValue('--map-wash').trim(),
-            ink: getComputedStyle(el.querySelector('select')).color,
+            ink: getComputedStyle(el.querySelector('.et-map-picker select')).color,
             expectedInk: getComputedStyle(el).getPropertyValue('--map-ink').trim()
           })));
           for (const color of colors) {

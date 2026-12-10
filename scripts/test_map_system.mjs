@@ -5,7 +5,7 @@ import { htmlToDOM } from 'html-react-parser';
 import { withMapSystem } from '../lib/map-system.js';
 const nodes=html=>{let all=[];const visit=n=>{all.push(n);(n.children||[]).forEach(visit)};htmlToDOM(html).forEach(visit);return all};
 const geometry=html=>nodes(html).filter(n=>['path','polygon','polyline','circle','ellipse','rect'].includes(n.name)).map(n=>JSON.stringify(Object.fromEntries(Object.entries(n.attribs||{}).filter(([k])=>['d','points','cx','cy','rx','ry','r','x','y','width','height','transform'].includes(k)).sort())));
-const pages=['index.html','index-en.html','tchad.html','tchad-en.html','atlas/carte.html','atlas/carte-en.html','atlas/infrastructures.html','atlas/infrastructures-en.html','aval/reseau.html','aval/reseau-en.html'];
+const pages=['index.html','index-en.html','tchad.html','tchad-en.html','atlas/carte.html','atlas/carte-en.html','atlas/infrastructures.html','atlas/infrastructures-en.html','aval/reseau.html','aval/reseau-en.html','cibles-2030.html','cibles-2030-en.html','enertech/outils.html','enertech/outils-en.html','petrochimie/chimie-eor.html','petrochimie/chimie-eor-en.html'];
 for(const file of pages)test('map system — geometry, names and links preserved: '+file,()=>{
  const before=fs.readFileSync(file,'utf8'),out=withMapSystem(before),all=nodes(out);
  assert.equal(withMapSystem(out),out,'idempotent');
