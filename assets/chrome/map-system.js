@@ -39,10 +39,13 @@
       // Reuse the labels already present in the vector artwork. The picker makes
       // small annotations reachable without changing geography or adding claims.
       if(root.dataset.etMap==='energy')targets=[].slice.call(svg.querySelectorAll('.tc-lb')).filter(function(el){return !el.closest('.tc-corr')});
+      if (root.dataset.etMap === 'operations') targets = [...svg.querySelectorAll('.cops-lb')].slice(0, 7);
+      if (root.dataset.etMap === 'tools') targets = [...svg.querySelectorAll('.bzone')];
+      if (root.dataset.etMap === 'feedstocks') targets = [...svg.querySelectorAll('[data-map-label]')];
       if(root.dataset.etMap==='pipeline')targets=[].slice.call(svg.querySelectorAll('text[font-weight="800"]')).filter(function(el){return !el.closest('[aria-hidden="true"]')});
       if(targets.length){
         var picker=root.querySelector('.et-map-picker'),select=picker.querySelector('select');picker.hidden=false;
-        targets.forEach(function(target,index){var label=target.getAttribute('aria-label')||target.querySelector('title')?.textContent||target.textContent.trim();if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;select.appendChild(option);});
+        targets.forEach(function(target,index){var label=target.dataset.mapLabel || (root.dataset.etMap === 'tools' ? svg.querySelectorAll('text')[index]?.textContent : '') || target.getAttribute('aria-label') || target.querySelector('title')?.textContent || target.textContent.trim();if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;select.appendChild(option);});
         select.addEventListener('change',function(){
           if(select.value==='')return;var target=targets[Number(select.value)];if(!target)return;
           if(root.dataset.etMap==='basins'){
