@@ -66,7 +66,12 @@ for (const path of ['/contact','/contact-en']) {
       let before;
       try {
         await page.goto(new URL(path, base).href, {waitUntil:'commit'});
-        await expect(page.locator('#commercial-scope')).toBeVisible();
+        await expect(page.locator('footer.pft')).toBeAttached();
+        await page.waitForFunction(() =>
+          [...document.querySelectorAll('link[rel="stylesheet"]')].every(link => link.sheet)
+        );
+        // Resolve layout so the font set includes the faces used by the complete page.
+        await positions();
         await page.evaluate(() => document.fonts.ready.then(() => {}));
         before = await positions();
         expect(before.heading).toBeGreaterThan(before.bottom);
