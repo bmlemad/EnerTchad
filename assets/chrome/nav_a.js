@@ -155,7 +155,7 @@ try{(function(){
   addEventListener('orientationchange',differe,{passive:true});
   if(window.ResizeObserver){var ro=new ResizeObserver(differe);
     var b=document.querySelector('#nav,header');if(b)ro.observe(b);}
-  setTimeout(differe,600);setTimeout(differe,1800);
+  // Load and ResizeObserver already schedule the anchor offset refresh.
 })();}catch(e){}
 
 try{(function(){var o=[];
