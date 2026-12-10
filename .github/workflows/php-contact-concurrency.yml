@@ -1,0 +1,37 @@
+name: PHP contact concurrency
+on:
+  pull_request:
+    paths:
+      - 'scripts/ovh/contact.php'
+      - '.github/workflows/php-contact-concurrency.yml'
+permissions:
+  contents: read
+jobs:
+  concurrency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: php -l scripts/ovh/contact.php
+      - run: php -m | grep -ix mbstring
+      - name: Isolated concurrent honeypot requests (no email)
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, subprocess, tempfile, os, json
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as tmp:
+              script = Path(tmp) / 'request.php'
+              script.write_text("""<?php
+          $_SERVER['REQUEST_METHOD']='POST';
+          $_SERVER['REMOTE_ADDR']='192.0.2.42';
+          $_POST=['form-name'=>'enertchad-contact-fr','website'=>'test'];
+          register_shutdown_function(static function(){echo http_response_code() ?: 200;});
+          require $argv[1];
+          """)
+              target = str(Path('scripts/ovh/contact.php').resolve())
+              def request(_):
+                  return subprocess.check_output(['php','-d','sys_temp_dir='+tmp,str(script),target],text=True).strip()
+              with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+                  results=list(pool.map(request,range(12)))
+              print(results)
+              assert results.count('303') == 5 and results.count('429') == 7, results
+          PY
