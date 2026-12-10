@@ -37,7 +37,14 @@ try {
 const excluded = /^(?:\.github|scripts|qa|docs-sources|app|lib|reports)\//;
 const html = tracked.filter(p => p.endsWith('.html') && !excluded.test(p));
 const native = []; // lot 79 : Essentiel passe au gabarit commun (plus de page Next.js)
-const pages = html.map(source => ({ source, route: source === engineeringSource ? engineeringRoute : source === 'index.html' ? '/' : '/' + source.slice(0, -5), native: native.includes(source.slice(0, -5)) }));
+const pages = html.map(source => {
+  const route = source === 'index.html' ? '/' : '/' + source.slice(0, -5);
+  const nativePage = native.includes(source.slice(0, -5));
+  if (source === engineeringSource) {
+    return { source, route: engineeringRoute, output: engineeringRoute.slice(1) + '.html', native: nativePage };
+  }
+  return { source, route, native: nativePage };
+});
 const extensions = new Set(['.css','.js','.webp','.woff2','.jpg','.pdf','.png','.svg','.xlsx','.pptx','.zip','.webmanifest','.ics','.csv','.xml','.txt']);
 const publicWellKnown = new Set(['.well-known/security.txt']);
 // Public documents linked from the site (press kit); other Markdown files stay internal.

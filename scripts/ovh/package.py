@@ -169,8 +169,9 @@ def main():
         parser.error("Run npm run build && npm run check:migration first.")
     manifest = json.loads((ROOT / ".generated/site.json").read_text())
     for page in manifest["pages"]:
-        if not (export / page["source"]).is_file():
-            raise RuntimeError("Incomplete export: " + page["source"])
+        output = page.get("output", page["source"])
+        if not (export / output).is_file():
+            raise RuntimeError("Incomplete export: " + output)
     config, count = apache_config()
     (export / ".htaccess").write_text(config)
     # Contact receiver: the recipient is the address published on the contact page.
