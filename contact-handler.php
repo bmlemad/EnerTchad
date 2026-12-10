@@ -40,14 +40,29 @@ $field = static function (string $name, int $max): string {
 // Limite de débit : 5 envois par adresse IP et par 10 minutes (empreinte de l'adresse, jamais l'adresse en clair).
 $rateFile = sys_get_temp_dir() . '/enertchad-contact-' . hash('sha256', 'enertchad|' . ($_SERVER['REMOTE_ADDR'] ?? '')) . '.json';
 $now = time();
-$hits = is_file($rateFile) ? json_decode((string)@file_get_contents($rateFile), true) : [];
+$handle = @fopen($rateFile, 'c+');
+if ($handle === false) {
+    refuse(503);
+}
+if (!flock($handle, LOCK_EX)) {
+    fclose($handle);
+    refuse(503);
+}
+$hits = json_decode((string)stream_get_contents($handle), true);
 $hits = array_values(array_filter(is_array($hits) ? $hits : [], static fn($t): bool => is_int($t) && $t > $now - 600));
 if (count($hits) >= 5) {
+    fclose($handle);
     header('Retry-After: 600');
     refuse(429);
 }
 $hits[] = $now;
-@file_put_contents($rateFile, json_encode($hits), LOCK_EX);
+$encoded = json_encode($hits);
+rewind($handle);
+if (!ftruncate($handle, 0) || fwrite($handle, $encoded) !== strlen($encoded) || !fflush($handle)) {
+    fclose($handle);
+    refuse(503);
+}
+fclose($handle);
 
 $form = $field('form-name', 40);
 $lang = FORMS[$form] ?? null;
@@ -81,7 +96,6 @@ $body = implode("\n", [
     'Nom : ' . $oneLine($name),
     'Organisation : ' . $oneLine($organization),
     'E-mail : ' . $oneLine($email),
-    'Adresse IP : ' . ($_SERVER['REMOTE_ADDR'] ?? ''),
     'Date : ' . gmdate('Y-m-d H:i') . ' UTC',
     '',
     'Message :',
