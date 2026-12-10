@@ -9,3 +9,13 @@ public/
 __pycache__/
 artifacts/
 test-results/
+
+# Local credentials and private keys
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
