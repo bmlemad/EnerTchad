@@ -12,24 +12,24 @@
      "/nos-activites"
     ],
     [
-     "Solutions clients",
-     "/boutique/clients"
+     "Ingénierie & Services",
+     "/enerconseils/"
     ],
     [
-     "Durabilité",
-     "/durabilite"
+     "Engagements",
+     "/engagements"
     ],
     [
      "Investisseurs",
      "/investisseurs"
     ],
     [
-     "Ressources",
-     "/savoirs"
+     "Carnets",
+     "/carnets"
     ]
    ],
    "button": [
-    "Contact",
+    "Présenter un besoin",
     "/contact"
    ],
    "slogan": "L’énergie du Tchad. Intégrée.",
@@ -44,6 +44,31 @@
      ],
      "links": [
       [
+       "Exploration & Production",
+       "Produire",
+       "/amont/"
+      ],
+      [
+       "Transport & Logistique",
+       "Transporter",
+       "/intermediaire/"
+      ],
+      [
+       "Raffinage & Pétrochimie",
+       "Raffiner, transformer",
+       "/petrochimie/"
+      ],
+      [
+       "Distribution & Commercialisation",
+       "Distribuer, vendre",
+       "/aval/"
+      ],
+      [
+       "Ingénierie & Services",
+       "Développer",
+       "/enerconseils/"
+      ],
+      [
        "Vision & mission",
        "La raison d’être d’EnerTchad",
        "/societe"
@@ -54,25 +79,35 @@
        "/strategie"
       ],
       [
-       "Gouvernance",
-       "Responsabilités et cadre",
-       "/gouvernance"
-      ],
-      [
        "Leadership",
        "Direction et conseil",
        "/leadership"
       ],
       [
-       "En bref",
-       "Le Groupe en une page",
-       "/en-bref"
+       "Projets & jalons",
+       "État publié et prérequis",
+       "/projets"
+      ],
+      [
+       "Fournisseurs",
+       "Achats et référencement",
+       "/achats"
       ],
       [
        "Carrières",
        "Métiers et candidatures",
        "/carrieres"
       ]
+     ],
+     "columns": [
+      "Les cinq segments",
+      "Organisation & accès"
+     ],
+     "split": 5,
+     "spotlight": [
+      "Gouvernance",
+      "Consulter le cadre et les responsabilités du Groupe.",
+      "/gouvernance"
      ]
     },
     {
@@ -93,7 +128,16 @@
        "Transporter",
        "/intermediaire/"
       ],
-      [ "Raffinage & Pétrochimie", "Raffiner, transformer", "/petrochimie/" ], [ "Distribution & Commercialisation", "Distribuer, vendre", "/aval/" ],
+      [
+       "Raffinage & Pétrochimie",
+       "Raffiner, transformer",
+       "/petrochimie/"
+      ],
+      [
+       "Distribution & Commercialisation",
+       "Distribuer, vendre",
+       "/aval/"
+      ],
       [
        "Ingénierie & Services",
        "Développer",
@@ -108,49 +152,69 @@
      "id": "activites"
     },
     {
-     "id": "clients",
-     "for": "/boutique/clients",
-     "label": "Explorer les solutions clients",
+     "id": "ingenierie",
+     "for": "/enerconseils/",
+     "label": "Explorer Ingénierie & Services",
      "overview": [
-      "Espace clients",
-      "/boutique/clients"
+      "Voir le périmètre Ingénierie & Services",
+      "/enerconseils/#ingenierie"
      ],
+     "columns": [
+      "Domaines & référentiels",
+      "Publications & parcours"
+     ],
+     "split": 4,
      "links": [
       [
-       "Industrie & chantiers",
-       "Périmètre et demande",
-       "/boutique/clients#industriels"
+       "Fiabilité & intégrité des actifs",
+       "Inspection et maintenance",
+       "/journal-integrite-faire-durer"
       ],
       [
-       "Transport & flottes",
-       "Périmètre et demande",
-       "/boutique/clients#flottes"
+       "Logistique & corridors",
+       "Acheminement et traçabilité",
+       "/intermediaire/logistique"
       ],
       [
-       "Opérateurs pétroliers",
-       "Périmètre et demande",
-       "/boutique/clients#operateurs"
+       "HSE, méthane & conformité",
+       "Cadre de maîtrise des risques",
+       "/cadre-hse"
       ],
       [
-       "Ingénierie & Services",
-       "Études, conception et suivi de projet",
-       "/enerconseils/"
+       "Études & assistance technique",
+       "De l’étude au suivi de projet",
+       "/enerconseils/#ingenierie"
+      ],
+      [
+       "Les Carnets",
+       "Notes techniques et analyses",
+       "/carnets"
+      ],
+      [
+       "Solutions clients",
+       "Opérateurs, industriels et institutions",
+       "/boutique/clients"
       ],
       [
        "Services aux tiers",
-       "Définir un besoin professionnel",
+       "Périmètre des prestations",
        "/services-tiers"
       ],
       [
-       "Fournisseurs",
-       "Achats et référencement",
-       "/achats"
+       "Présenter un besoin",
+       "Cadrage technique ou information",
+       "/contact"
       ]
+     ],
+     "spotlight": [
+      "Méthode & sources",
+      "Consulter les références et la méthode de vérification des informations.",
+      "/sources"
      ]
     },
     {
      "id": "ressources",
-     "for": "/savoirs",
+     "for": "/carnets",
      "label": "Explorer les ressources",
      "overview": [
       "Toutes les ressources",
@@ -178,9 +242,9 @@
        "/sources"
       ],
       [
-       "Actualités & analyses",
-       "Articles des Carnets, datés",
-       "/carnets"
+       "Durabilité",
+       "Les cinq piliers",
+       "/durabilite"
       ],
       [
        "Espace presse",
@@ -189,6 +253,10 @@
       ]
      ]
     }
+   ],
+   "brief": [
+    "90 secondes",
+    "/en-bref"
    ]
   },
   "en": {
@@ -202,24 +270,24 @@
      "/nos-activites-en"
     ],
     [
-     "Client solutions",
-     "/boutique/en/clients"
+     "Engineering & Services",
+     "/pole-enerconseils-en"
     ],
     [
-     "Sustainability",
-     "/durabilite-en"
+     "Commitments",
+     "/engagements-en"
     ],
     [
      "Investors",
      "/investisseurs-en"
     ],
     [
-     "Resources",
-     "/savoirs-en"
+     "Journal",
+     "/carnets-en"
     ]
    ],
    "button": [
-    "Contact",
+    "Discuss your needs",
     "/contact-en"
    ],
    "slogan": "Chad’s energy. Integrated.",
@@ -234,6 +302,31 @@
      ],
      "links": [
       [
+       "Exploration & Production",
+       "Produce",
+       "/pole-amont-en"
+      ],
+      [
+       "Transport & Logistics",
+       "Transport",
+       "/pole-intermediaire-en"
+      ],
+      [
+       "Refining & Petrochemicals",
+       "Refine, transform",
+       "/pole-enerchimie-en"
+      ],
+      [
+       "Distribution & Marketing",
+       "Distribute, sell",
+       "/pole-aval-en"
+      ],
+      [
+       "Engineering & Services",
+       "Develop",
+       "/pole-enerconseils-en"
+      ],
+      [
        "Vision & mission",
        "Why EnerTchad",
        "/societe-en"
@@ -244,25 +337,35 @@
        "/strategie-en"
       ],
       [
-       "Governance",
-       "Responsibilities and framework",
-       "/gouvernance-en"
-      ],
-      [
        "Leadership",
        "Management and board",
        "/leadership-en"
       ],
       [
-       "At a glance",
-       "The Group in one page",
-       "/en-bref-en"
+       "Projects & milestones",
+       "Published status and prerequisites",
+       "/projets-en"
+      ],
+      [
+       "Suppliers",
+       "Procurement and registration",
+       "/achats-en"
       ],
       [
        "Careers",
        "Skills and applications",
        "/carrieres-en"
       ]
+     ],
+     "columns": [
+      "Five business segments",
+      "Organisation & access"
+     ],
+     "split": 5,
+     "spotlight": [
+      "Governance",
+      "Explore the Group’s governance framework and responsibilities.",
+      "/gouvernance-en"
      ]
     },
     {
@@ -283,7 +386,16 @@
        "Transport",
        "/pole-intermediaire-en"
       ],
-      [ "Refining & Petrochemicals", "Refine, transform", "/pole-enerchimie-en" ], [ "Distribution & Marketing", "Distribute, sell", "/pole-aval-en" ],
+      [
+       "Refining & Petrochemicals",
+       "Refine, transform",
+       "/pole-enerchimie-en"
+      ],
+      [
+       "Distribution & Marketing",
+       "Distribute, sell",
+       "/pole-aval-en"
+      ],
       [
        "Engineering & Services",
        "Develop",
@@ -298,49 +410,69 @@
      "id": "activites"
     },
     {
-     "id": "clients",
-     "for": "/boutique/en/clients",
-     "label": "Explore client solutions",
+     "id": "ingenierie",
+     "for": "/pole-enerconseils-en",
+     "label": "Explore Engineering & Services",
      "overview": [
-      "Client area",
-      "/boutique/en/clients"
+      "See the Engineering & Services scope",
+      "/pole-enerconseils-en#ingenierie"
      ],
+     "columns": [
+      "Technical areas & standards",
+      "Publications & client services"
+     ],
+     "split": 4,
      "links": [
       [
-       "Industry & worksites",
-       "Scope and enquiry",
-       "/boutique/en/clients#industriels"
+       "Reliability & asset integrity",
+       "Inspection and maintenance",
+       "/journal-integrite-faire-durer-en"
       ],
       [
-       "Transport & fleets",
-       "Scope and enquiry",
-       "/boutique/en/clients#flottes"
+       "Logistics & corridors",
+       "Transport and traceability",
+       "/intermediaire/logistique-en"
       ],
       [
-       "Oilfield operators",
-       "Scope and enquiry",
-       "/boutique/en/clients#operateurs"
+       "HSE, methane & compliance",
+       "Risk management framework",
+       "/cadre-hse-en"
       ],
       [
-       "Engineering & Services",
-       "Studies, design and project monitoring",
-       "/pole-enerconseils-en"
+       "Studies & technical assistance",
+       "From studies to project oversight",
+       "/pole-enerconseils-en#ingenierie"
+      ],
+      [
+       "The Journal",
+       "Technical notes and analysis",
+       "/carnets-en"
+      ],
+      [
+       "Client solutions",
+       "Operators, industry and institutions",
+       "/boutique/en/clients"
       ],
       [
        "Third-party services",
-       "Define a professional need",
+       "Scope of services",
        "/services-tiers-en"
       ],
       [
-       "Suppliers",
-       "Procurement and registration",
-       "/achats-en"
+       "Discuss your needs",
+       "Technical scoping or information",
+       "/contact-en"
       ]
+     ],
+     "spotlight": [
+      "Method & sources",
+      "Find the references and see how information is verified.",
+      "/sources-en"
      ]
     },
     {
      "id": "ressources",
-     "for": "/savoirs-en",
+     "for": "/carnets-en",
      "label": "Explore resources",
      "overview": [
       "All resources",
@@ -368,9 +500,9 @@
        "/sources-en"
       ],
       [
-       "News & analysis",
-       "Dated journal articles",
-       "/carnets-en"
+       "Sustainability",
+       "The five pillars",
+       "/durabilite-en"
       ],
       [
        "Press room",
@@ -379,6 +511,10 @@
       ]
      ]
     }
+   ],
+   "brief": [
+    "90 seconds",
+    "/en-bref-en"
    ]
   }
  },

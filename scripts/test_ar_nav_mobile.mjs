@@ -1,6 +1,6 @@
 // Pages arabes, 5 décembre 2026 (décision du DG, audit de la navigation mobile) :
 // recherche (bouton « بحث », boîte #arh-sd, index recherche-ar.json), barre du bas à trois onglets,
-// et « الاستدامة » à la place de « الأثر » dans le menu. Posés au build par lib/ar-nav.js.
+// et « الالتزامات » à la place de « الأثر » dans le menu. Posés au build par lib/ar-nav.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,10 +33,10 @@ test('barre du bas : trois onglets, celui de la page allumé', () => {
   assert.match(built('ar'), /<div class="arbar-sp" aria-hidden="true"><\/div><nav class="arbar"/);
 });
 
-test('menu : « الاستدامة » mène à #impact, « الأثر » a disparu de l en-tête', () => {
+test('menu : « الالتزامات » mène à #impact, « الأثر » a disparu de l en-tête', () => {
   const h = built('ar-poles');
   const nav = h.match(/<nav class="arh-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  assert.match(nav, /<a href="\/ar#impact">الاستدامة<\/a>/);
+  assert.match(nav, /<a href="\/ar#impact">الالتزامات<\/a>/);
   assert.doesNotMatch(nav, /الأثر/);
 });
 

@@ -10,14 +10,14 @@ const files=readdirSync('.',{recursive:true}).filter(p=>p.endsWith('.html')&&!/^
 const nodes=html=>{const out=[];const walk=n=>{out.push(n);(n.children||[]).forEach(walk);};htmlToDOM(html).forEach(walk);return out;};
 const exists=href=>{const p=href.split('#')[0];return p==='/'||existsSync(p.slice(1)+'.html')||existsSync(p.replace(/\/$/,'').slice(1)+'/index.html')||['/atlas-en','/atlas/','/boutique/clients','/boutique/en/clients'].includes(p);};
 test('six global entries and five business segments in both languages',()=>{
- assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Solutions clients','Durabilité','Investisseurs','Ressources']);
- assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Client solutions','Sustainability','Investors','Resources']);
+ assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Ingénierie & Services','Engagements','Investisseurs','Carnets']);
+ assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Engineering & Services','Commitments','Investors','Journal']);
  for(const lang of ['fr','en']){
   const cfg=nav.header[lang];assert.equal(cfg.panels.length,4);
   for(const [,href] of cfg.links)assert(exists(href),href);
   const business=cfg.panels.find(p=>p.id==='activites');assert.equal(business.links.length,5);
   assert.equal(business.links.at(-1)[0],lang==='en'?'Engineering & Services':'Ingénierie & Services');
-  for(const p of cfg.panels){assert(cfg.links.some(l=>l[1]===p.for));for(const l of [...p.links,...(p.extra?[p.extra]:[])])assert(exists(l[2]),l[2]);assert(exists(p.overview[1]));}
+  for(const p of cfg.panels){assert(cfg.links.some(l=>l[1]===p.for));for(const l of [...p.links,p.extra,p.spotlight].filter(Boolean))assert(exists(l[2]),l[2]);assert(exists(p.overview[1]));}
  }
 });
 test('all shared headers keep unique controls, one current section and contact details',()=>{
@@ -35,7 +35,7 @@ test('all shared headers keep unique controls, one current section and contact d
  }assert(checked>220);
 });
 test('business, group and resource pages mark their owning section',()=>{
- for(const [file,href] of [['amont/index.html','/nos-activites'],['enerconseils/index.html','/nos-activites'],['societe.html','/groupe'],['leadership.html','/groupe'],['publications.html','/savoirs'],['journal-prix-litre.html','/savoirs'],['investisseurs.html','/investisseurs']]){
+ for(const [file,href] of [['amont/index.html','/nos-activites'],['enerconseils/index.html','/enerconseils/'],['societe.html','/groupe'],['leadership.html','/groupe'],['publications.html','/carnets'],['journal-prix-litre.html','/carnets'],['investisseurs.html','/investisseurs']]){
   const marked=nodes(withMainNav(read(file))).filter(n=>n.name==='a'&&/\bnx-direct\b/.test(n.attribs?.class||'')&&n.attribs['aria-current']);
   assert.deepEqual(marked.map(n=>n.attribs.href),[href],file);
  }

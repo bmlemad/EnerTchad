@@ -7,7 +7,7 @@ for(const en of [false,true])for(const width of [320,390,1241,1440]){
   // Lot 124 : en-tête minimaliste, cinq liens simples (voir mega-menu-contract.spec.js pour le détail).
   if(width<1241)await page.locator('#navTog').click();
   const links=page.locator('#navLinks > .nav-item > a.nx-direct');await expect(links).toHaveCount(6);
-  const expected=en?['The Group','Activities','Client solutions','Sustainability','Investors','Resources']:['Le Groupe','Activités','Solutions clients','Durabilité','Investisseurs','Ressources']; // 24 nov. 2026 : « Activités » devient « Le Groupe » ; 1er déc. 2026 : « Impact » devient « Durabilité »
+  const expected=en?['The Group','Activities','Engineering & Services','Commitments','Investors','Journal']:['Le Groupe','Activités','Ingénierie & Services','Engagements','Investisseurs','Carnets']; // 24 nov. 2026 : « Activités » devient « Le Groupe » ; 1er déc. 2026 : « Impact » devient « Durabilité »
   // 20 nov. 2026 : deux espaces, Leadership entre, Carrières et le Centre passent au pied de page
   for(let i=0;i<6;i++){await expect(links.nth(i)).toHaveText(expected[i]);await expect(links.nth(i)).toBeVisible();}
   await expect(page.locator('#nav .nx-mega')).toHaveCount(0);
