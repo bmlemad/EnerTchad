@@ -13,6 +13,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm audit --package-lock-only --audit-level=high
+      - name: Check candidate patched dependency (isolated)
+        if: always()
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact next@16.5.1
+          npm audit --package-lock-only --audit-level=high
+          git diff -- package.json package-lock.json
   php:
     runs-on: ubuntu-latest
     steps:
