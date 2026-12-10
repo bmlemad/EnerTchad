@@ -46,6 +46,17 @@ for (const [lang, path, engineering, client] of cases) for (const width of [320,
       if (url.hash) expect(await response.text(), href).toContain(`id="${url.hash.slice(1)}"`);
     }
 
+    const contrast = await home.locator('.hm-maquette-card').evaluateAll(cards => {
+      const luminance = color => color.match(/[0-9.]+/g).slice(0,3).map(channel => Number(channel)/255)
+        .map(channel => channel <= .04045 ? channel/12.92 : ((channel+.055)/1.055)**2.4)
+        .reduce((sum, channel, i) => sum + channel*[.2126,.7152,.0722][i], 0);
+      return cards.map(card => {
+        const colors = [getComputedStyle(card).backgroundColor, getComputedStyle(card.querySelector('a')).color];
+        const [light, dark] = colors.map(luminance).sort((a,b) => b-a);
+        return (light+.05)/(dark+.05);
+      });
+    });
+    for (const ratio of contrast) expect(ratio).toBeGreaterThanOrEqual(4.5);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
     await home.locator('#contact-accueil').scrollIntoViewIfNeeded();
     await expect(home.locator('.hm-maquette-routing article').first()).toBeVisible();
