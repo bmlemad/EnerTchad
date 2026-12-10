@@ -4,7 +4,7 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 
 const cases = [
   ['/', [
-    ['.et-hero a.et-primary[href="/enerconseils/#ingenierie"]', 'Découvrir Ingénierie & Services'],
+    ['.et-hero a.et-primary[href="/ingenierie-services#ingenierie"]', 'Découvrir Ingénierie & Services'],
     ['.et-hero a.et-secondary[href="/investisseurs"]', 'Gouvernance & Data Book'],
   ]],
   ['/index-en', [

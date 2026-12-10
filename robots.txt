@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /staging/
+Disallow: /preview/
 Disallow: /docs-sources/
 
 Sitemap: https://enertchad.com/sitemap.xml

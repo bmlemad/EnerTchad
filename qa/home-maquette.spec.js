@@ -1,9 +1,9 @@
 const {test, expect} = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const cases = [
-  ['fr', '/', '/enerconseils/#ingenierie', '/boutique/clients#besoin-client'],
+  ['fr', '/', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client'],
   ['en', '/index-en', '/pole-enerconseils-en#ingenierie', '/boutique/en/clients#besoin-client'],
-  ['ar', '/ar', '/enerconseils/#ingenierie', '/boutique/clients#besoin-client']
+  ['ar', '/ar', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client']
 ];
 
 for (const [lang, path, engineering, client] of cases) for (const width of [320, 390, 1440]) {
@@ -36,7 +36,7 @@ for (const [lang, path, engineering, client] of cases) for (const width of [320,
         await expect(page.locator(href)).toHaveCount(1);
         continue;
       }
-      if (lang === 'ar' && /^(?:\/boutique|\/journal|\/enerconseils|\/gouvernance|\/ethique|\/cadre-hse|\/carnets)/.test(href)) expect(targetLang, href).toBe('fr');
+      if (lang === 'ar' && /^(?:\/boutique|\/journal|\/ingenierie-services|\/gouvernance|\/ethique|\/cadre-hse|\/carnets)/.test(href)) expect(targetLang, href).toBe('fr');
       paths.add(href);
     }
     for (const href of paths) {

@@ -46,7 +46,8 @@ for f in files:
             if body not in text:
                 errors.append(f'{f} : {name} — règle périmée, absente de la feuille publiée : {body[:90]}')
     for page in s['pages']:
-        out = os.path.join(ROOT, 'out', page)
+        exported = 'ingenierie-services.html' if page == 'enerconseils/index.html' else page
+        out = os.path.join(ROOT, 'out', exported)
         if not os.path.exists(out):
             errors.append(f'{f} : page {page} absente de out/')
             continue
