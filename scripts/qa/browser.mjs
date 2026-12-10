@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 const base='http://127.0.0.1:4173';
-const routes=['/','/boutique/','/atlas/','/clients/'];
+const routes=['/','/ar','/boutique/','/boutique/en/','/atlas/','/atlas-en','/boutique/clients','/boutique/en/clients'];
 const sizes=[[390,844],[768,1024],[1440,900]];
 await mkdir('qa-results/screenshots',{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -9,6 +9,7 @@ const results=[];
 try {
  for(const route of routes) for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
+  await context.route('**/*', route => { const url=new URL(route.request().url()); return url.origin===base || ['data:','blob:'].includes(url.protocol) ? route.continue() : route.abort(); });
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -19,7 +20,7 @@ try {
    await page.evaluate(()=>document.fonts.ready);
    const metrics=await page.evaluate(()=>({title:document.title,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,canonical:document.querySelector('link[rel=canonical]')?.href||null,overflow:document.documentElement.scrollWidth>innerWidth+2}));
    await page.screenshot({path:'qa-results/screenshots/'+name+'.png',fullPage:true,animations:'disabled',timeout:30000});
-   results.push({route,width,status:response?.status(),...metrics,errors});
+   results.push({route,width,status:response?.status(),finalUrl:page.url(),...metrics,errors});
   }catch(e){results.push({route,width,errors:[...errors,e.message]});}
   finally{await context.close();}
  }
