@@ -53,6 +53,21 @@
   .et-map .tc-legend .tc-k1::before{height:0!important;width:18px!important;border-radius:0;border-top:2px dashed var(--map-accent)!important}
   .et-map .tc-legend .tc-k2::before{background:var(--map-ink)!important;border-radius:2px}
   .et-map .tc-legend .tc-k3::before{background:var(--map-green)!important}
+  :is(.et-map .cops-land,.et-map--tools svg>path){fill:var(--map-land)!important;stroke:var(--map-accent)!important}
+  .et-map--feedstocks svg>path{fill:var(--map-land)!important;stroke:var(--map-accent)!important}
+  :is(.et-map .cops-lb,.et-map--tools svg text){fill:var(--map-ink)!important;stroke:var(--map-halo)!important;stroke-width:2px;paint-order:stroke}
+  .et-map .cops-corr{stroke:var(--map-accent)!important}
+  .et-map--tools .et-map-viewport{height:clamp(250px,55vw,540px)}
+  .et-map :is(.et-map-zone-key li,.legend span){display:inline-flex!important;align-items:center;gap:7px;min-width:0}
+  .et-map .et-map-zone-key i{display:inline-block!important;width:12px;height:12px;flex:none;border-radius:50%;background:var(--swatch)!important}
+  .et-map [data-swatch=gold]{--swatch:var(--map-accent)}
+  .et-map [data-swatch=blue]{--swatch:var(--map-blue)}
+  .et-map [data-swatch=green]{--swatch:var(--map-green)}
+  .et-map [data-swatch=earth]{--swatch:#b66436}
+  .et-map [data-swatch=route]{--swatch:transparent;border-top:2px dashed var(--map-accent);height:0!important;width:18px!important;border-radius:0!important}
+  .et-map .zmark circle:not([fill=none]){fill:var(--swatch)!important}
+  .et-map .zmark circle[stroke]{stroke:var(--swatch)!important}
+  .et-map :is(.zmark.is-map-target circle[stroke],.bzone.is-map-target){stroke:var(--map-ink)!important;stroke-width:2!important}
   @media(max-width:600px){.et-map-heading{padding:14px!important;align-items:flex-start;flex-direction:column;gap:8px}.et-map-controls{padding:10px!important;gap:6px}.et-map .et-map-title{font-size:17px!important}.et-map-viewport{height:420px}.et-map--pipeline .et-map-viewport{background:#0c1626!important;height:310px}.et-map .et-map-controls button{padding:9px 10px!important}.et-map-zoom{font-size:12px}.et-map-pan{gap:6px}.et-map .et-map-hint{font-size:13px}.et-map-picker{padding-inline:12px!important}.et-map .et-map-foot{padding:12px!important}}
 }
 /* Etiquettes du panneau de detail du reseau : le script les pose en .7rem (11,2 px) ; plancher de 12 px */
