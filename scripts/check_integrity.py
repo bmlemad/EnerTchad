@@ -101,13 +101,13 @@ for p in pages:
 if sm and os.path.exists('redirects.json'):
     try:
         vj = json.load(open('redirects.json', encoding='utf-8'))
-        redirected = {x.get('source','').rstrip('/') for x in vj.get('redirects', []) if x.get('permanent')}
+        redirected = {x.get('source','') for x in vj.get('redirects', []) if x.get('permanent')}
         for u in re.findall(r'<loc>(.*?)</loc>', sm, re.S | re.I):
-            path = re.sub(r'^https?://[^/]+', '', u).rstrip('/')
+            path = re.sub(r'^https?://[^/]+', '', u) or '/'
             if path in redirected:
                 errs.append(f'sitemap.xml: URL canonique redirigée {path}')
         for u in re.findall(r'<xhtml:link[^>]+href="([^"]+)"', sm, re.I):
-            path = re.sub(r'^https?://[^/]+', '', u).rstrip('/')
+            path = re.sub(r'^https?://[^/]+', '', u) or '/'
             if path in redirected:
                 errs.append(f'sitemap.xml: hreflang redirigé {path}')
     except Exception as e:
