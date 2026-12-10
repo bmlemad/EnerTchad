@@ -173,9 +173,9 @@ for (const theme of ['clair', 'sombre']) {
 // Accueil en thème clair (7 décembre 2026, proposition 7 de l'audit, choix du DG) : les bandes sans photo passent au verre
 // clair ; les scènes à photo (#impact, #contact-accueil) et le thème sombre ne changent pas.
 for (const path of ['/', '/index-en']) {
-  for (const theme of ['clair', 'sombre']) {
-    test(`${path} ${theme} : bandes de l'accueil selon le thème`, async ({ browser }) => {
-      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  for (const theme of ['clair', 'sombre']) for (const width of [390, 1440]) {
+    test(`visual system budgets — ${path} ${theme} à ${width} px : bandes de l'accueil selon le thème`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 } });
       await ctx.addInitScript(t => { try { localStorage.setItem('et-plight', t === 'clair' ? '1' : '0'); } catch (e) {} }, theme);
       const page = await ctx.newPage();
       await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 60000 });
@@ -189,8 +189,9 @@ for (const path of ['/', '/index-en']) {
       for (const k of ['impact', 'contact']) expect(r[k], `${path} : scène à photo ${k}`).toBe(sombre);
       if (theme === 'clair') {
         for (const k of ['tchad', 'chaine', 'equipes']) expect(r[k], `${path} : bande ${k} en clair`).toBe('rgba(0, 0, 0, 0)');
-        expect(r.carte, `${path} : cartes des équipes`).toBe('rgba(255, 255, 255, 0.5)');
-        expect(r.inv, `${path} : panneau investisseurs`).toBe('rgba(255, 255, 255, 0.92)');
+        const verreClair = 'rgba(255, 255, 255, 0.5)'; // Verre clair commun de home-2026.css.
+        expect(r.carte, `${path} : cartes des équipes`).toBe(verreClair);
+        expect(r.inv, `${path} : panneau investisseurs`).toBe(verreClair);
         expect(r.titre, `${path} : titre de bande`).toBe('rgb(10, 26, 47)');
       } else {
         for (const k of ['tchad', 'chaine', 'equipes']) expect(r[k], `${path} : bande ${k} en sombre`).toBe(sombre);
