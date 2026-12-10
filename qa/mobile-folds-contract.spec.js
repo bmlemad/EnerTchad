@@ -36,9 +36,15 @@ for (const en of [false, true]) {
         await folds.first().locator('> summary').press('Space');
         await expect(folds.first()).not.toHaveAttribute('open', '');
         // Un lien d'ancre de la sous-navigation ouvre la rubrique visée.
-        const id = await page.evaluate(() => [...document.querySelectorAll('.pp-sub a[href^="#"]')].map(a => a.getAttribute('href').slice(1)).find(i => document.querySelector(`#${i} > details`)));
+        const id = await page.evaluate(() => {
+          const targets = [...document.querySelectorAll('.pp-sub a[href^="#"]')]
+            .map(link => link.hash.slice(1))
+            .filter(anchor => document.getElementById(anchor)?.querySelector(':scope > details'));
+          return targets.includes('cas') ? 'cas' : targets[0];
+        });
         expect(id, 'a sub-navigation link leads to a folded section').toBeTruthy();
         await page.locator(`.pp-sub a[href="#${id}"]`).first().click();
+        await expect.poll(() => new URL(page.url()).hash).toBe(`#${id}`);
         await expect(page.locator(`#${id} > details`)).toHaveAttribute('open', '');
         await expect(page.locator(`#${id} h2`)).toBeInViewport();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
