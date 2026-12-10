@@ -41,6 +41,49 @@ for (const path of ['/contact','/contact-en']) {
     await expect(form).toBeVisible();
     await expect(form.locator('[type="submit"]')).toBeVisible();
   });
+
+  for (const width of [390, 1024, 1440]) {
+    test(`forms, anchors and interactive — Contact stays in place with late navigation ${path} at ${width}px`, async ({page}) => {
+      await page.setViewportSize({width,height:900});
+      let releaseNavigation;
+      const navigationReady = new Promise(resolve => { releaseNavigation = resolve; });
+      await page.route('**/u_cd226c00eb4b.js*', async route => {
+        await navigationReady;
+        await route.continue();
+      });
+
+      const positions = () => page.evaluate(() => {
+        const bottom = document.querySelector('#nav').getBoundingClientRect().bottom;
+        const top = selector => document.querySelector(selector).getBoundingClientRect().top;
+        return {
+          bottom,
+          heading: top('#top-pole h1'),
+          action: top('#top-pole a[href="#ctForm"]'),
+          scope: top('#commercial-scope')
+        };
+      });
+
+      let before;
+      try {
+        await page.goto(new URL(path, base).href, {waitUntil:'commit'});
+        await expect(page.locator('#commercial-scope')).toBeVisible();
+        await page.evaluate(() => document.fonts.ready.then(() => {}));
+        before = await positions();
+        expect(before.heading).toBeGreaterThan(before.bottom);
+      } finally {
+        releaseNavigation();
+      }
+
+      await page.waitForLoadState('load');
+      await expect.poll(() => page.evaluate(() =>
+        parseInt(document.documentElement.style.getPropertyValue('--nav-h'), 10)
+      )).toBe(Math.round(before.bottom));
+      const after = await positions();
+      for (const element of ['heading', 'action', 'scope']) {
+        expect(Math.abs(after[element] - before[element]), element).toBeLessThanOrEqual(1);
+      }
+    });
+  }
 }
 
 test('forms, anchors and interactive — mobile footer controls meet text contrast in both themes', async ({page}) => {
