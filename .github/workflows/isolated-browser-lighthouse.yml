@@ -39,7 +39,7 @@ jobs:
           for mode in mobile desktop; do
             flags=()
             if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
-            npx lighthouse http://127.0.0.1:4173/ "${flags[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output=html --output-path="qa-results/lighthouse/home-$mode" --quiet
+            npx --no-install lighthouse http://127.0.0.1:4173/ "${flags[@]}" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output=html --output-path="qa-results/lighthouse/home-$mode" --quiet
           done
       - uses: actions/upload-artifact@v7
         if: always()
