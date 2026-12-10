@@ -821,11 +821,23 @@ RewriteRule ^pole\-enertalents\-rayonnement$ https://%{HTTP_HOST}/tchaditude/#ra
 # /pole-enertalents-rayonnement.html /tchaditude/#rayonnement 308!
 RewriteRule ^pole\-enertalents\-rayonnement\.html$ https://%{HTTP_HOST}/tchaditude/#rayonnement [R=308,END,NE]
 
-# /pole-enerconseils /enerconseils/ 308!
-RewriteRule ^pole\-enerconseils$ https://%{HTTP_HOST}/enerconseils/ [R=308,END,NE]
+# /enerconseils /ingenierie-services 308!
+RewriteRule ^enerconseils$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
 
-# /pole-enerconseils.html /enerconseils/ 308!
-RewriteRule ^pole\-enerconseils\.html$ https://%{HTTP_HOST}/enerconseils/ [R=308,END,NE]
+# /enerconseils/ /ingenierie-services 308!
+RewriteRule ^enerconseils/$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+
+# /enerconseils/index /ingenierie-services 308!
+RewriteRule ^enerconseils/index$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+
+# /enerconseils/index.html /ingenierie-services 308!
+RewriteRule ^enerconseils/index\.html$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+
+# /pole-enerconseils /ingenierie-services 308!
+RewriteRule ^pole\-enerconseils$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+
+# /pole-enerconseils.html /ingenierie-services 308!
+RewriteRule ^pole\-enerconseils\.html$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
 
 # /pole-enerconseils-atlas /atlas/ 308!
 RewriteRule ^pole\-enerconseils\-atlas$ https://%{HTTP_HOST}/atlas/ [R=308,END,NE]
@@ -833,11 +845,11 @@ RewriteRule ^pole\-enerconseils\-atlas$ https://%{HTTP_HOST}/atlas/ [R=308,END,N
 # /pole-enerconseils-atlas.html /atlas/ 308!
 RewriteRule ^pole\-enerconseils\-atlas\.html$ https://%{HTTP_HOST}/atlas/ [R=308,END,NE]
 
-# /pole-enerconseils-conseil /enerconseils/#conseil 308!
-RewriteRule ^pole\-enerconseils\-conseil$ https://%{HTTP_HOST}/enerconseils/#conseil [R=308,END,NE]
+# /pole-enerconseils-conseil /ingenierie-services#conseil 308!
+RewriteRule ^pole\-enerconseils\-conseil$ https://%{HTTP_HOST}/ingenierie-services#conseil [R=308,END,NE]
 
-# /pole-enerconseils-conseil.html /enerconseils/#conseil 308!
-RewriteRule ^pole\-enerconseils\-conseil\.html$ https://%{HTTP_HOST}/enerconseils/#conseil [R=308,END,NE]
+# /pole-enerconseils-conseil.html /ingenierie-services#conseil 308!
+RewriteRule ^pole\-enerconseils\-conseil\.html$ https://%{HTTP_HOST}/ingenierie-services#conseil [R=308,END,NE]
 
 # /enerchimie /petrochimie/ 308!
 RewriteRule ^enerchimie$ https://%{HTTP_HOST}/petrochimie/ [R=308,END,NE]
@@ -926,14 +938,14 @@ RewriteRule ^Configurateur_Service_Integre_v2$ https://%{HTTP_HOST}/configurateu
 # /Calculateur_Baril_Additionnel /amont/calculateur-baril-additionnel 308!
 RewriteRule ^Calculateur_Baril_Additionnel$ https://%{HTTP_HOST}/amont/calculateur-baril-additionnel [R=308,END,NE]
 
-# /enerconseils/conseil /enerconseils/#conseil 308!
-RewriteRule ^enerconseils/conseil$ https://%{HTTP_HOST}/enerconseils/#conseil [R=308,END,NE]
+# /enerconseils/conseil /ingenierie-services#conseil 308!
+RewriteRule ^enerconseils/conseil$ https://%{HTTP_HOST}/ingenierie-services#conseil [R=308,END,NE]
 
-# /enerconseils/audits /enerconseils/#audits 308!
-RewriteRule ^enerconseils/audits$ https://%{HTTP_HOST}/enerconseils/#audits [R=308,END,NE]
+# /enerconseils/audits /ingenierie-services#audits 308!
+RewriteRule ^enerconseils/audits$ https://%{HTTP_HOST}/ingenierie-services#audits [R=308,END,NE]
 
-# /enerconseils/esg /enerconseils/#esg 308!
-RewriteRule ^enerconseils/esg$ https://%{HTTP_HOST}/enerconseils/#esg [R=308,END,NE]
+# /enerconseils/esg /ingenierie-services#esg 308!
+RewriteRule ^enerconseils/esg$ https://%{HTTP_HOST}/ingenierie-services#esg [R=308,END,NE]
 
 # /enerconseils/conseil-en /pole-enerconseils-en#conseil 308!
 RewriteRule ^enerconseils/conseil\-en$ https://%{HTTP_HOST}/pole-enerconseils-en#conseil [R=308,END,NE]
