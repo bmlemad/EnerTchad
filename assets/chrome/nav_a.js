@@ -149,13 +149,13 @@ try{(function(){
     re.style.setProperty('--et-anc',(v+18)+'px');   /* 18 px d'air sous la barre */
   }
   function differe(){clearTimeout(tid);tid=setTimeout(pose,120);}
-  pose();
-  addEventListener('load',pose);
+  differe();
+  addEventListener('load',differe);
   addEventListener('resize',differe,{passive:true});
   addEventListener('orientationchange',differe,{passive:true});
   if(window.ResizeObserver){var ro=new ResizeObserver(differe);
     var b=document.querySelector('#nav,header');if(b)ro.observe(b);}
-  setTimeout(pose,600);setTimeout(pose,1800);
+  // Load and ResizeObserver already schedule the anchor offset refresh.
 })();}catch(e){}
 
 try{(function(){var o=[];
