@@ -4,12 +4,12 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 
 const cases = [
   ['/', [
-    ['.et-hero a.et-primary[href="/societe#vision"]', 'Découvrir la vision'],
-    ['.et-hero a.et-secondary[href="/boutique/clients#besoin-client"]', 'Présenter un besoin professionnel'],
+    ['.et-hero a.et-primary[href="/enerconseils/#ingenierie"]', 'Découvrir Ingénierie & Services'],
+    ['.et-hero a.et-secondary[href="/investisseurs"]', 'Gouvernance & Data Book'],
   ]],
   ['/index-en', [
-    ['.et-hero a.et-primary[href="/societe-en#vision"]', 'Discover the vision'],
-    ['.et-hero a.et-secondary[href="/boutique/en/clients#besoin-client"]', 'Discuss a business requirement'],
+    ['.et-hero a.et-primary[href="/pole-enerconseils-en#ingenierie"]', 'Explore Engineering & Services'],
+    ['.et-hero a.et-secondary[href="/investisseurs-en"]', 'Governance & Data Book'],
   ]],
   ['/societe', [
     ['a[data-et-action="evidence"][href="/engagements"]', 'Voir nos engagements'],

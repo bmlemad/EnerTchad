@@ -5,9 +5,8 @@ for(const en of [false,true])for(const width of [320,1440]){
   test(`forms, anchors and interactive — home enquiry continuity ${en?'en':'fr'} ${width}`,async({browser})=>{
     const page=await browser.newPage({viewport:{width,height:900}});
     await page.goto(new URL(en?'/index-en':'/',base).href);await consent(page);
-    // Lot 116 (10 novembre 2026) : les trois besoins se lisent sur la page Clients ; le héros y mène.
-    // 20 novembre 2026 : le bouton principal ouvre sur la vision ; le besoin professionnel est le lien secondaire du héros.
-    await page.locator('.et-hero a[href$="#besoin-client"]').click();
+    // Le parcours opérateur ou industriel ouvre la section des besoins de l’espace clients.
+    await page.locator('.hm-maquette-routing a[href$="#besoin-client"]').click();
     await expect(page).toHaveURL(en?/\/boutique\/en\/clients#besoin-client$/:/\/boutique\/clients#besoin-client$/);await consent(page);
     const links=page.locator('#besoin-client .ec-contact');await expect(links).toHaveCount(3);
     for(const [i,sector] of ['industrie-chantiers','transport-flottes','operateurs-petroliers'].entries()){
