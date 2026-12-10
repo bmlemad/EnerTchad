@@ -41,6 +41,38 @@ for (const path of ['/contact','/contact-en']) {
     await expect(form).toBeVisible();
     await expect(form.locator('[type="submit"]')).toBeVisible();
   });
+
+  for (const width of [390, 1024, 1440]) {
+    test(`forms, anchors and interactive — Contact stays in place when navigation height is measured ${path} at ${width}px`, async ({page}) => {
+      await page.setViewportSize({width,height:900});
+      await open(page,path);
+      await expect(page.locator('head style[data-et-contact-layout]')).toHaveCount(1);
+      const {before, after, bottom} = await page.evaluate(() => {
+        const style = document.documentElement.style;
+        const measurement = style.getPropertyValue('--nav-h');
+        const priority = style.getPropertyPriority('--nav-h');
+        const top = selector => document.querySelector(selector).getBoundingClientRect().top;
+        const positions = () => ({
+          heading: top('#top-pole h1'),
+          action: top('#top-pole a[href="#ctForm"]'),
+          scope: top('#commercial-scope')
+        });
+        const bottom = document.querySelector('#nav').getBoundingClientRect().bottom;
+        // Reproduce the first paint and the deferred measurement in one frame, with the same fonts.
+        style.removeProperty('--nav-h');
+        const before = positions();
+        style.setProperty('--nav-h', Math.round(bottom) + 'px');
+        const after = positions();
+        style.setProperty('--nav-h', measurement, priority);
+        return {before, after, bottom};
+      });
+
+      expect(before.heading).toBeGreaterThan(bottom);
+      for (const element of ['heading', 'action', 'scope']) {
+        expect(Math.abs(after[element] - before[element]), element).toBeLessThanOrEqual(1);
+      }
+    });
+  }
 }
 
 test('forms, anchors and interactive — mobile footer controls meet text contrast in both themes', async ({page}) => {
