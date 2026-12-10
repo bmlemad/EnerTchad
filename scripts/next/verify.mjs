@@ -5,7 +5,7 @@ import { PRUNABLE } from './harden-export.mjs';
 import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
 import { withYouTubeBadge } from '../../lib/youtube.js';
-import { engineeringRoute, engineeringSource, withEngineeringRoute } from '../../lib/engineering-route.js';
+import { withEngineeringRoute } from '../../lib/engineering-route.js';
 import { withNewsletterStatus } from '../../lib/newsletter.js';
 import { atlasPages, renderSubsite, commercialSitemap } from './subsites.mjs';
 import { hardenHtml, minifyCss } from './harden.mjs';
@@ -26,7 +26,7 @@ function text(node) { return node.data || (node.children || []).map(text).join('
 let preserved=0, native=0;
 for (const page of manifest.pages) {
   const before = await readFile(builtSource(page.source));
-  const after = await readFile(page.source === engineeringSource ? 'out' + engineeringRoute + '.html' : `out/${page.source}`);
+  const after = await readFile(`out/${page.output || page.source}`);
   const exported = elements(after.toString());
   if (/^en(?:-|$)/i.test(exported.find(el => el.name === 'html')?.attribs.lang || '')) {
     const scripts = exported.filter(el => el.name === 'script').map(el => el.attribs.src || '');
