@@ -5,11 +5,11 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 const cases = [
   ['/', [
     ['.et-hero a.et-primary[href="/ingenierie-services#ingenierie"]', 'Découvrir Ingénierie & Services'],
-    ['.et-hero a.et-secondary[href="/investisseurs"]', 'Gouvernance & Data Book'],
+    ['.et-hero a.et-secondary[href="/groupe#modele-integre"]', 'Découvrir le modèle intégré'],
   ]],
   ['/index-en', [
     ['.et-hero a.et-primary[href="/pole-enerconseils-en#ingenierie"]', 'Explore Engineering & Services'],
-    ['.et-hero a.et-secondary[href="/investisseurs-en"]', 'Governance & Data Book'],
+    ['.et-hero a.et-secondary[href="/groupe-en#modele-integre"]', 'Explore the integrated model'],
   ]],
   ['/societe', [
     ['a[data-et-action="evidence"][href="/engagements"]', 'Voir nos engagements'],
