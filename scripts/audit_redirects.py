@@ -7,7 +7,7 @@ if not cfg.exists(): sys.exit('redirects.json absent')
 v=json.loads(cfg.read_text(encoding='utf-8'))
 files={p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file() and not any(x in p.parts for x in {'.git','node_modules','public','out','.next','.generated'})}
 def exists(path):
-    path=(path.split('#',1)[0].split('?',1)[0] or '/').lstrip('/')
+    path=path.split('#',1)[0].split('?',1)[0].lstrip('/') or 'index.html'
     c={path,path.rstrip('/')+'/index.html',path+'.html'}
     if path.endswith('/index'): c.add(path[:-6]+'/index.html')
     if path == 'ingenierie-services': c.add('enerconseils/index.html')
@@ -24,7 +24,7 @@ for item in v.get('redirects',[]):
     if src==dst: self_redirects.append(src)
 
 def local_target(dst):
-    return dst.split('#',1)[0].split('?',1)[0].rstrip('/') or '/'
+    return dst.split('#',1)[0].split('?',1)[0] or '/'
 
 rewrite_targets={local_target(item.get('source','').strip()) for item in v.get('rewrites',[]) if item.get('source')}
 
@@ -40,7 +40,7 @@ for start in sources:
     while cur in sources and cur not in seen:
         seen.append(cur)
         nxt=local_target(sources[cur])
-        cur=next((s for s in sources if local_target(s)==nxt), nxt)
+        cur=nxt
     if cur in seen:
         cycle=seen[seen.index(cur):] + [cur]
         cycles.append(tuple(cycle))

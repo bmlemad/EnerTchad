@@ -682,6 +682,46 @@
       "permanent": true
     },
     {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ingenierie-services/",
+      "destination": "/ingenierie-services",
+      "permanent": true
+    },
+    {
+      "source": "/index-en/",
+      "destination": "/index-en",
+      "permanent": true
+    },
+    {
+      "source": "/ar/",
+      "destination": "/ar",
+      "permanent": true
+    },
+    {
+      "source": "/societe/",
+      "destination": "/societe",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/atlas/infrastructures-en/",
+      "destination": "/atlas/infrastructures-en",
+      "permanent": true
+    },
+    {
+      "source": "/carnets/",
+      "destination": "/carnets",
+      "permanent": true
+    },
+    {
       "source": "/en",
       "destination": "/index-en",
       "permanent": true

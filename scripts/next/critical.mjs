@@ -11,7 +11,8 @@
 // Mesure au prototype (/amont/, profil mobile Slow 4G, CPU ×4) : FCP 3,2 → 1,0 s, CLS 0,01.
 import { readFileSync } from 'node:fs';
 
-export const CRITICAL_FILES = ['scripts/critical/pole.json', 'scripts/critical/journal-a.json', 'scripts/critical/journal-b.json', 'scripts/critical/aval-reseau.json', 'scripts/critical/boutique.json', 'scripts/critical/aval-hub.json', 'scripts/critical/home-fr.json', 'scripts/critical/home-en.json', 'scripts/critical/amont-hub.json', 'scripts/critical/atlas.json', 'scripts/critical/ar-pole.json', 'scripts/critical/ar-home.json', 'scripts/critical/hub-b.json', 'scripts/critical/hub-enerconseils.json', 'scripts/critical/hub-petrochimie.json', 'scripts/critical/hub-intermediaire.json', 'scripts/critical/hub-tchaditude.json', 'scripts/critical/boutique-clients.json', 'scripts/critical/contact.json', 'scripts/critical/petrochimie-produits.json', 'scripts/critical/services-ep.json', 'scripts/critical/projets.json', 'scripts/critical/gouvernance.json', 'scripts/critical/cibles-2030.json', 'scripts/critical/carnets.json', 'scripts/critical/nos-activites.json', 'scripts/critical/intermediaire-sites.json', 'scripts/critical/tchaditech-outils.json', 'scripts/critical/glossaire.json', 'scripts/critical/ar-investisseurs.json'];
+// Contact garde ses feuilles bloquantes : le chrome différé déplaçait le titre et le bouton après la première peinture.
+export const CRITICAL_FILES = ['scripts/critical/pole.json', 'scripts/critical/journal-a.json', 'scripts/critical/journal-b.json', 'scripts/critical/aval-reseau.json', 'scripts/critical/boutique.json', 'scripts/critical/aval-hub.json', 'scripts/critical/home-fr.json', 'scripts/critical/home-en.json', 'scripts/critical/amont-hub.json', 'scripts/critical/atlas.json', 'scripts/critical/ar-pole.json', 'scripts/critical/ar-home.json', 'scripts/critical/hub-b.json', 'scripts/critical/hub-enerconseils.json', 'scripts/critical/hub-petrochimie.json', 'scripts/critical/hub-intermediaire.json', 'scripts/critical/hub-tchaditude.json', 'scripts/critical/boutique-clients.json', 'scripts/critical/petrochimie-produits.json', 'scripts/critical/services-ep.json', 'scripts/critical/projets.json', 'scripts/critical/gouvernance.json', 'scripts/critical/cibles-2030.json', 'scripts/critical/carnets.json', 'scripts/critical/nos-activites.json', 'scripts/critical/intermediaire-sites.json', 'scripts/critical/tchaditech-outils.json', 'scripts/critical/glossaire.json', 'scripts/critical/ar-investisseurs.json'];
 // Lot 38 : les feuilles différées sont téléchargées en priorité la plus basse (media="not all")
 // et ne s'appliquent qu'une fois l'image du héros chargée PUIS peinte (deux images d'animation :
 // le recalcul de style des feuilles complètes, ~200 ms à CPU ×4, ne retarde plus la peinture du
@@ -110,7 +111,11 @@ export function earlyConsent(html) {
 // feuilles différées des jeux critiques. Idempotent. Mesure : 140 styles calculés conformes sur 6 pages,
 // 2 thèmes, 2 largeurs (verre_check.py).
 const VERRE_CSS = readFileSync(new URL('../../assets/chrome/verre-2026.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '\n').trim();
-export const VERRE_TAG = '<style data-et-verre>' + VERRE_CSS + '</style>';
+const FOOTER_CONTROL_CONTRAST = '@layer et-verre{'
+  + 'html footer.pft.pft-acc .pft-acc-btn{background:#101D30!important;color:#F1F3F6!important;border-radius:4px!important}'
+  + 'html.et-plight footer.pft.pft-acc .pft-acc-btn{background:#FAF8F3!important;color:#18273A!important}'
+  + 'html footer.pft.pft-acc .pft-acc-btn span{color:inherit!important;-webkit-text-fill-color:currentColor!important}}';
+export const VERRE_TAG = '<style data-et-verre>' + VERRE_CSS + FOOTER_CONTROL_CONTRAST + '</style>';
 const VERRE_RX = /<nav\b[^>]*\bid="nav"|<header class="arh|<nav\b[^>]*\bet-space-header\b|id="nezBar"|<nav\b[^>]*\bpp-sub\b/;
 // Lot 102 (choix du DG, 2 novembre 2026) : la feuille assets/chrome/allege-2026.css (chrome allégé : fusion de la
 // barre utilitaire à partir de 1 241 px (1 536 px avant le lot 127), sous-navigation non collante) suit la
