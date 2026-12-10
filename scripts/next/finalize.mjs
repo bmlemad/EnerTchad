@@ -1,6 +1,7 @@
-import { readFile, copyFile, mkdir, stat, rm, writeFile } from 'node:fs/promises';
+import { readFile, copyFile, mkdir, stat, rm, rename, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { dirname } from 'node:path';
+import { engineeringRoute, engineeringSource } from '../../lib/engineering-route.js';
 import { buildSubsites } from './subsites.mjs';
 const manifest = JSON.parse(await readFile('.generated/site.json', 'utf8'));
 async function exists(path) { try { return (await stat(path)).isFile(); } catch { return false; } }
@@ -22,6 +23,7 @@ await buildSubsites();
 // Lot 20 : CSS minifie et politique CSP par page, sur l'export final (sous-sites compris).
 const { hardenExport } = await import('./harden-export.mjs');
 console.log(await hardenExport('out'));
+if (await exists('out/' + engineeringSource)) await rename('out/' + engineeringSource, 'out' + engineeringRoute + '.html');
 const revision = process.env.COMMIT_REF || execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
 await writeFile('out/deploy-version.txt', revision + '\n');
 // Le cache du service worker change de nom a chaque version publiee : sans cela,

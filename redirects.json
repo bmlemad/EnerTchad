@@ -567,13 +567,33 @@
       "permanent": true
     },
     {
+      "source": "/enerconseils",
+      "destination": "/ingenierie-services",
+      "permanent": true
+    },
+    {
+      "source": "/enerconseils/",
+      "destination": "/ingenierie-services",
+      "permanent": true
+    },
+    {
+      "source": "/enerconseils/index",
+      "destination": "/ingenierie-services",
+      "permanent": true
+    },
+    {
+      "source": "/enerconseils/index.html",
+      "destination": "/ingenierie-services",
+      "permanent": true
+    },
+    {
       "source": "/pole-enerconseils",
-      "destination": "/enerconseils/",
+      "destination": "/ingenierie-services",
       "permanent": true
     },
     {
       "source": "/pole-enerconseils.html",
-      "destination": "/enerconseils/",
+      "destination": "/ingenierie-services",
       "permanent": true
     },
     {
@@ -588,12 +608,12 @@
     },
     {
       "source": "/pole-enerconseils-conseil",
-      "destination": "/enerconseils/#conseil",
+      "destination": "/ingenierie-services#conseil",
       "permanent": true
     },
     {
       "source": "/pole-enerconseils-conseil.html",
-      "destination": "/enerconseils/#conseil",
+      "destination": "/ingenierie-services#conseil",
       "permanent": true
     },
     {
@@ -743,17 +763,17 @@
     },
     {
       "source": "/enerconseils/conseil",
-      "destination": "/enerconseils/#conseil",
+      "destination": "/ingenierie-services#conseil",
       "permanent": true
     },
     {
       "source": "/enerconseils/audits",
-      "destination": "/enerconseils/#audits",
+      "destination": "/ingenierie-services#audits",
       "permanent": true
     },
     {
       "source": "/enerconseils/esg",
-      "destination": "/enerconseils/#esg",
+      "destination": "/ingenierie-services#esg",
       "permanent": true
     },
     {

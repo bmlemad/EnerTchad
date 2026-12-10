@@ -1,7 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, existsSync } from 'node:fs';
-import { mkdir, copyFile, writeFile, rm } from 'node:fs/promises';
+import { mkdir, copyFile, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
+import { engineeringRoute, engineeringSource, withEngineeringRoute } from '../../lib/engineering-route.js';
 import { snapshotSources, recordTransformed } from './sources.mjs';
 import { FINGERPRINTS, readChrome, fingerprintContents } from './fingerprint.mjs';
 
@@ -36,7 +37,7 @@ try {
 const excluded = /^(?:\.github|scripts|qa|docs-sources|app|lib|reports)\//;
 const html = tracked.filter(p => p.endsWith('.html') && !excluded.test(p));
 const native = []; // lot 79 : Essentiel passe au gabarit commun (plus de page Next.js)
-const pages = html.map(source => ({ source, route: source === 'index.html' ? '/' : '/' + source.slice(0, -5), native: native.includes(source.slice(0, -5)) }));
+const pages = html.map(source => ({ source, route: source === engineeringSource ? engineeringRoute : source === 'index.html' ? '/' : '/' + source.slice(0, -5), native: native.includes(source.slice(0, -5)) }));
 const extensions = new Set(['.css','.js','.webp','.woff2','.jpg','.pdf','.png','.svg','.xlsx','.pptx','.zip','.webmanifest','.ics','.csv','.xml','.txt']);
 const publicWellKnown = new Set(['.well-known/security.txt']);
 // Public documents linked from the site (press kit); other Markdown files stay internal.
@@ -49,7 +50,12 @@ await mkdir('public', { recursive: true });
 await mkdir('.generated', { recursive: true });
 for (const path of assets) {
   await mkdir(dirname('public/' + path), { recursive: true });
-  await copyFile(path, 'public/' + path);
+  const target = 'public/' + path;
+  if (/^assets\/(?:data\/.*\.json|chrome\/.*\.(?:js|json))$/.test(path) || path === 'sw.js') {
+    await writeFile(target, withEngineeringRoute(await readFile(path, 'utf8')));
+  } else {
+    await copyFile(path, target);
+  }
 }
 await writeFile('.generated/site.json', JSON.stringify({ pages, assets }, null, 2));
 // Lot 26 (m10) : empreintes de contenu des feuilles et scripts de /assets/chrome/.

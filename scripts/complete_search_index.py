@@ -22,13 +22,15 @@ SECTIONS = (
     ('/intermediaire/', ('Transport & Logistique', 'Transport & Logistics')), ('/aval/raffinage', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/aval/rig-rig', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')),
     ('/aval/', ('Distribution & Commercialisation', 'Distribution & Marketing')),
     ('/petrochimie/', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/greentech/', ('GreenTech', 'GreenTech')),
-    ('/enertech/', ('EnerTech', 'EnerTech')), ('/enerconseils/', ('EnerConseils', 'EnerConseils')),
+    ('/enertech/', ('EnerTech', 'EnerTech')), ('/ingenierie-services', ('Ingénierie & Services', 'Engineering & Services')),
     ('/tchaditude/', ('Tchaditude', 'Tchaditude')), ('/boutique/', ('Solutions clients', 'Client solutions')),
     ('/journal-', ('Carnets', 'Notebooks')),
 )
 
 
 def source(route):
+    if route == '/ingenierie-services':
+        return ROOT / 'enerconseils/index.html'
     if route == '/':
         return ROOT / 'index.html'
     p = route.strip('/')

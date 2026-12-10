@@ -5,6 +5,7 @@ import { PRUNABLE } from './harden-export.mjs';
 import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
 import { withYouTubeBadge } from '../../lib/youtube.js';
+import { engineeringRoute, engineeringSource, withEngineeringRoute } from '../../lib/engineering-route.js';
 import { withNewsletterStatus } from '../../lib/newsletter.js';
 import { atlasPages, renderSubsite, commercialSitemap } from './subsites.mjs';
 import { hardenHtml, minifyCss } from './harden.mjs';
@@ -25,7 +26,7 @@ function text(node) { return node.data || (node.children || []).map(text).join('
 let preserved=0, native=0;
 for (const page of manifest.pages) {
   const before = await readFile(builtSource(page.source));
-  const after = await readFile(`out/${page.source}`);
+  const after = await readFile(page.source === engineeringSource ? 'out' + engineeringRoute + '.html' : `out/${page.source}`);
   const exported = elements(after.toString());
   if (/^en(?:-|$)/i.test(exported.find(el => el.name === 'html')?.attribs.lang || '')) {
     const scripts = exported.filter(el => el.name === 'script').map(el => el.attribs.src || '');
@@ -38,10 +39,10 @@ for (const page of manifest.pages) {
     }
   }
   if (!page.native) {
-    let expected = withYouTubeBadge(withNewsletterStatus(before.toString()));
+    let expected = withEngineeringRoute(withYouTubeBadge(withNewsletterStatus(before.toString())));
     const atlas = atlasPages.find(p => p.source === page.source);
     if (atlas) expected = renderSubsite(expected, atlas, 'atlas');
-    assert.equal(hash(after),hash(hardenHtml(inlineCritical(rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(expected, page.source), page.source)))))), versions), page.source, versions))),page.source); preserved++; continue;
+    assert.equal(hash(after),hash(hardenHtml(withEngineeringRoute(inlineCritical(rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(expected, page.source), page.source)))))), versions), page.source, versions)))),page.source); preserved++; continue;
   }
   native++;
   assert(after.toString().includes('/assets/chrome/audience-consent.js') && after.toString().includes('et-audience-consent'), page.source+' missing consent loader');
@@ -89,6 +90,9 @@ for(const asset of manifest.assets) {
     continue;
   }
   let original = await readFile(builtSource(asset));
+  if (/^assets\/(?:data\/.*\.json|chrome\/.*\.(?:js|json))$/.test(asset) || asset === 'sw.js') {
+    original = Buffer.from(withEngineeringRoute(original.toString()));
+  }
   if (/^assets\/chrome\/[^/]+\.(?:css|js)$/.test(asset)) original = Buffer.from(rewriteRefs(original.toString(), versions));
   const expected = asset === 'sitemap.xml' ? commercialSitemap(original.toString()) : asset.endsWith('.css') ? minifyCss(original.toString()) : original;
   // sw.js : le nom du cache porte la version publiee (scripts/next/finalize.mjs) ; le reste doit etre identique.
