@@ -890,6 +890,30 @@ RewriteRule ^pole\-enerchimie\-chimie\-eor\.html$ https://%{HTTP_HOST}/petrochim
 # /og-enerchimie.png /og-petrochimie.jpg 308!
 RewriteRule ^og\-enerchimie\.png$ https://%{HTTP_HOST}/og-petrochimie.jpg [R=308,END,NE]
 
+# /index / 308!
+RewriteRule ^index$ https://%{HTTP_HOST}/ [R=308,END,NE]
+
+# /ingenierie-services/ /ingenierie-services 308!
+RewriteRule ^ingenierie\-services/$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+
+# /index-en/ /index-en 308!
+RewriteRule ^index\-en/$ https://%{HTTP_HOST}/index-en [R=308,END,NE]
+
+# /ar/ /ar 308!
+RewriteRule ^ar/$ https://%{HTTP_HOST}/ar [R=308,END,NE]
+
+# /societe/ /societe 308!
+RewriteRule ^societe/$ https://%{HTTP_HOST}/societe [R=308,END,NE]
+
+# /contact/ /contact 308!
+RewriteRule ^contact/$ https://%{HTTP_HOST}/contact [R=308,END,NE]
+
+# /atlas/infrastructures-en/ /atlas/infrastructures-en 308!
+RewriteRule ^atlas/infrastructures\-en/$ https://%{HTTP_HOST}/atlas/infrastructures-en [R=308,END,NE]
+
+# /carnets/ /carnets 308!
+RewriteRule ^carnets/$ https://%{HTTP_HOST}/carnets [R=308,END,NE]
+
 # /en /index-en 308!
 RewriteRule ^en$ https://%{HTTP_HOST}/index-en [R=308,END,NE]
 
