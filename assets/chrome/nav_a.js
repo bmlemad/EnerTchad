@@ -208,7 +208,7 @@ try{(function(){
   var mq=window.matchMedia&&matchMedia('(min-width:1241px)');if(!mq)return;
   var moved=[];
   function place(){
-    var u=document.querySelector('#nav .nx-util .nx-util-in'),c=document.querySelector('#nav .nx-cta'),tog=document.getElementById('navTog');
+    var u=document.querySelector('#nav .nx-util-in'),c=document.querySelector('#nav .nx-cta'),tog=document.getElementById('navTog');
     if(!u||!c)return;
     if(mq.matches){
       if(moved.length)return;
