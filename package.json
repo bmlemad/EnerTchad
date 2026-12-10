@@ -8,11 +8,13 @@
     "build": "npm run prepare:site && next build --webpack && node scripts/next/finalize.mjs",
     "check:migration": "node scripts/next/verify.mjs"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "next": "16.3.8",
+    "html-react-parser": "5.2.7",
+    "next": "16.5.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "html-react-parser": "5.2.7"
+    "react-dom": "19.3.0"
   }
 }
