@@ -201,6 +201,68 @@ for (const path of ['/', '/index-en']) {
   }
 }
 
+for (const width of [390, 1440]) for (const theme of ['clair', 'sombre']) {
+  test(`visual system budgets — /ar ${theme} à ${width} px : panneau Investisseurs et bascule de thème`, async ({ page, request }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const light = theme === 'clair';
+    await page.addInitScript(on => {
+      if (!sessionStorage.getItem('qa-ar-theme')) {
+        localStorage.setItem('et-plight', on ? '1' : '0');
+        sessionStorage.setItem('qa-ar-theme', '1');
+      }
+    }, light);
+    await page.goto(new URL('/ar', base).href, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.querySelector('#et-consent')?.remove());
+    const root = page.locator('html');
+    await expect(root).toHaveAttribute('lang', 'ar');
+    await expect(root).toHaveAttribute('dir', 'rtl');
+
+    const panel = page.locator('#investisseurs-accueil .hm-inv');
+    const glass = on => on ? 'rgba(255, 255, 255, 0.5)' : 'rgba(10, 18, 32, 0.86)';
+    await expect(panel).toHaveCSS('background-color', glass(light));
+    await expect(panel).toHaveCSS('border-top-left-radius', '28px');
+    await expect(panel).toHaveCSS('direction', 'rtl');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
+
+    const contrast = await panel.evaluate(node => {
+      const channels = color => color.match(/[\d.]+/g).map(Number);
+      const background = channels(getComputedStyle(node).backgroundColor);
+      const backdrop = channels(getComputedStyle(document.documentElement).backgroundColor);
+      const blended = backdrop.slice(0, 3).map((c, i) => background[i] * background[3] + c * (1 - background[3]));
+      const luminance = rgb => rgb.slice(0, 3).map(c => c / 255)
+        .map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)
+        .reduce((sum, c, i) => sum + c * [.2126, .7152, .0722][i], 0);
+      return [...node.querySelectorAll('h2, p, a')].map(text => {
+        const foreground = luminance(channels(getComputedStyle(text).webkitTextFillColor));
+        const surface = luminance(blended);
+        return (Math.max(foreground, surface) + .05) / (Math.min(foreground, surface) + .05);
+      });
+    });
+    expect(Math.min(...contrast)).toBeGreaterThanOrEqual(4.5);
+
+    for (const href of ['/ar-investisseurs', '/publications', '/publications#pub-inv']) {
+      const link = panel.locator(`a[href="${href}"]`);
+      await expect(link).toBeVisible();
+      if (href.startsWith('/publications')) await expect(link).toHaveAttribute('hreflang', 'fr');
+      expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      await link.click({ trial: true });
+      const url = new URL(href, base);
+      const response = await request.get(url.href);
+      expect(response.status()).toBe(200);
+      if (url.hash) expect(await response.text()).toContain(`id="${url.hash.slice(1)}"`);
+    }
+
+    const themeSwitch = page.locator('#arh-theme');
+    if (width === 390) await page.locator('#arh-tog').click();
+    await expect(themeSwitch).toHaveAttribute('aria-pressed', light ? 'false' : 'true');
+    await themeSwitch.click();
+    await expect(themeSwitch).toHaveAttribute('aria-pressed', light ? 'true' : 'false');
+    await expect(panel).toHaveCSS('background-color', glass(!light));
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(panel).toHaveCSS('background-color', glass(!light));
+  });
+}
+
 // Menu et pied de page, « version mesurée » (7 décembre 2026, décision du DG ; pas de méga-menu, cf. 21 novembre).
 for (const theme of ['clair', 'sombre']) {
   test(`/amont/ ${theme} : panneau Activités en chaîne et pied resserré`, async ({ browser }) => {
