@@ -64,7 +64,10 @@ for (const path of assets) {
     await copyFile(path, target);
   }
 }
-await writeFile('.generated/site.json', JSON.stringify({ pages, assets }, null, 2));
+const journalImages = pages.some(page => page.route.startsWith('/journal-'))
+  ? await (await import('./journal-images.mjs')).buildJournalIllustrations('public')
+  : [];
+await writeFile('.generated/site.json', JSON.stringify({ pages, assets, journalImages }, null, 2));
 // Lot 26 (m10) : empreintes de contenu des feuilles et scripts de /assets/chrome/.
 const chrome = existsSync('public/assets/chrome') ? await readChrome('public') : {};
 // Import differe : prepare.test.mjs s'execute avant `npm ci` (htmlparser2 absent), sans /assets/chrome.

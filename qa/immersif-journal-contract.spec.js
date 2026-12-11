@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 // Lot 138 (phase C, articles du journal) : chaque article du journal, en français et en anglais, porte une et une seule scène immersive :
-// un passage de l'article posé dans la carte de verre sur une illustration. Contrat à 390 px et 1440 px, thèmes clair et sombre :
+// une illustration 16:10 et un passage dans une carte de verre. Contrat à 390 px et 1440 px, thèmes clair et sombre :
 // une scène visible de plus de 200 px, texte clair, aucun débordement horizontal, même passage en FR et en EN, page Carnets inchangée.
 // Dix articles représentatifs (courts, longs, avec tableau, entretiens, sans planche) ; les 66 pages sont couvertes par scripts/test_immersif_journal.mjs.
 
@@ -16,6 +16,10 @@ async function report(page, path, width, light) {
     const scene = document.querySelector('.im-journal');
     if (scene) { scene.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
     const heading = document.getElementById('im-journal-h');
+    const figure = scene?.querySelector('figure[data-journal-visual]');
+    const photo = figure?.querySelector('img');
+    if (photo) await photo.decode();
+    const rect = photo?.getBoundingClientRect();
     const headings = [...document.querySelectorAll('article h2')];
     return {
       scenes: document.querySelectorAll('.im-scene').length,
@@ -24,7 +28,12 @@ async function report(page, path, width, light) {
       headingColor: heading ? getComputedStyle(heading).color : '',
       index: heading ? headings.indexOf(heading) : -1,
       words: scene ? scene.querySelector('.jbody').innerText.split(/\s+/).filter(Boolean).length : 0,
-      bg: scene ? (scene.querySelector('.im-bg').getAttribute('src').match(/\/p\/([a-z-]+)-1400/) || [])[1] : '',
+      bg: figure?.dataset.journalVisual || '',
+      source: photo?.currentSrc || '',
+      alt: photo?.alt || '',
+      ratio: rect ? rect.width / rect.height : 0,
+      photoBeforeText: rect ? rect.bottom <= heading.getBoundingClientRect().top : false,
+      disclosure: figure?.querySelector('figcaption')?.innerText || '',
       labelled: scene ? scene.getAttribute('aria-labelledby') : '',
       overflow: document.documentElement.scrollWidth > innerWidth + 1,
     };
@@ -34,11 +43,12 @@ async function report(page, path, width, light) {
 const pages = [
   'journal-gaz-torche', 'journal-forage-directionnel', 'journal-gouvernance-avant-actifs', 'journal-enigme-densite-brut',
   'journal-interview-comptage', 'journal-mini-raffinerie-modulaire', 'journal-brut-par-camion', 'journal-mobile-stations',
-  'journal-prix-uree', 'journal-atlas-secteur',
+  'journal-prix-uree', 'journal-atlas-secteur', 'journal-methane-ogmp', 'journal-gpl-bois-energie',
 ];
 
 for (const slug of pages) {
-  test(`${slug} has one immersive scene, FR and EN, at 390 and 1440`, async ({ browser }) => {
+  test(`mobile navigation — ${slug} has one illustrated scene in FR and EN at 390 and 1440`, async ({ browser }) => {
+    test.setTimeout(120000);
     const page = await browser.newPage();
     const seen = {};
     for (const [path, lang] of [[`/${slug}`, 'fr'], [`/${slug}-en`, 'en']]) {
@@ -53,6 +63,12 @@ for (const slug of pages) {
           expect(r.words, label).toBeGreaterThanOrEqual(40);
           expect(r.labelled, label).toBe('im-journal-h');
           expect(r.overflow, label).toBe(false);
+          expect(r.alt, label).not.toBe('');
+          expect(r.ratio, label).toBeCloseTo(16 / 10, 1);
+          expect(r.photoBeforeText, label).toBe(true);
+          expect(r.source, label).toMatch(/\/assets\/img\/carnets-20261211\/[^/]+\.avif$/);
+          expect(r.disclosure, label).toMatch(lang === 'en' ? /No actual EnerTchad facility/ : /Aucune installation réelle/);
+          if (slug === 'journal-methane-ogmp') expect(r.bg, label).toBe('methane');
           seen[`${lang}`] = [r.index, r.bg];
         }
       }

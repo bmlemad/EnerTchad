@@ -17,6 +17,17 @@ import { builtSource } from './sources.mjs';
 // porte des URL /assets/chrome versionnees par empreinte (m10).
 const versions = JSON.parse(await readFile(FINGERPRINTS, 'utf8'));
 const manifest = JSON.parse(await readFile('.generated/site.json', 'utf8'));
+const { journalImageBudget } = await import('../../lib/journal-illustrations.js');
+if (manifest.journalImages?.length) {
+  const { default: sharp } = await import('sharp');
+  for (const asset of manifest.journalImages) {
+    const data = await readFile('out/' + asset);
+    const { width, height, format } = await sharp(data).metadata();
+    assert(data.length <= journalImageBudget, asset + ' exceeds the Carnets image budget');
+    assert.equal(width * 10, height * 16, asset + ' has the wrong ratio');
+    assert.equal(format, asset.endsWith('.avif') ? 'heif' : 'webp', asset);
+  }
+}
 const hash = value => createHash('sha256').update(value).digest('hex');
 function elements(html) {
   const result = [];
