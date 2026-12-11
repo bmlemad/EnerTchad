@@ -2,7 +2,7 @@ import { readFile, copyFile, mkdir, stat, rm, rename, writeFile } from 'node:fs/
 import { execFileSync } from 'node:child_process';
 import { dirname } from 'node:path';
 import { buildSubsites } from './subsites.mjs';
-import { withRigRigArchiveFeed } from '../../lib/rig-rig-coherence.js';
+import { withRigRigArchiveFeed, withRigRigArchiveSearch } from '../../lib/rig-rig-coherence.js';
 const manifest = JSON.parse(await readFile('.generated/site.json', 'utf8'));
 async function exists(path) { try { return (await stat(path)).isFile(); } catch { return false; } }
 for (const page of manifest.pages) {
@@ -54,4 +54,11 @@ try {
   console.log(execFileSync('python3', ['scripts/complete_search_index.py', '--out', 'out'], {encoding:'utf8'}).trim());
 } catch (error) {
   console.warn('Search index not rebuilt, tracked copies kept: ' + String(error.message).split('\n')[0]);
+}
+
+for (const lang of ['fr', 'en']) {
+  for (const path of [`out/assets/chrome/ftx_${lang}.json`, `out/assets/data/recherche-${lang}.json`]) {
+    const index = JSON.parse(await readFile(path, 'utf8'));
+    await writeFile(path, JSON.stringify(withRigRigArchiveSearch(index, lang)) + '\n');
+  }
 }
