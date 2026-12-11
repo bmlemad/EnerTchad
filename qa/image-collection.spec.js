@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const base=process.env.SITE_URL||'https://enertchad.com/';
 // 23 novembre 2026 (décision du DG) : les quatre segments reprennent les dessins au trait ; voir le test suivant.
-const routes=[['/enerconseils/','/pole-enerconseils-en','engineering'],['/greentech/','/pole-greentech-en','transition']];
+const routes=[['/greentech/','/pole-greentech-en','transition']];
 for(const en of [false,true])for(const width of [320,1440])test(`mobile navigation — conceptual image collection ${en?'en':'fr'} ${width}`,async({browser})=>{
   test.setTimeout(180000);
   const page=await browser.newPage({viewport:{width,height:900}});
@@ -55,10 +55,10 @@ for(const en of [false,true])for(const width of [320,1440])test(`mobile navigati
 
 // 30 novembre 2026 (décision du DG : « utilise uniquement les images réalistes », #349) : les quatre segments ouvrent sur une
 // illustration de synthèse réaliste (remplace les dessins au trait du 23 novembre), avec la mention « générée par IA ».
-for(const path of ['/amont/','/pole-amont-en','/intermediaire/','/pole-intermediaire-en','/petrochimie/','/pole-enerchimie-en','/aval/','/pole-aval-en'])test(`mobile navigation — segment hero uses a realistic illustration ${path}`,async({page})=>{
+for(const path of ['/amont/','/pole-amont-en','/intermediaire/','/pole-intermediaire-en','/petrochimie/','/pole-enerchimie-en','/aval/','/pole-aval-en','/ingenierie-services','/pole-enerconseils-en'])test(`mobile navigation — segment hero uses a realistic illustration ${path}`,async({page})=>{
   await page.goto(new URL(path,base).href,{waitUntil:'load'});
   await expect(page.locator('[data-et-image-credit]')).toHaveCount(1);
   const src=await page.locator('#top-pole img').first().evaluate(e=>e.currentSrc||e.src);
-  expect(src).toMatch(/\/assets\/img\/collection-202611(17|25)\//);
+  expect(src).toMatch(/\/assets\/img\/poles-20261211\/[^/]+\.avif$/);
   expect(src).not.toMatch(/\/assets\/img\/p\//);
 });
