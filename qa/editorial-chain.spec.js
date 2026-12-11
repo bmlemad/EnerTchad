@@ -8,6 +8,7 @@ for (const width of [390, 1440]) {
     await open(page, '/tchad');
     await page.evaluate(() => document.querySelector('#et-consent')?.remove());
     const chain = page.locator('#chaine-integree');
+    await expect(chain.locator('.pp-grid')).toHaveCSS('display', 'grid');
     const cards = chain.locator('article');
     await expect(cards).toHaveCount(5);
     await expect(cards.locator('.pp-k')).toHaveText([
