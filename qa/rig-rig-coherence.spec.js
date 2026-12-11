@@ -78,3 +78,19 @@ for (const width of [390, 1440]) {
     await expect(page.locator('main a[href="/communique/cp-2026-014"]')).toContainText('استُبدل الموقع');
   });
 }
+
+for (const lang of ['fr', 'en']) {
+  test(`forms, anchors and interactive — Rig-Rig archive in search (${lang})`, async ({ page }) => {
+    const suffix = lang === 'en' ? '-en' : '';
+    const archived = '/communique/cp-2026-014' + suffix;
+    const label = lang === 'en' ? /Archive · Site superseded/ : /Archive · Implantation remplacée/;
+    await openPage(page, '/recherche' + suffix + '?q=Moussoro');
+    const result = page.locator(`main a[href="${archived}"]`);
+    await expect(result).toContainText(label);
+    const payload = await page.request.get(new URL(`/assets/chrome/ftx_${lang}.json`, base).href);
+    expect(payload.ok()).toBe(true);
+    const archive = (await payload.json()).find(entry => entry.u === archived);
+    expect(archive.t).toMatch(label);
+    expect(archive.b.split('|')).toContain('kanem');
+  });
+}
