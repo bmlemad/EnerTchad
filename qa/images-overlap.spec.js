@@ -16,6 +16,17 @@ for (const width of [390, 1440]) test(`mobile navigation — secondary scene art
   const page=await browser.newPage({viewport:{width,height:900}});
   for(const path of ['/journal-former-avant-extraire','/journal-former-avant-extraire-en','/journal-criblage-eor','/journal-criblage-eor-en','/gouvernance','/gouvernance-en','/amont/developpement','/amont/developpement-en','/aval/reseau','/aval/reseau-en','/enerconseils/','/pole-enerconseils-en']){
     await page.goto(new URL(path,base).href,{waitUntil:'networkidle'});
+    if (path.startsWith('/journal-')) {
+      const image = page.locator('.im-journal [data-journal-visual] img');
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate(element => element.complete && element.naturalWidth > 0)).toBe(true);
+      const frame = await image.boundingBox();
+      expect(frame.width / frame.height, path).toBeCloseTo(16 / 10, 1);
+      const firstLetter = page.locator('.im-journal .jbody>p').first();
+      expect(await firstLetter.evaluate(element => getComputedStyle(element, '::first-letter').color), path).toBe('rgb(232, 205, 127)');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path).toBe(true);
+      continue;
+    }
     const images=page.locator('picture[data-et-bg-portrait]>img');
     expect(await images.count(),path).toBeGreaterThan(0);
     for(const image of await images.all()){
@@ -29,7 +40,6 @@ for (const width of [390, 1440]) test(`mobile navigation — secondary scene art
       expect(frame.src,path).toMatch(width===390?/-m720\.(avif|webp)$/:/-(800|1400)\.webp$/);
       if(width===390)expect(frame.photoRatio).toBeLessThan(1);
     }
-    if(path.startsWith('/journal-'))expect(await page.locator('.im-journal .jbody>p').first().evaluate(e=>getComputedStyle(e,'::first-letter').color),path+' scene drop cap').toBe('rgb(232, 205, 127)');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBe(true);
   }
   await page.close();
