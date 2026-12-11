@@ -5,7 +5,6 @@
     fleet: [['eq-vehicles','Véhicules','Vehicles'],['eq-fleet-location','Zones de circulation','Operating areas'],['eq-fleet-needs','Suivi / contrôle','Reporting / control'],['eq-fleet-date','Échéance','Preferred date']],
     engineering: [['eq-service','Mission','Assignment'],['eq-installation','Installation / projet','Facility / project'],['eq-phase','Phase du projet','Project phase'],['eq-engineering-location','Localisation','Location'],['eq-deliverable','Livrable / question','Output / question'],['eq-engineering-date','Échéance','Preferred date']]
   };
-  var services = ['amont','depot','raffinage','petrochimie','faisabilite','conception','assistance','suivi'];
   function kindFor(profile, mode) { return profile === 'ep' ? 'engineering' : profile === 'b2b' ? mode === 'fleet' ? 'fleet' : 'supply' : ''; }
   function summary(kind, values, en) {
     if (!fields[kind]) return '';
@@ -27,13 +26,14 @@
   if (!form || !root) return;
   var en = document.documentElement.lang === 'en', type = document.getElementById('ctType');
   var mode = document.getElementById('et-enquiry-mode'), service = document.getElementById('eq-service');
+  var services = Array.from(service.options, function (option) { return option.value; }).filter(Boolean);
   var params = new URLSearchParams(location.search), incomingService = params.get('service');
   var contextData=document.getElementById('et-enquiry-context-data'),data={};
   try{if(contextData)data=JSON.parse(contextData.textContent);}catch(error){}
   var context=contextFor(location.search,data,en);
   if (params.get('besoin') === 'flotte') mode.value = 'fleet';
   if (services.indexOf(incomingService) !== -1) {
-    if (Array.from(service.options).some(function (o) { return o.value === incomingService; })) service.value = incomingService;
+    service.value = incomingService;
     // Older engineering cards used the partnership profile. Keep those deep links useful.
     if (params.get('profil') === 'partenariat') {
       var ep = Array.from(type.options).find(function (o) { return o.dataset.contactProfile === 'ep'; });
