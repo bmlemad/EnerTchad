@@ -5,6 +5,7 @@ import { PRUNABLE } from './harden-export.mjs';
 import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
 import { withYouTubeBadge } from '../../lib/youtube.js';
+import { withRigRigArchiveFeed } from '../../lib/rig-rig-coherence.js';
 import { withEngineeringRoute } from '../../lib/engineering-route.js';
 import { withNewsletterStatus } from '../../lib/newsletter.js';
 import { atlasPages, renderSubsite, commercialSitemap } from './subsites.mjs';
@@ -94,6 +95,9 @@ for(const asset of manifest.assets) {
     original = Buffer.from(withEngineeringRoute(original.toString()));
   }
   if (/^assets\/chrome\/[^/]+\.(?:css|js)$/.test(asset)) original = Buffer.from(rewriteRefs(original.toString(), versions));
+  if (asset === 'feed.xml' || asset === 'feed-en.xml') {
+    original = Buffer.from(withRigRigArchiveFeed(original.toString(), asset === 'feed-en.xml' ? 'en' : 'fr'));
+  }
   const expected = asset === 'sitemap.xml' ? commercialSitemap(original.toString()) : asset.endsWith('.css') ? minifyCss(original.toString()) : original;
   // sw.js : le nom du cache porte la version publiee (scripts/next/finalize.mjs) ; le reste doit etre identique.
   if (asset === 'sw.js') {
