@@ -104,7 +104,13 @@ test('structured data slogan matches the header slogan', () => {
     assert(slogans.length && slogans.every(s => s === nav.fr.slogan || s === nav.en.slogan), page);
     if (/<html\b[^>]*\blang="en/.test(source)) assert(slogans.every(s => s === nav.en.slogan), page + ' : slogan anglais');
     for (const block of output.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []) JSON.parse(block.replace(/^<script[^>]*>|<\/script>$/g, ''));
-    assert.equal((source.match(/<title>[\s\S]*?<\/title>/) || [''])[0], (output.match(/<title>[\s\S]*?<\/title>/) || [''])[0], page + ' : titre inchangé');
+    const sourceTitle = source.match(/<title>[\s\S]*?<\/title>/)?.[0] || '';
+    const archivePrefix = {
+      'communique/cp-2026-014.html': 'Archive · Implantation remplacée · ',
+      'communique/cp-2026-014-en.html': 'Archive · Site superseded · '
+    }[page] || '';
+    assert.equal(output.match(/<title>[\s\S]*?<\/title>/)?.[0] || '',
+      sourceTitle.replace('<title>', '<title>' + archivePrefix), page + ' : titre attendu');
     checked++;
   }
   assert(checked >= 200, `pages vérifiées : ${checked}`);

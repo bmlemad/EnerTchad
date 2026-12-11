@@ -2,6 +2,7 @@ import { readFile, copyFile, mkdir, stat, rm, rename, writeFile } from 'node:fs/
 import { execFileSync } from 'node:child_process';
 import { dirname } from 'node:path';
 import { buildSubsites } from './subsites.mjs';
+import { withRigRigArchiveFeed } from '../../lib/rig-rig-coherence.js';
 const manifest = JSON.parse(await readFile('.generated/site.json', 'utf8'));
 async function exists(path) { try { return (await stat(path)).isFile(); } catch { return false; } }
 for (const page of manifest.pages) {
@@ -19,6 +20,10 @@ for (const page of manifest.pages) {
 }
 console.log(`Normalized ${manifest.pages.length} Next.js exports for Netlify pretty URLs.`);
 await buildSubsites();
+for (const [path, lang] of [['out/feed.xml', 'fr'], ['out/feed-en.xml', 'en']]) {
+  const feed = await readFile(path, 'utf8');
+  await writeFile(path, withRigRigArchiveFeed(feed, lang));
+}
 // Lot 20 : CSS minifie et politique CSP par page, sur l'export final (sous-sites compris).
 const { hardenExport } = await import('./harden-export.mjs');
 console.log(await hardenExport('out'));
