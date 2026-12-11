@@ -16,15 +16,20 @@ for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const suffix = en ? '-en' : '';
       const contacts = en
-        ? ['Supplier registration', 'Central purchasing membership', 'Purchasing enquiry']
-        : ['Référencement fournisseur', 'Adhésion à la centrale d’achat', 'Demande au service achats'];
+        ? ['Central purchasing membership', 'Purchasing enquiry']
+        : ['Adhésion à la centrale d’achat', 'Demande au service achats'];
       await open(page, '/achats' + suffix);
-      const profiles = ['fournisseur', 'centrale-achat', 'achats'];
-      const supplierLinks = [];
+      await page.locator('main a[href="#referencement"]').first().click();
+      await expect(page.locator('#sfForm')).toBeVisible();
+      await expect(page.locator('#sfForm [name="request_type"]')).toHaveValue(en ? 'Supplier listing' : 'Référencement fournisseur');
+      const profiles = ['centrale-achat', 'achats'];
+      const procurementLinks = [];
       for (const profile of profiles) {
-        supplierLinks.push(await page.locator(`main a[href="/contact${suffix}?profil=${profile}#ctForm"]`).first().getAttribute('href'));
+        const link = page.locator(`main a[href="/contact${suffix}?profil=${profile}#ctForm"]`).first();
+        await expect(link).toBeVisible();
+        procurementLinks.push(await link.getAttribute('href'));
       }
-      for (const [i, link] of supplierLinks.entries()) {
+      for (const [i, link] of procurementLinks.entries()) {
         await open(page, link);
         await expect(page.locator('#ctType')).toHaveValue(contacts[i]);
       }
@@ -41,7 +46,9 @@ for (const width of [390, 1440]) {
         await expect(page.locator('#et-enquiry-summary')).toHaveValue(/Mission|Assignment/);
       }
 
-      const alternate = await page.locator('#nav a.nx-lang').getAttribute('href');
+      const alternateLink = page.locator('#nav a.nx-lang');
+      await expect(alternateLink).toHaveAttribute('href', /service=distribution/);
+      const alternate = await alternateLink.getAttribute('href');
       expect(new URL(alternate, base).searchParams.get('service')).toBe('distribution');
       await open(page, alternate);
       await expect(page.locator('#eq-service')).toHaveValue('distribution');
