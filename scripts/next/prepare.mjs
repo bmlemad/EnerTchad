@@ -64,14 +64,6 @@ for (const path of assets) {
     await copyFile(path, target);
   }
 }
-// Generate a mobile derivative from the existing source using Next's sharp dependency.
-if (existsSync('public/assets/img/collection-20261117/refining-800.webp')) {
-  const sharp = (await import('sharp')).default;
-  const mobile = 'assets/img/collection-20261117/refining-480.webp';
-  await sharp('public/assets/img/collection-20261117/refining-800.webp').resize({width:480,withoutEnlargement:true}).webp({quality:75}).toFile('public/' + mobile);
-  await copyFile('public/' + mobile, mobile);
-  if (!assets.includes(mobile)) assets.push(mobile);
-}
 await writeFile('.generated/site.json', JSON.stringify({ pages, assets }, null, 2));
 // Lot 26 (m10) : empreintes de contenu des feuilles et scripts de /assets/chrome/.
 const chrome = existsSync('public/assets/chrome') ? await readChrome('public') : {};
