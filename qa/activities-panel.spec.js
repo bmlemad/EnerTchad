@@ -2,13 +2,13 @@ const {test,expect}=require('@playwright/test');
 const base=process.env.SITE_URL||'https://enertchad.com/';
 for(const path of ['/','/index-en','/savoirs','/publications-en']){
  for(const width of [390,1241,1440]){
-  test(`mega-menu — four panels, keyboard and viewport ${path} ${width}`,async({page})=>{
+  test(`mega-menu — three panels, keyboard and viewport ${path} ${width}`,async({page})=>{
    await page.setViewportSize({width,height:900});
    await page.goto(new URL(path,base).href,{waitUntil:'load'});
    await page.evaluate(()=>document.querySelector('#et-consent')?.remove());
    if(width<1241)await page.locator('#navTog').click();
-   await expect(page.locator('#nav [data-et-sub]')).toHaveCount(4);
-   for(const id of ['groupe','activites','ingenierie','ressources']){
+   await expect(page.locator('#nav [data-et-sub]')).toHaveCount(3); // 12 déc. 2026 : panneau Ingénierie & Services retiré (pôle 05 sous Activités)
+   for(const id of ['groupe','activites','ressources']){
     const toggle=page.locator('[aria-controls="et-sub-'+id+'"]'),panel=page.locator('#et-sub-'+id);
     await toggle.focus();await page.keyboard.press('Enter');
     await expect(panel).toBeVisible();await expect(toggle).toHaveAttribute('aria-expanded','true');

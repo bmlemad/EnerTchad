@@ -6,8 +6,8 @@ for(const en of [false,true])for(const width of [320,390,1241,1440]){
   await page.goto(new URL(en?'/index-en':'/',base).href,{waitUntil:'load'});
   if(width<1241)await page.locator('#navTog').click();
   const links=page.locator('#navLinks>.nav-item>a.nx-direct');
-  await expect(links).toHaveText(en?['The Group','Activities','Projects and locations','Engineering & Services','Commitments','Investors','Journal']:['Le Groupe','Activités','Projets et implantations','Ingénierie & Services','Engagements','Investisseurs','Carnets']);
-  for(let i=0;i<7;i++)await expect(links.nth(i)).toBeVisible();
+  await expect(links).toHaveText(en?['The Group','Activities','Projects and locations','Commitments','Investors','Journal & Documents']:['Le Groupe','Activités','Projets et implantations','Engagements','Investisseurs','Carnets & Documents']);
+  for(let i=0;i<6;i++)await expect(links.nth(i)).toBeVisible();
   const geometry=await links.evaluateAll(items=>items.map(a=>{const r=a.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top};}));
   for(const r of geometry){expect(r.left).toBeGreaterThanOrEqual(0);expect(r.right).toBeLessThanOrEqual(width+1);}
   if(width>=1241)expect(new Set(geometry.map(r=>Math.round(r.top))).size).toBe(1);
@@ -32,7 +32,7 @@ for (const lang of ['fr', 'en', 'ar']) for (const width of [390, 1440]) {
   await page.evaluate(() => document.querySelector('#et-consent')?.remove());
   const menu = page.locator(arabic ? '#arh-tog' : '#navTog');
   if (mobile) await menu.click();
-  const ids = arabic ? ['group','engineering'] : ['groupe','ingenierie'];
+  const ids = arabic ? ['group','engineering'] : ['groupe','activites'] // 12 déc. 2026 : le panneau Ingénierie & Services est retiré (pôle 05 sous Activités);
   const destinations = new Set();
   for (const id of ids) {
    const toggle = page.locator(arabic ? `#arh-mega-${id} summary` : `[aria-controls="et-sub-${id}"]`);
@@ -41,7 +41,7 @@ for (const lang of ['fr', 'en', 'ar']) for (const width of [390, 1440]) {
    await page.keyboard.press('Enter');
    await expect(panel).toBeVisible();
    const links = panel.locator('a[href]');
-   expect(await links.count()).toBeGreaterThanOrEqual(9);
+   expect(await links.count()).toBeGreaterThanOrEqual(arabic ? 9 : 6);
    for (const link of await links.all()) {
     const href = await link.getAttribute('href');
     destinations.add(href);

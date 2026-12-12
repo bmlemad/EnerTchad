@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { withPoleCompact } from '../lib/pole-compact.js';
+import { withEngineeringRoute } from '../lib/engineering-route.js';
 
 const PAGES = {
   'amont/index.html': 'out/amont/index.html', 'pole-amont-en.html': 'out/pole-amont-en.html',
@@ -24,7 +25,9 @@ for (const [source, built] of Object.entries(PAGES)) {
     assert.ok(/<section id="pages-segment"[^>]*><details class="pp-dfold"/.test(out), 'index des pages replié');
     assert.ok(!/<div class="pp-cap">/.test(out.match(/<section[^>]*id="conviction"[\s\S]*?<\/section>/)[0]), 'paragraphe répété retiré');
     const kept = links(out);
-    const lost = [...links(src)].filter(href => !kept.has(href));
+    // 12 décembre 2026 : l'ancienne adresse du pôle 05 (/enerconseils/) est réécrite en /ingenierie-services à l'export ;
+    // depuis que l'en-tête ne porte plus d'entrée « Ingénierie & Services », le lien de la page n'existe plus que sous sa forme réécrite.
+    const lost = [...links(withEngineeringRoute(src))].filter(href => !kept.has(href));
     assert.deepEqual(lost, [], `liens perdus : ${lost.join(', ')}`);
     assert.equal(withPoleCompact(out), out, 'idempotent');
   });

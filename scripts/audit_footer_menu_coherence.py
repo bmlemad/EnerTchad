@@ -9,8 +9,8 @@ for path in Path('out').rglob('*.html'):
     source = path.read_text()
     assert len(re.findall(r'<footer\b', source)) == 1, f'{path}: expected one footer'
     if 'id="navLinks"' in source and 'data-et-modern="industrial"' in source:
-        # 27 novembre 2026 : sept entrées globales, y compris sur les pages documentaires.
-        expected = 7
+        # 12 decembre 2026 : six entrees globales (Ingenierie & Services sous Activites) ; 27 novembre 2026 : sept entrees.
+        expected = 6
         assert len(re.findall(r'class="nav-trigger(?: [^"]*)?"', source)) == expected, f'{path}: {expected} header links'
         menus += 1
     if 'class="et-space-header' in source:
