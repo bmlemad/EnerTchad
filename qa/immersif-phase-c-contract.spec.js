@@ -52,7 +52,7 @@ test.describe('immersive phase C — aval, petrochimie, intermediaire, enertech'
             const h2 = glass && glass.querySelector('h2, h3');
             const labelId = scene && scene.getAttribute('aria-labelledby');
             const labelledBy = labelId ? document.getElementById(labelId) : null;
-            const darkText = root => { const out = []; if (!root) return out; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest('svg')) continue; const m = getComputedStyle(n.parentElement).color.match(/\d+/g).map(Number); if ((0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 < 0.5) out.push(n.parentElement.tagName + ':' + n.textContent.trim().slice(0, 30)); } return out; };
+            const darkText = root => { const out = []; if (!root) return out; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!n.textContent.trim() || n.parentElement.closest('svg, .et-map')) continue; /* 12 décembre 2026 : la carte (.et-map) porte son propre panneau clair, son texte sombre y est voulu */ const m = getComputedStyle(n.parentElement).color.match(/\d+/g).map(Number); if ((0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 < 0.5) out.push(n.parentElement.tagName + ':' + n.textContent.trim().slice(0, 30)); } return out; };
             const colour = el => el && getComputedStyle(el).color;
             const text = glass && glass.querySelector('p, li');
             const link = glass && glass.querySelector('a');
