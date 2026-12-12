@@ -2,7 +2,7 @@
   'use strict';
   var fields = {
     supply: [['eq-product','Produit','Product'],['eq-volume','Volume et unité','Volume and unit'],['eq-frequency','Fréquence / durée','Frequency / duration'],['eq-supply-location','Lieu de livraison','Delivery location'],['eq-supply-date','Échéance','Preferred date']],
-    fleet: [['eq-vehicles','Véhicules','Vehicles'],['eq-fleet-location','Zones de circulation','Operating areas'],['eq-fleet-needs','Suivi / contrôle','Reporting / control'],['eq-fleet-date','Échéance','Preferred date']],
+    fleet: [['eq-vehicles','Véhicules','Vehicles'],['eq-fleet-location','Zones de circulation','Operating areas'],['eq-fleet-volume','Consommation mensuelle (L/mois)','Monthly consumption (L/month)'],['eq-fleet-needs','Suivi / contrôle','Reporting / control'],['eq-fleet-date','Échéance','Preferred date']],
     engineering: [['eq-service','Mission','Assignment'],['eq-installation','Installation / projet','Facility / project'],['eq-phase','Phase du projet','Project phase'],['eq-engineering-location','Localisation','Location'],['eq-deliverable','Livrable / question','Output / question'],['eq-engineering-date','Échéance','Preferred date']]
   };
   function kindFor(profile, mode) { return profile === 'ep' ? 'engineering' : profile === 'b2b' ? mode === 'fleet' ? 'fleet' : 'supply' : ''; }
@@ -61,9 +61,20 @@
     document.querySelectorAll('#nav a[href]').forEach(function (link) {
       var classes=link.getAttribute('class')||'',label=(link.getAttribute('aria-label')||link.textContent||'').trim();
       var language=link.getAttribute('lang')||link.getAttribute('hreflang')||'';
-      var languageLink=/\bnx-lang\b/.test(classes)||link.id==='mLang'||/^(fr|en)$/.test(language)||/^(FR|EN|Français|English|Version française|English version)$/i.test(label);
+      var languageLink=/\bnx-lang\b/.test(classes)||link.id==='mLang'||/^(fr|en|ar)$/.test(language)||/^(FR|EN|Français|English|Version française|English version)$/i.test(label);
       if(!languageLink)return;
       var url = new URL(link.getAttribute('href'), location.origin);
+      if (url.pathname === '/ar-contact') {
+        if (kind === 'fleet') {
+          url.searchParams.set('besoin', 'flotte');
+          url.searchParams.set('secteur', 'transport-flottes');
+        } else if (url.searchParams.get('besoin') === 'flotte') {
+          url.searchParams.delete('besoin');
+          if (url.searchParams.get('secteur') === 'transport-flottes') url.searchParams.delete('secteur');
+        }
+        link.setAttribute('href', url.pathname + url.search + url.hash);
+        return;
+      }
       if (!/^\/contact(?:-en)?$/.test(url.pathname)) return;
       url.searchParams.delete('besoin'); url.searchParams.delete('service');
       url.searchParams.delete('projet');url.searchParams.delete('secteur');
