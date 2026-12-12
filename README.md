@@ -10,7 +10,7 @@ Site institutionnel d'**EnerTchad S.A.**, société pétrolière intégrée du T
 
 Dépôt = site (fichiers statiques à la racine). Aucune étape de build côté hôte.
 
-- **OVH (hébergement principal)** : export `out/` publié sur la branche `ovh-static` par le workflow *corporate-readiness-ovh*, puis déployé depuis le manager. `redirects.json` est la source unique des redirections, réécritures et en-têtes (ancien `vercel.json`, lot 84) ; `python3 scripts/gen_netlify_redirects.py` en régénère `_redirects`, dont `scripts/ovh/package.py` dérive le `.htaccess`.
+- **OVH (hébergement principal)** : export `out/` publié sur la branche `ovh-static` par le workflow *corporate-readiness-ovh*, puis mis en ligne par le workflow *ovh-sftp-deploy* (depuis le 28 novembre 2026 ; sans coupure depuis le 12 décembre 2026 : `scripts/ovh/publish_sftp.py` n'envoie que les fichiers modifiés, dans un dossier d'attente, puis les met en place par renommage atomique ; essais : `python3 scripts/test_ovh_publish.py`). `redirects.json` est la source unique des redirections, réécritures et en-têtes (ancien `vercel.json`, lot 84) ; `python3 scripts/gen_netlify_redirects.py` en régénère `_redirects`, dont `scripts/ovh/package.py` dérive le `.htaccess`.
 - **Netlify** : ne sert plus que la redirection 301 de l'ancienne adresse `enertchad.netlify.app`.
 
 Domaine : `enertchad.com`.
