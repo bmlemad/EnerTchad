@@ -33,7 +33,7 @@ for (const width of [390, 1440]) {
       const entry = page.locator(`.hm-maquette-routing a[href="${locale.stations}"]`);
       await entry.click();
       await expect(page).toHaveURL(new URL(locale.stations, base).href);
-      await expect(page.locator('#station-status')).toBeVisible();
+      await expect(page.locator('#station-status')).toBeInViewport({ ratio: 0.6 });
       await expect(page.locator('#station-status')).toHaveText(locale.status);
       const arabic = locale.lang === 'ar';
       if (arabic) {
@@ -43,12 +43,13 @@ for (const width of [390, 1440]) {
       } else {
         await expect(page.locator('#nav a.nx-langx')).toHaveAttribute('href', '/ar-aval#stations');
         await expect(page.locator('#top-pole a[href*="profil=partenariat"]')).toBeVisible();
+        await expect(page.locator('#top-pole a[href*="profil=particulier"]')).toBeVisible();
         await page.locator('#top-pole a[href="#reseau-carte"]').click();
         await expect(page.locator('#reseau-carte')).toBeInViewport();
         await expect(page).toHaveURL(new URL(locale.stations + '#reseau-carte', base).href);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
-      const action = page.locator(`${arabic ? '#stations' : '#top-pole'} a[href*="profil=particulier"]`);
+      const action = page.locator(`${arabic ? '#stations' : '#reseau-carte'} a[href*="profil=particulier"]`);
       await action.click();
       await checkContact(page, locale);
 
