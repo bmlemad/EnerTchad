@@ -5,9 +5,13 @@ for(const en of [false,true])for(const width of [320,1440]){
   test(`forms, anchors and interactive — home enquiry continuity ${en?'en':'fr'} ${width}`,async({browser})=>{
     const page=await browser.newPage({viewport:{width,height:900}});
     await page.goto(new URL(en?'/index-en':'/',base).href);await consent(page);
-    // Le parcours flotte ouvre la section dédiée de l’espace clients.
-    await page.locator('.hm-maquette-routing a[href$="#flottes"]').click();
+    // 12 décembre 2026 (parcours confirmé par le DG) : l’accueil propose quatre entrées par profil, chacune vers son bloc
+    // de l’espace clients ; la section des besoins (#besoin-client) y garde ses trois liens de contact.
+    const paths=page.locator('.hm-maquette-paths a[href*="/clients#"]');await expect(paths).toHaveCount(4);
+    expect((await paths.evaluateAll(a=>a.map(x=>x.getAttribute('href').split('#')[1]))).sort()).toEqual(['collectivites','flottes','industriels','operateurs']);
+    await page.locator('.hm-maquette-paths a[href$="#flottes"]').click();
     await expect(page).toHaveURL(en?/\/boutique\/en\/clients#flottes$/:/\/boutique\/clients#flottes$/);await consent(page);
+    await expect(page.locator('#flottes')).toBeVisible();
     const links=page.locator('#besoin-client .ec-contact');await expect(links).toHaveCount(3);
     for(const [i,sector] of ['industrie-chantiers','transport-flottes','operateurs-petroliers'].entries()){
       const url=new URL(await links.nth(i).getAttribute('href'),base);

@@ -13,7 +13,7 @@ for(const en of [false,true])for(const width of [320,1440])test(`mobile navigati
     expect(await image.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
     await expect(image).toHaveAttribute('alt',en?/Conceptual illustration/:/Illustration de synthèse/);
     const actual=await image.evaluate(e=>e.currentSrc);
-    expect(actual).toMatch(new RegExp(`${key}-(800|1400)\\.webp`));
+    expect(actual).toMatch(new RegExp(`${key}-(800|1400)\\.(webp|avif)`)); // 12 décembre 2026 : depuis le lot 6 du QA mobile (#606), l'image est servie en AVIF, WebP en repli
     if(width===320){
       const photo=await image.boundingBox();
       expect(Math.abs(photo.width/photo.height-16/9)).toBeLessThan(.02);

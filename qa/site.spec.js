@@ -500,7 +500,7 @@ test('SEO sitemap — every indexed URL resolves', async ({ request }) => {
 
 
 test('SEO representative pages — canonical matches requested route', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/boutique/clients', '/boutique/en/clients', '/investisseurs', '/investisseurs-en', '/faq', '/faq-en', '/amont/', '/aval/', '/intermediaire/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/'];
+  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/boutique/clients', '/boutique/en/clients', '/investisseurs', '/investisseurs-en', '/faq', '/faq-en', '/amont/', '/aval/', '/intermediaire/', '/greentech/', '/enertech/', '/tchaditude/', '/ingenierie-services']; // 12 décembre 2026 : /enerconseils/ redirige vers /ingenierie-services
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href);
     expect(response.status(), path).toBe(200);

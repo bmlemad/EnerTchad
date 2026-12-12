@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 
 // Contact garde ses feuilles bloquantes : le chrome différé déplaçait le titre et le bouton après la première peinture.
-export const CRITICAL_FILES = ['scripts/critical/pole.json', 'scripts/critical/journal-a.json', 'scripts/critical/journal-b.json', 'scripts/critical/aval-reseau.json', 'scripts/critical/boutique.json', 'scripts/critical/aval-hub.json', 'scripts/critical/home-fr.json', 'scripts/critical/home-en.json', 'scripts/critical/amont-hub.json', 'scripts/critical/atlas.json', 'scripts/critical/ar-pole.json', 'scripts/critical/ar-home.json', 'scripts/critical/hub-b.json', 'scripts/critical/hub-enerconseils.json', 'scripts/critical/hub-petrochimie.json', 'scripts/critical/hub-intermediaire.json', 'scripts/critical/hub-tchaditude.json', 'scripts/critical/boutique-clients.json', 'scripts/critical/petrochimie-produits.json', 'scripts/critical/services-ep.json', 'scripts/critical/projets.json', 'scripts/critical/gouvernance.json', 'scripts/critical/cibles-2030.json', 'scripts/critical/carnets.json', 'scripts/critical/nos-activites.json', 'scripts/critical/intermediaire-sites.json', 'scripts/critical/tchaditech-outils.json', 'scripts/critical/glossaire.json', 'scripts/critical/ar-investisseurs.json'];
+export const CRITICAL_FILES = ['scripts/critical/pole.json', 'scripts/critical/journal-a.json', 'scripts/critical/journal-b.json', 'scripts/critical/aval-reseau.json', 'scripts/critical/boutique.json', 'scripts/critical/aval-hub.json', 'scripts/critical/home-fr.json', 'scripts/critical/home-en.json', 'scripts/critical/amont-hub.json', 'scripts/critical/atlas.json', 'scripts/critical/ar-pole.json', 'scripts/critical/ar-home.json', 'scripts/critical/hub-b.json', 'scripts/critical/hub-enerconseils.json', 'scripts/critical/hub-petrochimie.json', 'scripts/critical/hub-intermediaire.json', 'scripts/critical/hub-tchaditude.json', 'scripts/critical/boutique-clients.json', 'scripts/critical/petrochimie-produits.json', 'scripts/critical/services-ep.json', 'scripts/critical/projets.json', 'scripts/critical/gouvernance.json', 'scripts/critical/cibles-2030.json', 'scripts/critical/carnets.json', 'scripts/critical/nos-activites.json', 'scripts/critical/intermediaire-sites.json', 'scripts/critical/tchaditech-outils.json', 'scripts/critical/glossaire.json', 'scripts/critical/ar-investisseurs.json', 'scripts/critical/editorial-b.json'];
 // Lot 38 : les feuilles différées sont téléchargées en priorité la plus basse (media="not all")
 // et ne s'appliquent qu'une fois l'image du héros chargée PUIS peinte (deux images d'animation :
 // le recalcul de style des feuilles complètes, ~200 ms à CPU ×4, ne retarde plus la peinture du
@@ -213,9 +213,9 @@ export const deferScripts = html => html.replace(DEFER_RX, '<script defer src="$
 // 217 sources). Page courante marquée aria-current comme les autres entrées. Idempotent.
 const NAV_CAPS = {
   fr: { tech: '/enertech/', green: ['/greentech/', 'Durabilité', 'GreenTech : eau, torchage, HSE-Q', 'greentech/index.html'],
-        human: ['/tchaditude/', 'Capital humain', 'Tchaditude : académie, relève', 'tchaditude/index.html'] },
+        human: ['/tchaditude/', 'Capital humain', 'Académie EnerTchad : formation, relève', 'tchaditude/index.html'] },
   en: { tech: '/pole-enertech-en', green: ['/pole-greentech-en', 'Sustainability', 'GreenTech: water, flaring, HSE-Q', 'pole-greentech-en.html'],
-        human: ['/pole-tchaditude-en', 'Human capital', 'Tchaditude: academy, next generation', 'pole-tchaditude-en.html'] },
+        human: ['/pole-tchaditude-en', 'Human capital', 'EnerTchad Academy: training, next generation', 'pole-tchaditude-en.html'] },
 };
 export function navCapabilities(html, page = '') {
   for (const lang of ['fr', 'en']) {
