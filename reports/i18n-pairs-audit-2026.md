@@ -1,6 +1,6 @@
 # Audit des paires linguistiques — 2026
 
-- Pages HTML inspectées : **318**
+- Pages HTML inspectées : **320**
 - Relations hreflang vérifiées : **657**
 - Anomalies : **0**
 
