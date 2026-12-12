@@ -72,4 +72,40 @@ if fails:
     print(out)
 shutil.rmtree(root, ignore_errors=True)
 print(f'{len(fails)} défaut(s)')
-sys.exit(1 if fails else 0)
+if fails:
+    sys.exit(1)
+
+# Mode --from-history : un fichier retiré de l'export part ; un fichier jamais exporté ou modifié sur le serveur reste.
+root = tempfile.mkdtemp(prefix='ovh-prune-test-')
+site, srv = os.path.join(root, 'site'), os.path.join(root, 'srv')
+www = os.path.join(srv, 'www-git')
+G = ['git', '-C', site, '-c', 'user.name=t', '-c', 'user.email=t@t']
+for i in range(120):
+    put(site, f'p/page{i}.html', 'x')
+    put(www, f'p/page{i}.html', 'x')
+put(site, 'retire/a.html', 'abc')
+put(site, 'retire/b.html', 'abcd')
+subprocess.run(['git', '-C', site, 'init', '-q'], check=True)
+subprocess.run([*G, 'add', '-A'], check=True)
+subprocess.run([*G, 'commit', '-q', '-m', '1'], check=True)
+subprocess.run([*G, 'rm', '-q', '-r', 'retire'], check=True)
+subprocess.run([*G, 'commit', '-q', '-m', '2'], check=True)
+for rel, text in {'retire/a.html': 'abc', 'retire/b.html': 'modifié sur le serveur', 'inconnu.txt': 'u', '.git/x': 'g'}.items():
+    put(www, rel, text)
+lines = []
+for d, _, fs in os.walk(www):
+    for f in fs:
+        p = os.path.join(d, f)
+        lines.append(f'-rw-r--r--  u/g {os.path.getsize(p):>10} 2026-12-12 10:00:00 www-git/{os.path.relpath(p, www)}')
+open(listing := os.path.join(root, 'find.txt'), 'w').write('\n'.join(lines) + '\n')
+r = subprocess.run([sys.executable, os.path.join(HERE, 'ovh', 'prune_sftp.py'), '--site', site, '--listing', listing,
+                    '--from-history', '--sftp', f'sftp -D "{SERVER}"', '--sftp-cwd', srv], capture_output=True, text=True)
+out = r.stdout + r.stderr
+left = {os.path.relpath(os.path.join(d, f), www) for d, _, fs in os.walk(www) for f in fs}
+ok = r.returncode == 0 and 'retire/a.html' not in left and {'retire/b.html', 'inconnu.txt', '.git/x'} <= left \
+    and len(left) == 123 and '1 à supprimer' in out
+print(('ok   ' if ok else 'KO   ') + 'historique : seul le fichier retiré du site et inchangé est supprimé')
+if not ok:
+    print(out)
+shutil.rmtree(root, ignore_errors=True)
+sys.exit(0 if ok else 1)
