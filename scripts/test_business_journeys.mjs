@@ -52,6 +52,8 @@ test('three sector pathways retain source details, useful resources and scoped e
     const before=nodes(source);
     for(const id of ['industriels','flottes','operateurs']){
       let expected=text(before.find(n=>n.attribs?.id===id));
+      if(id==='industriels') expected=expected.replace('Présenter un besoin d’approvisionnement','Demander un devis indicatif de carburant')
+        .replace('Discuss a supply requirement','Request an indicative fuel quote');
       if(id==='flottes') expected=expected.replace('Décrire votre flotte','Demander un devis indicatif pour ma flotte')
         .replace('Describe your fleet','Request an indicative fleet quote');
       if(id==='operateurs') expected=expected.replace('Présenter un projet technique','Demander une étude technique')

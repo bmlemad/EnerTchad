@@ -65,6 +65,11 @@
       if(!languageLink)return;
       var url = new URL(link.getAttribute('href'), location.origin);
       if (url.pathname === '/ar-contact') {
+        if (kind === 'supply' && context.sector === 'industrie-chantiers') {
+          url.searchParams.set('secteur', context.sector);
+        } else if (url.searchParams.get('secteur') === 'industrie-chantiers') {
+          url.searchParams.delete('secteur');
+        }
         if (kind === 'engineering') {
           if (service.value) url.searchParams.set('service', service.value);
           else url.searchParams.delete('service');
@@ -89,7 +94,7 @@
       url.searchParams.delete('activite');
       if(context.activity)url.searchParams.set('activite',context.activity);
       if(context.project)url.searchParams.set('projet',context.project);
-      if(context.sector)url.searchParams.set('secteur',context.sector);
+      if(context.sector && (context.sector !== 'industrie-chantiers' || kind === 'supply')) url.searchParams.set('secteur',context.sector);
       if (kind === 'fleet') url.searchParams.set('besoin','flotte');
       if (kind === 'engineering' && service.value) url.searchParams.set('service',service.value);
       else if (kind === 'engineering' && services.indexOf(incomingService) !== -1) url.searchParams.set('service',incomingService);
