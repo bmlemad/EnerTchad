@@ -25,6 +25,8 @@
   var params = new URLSearchParams(location.search);
   var incoming = (params.get('profil') || '').toLowerCase();
   if (arabic && incoming === 'b2b' && params.get('besoin') === 'flotte') incoming = 'flotte';
+  var industry = params.get('secteur') === 'industrie-chantiers';
+  var industryGuidance = arabic && document.getElementById('ct-industry-guidance');
   var fleetGuidance = arabic && document.getElementById('ct-fleet-guidance');
   var studyFields = arabic && document.getElementById('ct-study-fields');
   var studyService = arabic && document.getElementById('ct-study-service');
@@ -43,6 +45,8 @@
     var domain = study && (studyService.selectedOptions[0]?.dataset.service || '');
     if (studyFields) studyFields.hidden = !study;
     if (studyService) studyService.disabled = !study;
+    var industrySupply = arabic && profile === 'b2b' && industry;
+    if (industryGuidance) industryGuidance.hidden = !industrySupply;
     if (fleetGuidance) fleetGuidance.hidden = !fleet;
     if (fleet) profile = 'b2b';
     document.querySelectorAll('a[href]').forEach(function (link) {
@@ -67,6 +71,8 @@
         url.searchParams.delete('besoin');
         if (url.searchParams.get('secteur') === 'transport-flottes') url.searchParams.delete('secteur');
       }
+      if (industrySupply) url.searchParams.set('secteur', 'industrie-chantiers');
+      else if (arabic && url.searchParams.get('secteur') === 'industrie-chantiers') url.searchParams.delete('secteur');
       if (study) {
         if (domain) url.searchParams.set('service', domain);
         else url.searchParams.delete('service');
@@ -81,8 +87,8 @@
   select.addEventListener('change', syncLanguageLinks);
   if (studyService) {
     studyService.addEventListener('change', syncLanguageLinks);
-    form.addEventListener('reset', function () { setTimeout(syncLanguageLinks, 0); });
   }
+  if (studyService || industryGuidance) form.addEventListener('reset', function () { setTimeout(syncLanguageLinks, 0); });
   syncLanguageLinks();
   if (location.hash === '#ctForm') form.focus({ preventScroll: true });
 })();
