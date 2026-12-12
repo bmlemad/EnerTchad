@@ -213,9 +213,9 @@ export const deferScripts = html => html.replace(DEFER_RX, '<script defer src="$
 // 217 sources). Page courante marquée aria-current comme les autres entrées. Idempotent.
 const NAV_CAPS = {
   fr: { tech: '/enertech/', green: ['/greentech/', 'Durabilité', 'GreenTech : eau, torchage, HSE-Q', 'greentech/index.html'],
-        human: ['/tchaditude/', 'Capital humain', 'Tchaditude : académie, relève', 'tchaditude/index.html'] },
+        human: ['/tchaditude/', 'Capital humain', 'Académie EnerTchad : formation, relève', 'tchaditude/index.html'] },
   en: { tech: '/pole-enertech-en', green: ['/pole-greentech-en', 'Sustainability', 'GreenTech: water, flaring, HSE-Q', 'pole-greentech-en.html'],
-        human: ['/pole-tchaditude-en', 'Human capital', 'Tchaditude: academy, next generation', 'pole-tchaditude-en.html'] },
+        human: ['/pole-tchaditude-en', 'Human capital', 'EnerTchad Academy: training, next generation', 'pole-tchaditude-en.html'] },
 };
 export function navCapabilities(html, page = '') {
   for (const lang of ['fr', 'en']) {
