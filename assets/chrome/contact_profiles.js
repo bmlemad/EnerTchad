@@ -79,7 +79,10 @@
     });
   }
   select.addEventListener('change', syncLanguageLinks);
-  if (studyService) studyService.addEventListener('change', syncLanguageLinks);
+  if (studyService) {
+    studyService.addEventListener('change', syncLanguageLinks);
+    form.addEventListener('reset', function () { setTimeout(syncLanguageLinks, 0); });
+  }
   syncLanguageLinks();
   if (location.hash === '#ctForm') form.focus({ preventScroll: true });
 })();

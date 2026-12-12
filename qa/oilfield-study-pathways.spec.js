@@ -95,6 +95,11 @@ for (const width of [390, 1440]) {
       await open(page, await alternate.getAttribute('href'));
       await checkForm(page, target, 'amont');
       await expect(page.locator('#ctMsg')).toHaveValue('');
+      if (target.lang === 'ar') {
+        await page.locator('#ctForm').evaluate(form => form.reset());
+        await expect(page.locator('#ct-study-fields')).toBeHidden();
+        await expect(page.locator('#ct-study-service')).toBeDisabled();
+      }
       expect(blocked).toEqual([]);
     });
   }
