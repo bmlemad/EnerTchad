@@ -72,7 +72,7 @@ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(fa
   links.querySelectorAll('.nav-item>.nav-trigger').forEach(function(btn){
     var item=btn.closest('.nav-item');if(!item)return;
     btn.addEventListener('click',function(ev){
-      if(!mqM.matches)return; /* desktop : géré par nav_a.js */
+      if(!mqM.matches || btn.matches('a[href]'))return; /* desktop : géré par nav_a.js */
       ev.preventDefault();
       var was=item.classList.contains('open');
       links.querySelectorAll('.nav-item.open').forEach(function(i){if(i!==item){i.classList.remove('open');var b=i.querySelector('.nav-trigger');if(b)b.setAttribute('aria-expanded','false');}});
