@@ -10,11 +10,11 @@ const yes = { root: '/x', exists: () => true }, no = { root: '/x', exists: () =>
 
 test('source AVIF insérée avant l’image, WebP conservé en repli', () => {
   const out = withHeroAvif(page, yes);
-  assert.ok(out.includes(`<picture data-et-realiste="transport"><source type="image/avif" srcset="${B}-800.avif 800w, ${B}-1400.avif 1400w" sizes="100vw">${img}</picture>`));
+  assert.ok(out.includes(`<picture data-et-realiste="transport"><source type="image/avif" srcset="${B}-800.avif 800w, ${B}-1400.avif 1400w" sizes="(max-width:600px) 60vw, 100vw">${img}</picture>`));
 });
 test('préchargement basculé en AVIF, avec son type', () => {
   const out = withHeroAvif(page, yes);
-  assert.ok(out.includes(`<link id="et-bg-hero-preload" rel="preload" as="image" type="image/avif" href="${B}-1400.avif" imagesrcset="${B}-800.avif 800w, ${B}-1400.avif 1400w" imagesizes="100vw" fetchpriority="high">`));
+  assert.ok(out.includes(`<link id="et-bg-hero-preload" rel="preload" as="image" type="image/avif" href="${B}-1400.avif" imagesrcset="${B}-800.avif 800w, ${B}-1400.avif 1400w" imagesizes="(max-width:600px) 60vw, 100vw" fetchpriority="high">`));
 });
 test('sans variante AVIF sur le disque : page inchangée', () => {
   assert.equal(withHeroAvif(page, no), page);
