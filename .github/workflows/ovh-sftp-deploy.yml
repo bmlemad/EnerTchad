@@ -159,12 +159,16 @@ jobs:
           done
           echo "En ligne : $REV"
 
-      # 12 décembre 2026 : inventaire en lecture seule du dossier servi, comparé à l'export (fichiers restés sur le
-      # serveur alors qu'ils ne sont plus dans le site). Rien n'est écrit ni supprimé ; l'étape ne bloque jamais.
-      - name: Inventory of the served folder (read only)
+      # 12 décembre 2026 : inventaire du dossier servi, comparé à l'export (fichiers restés sur le serveur alors qu'ils
+      # ne sont plus dans le site). Demande du DG du même jour (« supprime les fichiers obsolètes ») : les fichiers du
+      # manifeste relu scripts/ovh/obsolete-20261212.tsv sont supprimés (scripts/ovh/prune_sftp.py : chaque fichier est
+      # revérifié sur une liste fraîche ; rien hors manifeste n'est touché), puis l'inventaire est refait. Une fois les
+      # fichiers partis, la suppression ne trouve plus rien à faire. L'étape ne bloque jamais la mise en ligne.
+      - name: Remove the files of the reviewed manifest, then inventory the served folder
         continue-on-error: true
         env:
           LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+          SSHPASS: ${{ secrets.OVH_SFTP_PASSWORD }}
         run: |
           sudo apt-get install -y -qq --no-install-recommends lftp
           cat > /tmp/find.lftp <<EOF
@@ -176,5 +180,9 @@ jobs:
           find -l "$OVH_DIR"
           bye
           EOF
+          lftp -f /tmp/find.lftp > /tmp/find.txt
+          python3 tools/scripts/ovh/prune_sftp.py --site site --listing /tmp/find.txt --manifest tools/scripts/ovh/obsolete-20261212.tsv --remote-dir "$OVH_DIR" \
+            --sftp "sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=yes -oUserKnownHostsFile=$HOME/.ssh/known_hosts -oPreferredAuthentications=password,keyboard-interactive -oPubkeyAuthentication=no -oNumberOfPasswordPrompts=1 -oForwardAgent=no -oForwardX11=no -oConnectTimeout=30 -oServerAliveInterval=15 -oServerAliveCountMax=4" \
+            --dest "$OVH_USER@$OVH_HOST" || echo "::warning::Suppression incomplète : voir le journal."
           lftp -f /tmp/find.lftp > /tmp/find.txt
           python3 tools/scripts/ovh/inventory_sftp.py --site site --listing /tmp/find.txt --root "$OVH_DIR"

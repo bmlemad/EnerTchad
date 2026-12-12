@@ -90,6 +90,8 @@ jobs:
         run: node --test scripts/test_search_accessibility.mjs
       - name: Check the no-downtime SFTP publisher against a local SFTP server
         run: python3 scripts/test_ovh_publish.py
+      - name: Check the manifest-driven server cleanup against a local SFTP server
+        run: python3 scripts/test_ovh_prune.py
       - run: npm ci
       - name: Check priority image subjects and bilingual content preservation
         run: node --test scripts/test_priority_imagery.mjs scripts/test_realistic_images.mjs
