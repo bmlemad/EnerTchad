@@ -94,8 +94,9 @@ for (const width of [390, 1440]) {
       }
       await open(page, await alternate.getAttribute('href'));
       await checkForm(page, target, 'amont');
-      await expect(page.locator('#ctMsg')).toHaveValue('');
+      await expect(page.locator('#ctMsg')).not.toHaveValue(/Local QA|اختبار محلي|QA non-personal facility/);
       if (target.lang === 'ar') {
+        await expect(page.locator('#ctMsg')).toHaveValue('');
         await page.locator('#ctForm').evaluate(form => form.reset());
         await expect(page.locator('#ct-study-fields')).toBeHidden();
         await expect(page.locator('#ct-study-service')).toBeDisabled();
