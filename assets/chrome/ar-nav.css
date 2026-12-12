@@ -61,3 +61,6 @@ html.et-plight .arh-sd-fr{color:#7A5410}
   html.arh-locked .arbar,html.arh-sd-on .arbar{display:none}
 }
 @media print{.arh-srch,.arh-sd,.arbar,.arbar-sp{display:none!important}}
+
+/* Keep the Arabic careers entry below the sticky header when reached by its anchor. */
+#candidature { scroll-margin-block-start: 6rem; }
