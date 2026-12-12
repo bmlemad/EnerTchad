@@ -34,7 +34,7 @@
       var languageLink = /\bnx-lang\b/.test(link.getAttribute('class') || '') ||
         /^(fr|en|ar)$/.test(link.getAttribute('hreflang') || link.getAttribute('lang') || '') ||
         /^(Version française|English version|Français|English|FR|EN|ع)$/i.test(link.getAttribute('aria-label') || (link.textContent || '').trim());
-      if (url.pathname === '/ar-contact' && url.hash === '#candidature') return;
+      if (url.pathname === '/ar-contact' && ['#candidature', '#institutions'].includes(url.hash)) return;
       var followsSelection = link.getAttribute('data-et-contact-context') === 'true';
       // Keep explicit business routes (such as investor contact) independent
       // from the current form selection. Only language and generic links follow it.

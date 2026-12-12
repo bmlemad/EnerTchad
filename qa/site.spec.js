@@ -306,12 +306,11 @@ test('hubs — liens internes accessibles et sans 4xx/5xx', async ({ request }) 
 
 
 test('trust center — FR / EN / AR', async ({ browser }) => {
-  // Six blocs (12 novembre 2026) : sur les accueils FR et EN, les sorties tiennent dans la bande Contact
-  // (quatre liens) ; l'accueil arabe suit depuis le 14 novembre 2026 (même bande Contact, quatre liens).
+  // Les trois accueils donnent un accès distinct aux institutions et à la presse.
   const cases = [
-    ['/', 'fr', 'contact-accueil-title', 4],
-    ['/index-en', 'en', 'contact-accueil-title', 4],
-    ['/ar', 'ar', 'contact-accueil-title', 4],
+    ['/', 'fr', 'contact-accueil-title', 5],
+    ['/index-en', 'en', 'contact-accueil-title', 5],
+    ['/ar', 'ar', 'contact-accueil-title', 5],
   ];
   for (const [path, lang, label, count] of cases) {
     const trust = `section[aria-labelledby="${label}"]`;
@@ -325,7 +324,7 @@ test('trust center — FR / EN / AR', async ({ browser }) => {
     await expect(page.locator('html').first(), path).toHaveAttribute('lang', lang);
     await expect(page.locator(trust).first(), path).toBeVisible();
     // 1er décembre 2026 (#382) : la bande Contact porte aussi la mention des illustrations IA (lien vers les crédits, FR et EN) ;
-    // elle n'est pas une sortie et ne compte pas dans les quatre liens.
+    // Le lien de crédit est exclu du décompte des sorties.
     const exits = trust + ' a[href]:not([href*="credits-photos"])';
     await expect(page.locator(exits), path).toHaveCount(count);
     await expect(page.locator(exits).first(), path).toHaveAttribute('href', /.+/);
