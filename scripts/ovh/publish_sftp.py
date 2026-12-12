@@ -114,7 +114,7 @@ def main():
     ap.add_argument('--live-rev', default='', help='contenu de deploy-version.txt servi par le site')
     ap.add_argument('--full', action='store_true')
     ap.add_argument('--depth', type=int, default=200)
-    ap.add_argument('--parallel', type=int, default=4)
+    ap.add_argument('--parallel', type=int, default=6)
     ap.add_argument('--sftp', required=True, help="commande sftp et ses options, sans -b ni destination (ex. « sshpass -e sftp -o… »)")
     ap.add_argument('--dest', default='', help='destination sftp (utilisateur@hôte) ; vide pour un serveur local (-D)')
     ap.add_argument('--sftp-cwd', default=None, help='répertoire de travail du client sftp (essais locaux)')
@@ -208,10 +208,25 @@ def main():
     lines += [f'-mkdir {q(d)}' for d in sorted(alld, key=lambda d: (d.count('/'), d))]
     assets = [(s, n) for s, n in staged if not PAGE_RE.search(n)]
     pages = [(s, n) for s, n in staged if PAGE_RE.search(n)]
-    lines += [f'rename {q(s)} {q(n)}' for s, n in assets + pages]
-    lines += [f'rename {marker_stage} {MARKER}', f'rm {PENDING}', f'-rm {STAGE}/.htaccess', f'-rmdir {STAGE}']
-    if sftp.run(lines, 'bascule') != 0:
-        print('Bascule interrompue : le prochain passage renverra tous les fichiers.', file=sys.stderr)
+    fail = 'Bascule interrompue : le prochain passage renverra tous les fichiers.'
+    if sftp.run(lines, 'bascule (témoin, dossiers)') != 0:
+        print(fail, file=sys.stderr)
+        return 1
+    # Renommages en parallèle (le serveur répond lentement à chaque opération) : toutes les ressources, puis toutes
+    # les pages. Chaque renommage reste atomique ; l'ordre ressources → pages → version est conservé.
+    for label, group in (('ressources', assets), ('pages', pages)):
+        if not group:
+            continue
+        kk = max(1, min(a.parallel, len(group)))
+        parts = [[f'cd {q(rd)}'] for _ in range(kk)]
+        for i, (s, n) in enumerate(group):
+            parts[i % kk].append(f'rename {q(s)} {q(n)}')
+        if sftp.run_parallel(parts, f'bascule ({label})') != 0:
+            print(fail, file=sys.stderr)
+            return 1
+    if sftp.run([f'cd {q(rd)}', f'rename {marker_stage} {MARKER}', f'rm {PENDING}', f'-rm {STAGE}/.htaccess',
+                 f'-rmdir {STAGE}'], 'bascule (version)') != 0:
+        print(fail, file=sys.stderr)
         return 1
     t3 = time.time()
     print(f'Préparation {t1 - t0:.1f} s ; envoi {t2 - t1:.1f} s ({len(assets)} ressource(s), {len(pages)} page(s)) ; '
