@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
 import { withYouTubeBadge } from '../../lib/youtube.js';
 import { withRigRigArchiveFeed } from '../../lib/rig-rig-coherence.js';
+import { withDirectMobileLinks } from '../../lib/project-architecture.js';
 import { withEngineeringRoute } from '../../lib/engineering-route.js';
 import { withNewsletterStatus } from '../../lib/newsletter.js';
 import { atlasPages, renderSubsite, commercialSitemap } from './subsites.mjs';
@@ -103,7 +104,7 @@ for(const asset of manifest.assets) {
   }
   let original = await readFile(builtSource(asset));
   if (/^assets\/(?:data\/.*\.json|chrome\/.*\.(?:js|json))$/.test(asset) || asset === 'sw.js') {
-    original = Buffer.from(withEngineeringRoute(original.toString()));
+    original = Buffer.from(withDirectMobileLinks(asset, withEngineeringRoute(original.toString())));
   }
   if (/^assets\/chrome\/[^/]+\.(?:css|js)$/.test(asset)) original = Buffer.from(rewriteRefs(original.toString(), versions));
   if (asset === 'feed.xml' || asset === 'feed-en.xml') {
