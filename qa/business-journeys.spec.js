@@ -8,8 +8,13 @@ for(const language of ['fr','en'])for(const width of [320,1440]){
     await page.goto(new URL(en?'/projets-en#avancement':'/projets#avancement',base).href,{waitUntil:'networkidle'});
     await refuseMeasurement(page);
     const cards=page.locator('[data-project-reference]');await expect(cards).toHaveCount(7);
-    await expect(page.locator('.et-project-proof')).toHaveCount(7);
-    await expect(cards.first().locator('time')).toHaveAttribute('datetime',/^\d{4}-\d{2}-\d{2}$/);
+    await expect(page.locator('.et-project-proof')).toHaveCount(6);
+    const announcement=cards.first().locator('[data-project-evidence="announcement"]');
+    await cards.first().locator('summary').click();
+    await expect(announcement.locator('time')).toHaveAttribute('datetime','2026-12-02');
+    await expect(announcement.getByRole('link',{name:'CP-2026-020'})).toHaveAttribute(
+      'href', '/communique/cp-2026-020'+(en?'-en':'')
+    );
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
     await cards.first().locator('.et-project-contact').click();
     const key='mini-raffineries'; // lot 110 (9 novembre 2026) : la mini-raffinerie est le premier projet phare, première carte (décision du DG)
