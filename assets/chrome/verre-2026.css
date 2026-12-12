@@ -217,7 +217,7 @@ html.et-plight #uni544 .mt-ch{fill:#2A3648;opacity:.5}
 @media (max-width:760px){#uni544.et-motif{width:130vw;right:-45vw;opacity:.7}}
 @media (prefers-reduced-motion:reduce){#uni544 *{animation:none!important}}
 @media print{#uni544{display:none!important}}
-html:not(.et-plight) body .et-readiness{background:rgba(18,30,52,.94)!important;color:#E9EDF2!important;border:1px solid rgba(255,255,255,.12)!important;border-left:3px solid #E8C36A!important;border-radius:12px!important;box-shadow:0 12px 32px -16px rgba(0,0,0,.6)!important}
+html:not(.et-plight) body .et-readiness{background:rgba(18,30,52,.94)!important;color:#E9EDF2!important;border:1px solid rgba(255,255,255,.12)!important;border-left:3px solid #E8C36A!important;border-radius:18px!important;box-shadow:0 12px 32px -16px rgba(0,0,0,.6)!important}
 html:not(.et-plight) body .et-readiness a{color:#E8C36A!important}
 html:not(.et-plight) body .et-readiness-terms div{border-top-color:rgba(255,255,255,.12)!important}
 html:not(.et-plight) body .et-readiness :is(th,td){border-color:rgba(255,255,255,.14)!important;background-color:transparent!important}
