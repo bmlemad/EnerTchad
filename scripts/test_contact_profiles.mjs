@@ -81,14 +81,16 @@ test('mobile language labels and generic cloned links follow the current selecti
 });
 
 
-test('the Arabic language switch preserves the reason, while the Arabic careers anchor stays independent', () => {
+test('the Arabic language switch preserves the reason, while Arabic careers and institution anchors stay independent', () => {
   const f = fixture('fr', '?profil=talents', '#ctForm');
   const language = { ...f.links[1], href: '/ar-contact', attrs: { lang: 'ar' } };
   const careerGuide = { ...f.links[1], href: '/ar-contact#candidature', attrs: {} };
-  f.links.push(language, careerGuide);
+  const institutions = { ...f.links[1], href: '/ar-contact#institutions', attrs: {} };
+  f.links.push(language, careerGuide, institutions);
   f.change('Presse');
   assert.equal(language.href, '/ar-contact?profil=presse#ctForm');
   assert.equal(careerGuide.href, '/ar-contact#candidature');
+  assert.equal(institutions.href, '/ar-contact#institutions');
 });
 
 test('explicit form arrival focuses the form and keeps its language destination', () => {
