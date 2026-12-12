@@ -36,7 +36,7 @@ for (const [lang, path, engineering, client, governance, model, poles, journal] 
     await segments.last().locator('.hm-seg-journal').click({trial:true});
     await expect(home.locator('#hm-carnets article')).toHaveCount(3);
     await expect(home.locator('#hm-framework article')).toHaveCount(3);
-    await expect(home.locator('#contact-accueil .hm-maquette-routing article')).toHaveCount(7);
+    await expect(home.locator('#contact-accueil .hm-maquette-routing article')).toHaveCount(8);
     await expect(home.locator(`#contact-accueil a[href="${client}"]`)).toHaveCount(1);
     if (lang === 'ar') await expect(page.locator('html')).toHaveAttribute('dir','rtl');
 
