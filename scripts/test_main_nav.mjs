@@ -9,9 +9,9 @@ const read=p=>readFileSync(p,'utf8');
 const files=readdirSync('.',{recursive:true}).filter(p=>p.endsWith('.html')&&!/^(?:node_modules|out|public|\.next|\.generated|qa|scripts|docs-sources)\//.test(p));
 const nodes=html=>{const out=[];const walk=n=>{out.push(n);(n.children||[]).forEach(walk);};htmlToDOM(html).forEach(walk);return out;};
 const exists=href=>{const p=href.split('#')[0];return p==='/'||existsSync(p.slice(1)+'.html')||existsSync(p.replace(/\/$/,'').slice(1)+'/index.html')||['/atlas-en','/atlas/','/boutique/clients','/boutique/en/clients'].includes(p);};
-test('six global entries and five business segments in both languages',()=>{
- assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Ingénierie & Services','Engagements','Investisseurs','Carnets']);
- assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Engineering & Services','Commitments','Investors','Journal']);
+test('seven global entries and five business segments in both languages',()=>{
+ assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Projets et implantations','Ingénierie & Services','Engagements','Investisseurs','Carnets']);
+ assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Projects and locations','Engineering & Services','Commitments','Investors','Journal']);
  for(const lang of ['fr','en']){
   const cfg=nav.header[lang];assert.equal(cfg.panels.length,4);
   for(const [,href] of cfg.links)assert(exists(href),href);

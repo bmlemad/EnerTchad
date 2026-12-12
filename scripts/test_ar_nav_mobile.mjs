@@ -44,5 +44,5 @@ test('index de recherche arabe à jour', () => {
   execFileSync('python3', ['scripts/gen_ar_search_index.py', '--check'], { cwd: root });
   const idx = JSON.parse(read('assets/data/recherche-ar.json'));
   const pages = new Set(idx.filter(e => !e.u.includes('#')).map(e => e.u));
-  assert.equal(pages.size, 11);
+  assert.equal(pages.size, 13);
 });

@@ -3,6 +3,7 @@ import { readdirSync, existsSync } from 'node:fs';
 import { mkdir, copyFile, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 import { engineeringRoute, engineeringSource, withEngineeringRoute } from '../../lib/engineering-route.js';
+import { withDirectMobileLinks } from '../../lib/project-architecture.js';
 import { snapshotSources, recordTransformed } from './sources.mjs';
 import { FINGERPRINTS, readChrome, fingerprintContents } from './fingerprint.mjs';
 
@@ -59,7 +60,7 @@ for (const path of assets) {
   await mkdir(dirname('public/' + path), { recursive: true });
   const target = 'public/' + path;
   if (/^assets\/(?:data\/.*\.json|chrome\/.*\.(?:js|json))$/.test(path) || path === 'sw.js') {
-    await writeFile(target, withEngineeringRoute(await readFile(path, 'utf8')));
+    await writeFile(target, withDirectMobileLinks(path, withEngineeringRoute(await readFile(path, 'utf8'))));
   } else {
     await copyFile(path, target);
   }

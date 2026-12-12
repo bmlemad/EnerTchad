@@ -3,7 +3,7 @@
 
 Décision du DG du 5 décembre 2026 : les pages arabes ont leur propre recherche (bouton « بحث » de l'en-tête,
 lib/ar-nav.js et assets/chrome/ar-search.js). L'index français (recherche-fr.json) ne contient aucune page arabe ;
-celui-ci décrit les onze pages arabes : une entrée par page (titre, description) et une par section titrée
+celui-ci décrit les pages arabes : une entrée par page (titre, description) et une par section titrée
 (<section id="…"> qui porte un <h2>), avec la première phrase qui la suit.
 
     python3 scripts/gen_ar_search_index.py           écrit l'index
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets/data/recherche-ar.json'
 PAGES = ['ar', 'ar-societe', 'ar-poles', 'ar-amont', 'ar-intermediaire', 'ar-aval', 'ar-leadership',
-         'ar-investisseurs', 'ar-presse', 'ar-contact', 'ar-cookies']
+         'ar-investisseurs', 'ar-presse', 'ar-contact', 'ar-cookies', 'ar-projets', 'ar-rig-rig']
 
 
 def text(fragment):
@@ -54,6 +54,8 @@ def entries(name):
         p = re.search(r'<p\b[^>]*>(.*?)</p>', after, re.S)
         kicker = re.search(r'<p class="pp-k"[^>]*>(.*?)</p>', body, re.S)
         e = {'u': route + '#' + sid, 't': head, 'd': clip(text(p.group(1))) if p else '', 's': title}
+        if name == 'ar-cookies' and sid == 'ittisal':
+            e['d'] = 'راسل فريق إينيرتشاد للاستفسار عن ملفات تعريف الارتباط والخصوصية.'
         if kicker:
             e['k'] = text(kicker.group(1))
         out.append(e)

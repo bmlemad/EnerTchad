@@ -6,8 +6,8 @@ for(const en of [false,true])for(const width of [320,390,1241,1440]){
   await page.goto(new URL(en?'/index-en':'/',base).href,{waitUntil:'load'});
   if(width<1241)await page.locator('#navTog').click();
   const links=page.locator('#navLinks>.nav-item>a.nx-direct');
-  await expect(links).toHaveText(en?['The Group','Activities','Engineering & Services','Commitments','Investors','Journal']:['Le Groupe','Activités','Ingénierie & Services','Engagements','Investisseurs','Carnets']);
-  for(let i=0;i<6;i++)await expect(links.nth(i)).toBeVisible();
+  await expect(links).toHaveText(en?['The Group','Activities','Projects and locations','Engineering & Services','Commitments','Investors','Journal']:['Le Groupe','Activités','Projets et implantations','Ingénierie & Services','Engagements','Investisseurs','Carnets']);
+  for(let i=0;i<7;i++)await expect(links.nth(i)).toBeVisible();
   const geometry=await links.evaluateAll(items=>items.map(a=>{const r=a.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top};}));
   for(const r of geometry){expect(r.left).toBeGreaterThanOrEqual(0);expect(r.right).toBeLessThanOrEqual(width+1);}
   if(width>=1241)expect(new Set(geometry.map(r=>Math.round(r.top))).size).toBe(1);
