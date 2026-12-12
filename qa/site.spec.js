@@ -308,9 +308,9 @@ test('hubs — liens internes accessibles et sans 4xx/5xx', async ({ request }) 
 test('trust center — FR / EN / AR', async ({ browser }) => {
   // Les trois accueils donnent un accès distinct aux institutions et à la presse.
   const cases = [
-    ['/', 'fr', 'contact-accueil-title', 7],
-    ['/index-en', 'en', 'contact-accueil-title', 7],
-    ['/ar', 'ar', 'contact-accueil-title', 7],
+    ['/', 'fr', 'contact-accueil-title', 8],
+    ['/index-en', 'en', 'contact-accueil-title', 8],
+    ['/ar', 'ar', 'contact-accueil-title', 8],
   ];
   for (const [path, lang, label, count] of cases) {
     const trust = `section[aria-labelledby="${label}"]`;

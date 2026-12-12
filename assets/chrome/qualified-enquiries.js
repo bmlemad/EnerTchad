@@ -65,6 +65,14 @@
       if(!languageLink)return;
       var url = new URL(link.getAttribute('href'), location.origin);
       if (url.pathname === '/ar-contact') {
+        if (kind === 'engineering') {
+          if (service.value) url.searchParams.set('service', service.value);
+          else url.searchParams.delete('service');
+          if (context.sector === 'operateurs-petroliers') url.searchParams.set('secteur', context.sector);
+        } else {
+          url.searchParams.delete('service');
+          if (url.searchParams.get('secteur') === 'operateurs-petroliers') url.searchParams.delete('secteur');
+        }
         if (kind === 'fleet') {
           url.searchParams.set('besoin', 'flotte');
           url.searchParams.set('secteur', 'transport-flottes');

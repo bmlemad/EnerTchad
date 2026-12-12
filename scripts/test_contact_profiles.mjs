@@ -13,7 +13,7 @@ function fixture(lang, search = '', hash = '') {
   let focused = false;
   const form = { querySelector() { return select; }, focus() { focused = true; } };
   const links = ['/contact?source=menu#formulaire', '/contact-en', 'https://other.example/contact', '/achats', 'mailto:', '/contact-en?profil=invest', '/contact-en?profil=fournisseur'].map(href => ({ href, textContent: '', attrs: {}, getAttribute(name) { return name === 'href' ? this.href : (this.attrs[name] || null); }, setAttribute(name, value) { if (name === 'href') this.href = value; else this.attrs[name] = value; } }));
-  runInNewContext(script, { URL, URLSearchParams, location: { search, hash, origin: 'https://enertchad.com' }, document: { documentElement: { lang }, getElementById() { return form; }, querySelectorAll() { return links; } } });
+  runInNewContext(script, { URL, URLSearchParams, location: { search, hash, origin: 'https://enertchad.com' }, document: { documentElement: { lang }, getElementById(id) { return id === 'ctForm' ? form : null; }, querySelectorAll() { return links; } } });
   return { select, links, get focused() { return focused; }, change(value) { select.value = value; listeners.change(); } };
 }
 
@@ -111,7 +111,7 @@ test('Arabic request values retain investment and supplier context across all co
   let focused = false;
   const form = {querySelector(){return select;},focus(){focused=true;}};
   const links = ['/contact', '/contact-en', '/ar-contact'].map(href => ({href,textContent:'',attrs:{},getAttribute(name){return name==='href'?this.href:(this.attrs[name]||null);},setAttribute(name,value){if(name==='href')this.href=value;else this.attrs[name]=value;}}));
-  runInNewContext(script,{URL,URLSearchParams,location:{search:'?profil=invest',hash:'#ctForm',origin:'https://enertchad.com'},document:{documentElement:{lang:'ar'},getElementById(){return form;},querySelectorAll(){return links;}}});
+  runInNewContext(script,{URL,URLSearchParams,location:{search:'?profil=invest',hash:'#ctForm',origin:'https://enertchad.com'},document:{documentElement:{lang:'ar'},getElementById(id){return id==='ctForm'?form:null;},querySelectorAll(){return links;}}});
   assert.equal(select.value,'Investment');
   assert.equal(focused,true);
   for(const link of links) assert.equal(new URL(link.href,'https://enertchad.com').searchParams.get('profil'),'invest');
