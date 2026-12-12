@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 // Lot 90, étape 1 (1er novembre 2026) : un seul verre sur le chrome.
 // Les surfaces qui glissent sur le contenu (en-tête, barre utilitaire, sous-navigation collante, en-tête arabe,
-// en-tête Espace clients, barre mobile) portent la même règle : teinte à 80 %, flou 16 px (10 px sous 760 px),
+// en-tête Espace clients, barre mobile) portent la même règle : teinte à 95 % depuis le 12 décembre 2026 (80 % avant), flou 16 px (10 px sous 760 px),
 // saturation 1,2. Le méga-menu (descendant de l'en-tête flouté : il ne peut pas flouter la page, racine de fond)
 // reste opaque ; les surfaces de contenu (bande de chiffres des héros, cartes de l'accueil) sont opaques à 96 %,
 // sans flou. Source : assets/chrome/verre-2026.css, mise en ligne en tête
@@ -53,7 +53,7 @@ test.describe('glass chrome — one rule for every sliding surface', () => {
           const check = report => {
             expect(report.chrome.length, `${path} : aucune surface de chrome trouvée`).toBeGreaterThan(0);
             for (const s of report.chrome) {
-              expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : teinte de ${s.sel} = ${s.background}`).toBeCloseTo(0.8, 2);
+              expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : teinte de ${s.sel} = ${s.background}`).toBeCloseTo(0.95, 2); // 12 décembre 2026 (DG) : teinte portée de 80 % à 95 %, le texte défilé ne se lit plus au travers
               expect(s.filter, `${path} ${theme.name} ${width}px : flou de ${s.sel}`).toBe(blur);
             }
             for (const s of report.solid) {
