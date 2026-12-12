@@ -26,12 +26,23 @@
   var incoming = (params.get('profil') || '').toLowerCase();
   if (arabic && incoming === 'b2b' && params.get('besoin') === 'flotte') incoming = 'flotte';
   var fleetGuidance = arabic && document.getElementById('ct-fleet-guidance');
+  var studyFields = arabic && document.getElementById('ct-study-fields');
+  var studyService = arabic && document.getElementById('ct-study-service');
+  var operator = params.get('secteur') === 'operateurs-petroliers';
+  if (studyService && incoming === 'ep') {
+    var area = Array.from(studyService.options).find(function (item) { return item.dataset.service === params.get('service'); });
+    if (area) studyService.value = area.value;
+  }
   var option = options.find(function (item) { return incoming && profileFor(item) === incoming; });
   if (option) select.value = option.value;
   function syncLanguageLinks() {
     var current = options.find(function (item) { return item.value === select.value; });
     var profile = profileFor(current);
     var fleet = arabic && profile === 'flotte';
+    var study = arabic && profile === 'ep' && studyService;
+    var domain = study && (studyService.selectedOptions[0]?.dataset.service || '');
+    if (studyFields) studyFields.hidden = !study;
+    if (studyService) studyService.disabled = !study;
     if (fleetGuidance) fleetGuidance.hidden = !fleet;
     if (fleet) profile = 'b2b';
     document.querySelectorAll('a[href]').forEach(function (link) {
@@ -56,10 +67,22 @@
         url.searchParams.delete('besoin');
         if (url.searchParams.get('secteur') === 'transport-flottes') url.searchParams.delete('secteur');
       }
+      if (study) {
+        if (domain) url.searchParams.set('service', domain);
+        else url.searchParams.delete('service');
+        if (operator) url.searchParams.set('secteur', 'operateurs-petroliers');
+      } else if (arabic) {
+        url.searchParams.delete('service');
+        if (url.searchParams.get('secteur') === 'operateurs-petroliers') url.searchParams.delete('secteur');
+      }
       link.setAttribute('href', url.pathname + url.search + url.hash);
     });
   }
   select.addEventListener('change', syncLanguageLinks);
+  if (studyService) {
+    studyService.addEventListener('change', syncLanguageLinks);
+    form.addEventListener('reset', function () { setTimeout(syncLanguageLinks, 0); });
+  }
   syncLanguageLinks();
   if (location.hash === '#ctForm') form.focus({ preventScroll: true });
 })();
