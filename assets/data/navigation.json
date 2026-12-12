@@ -1,5 +1,5 @@
 {
- "note": "Navigation revue le 27 novembre 2026 : Groupe, Activités, Solutions clients, Impact, Investisseurs, Ressources ; Contact permanent. Adresses existantes conservées. Les cinq segments relèvent des Activités. Les ressources restent accessibles depuis le menu global. 1er décembre 2026 (décision du DG) : « Impact » devient « Durabilité » et mène au portail /durabilite (cinq piliers) ; la page Impact reste en ligne comme pilier contenu local.",
+ "note": "Navigation revue le 27 novembre 2026 : Groupe, Activités, Solutions clients, Impact, Investisseurs, Ressources ; Contact permanent. Adresses existantes conservées. Les cinq segments relèvent des Activités. Les ressources restent accessibles depuis le menu global. 1er décembre 2026 (décision du DG) : « Impact » devient « Durabilité » et mène au portail /durabilite (cinq piliers) ; la page Impact reste en ligne comme pilier contenu local. 12 décembre 2026 (décision du DG, architecture « opérateur intégré mono-pays ») : en-tête à six entrées — Le Groupe, Activités (pôles 01 à 05), Projets et implantations, Engagements, Investisseurs, Carnets & Documents ; l’entrée « Ingénierie & Services » quitte l’en-tête (pôle 05 sous Activités), les segments et les projets ne sont plus répétés sous Le Groupe, Cibles 2030 relève des seuls Engagements.",
  "header": {
   "fr": {
    "links": [
@@ -16,10 +16,6 @@
      "/projets"
     ],
     [
-     "Ingénierie & Services",
-     "/enerconseils/"
-    ],
-    [
      "Engagements",
      "/engagements"
     ],
@@ -28,7 +24,7 @@
      "/investisseurs"
     ],
     [
-     "Carnets",
+     "Carnets & Documents",
      "/carnets"
     ]
    ],
@@ -48,31 +44,6 @@
      ],
      "links": [
       [
-       "Exploration & Production",
-       "Produire",
-       "/amont/"
-      ],
-      [
-       "Transport & Logistique",
-       "Transporter",
-       "/intermediaire/"
-      ],
-      [
-       "Raffinage & Pétrochimie",
-       "Raffiner, transformer",
-       "/petrochimie/"
-      ],
-      [
-       "Distribution & Commercialisation",
-       "Distribuer, vendre",
-       "/aval/"
-      ],
-      [
-       "Ingénierie & Services",
-       "Développer",
-       "/enerconseils/"
-      ],
-      [
        "Vision & mission",
        "La raison d’être d’EnerTchad",
        "/societe"
@@ -88,11 +59,6 @@
        "/leadership"
       ],
       [
-       "Projets & jalons",
-       "État publié et prérequis",
-       "/projets"
-      ],
-      [
        "Fournisseurs",
        "Achats et référencement",
        "/achats"
@@ -104,10 +70,10 @@
       ]
      ],
      "columns": [
-      "Les cinq segments",
+      "Le Groupe",
       "Organisation & accès"
      ],
-     "split": 5,
+     "split": 3,
      "spotlight": [
       "Gouvernance",
       "Consulter le cadre et les responsabilités du Groupe.",
@@ -124,27 +90,27 @@
      "links": [
       [
        "Exploration & Production",
-       "Produire",
+       "01 · Produire",
        "/amont/"
       ],
       [
        "Transport & Logistique",
-       "Transporter",
+       "02 · Transporter",
        "/intermediaire/"
       ],
       [
        "Raffinage & Pétrochimie",
-       "Raffiner, transformer",
+       "03 · Raffiner, transformer",
        "/petrochimie/"
       ],
       [
        "Distribution & Commercialisation",
-       "Distribuer, vendre",
+       "04 · Distribuer, vendre",
        "/aval/"
       ],
       [
        "Ingénierie & Services",
-       "Développer",
+       "05 · Développer",
        "/enerconseils/"
       ]
      ],
@@ -154,67 +120,6 @@
       "/projets"
      ],
      "id": "activites"
-    },
-    {
-     "id": "ingenierie",
-     "for": "/enerconseils/",
-     "label": "Explorer Ingénierie & Services",
-     "overview": [
-      "Voir le périmètre Ingénierie & Services",
-      "/enerconseils/#ingenierie"
-     ],
-     "columns": [
-      "Domaines & référentiels",
-      "Publications & parcours"
-     ],
-     "split": 4,
-     "links": [
-      [
-       "Fiabilité & intégrité des actifs",
-       "Inspection et maintenance",
-       "/journal-integrite-faire-durer"
-      ],
-      [
-       "Logistique & corridors",
-       "Acheminement et traçabilité",
-       "/intermediaire/logistique"
-      ],
-      [
-       "HSE, méthane & conformité",
-       "Cadre de maîtrise des risques",
-       "/cadre-hse"
-      ],
-      [
-       "Études & assistance technique",
-       "De l’étude au suivi de projet",
-       "/enerconseils/#ingenierie"
-      ],
-      [
-       "Les Carnets",
-       "Notes techniques et analyses",
-       "/carnets"
-      ],
-      [
-       "Solutions clients",
-       "Opérateurs, industriels et institutions",
-       "/boutique/clients"
-      ],
-      [
-       "Services aux tiers",
-       "Périmètre des prestations",
-       "/services-tiers"
-      ],
-      [
-       "Présenter un besoin",
-       "Cadrage technique ou information",
-       "/contact"
-      ]
-     ],
-     "spotlight": [
-      "Méthode & sources",
-      "Consulter les références et la méthode de vérification des informations.",
-      "/sources"
-     ]
     },
     {
      "id": "ressources",
@@ -246,11 +151,6 @@
        "/sources"
       ],
       [
-       "Durabilité",
-       "Les cinq piliers",
-       "/durabilite"
-      ],
-      [
        "Espace presse",
        "Communiqués et ressources médias",
        "/presse"
@@ -278,10 +178,6 @@
      "/projets-en"
     ],
     [
-     "Engineering & Services",
-     "/pole-enerconseils-en"
-    ],
-    [
      "Commitments",
      "/engagements-en"
     ],
@@ -290,7 +186,7 @@
      "/investisseurs-en"
     ],
     [
-     "Journal",
+     "Journal & Documents",
      "/carnets-en"
     ]
    ],
@@ -310,31 +206,6 @@
      ],
      "links": [
       [
-       "Exploration & Production",
-       "Produce",
-       "/pole-amont-en"
-      ],
-      [
-       "Transport & Logistics",
-       "Transport",
-       "/pole-intermediaire-en"
-      ],
-      [
-       "Refining & Petrochemicals",
-       "Refine, transform",
-       "/pole-enerchimie-en"
-      ],
-      [
-       "Distribution & Marketing",
-       "Distribute, sell",
-       "/pole-aval-en"
-      ],
-      [
-       "Engineering & Services",
-       "Develop",
-       "/pole-enerconseils-en"
-      ],
-      [
        "Vision & mission",
        "Why EnerTchad",
        "/societe-en"
@@ -350,11 +221,6 @@
        "/leadership-en"
       ],
       [
-       "Projects & milestones",
-       "Published status and prerequisites",
-       "/projets-en"
-      ],
-      [
        "Suppliers",
        "Procurement and registration",
        "/achats-en"
@@ -366,10 +232,10 @@
       ]
      ],
      "columns": [
-      "Five business segments",
+      "The Group",
       "Organisation & access"
      ],
-     "split": 5,
+     "split": 3,
      "spotlight": [
       "Governance",
       "Explore the Group’s governance framework and responsibilities.",
@@ -386,27 +252,27 @@
      "links": [
       [
        "Exploration & Production",
-       "Produce",
+       "01 · Produce",
        "/pole-amont-en"
       ],
       [
        "Transport & Logistics",
-       "Transport",
+       "02 · Transport",
        "/pole-intermediaire-en"
       ],
       [
        "Refining & Petrochemicals",
-       "Refine, transform",
+       "03 · Refine, transform",
        "/pole-enerchimie-en"
       ],
       [
        "Distribution & Marketing",
-       "Distribute, sell",
+       "04 · Distribute, sell",
        "/pole-aval-en"
       ],
       [
        "Engineering & Services",
-       "Develop",
+       "05 · Develop",
        "/pole-enerconseils-en"
       ]
      ],
@@ -416,67 +282,6 @@
       "/projets-en"
      ],
      "id": "activites"
-    },
-    {
-     "id": "ingenierie",
-     "for": "/pole-enerconseils-en",
-     "label": "Explore Engineering & Services",
-     "overview": [
-      "See the Engineering & Services scope",
-      "/pole-enerconseils-en#ingenierie"
-     ],
-     "columns": [
-      "Technical areas & standards",
-      "Publications & client services"
-     ],
-     "split": 4,
-     "links": [
-      [
-       "Reliability & asset integrity",
-       "Inspection and maintenance",
-       "/journal-integrite-faire-durer-en"
-      ],
-      [
-       "Logistics & corridors",
-       "Transport and traceability",
-       "/intermediaire/logistique-en"
-      ],
-      [
-       "HSE, methane & compliance",
-       "Risk management framework",
-       "/cadre-hse-en"
-      ],
-      [
-       "Studies & technical assistance",
-       "From studies to project oversight",
-       "/pole-enerconseils-en#ingenierie"
-      ],
-      [
-       "The Journal",
-       "Technical notes and analysis",
-       "/carnets-en"
-      ],
-      [
-       "Client solutions",
-       "Operators, industry and institutions",
-       "/boutique/en/clients"
-      ],
-      [
-       "Third-party services",
-       "Scope of services",
-       "/services-tiers-en"
-      ],
-      [
-       "Discuss your needs",
-       "Technical scoping or information",
-       "/contact-en"
-      ]
-     ],
-     "spotlight": [
-      "Method & sources",
-      "Find the references and see how information is verified.",
-      "/sources-en"
-     ]
     },
     {
      "id": "ressources",
@@ -506,11 +311,6 @@
        "Sources & method",
        "Check the figures",
        "/sources-en"
-      ],
-      [
-       "Sustainability",
-       "The five pillars",
-       "/durabilite-en"
       ],
       [
        "Press room",
@@ -730,7 +530,16 @@
        "Transporter",
        "/intermediaire/"
       ],
-      [ "Raffinage & Pétrochimie", "Raffiner, transformer", "/petrochimie/" ], [ "Distribution & Commercialisation", "Distribuer, vendre", "/aval/" ],
+      [
+       "Raffinage & Pétrochimie",
+       "Raffiner, transformer",
+       "/petrochimie/"
+      ],
+      [
+       "Distribution & Commercialisation",
+       "Distribuer, vendre",
+       "/aval/"
+      ],
       [
        "Ingénierie & Services",
        "Développer",
@@ -848,11 +657,6 @@
        "Avancement publié",
        "État et justificatifs disponibles",
        "/projets#avancement"
-      ],
-      [
-       "Cibles 2030",
-       "Tableau de bord",
-       "/cibles-2030"
       ],
       [
        "Proposer un partenariat",
@@ -1181,7 +985,16 @@
        "Transport",
        "/pole-intermediaire-en"
       ],
-      [ "Refining & Petrochemicals", "Refine, transform", "/pole-enerchimie-en" ], [ "Distribution & Marketing", "Distribute, sell", "/pole-aval-en" ],
+      [
+       "Refining & Petrochemicals",
+       "Refine, transform",
+       "/pole-enerchimie-en"
+      ],
+      [
+       "Distribution & Marketing",
+       "Distribute, sell",
+       "/pole-aval-en"
+      ],
       [
        "Engineering & Services",
        "Develop",
@@ -1299,11 +1112,6 @@
        "Published progress",
        "Status and available evidence",
        "/projets-en#avancement"
-      ],
-      [
-       "2030 targets",
-       "Dashboard",
-       "/cibles-2030-en"
       ],
       [
        "Propose a partnership",
