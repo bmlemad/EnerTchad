@@ -1,6 +1,6 @@
 # Audit des redirections — 2026
 
-- Redirections déclarées : **206**
+- Redirections déclarées : **218**
 - Sources dupliquées : **0**
 - Auto-redirections : **0**
 - Chaînes détectées : **0**
