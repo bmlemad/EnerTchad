@@ -9,8 +9,8 @@ for path in ROOT.rglob('*.html'):
     if 'data-et-modern="industrial"' not in text:
         continue
     if 'id="navLinks"' in text:
-        # 27 novembre 2026 : six entrées globales, y compris dans les ressources.
-        expected = 6
+        # 27 novembre 2026 : sept entrées globales, y compris dans les ressources.
+        expected = 7
         assert len(re.findall(r'class="nav-trigger(?: [^"]*)?"', text)) == expected, f'{path}: {expected} header links'
     for bar in re.findall(r'<nav\b[^>]*id="nezBar"[^>]*>.*?</nav>', text, re.S):
         assert len(re.findall(r'<a\b', bar)) == 3, str(path)

@@ -45,8 +45,8 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
         await toggle.click();
         await expect(toggle, path).toHaveAttribute('aria-expanded', 'true');
         await expect(drawer, path).toBeVisible();
-        expect(await links.count(), path + ' direct links').toBe(4);
-        for (let i = 0; i < 4; i++) await expect(links.nth(i), path + ' link ' + i).toBeVisible();
+        expect(await links.count(), path + ' direct links').toBe(5);
+        for (let i = 0; i < 5; i++) await expect(links.nth(i), path + ' link ' + i).toBeVisible();
         const cta = page.locator('header.arh #arh-drawer .arh-cta');
         await expect(cta, path + ' investor button in the drawer').toBeVisible();
         await expect(cta, path + ' investor button target').toHaveAttribute('href', '/ar-contact');
@@ -99,11 +99,11 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
       await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 45000 });
       await expect(page.locator('header.arh #arh-tog'), path).toBeHidden();
       const links = page.locator('header.arh .arh-nav > a');
-      await expect(links, path).toHaveCount(4);
+      await expect(links, path).toHaveCount(5);
       await expect(page.locator('.arh-nav > details > summary'), path).toHaveText(['المجموعة', 'الهندسة والخدمات']);
-      const expected = ['/ar-poles', '/ar#impact', '/ar-investisseurs', '/carnets'];
-      const labels = ['الأنشطة', 'الالتزامات', 'المستثمرون', 'الدفاتر (بالفرنسية)']; // 5 décembre 2026 : « الأثر » devient « الاستدامة »
-      for (let i = 0; i < 4; i++) {
+      const expected = ['/ar-poles', '/ar-projets', '/ar#impact', '/ar-investisseurs', '/carnets'];
+      const labels = ['الأنشطة', 'المشاريع والمواقع', 'الالتزامات', 'المستثمرون', 'الدفاتر (بالفرنسية)']; // 5 décembre 2026 : « الأثر » devient « الاستدامة »
+      for (let i = 0; i < 5; i++) {
         await expect(links.nth(i), path + ' link ' + i).toBeVisible();
         await expect(links.nth(i), path + ' href ' + i).toHaveAttribute('href', expected[i]);
         await expect(links.nth(i), path + ' label ' + i).toHaveText(labels[i]);

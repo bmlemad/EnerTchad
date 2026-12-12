@@ -59,7 +59,12 @@ for (const path of assets) {
   await mkdir(dirname('public/' + path), { recursive: true });
   const target = 'public/' + path;
   if (/^assets\/(?:data\/.*\.json|chrome\/.*\.(?:js|json))$/.test(path) || path === 'sw.js') {
-    await writeFile(target, withEngineeringRoute(await readFile(path, 'utf8')));
+    let content = withEngineeringRoute(await readFile(path, 'utf8'));
+    if (path === 'assets/chrome/c_ac04328f0f47.js') {
+      // The legacy accordion handles menu buttons. Direct destinations use native navigation.
+      content = content.replace('if(!mqM.matches)return;', "if(!mqM.matches || btn.matches('a[href]'))return;");
+    }
+    await writeFile(target, content);
   } else {
     await copyFile(path, target);
   }
