@@ -10,6 +10,7 @@ for(const language of ['fr','en'])for(const width of [320,1440]){
     const cards=page.locator('[data-project-reference]');await expect(cards).toHaveCount(7);
     await expect(page.locator('.et-project-proof')).toHaveCount(6);
     const announcement=cards.first().locator('[data-project-evidence="announcement"]');
+    await cards.first().locator('summary').click();
     await expect(announcement.locator('time')).toHaveAttribute('datetime','2026-12-02');
     await expect(announcement.getByRole('link',{name:'CP-2026-020'})).toHaveAttribute(
       'href', '/communique/cp-2026-020'+(en?'-en':'')
