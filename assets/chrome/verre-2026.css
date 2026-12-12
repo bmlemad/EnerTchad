@@ -182,6 +182,16 @@ html.et-plight footer.pft :is(.foot-legal,.foot-col,.pft-grid,h3,.pft-acc-panel)
       décoratives, Cameroun en pointillé, corridor Douala–N'Djamena (bleu) et oléoduc Doba–Kribi (or) ; bassins de Doba (or), Bongor (bleu)
       et du Lac Tchad (vert) en anneaux pointillés et champs en points, repris de la carte de l'Atlas (atlas/carte.html,
       repères indicatifs). Tracés stylisés, non cartographiques. */
+/* Flou du chrome et sous-navigation mobile — 12 décembre 2026 (constats mesurés sur /achats après le lot du fond Tchad).
+   a. body{isolation:isolate} (ancien bloc « Liquid Glass », en ligne dans 185 pages) empêchait Chromium d'appliquer
+      backdrop-filter aux surfaces fixes filles de body : l'en-tête, la sous-navigation et la barre mobile étaient
+      teintés mais jamais floutés, d'où le texte net lisible au travers. isolation:auto rétablit le flou ; comparaison
+      avant/après sur 16 pages × 2 thèmes × 2 largeurs × 3 défilements : aucun autre pixel ne change.
+   b. Sous-navigation de page (nav.pp-sub) : les liens rétrécissaient (flex-shrink) sous 760 px et leurs libellés se
+      chevauchaient ; jusqu'à 1 240 px ils gardent leur largeur et la rangée défile (overflow-x:auto déjà en place).
+      Au-delà, rien ne change : la rangée la plus longue (/aval/raffinage) tient sans défiler. */
+body{isolation:auto!important}
+@media (max-width:1240px){nav.pp-sub .pp-wrap>a{flex:none}}
 #uni544.et-motif{position:fixed;top:0;right:0;width:min(60vw,860px);height:100vh;z-index:-1;pointer-events:none}
 #uni544.et-motif svg{display:block;width:100%;height:100%}
 #uni544 path,#uni544 circle{vector-effect:non-scaling-stroke}
