@@ -1,11 +1,11 @@
 const {test, expect} = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const cases = [
-  ['fr', '/', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client',
+  ['fr', '/', '/ingenierie-services#ingenierie', '/boutique/clients#industriels',
     '/gouvernance', '/groupe#modele-integre', ['/amont/', '/intermediaire/', '/petrochimie/', '/aval/', '/ingenierie-services'], '/carnets'],
-  ['en', '/index-en', '/pole-enerconseils-en#ingenierie', '/boutique/en/clients#besoin-client',
+  ['en', '/index-en', '/pole-enerconseils-en#ingenierie', '/boutique/en/clients#industriels',
     '/gouvernance-en', '/groupe-en#modele-integre', ['/pole-amont-en', '/pole-intermediaire-en', '/pole-enerchimie-en', '/pole-aval-en', '/pole-enerconseils-en'], '/carnets-en'],
-  ['ar', '/ar', '/ingenierie-services#ingenierie', '/boutique/clients#besoin-client',
+  ['ar', '/ar', '/ingenierie-services#ingenierie', '/ar-aval#industriels',
     '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/ingenierie-services'], '/carnets']
 ];
 
