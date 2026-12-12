@@ -32,8 +32,9 @@
       var url = new URL(link.getAttribute('href'), location.origin);
       if (url.origin !== location.origin || !/^(?:\/contact(?:-en)?|\/ar-contact)$/.test(url.pathname)) return;
       var languageLink = /\bnx-lang\b/.test(link.getAttribute('class') || '') ||
-        /^(fr|en|ar)$/.test(link.getAttribute('hreflang') || '') ||
+        /^(fr|en|ar)$/.test(link.getAttribute('hreflang') || link.getAttribute('lang') || '') ||
         /^(Version française|English version|Français|English|FR|EN|ع)$/i.test(link.getAttribute('aria-label') || (link.textContent || '').trim());
+      if (!languageLink && url.hash && url.hash !== '#ctForm') return;
       var followsSelection = link.getAttribute('data-et-contact-context') === 'true';
       // Keep explicit business routes (such as investor contact) independent
       // from the current form selection. Only language and generic links follow it.
