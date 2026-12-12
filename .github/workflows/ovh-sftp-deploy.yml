@@ -2,7 +2,8 @@
 # (« git pull » refusé : « refusing to merge unrelated histories », déploiement 194070 bloqué, ticket CS17007358).
 # Ce workflow publie l'export vérifié (branche ovh-static) par SFTP dans www-git, le dossier servi par enertchad.com,
 # sans passer par le Git d'OVH. Ordre : ressources, puis pages et PHP, puis deploy-version.txt en dernier.
-# Rien n'est supprimé côté OVH (le dossier .git d'OVH n'est jamais touché).
+# Jusqu'au 12 décembre 2026, rien n'était supprimé côté OVH. Depuis (« oui » du DG), la dernière étape efface les fichiers
+# retirés du site (scripts/ovh/prune_sftp.py --from-history) ; le dossier .git d'OVH n'est jamais touché.
 # 12 décembre 2026 : mise en ligne sans coupure (scripts/ovh/publish_sftp.py). Seuls les fichiers qui diffèrent de
 # l'export en ligne partent, dans un dossier d'attente ; chacun est ensuite mis en place par un renommage atomique
 # (jamais de fichier vide ou partiel servi), ressources d'abord, pages ensuite, deploy-version.txt en dernier.
@@ -181,7 +182,7 @@ jobs:
           bye
           EOF
           lftp -f /tmp/find.lftp > /tmp/find.txt
-          python3 tools/scripts/ovh/prune_sftp.py --site site --listing /tmp/find.txt --manifest tools/scripts/ovh/obsolete-20261212.tsv --remote-dir "$OVH_DIR" \
+          python3 tools/scripts/ovh/prune_sftp.py --site site --listing /tmp/find.txt --from-history --remote-dir "$OVH_DIR" \
             --sftp "sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=yes -oUserKnownHostsFile=$HOME/.ssh/known_hosts -oPreferredAuthentications=password,keyboard-interactive -oPubkeyAuthentication=no -oNumberOfPasswordPrompts=1 -oForwardAgent=no -oForwardX11=no -oConnectTimeout=30 -oServerAliveInterval=15 -oServerAliveCountMax=4" \
             --dest "$OVH_USER@$OVH_HOST" || echo "::warning::Suppression incomplète : voir le journal."
           lftp -f /tmp/find.lftp > /tmp/find.txt
