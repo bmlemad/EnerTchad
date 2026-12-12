@@ -50,7 +50,12 @@ test('three sector pathways retain source details, useful resources and scoped e
     assert(rendered.some(n=>n.name==='b'&&text(n)===data.sectors['industrie-chantiers'][page.language]));
     const ids=rendered.map(n=>n.attribs?.id).filter(Boolean);assert.equal(ids.length,new Set(ids).size);
     const before=nodes(source);
-    for(const id of ['industriels','flottes','operateurs'])assert(text(all.find(n=>n.attribs?.id===id)).includes(text(before.find(n=>n.attribs?.id===id))));
+    for(const id of ['industriels','flottes','operateurs']){
+      let expected=text(before.find(n=>n.attribs?.id===id));
+      if(id==='flottes') expected=expected.replace('Décrire votre flotte','Demander un devis indicatif pour ma flotte')
+        .replace('Describe your fleet','Request an indicative fleet quote');
+      assert(text(all.find(n=>n.attribs?.id===id)).includes(expected));
+    }
   }
 });
 test('public contact pages receive safe localized context data once; Arabic remains unchanged',()=>{

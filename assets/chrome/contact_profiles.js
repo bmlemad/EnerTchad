@@ -22,12 +22,18 @@
       return option.value.indexOf(names[key]) !== -1;
     }) || '';
   }
-  var incoming = (new URLSearchParams(location.search).get('profil') || '').toLowerCase();
+  var params = new URLSearchParams(location.search);
+  var incoming = (params.get('profil') || '').toLowerCase();
+  if (arabic && incoming === 'b2b' && params.get('besoin') === 'flotte') incoming = 'flotte';
+  var fleetGuidance = arabic && document.getElementById('ct-fleet-guidance');
   var option = options.find(function (item) { return incoming && profileFor(item) === incoming; });
   if (option) select.value = option.value;
   function syncLanguageLinks() {
     var current = options.find(function (item) { return item.value === select.value; });
     var profile = profileFor(current);
+    var fleet = arabic && profile === 'flotte';
+    if (fleetGuidance) fleetGuidance.hidden = !fleet;
+    if (fleet) profile = 'b2b';
     document.querySelectorAll('a[href]').forEach(function (link) {
       var url = new URL(link.getAttribute('href'), location.origin);
       if (url.origin !== location.origin || !/^(?:\/contact(?:-en)?|\/ar-contact)$/.test(url.pathname)) return;
@@ -43,6 +49,13 @@
       if (languageLink && location.hash === '#ctForm') url.hash = 'ctForm';
       if (profile) url.searchParams.set('profil', profile);
       else url.searchParams.delete('profil');
+      if (fleet) {
+        url.searchParams.set('besoin', 'flotte');
+        url.searchParams.set('secteur', 'transport-flottes');
+      } else if (arabic && url.searchParams.get('besoin') === 'flotte') {
+        url.searchParams.delete('besoin');
+        if (url.searchParams.get('secteur') === 'transport-flottes') url.searchParams.delete('secteur');
+      }
       link.setAttribute('href', url.pathname + url.search + url.hash);
     });
   }

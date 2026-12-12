@@ -105,6 +105,7 @@ test('explicit form arrival focuses the form and keeps its language destination'
 test('Arabic request values retain investment and supplier context across all contact languages', () => {
   const options = ['', 'Supply', 'Supplier', 'Partnership', 'Investment', 'Other'].map(value => ({value, dataset:{}}));
   options.push({ value: 'Individual customer / stations', dataset: { contactProfile: 'particulier' } });
+  options.push({ value: 'Fleet management / quote request', dataset: { contactProfile: 'flotte' } });
   const listeners = {};
   const select = {options, value:'', addEventListener(name,fn){listeners[name]=fn;}};
   let focused = false;
@@ -116,6 +117,18 @@ test('Arabic request values retain investment and supplier context across all co
   for(const link of links) assert.equal(new URL(link.href,'https://enertchad.com').searchParams.get('profil'),'invest');
   select.value='Supplier';listeners.change();
   for(const link of links) assert.equal(new URL(link.href,'https://enertchad.com').searchParams.get('profil'),'fournisseur');
+  select.value='Fleet management / quote request';listeners.change();
+  for(const link of links) {
+    const url=new URL(link.href,'https://enertchad.com');
+    assert.equal(url.searchParams.get('profil'),'b2b');
+    assert.equal(url.searchParams.get('besoin'),'flotte');
+    assert.equal(url.searchParams.get('secteur'),'transport-flottes');
+  }
   select.value='Individual customer / stations';listeners.change();
-  for(const link of links) assert.equal(new URL(link.href,'https://enertchad.com').searchParams.get('profil'),'particulier');
+  for(const link of links) {
+    const url=new URL(link.href,'https://enertchad.com');
+    assert.equal(url.searchParams.get('profil'),'particulier');
+    assert.equal(url.searchParams.has('besoin'),false);
+    assert.equal(url.searchParams.has('secteur'),false);
+  }
 });
