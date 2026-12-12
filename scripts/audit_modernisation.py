@@ -10,7 +10,8 @@ for path in ROOT.rglob('*.html'):
         continue
     if 'id="navLinks"' in text:
         # 27 novembre 2026 : sept entrées globales, y compris dans les ressources.
-        expected = 7
+        # 12 décembre 2026 : six entrées depuis « Architecture, lot 1 » (#599), qui a fusionné deux entrées de l'en-tête.
+        expected = 6
         assert len(re.findall(r'class="nav-trigger(?: [^"]*)?"', text)) == expected, f'{path}: {expected} header links'
     for bar in re.findall(r'<nav\b[^>]*id="nezBar"[^>]*>.*?</nav>', text, re.S):
         assert len(re.findall(r'<a\b', bar)) == 3, str(path)
