@@ -476,7 +476,8 @@ Mesure avant travaux (site en ligne, 15 pages, deux thèmes, 1 280 et 390 px) : 
 de chiffres (`.vi-band .pp-cell`, `.pp-box`) à 58 % d'opacité et 20 px de flou, bande de chiffres (`.pp-figs`) à 72 %.
 
 - Verre de contenu sur photo : teinte 88 %, flou 10 px, filet 1 px conservé ; sous 760 px, aucun flou et teinte 96 %.
-- Navigation, sous-navigation, bandeau de consentement : teinte 80 % inchangée (contrat glass-chrome), flou 12 px (10 px sous 760 px).
+- Navigation, sous-navigation : teinte 95 % depuis le 12 décembre 2026 (contrat glass-chrome) ; bandeau de consentement : 80 % ; flou 12 px (10 px sous 760 px).
+- Fond (12 décembre 2026) : motif Tchad (#uni544, assets/chrome/da_glass.js) — contour du Tchad (Natural Earth, domaine public), isolignes décoratives, corridor Douala–N'Djamena et oléoduc Doba–Kribi ; tracés stylisés, non cartographiques ; ni bassins ni réseaux futurs (aucune source publique). Encadré .et-readiness en marine dense en thème sombre.
 - Lecture longue (Carnets, formulaires, tableaux, mentions) : surfaces pleines, sans flou (déjà le cas).
 - Surfaces de contenu sans photo (`--vc-verre` : cellules, encadrés, citations, tableaux, glossaire, atlas) : voile 50 % → 92 %
   dans les deux thèmes (lot suivant, « Next » du même jour). Contraste mesuré avant : 5,9:1 à 6,8:1 en thème clair.

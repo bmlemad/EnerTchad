@@ -38,13 +38,13 @@
      flou en dessous ;
    - bandes sombres volontaires (.hm-dark, .et-ed) : teinte 90 % (clair) / 60 % (sombre), sans flou ; les bandes
      sur photo (.vi-band) et leurs cartes, les scènes (.im-scene) et l'encadré « Comment lire un statut »
-     (.et-readiness, clair dans les deux thèmes) gardent leur réglage ;
+     (.et-readiness : clair en thème clair, marine dense en sombre depuis le 12 décembre 2026, bloc en fin de fichier) gardent leur réglage ;
    - replis : impression et contrastes forcés sans fond de lumières ; prefers-reduced-transparency rend le papier
      et les surfaces opaques. */
 @layer et-verre;
 @layer et-verre{
-html.et-plight{--et-verre:rgba(250,248,243,.80);--et-verre-plein:rgba(250,248,243,.96);--et-verre-menu:#faf8f3;--et-verre-filet:rgba(16,26,44,.14)}
-html:not(.et-plight){--et-verre:rgba(12,22,38,.80);--et-verre-plein:rgba(12,22,38,.96);--et-verre-menu:#0c1626;--et-verre-filet:rgba(255,255,255,.14)}
+html.et-plight{--et-verre:rgba(250,248,243,.95);--et-verre-plein:rgba(250,248,243,.96);--et-verre-menu:#faf8f3;--et-verre-filet:rgba(16,26,44,.14)}
+html:not(.et-plight){--et-verre:rgba(12,22,38,.95);--et-verre-plein:rgba(12,22,38,.96);--et-verre-menu:#0c1626;--et-verre-filet:rgba(255,255,255,.14)}
 html{--et-verre-heros:rgba(12,22,38,.96)}
 #nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)!important;border-bottom:1px solid var(--et-verre-filet)!important;box-shadow:none!important}
 #main-content.et-home .et-segments>*,#main-content.et-home .et-paths>*{background:var(--et-verre-plein)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -171,4 +171,42 @@ html.et-plight footer.pft .pft-contact a[href^="tel:"]::before{background-color:
 html.et-plight footer.pft .pft-contact a.pft-addr::before{background-color:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px rgba(16,26,44,.18)!important;background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%237A5A12%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z%22/><circle cx=%2212%22 cy=%229%22 r=%222.5%22/></svg>")!important}
 html.et-plight footer.pft #et-consent-settings{background:#fff!important;color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important;border:1px solid rgba(16,26,44,.28)!important}
 html.et-plight footer.pft :is(.foot-legal,.foot-col,.pft-grid,h3,.pft-acc-panel){border-color:var(--vc-filet)!important}
+
+/* Fond Tchad et page Achats — 12 décembre 2026 (choix du DG : « oui », après maquette sur /achats).
+   1. Chrome glissant (en-tête, barre utilitaire, sous-navigation, en-tête arabe, Espace clients, barre mobile) : teinte
+      portée de 80 % à 95 % dans les deux thèmes (--et-verre, plus haut) : le texte défilé ne se lit plus au travers.
+   2. Encadré « disponibilité / modèle cible » (.et-readiness, 4 pages × FR/EN : achats, clients, gouvernance, projets) :
+      en thème sombre, marine dense et filet or au lieu du bloc clair qui crevait la page ; titre ramené à l'échelle des
+      titres de section, paragraphe à 72 caractères. Thème clair : couleurs inchangées.
+   3. Motif Tchad (#uni544, injecté par da_glass.js à la place du canvas de rubans) : contour du Tchad, isolignes
+      décoratives, Cameroun en pointillé, corridor Douala–N'Djamena (bleu) et oléoduc Doba–Kribi (or). Tracés stylisés. */
+#uni544.et-motif{position:fixed;top:0;right:0;width:min(60vw,860px);height:100vh;z-index:-1;pointer-events:none}
+#uni544.et-motif svg{display:block;width:100%;height:100%}
+#uni544 path,#uni544 circle{vector-effect:non-scaling-stroke}
+#uni544 .mt-iso,#uni544 .mt-td,#uni544 .mt-cm,#uni544 .mt-ol,#uni544 .mt-co{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#uni544 .mt-iso{stroke:#9FB3C8;stroke-width:1;opacity:.16}
+#uni544 .mt-td{stroke:#C9D4E0;stroke-width:1.3;opacity:.28}
+#uni544 .mt-cm{stroke:#C9D4E0;stroke-width:1;stroke-dasharray:2 6;opacity:.14}
+#uni544 .mt-ol{stroke:#E8C36A;stroke-width:2;stroke-dasharray:14 10;opacity:.45;animation:etFlux 22s linear infinite}
+#uni544 .mt-co{stroke:#6FB7E8;stroke-width:2;stroke-dasharray:4 10;opacity:.4;animation:etFlux 30s linear infinite reverse}
+#uni544 .mt-pt{fill:#E8C36A;opacity:.7}
+html.et-plight #uni544 .mt-iso{stroke:#4A5668;opacity:.12}
+html.et-plight #uni544 .mt-td{stroke:#2A3648;opacity:.22}
+html.et-plight #uni544 .mt-cm{stroke:#2A3648;opacity:.12}
+html.et-plight #uni544 .mt-ol{stroke:#8A6210;opacity:.5}
+html.et-plight #uni544 .mt-co{stroke:#155FA8;opacity:.4}
+html.et-plight #uni544 .mt-pt{fill:#8A6210;opacity:.6}
+#uni544.is-pause *{animation-play-state:paused}
+@keyframes etFlux{to{stroke-dashoffset:-480}}
+@media (max-width:760px){#uni544.et-motif{width:130vw;right:-45vw;opacity:.7}}
+@media (prefers-reduced-motion:reduce){#uni544 *{animation:none!important}}
+@media print{#uni544{display:none!important}}
+html:not(.et-plight) body .et-readiness{background:rgba(18,30,52,.94)!important;color:#E9EDF2!important;border:1px solid rgba(255,255,255,.12)!important;border-left:3px solid #E8C36A!important;border-radius:12px!important;box-shadow:0 12px 32px -16px rgba(0,0,0,.6)!important}
+html:not(.et-plight) body .et-readiness a{color:#E8C36A!important}
+html:not(.et-plight) body .et-readiness-terms div{border-top-color:rgba(255,255,255,.12)!important}
+html:not(.et-plight) body .et-readiness :is(th,td){border-color:rgba(255,255,255,.14)!important;background-color:transparent!important}
+html:not(.et-plight) body .et-readiness thead{background:rgba(255,255,255,.05)!important}
+html:not(.et-plight) body .et-readiness-routes a{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.12)!important}
+body .et-readiness h2{font-size:clamp(1.5rem,2.4vw,1.85rem)!important;line-height:1.3!important;margin:0 0 10px!important}
+body .et-readiness p{max-width:72ch!important}
 }
