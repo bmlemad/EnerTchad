@@ -158,3 +158,23 @@ jobs:
             [ "$code" = 200 ] || { echo "::error::$p répond $code"; exit 1; }
           done
           echo "En ligne : $REV"
+
+      # 12 décembre 2026 : inventaire en lecture seule du dossier servi, comparé à l'export (fichiers restés sur le
+      # serveur alors qu'ils ne sont plus dans le site). Rien n'est écrit ni supprimé ; l'étape ne bloque jamais.
+      - name: Inventory of the served folder (read only)
+        continue-on-error: true
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq --no-install-recommends lftp
+          cat > /tmp/find.lftp <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 30
+          set sftp:connect-program "ssh -a -x -o BatchMode=no -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          open --env-password -u "$OVH_USER" "sftp://$OVH_HOST"
+          find -l "$OVH_DIR"
+          bye
+          EOF
+          lftp -f /tmp/find.lftp > /tmp/find.txt
+          python3 tools/scripts/ovh/inventory_sftp.py --site site --listing /tmp/find.txt --root "$OVH_DIR"
