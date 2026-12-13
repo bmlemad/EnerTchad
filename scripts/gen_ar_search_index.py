@@ -72,6 +72,11 @@ def build():
             for key, metric in local['metrics'].items():
                 data.append({'u': '/ar-societe#contenu-local-' + key, 't': metric['title'],
                              'd': clip(metric['target']), 's': local['title']})
+            hse = json.loads((ROOT / 'assets/data/hse-indicators.json').read_text(encoding='utf-8'))['ar']
+            data.append({'u': '/ar-societe#indicateurs-hse-eau', 't': hse['title'], 'd': clip(hse['intro']), 's': 'الشركة'})
+            for key, metric in hse['metrics'].items():
+                data.append({'u': '/ar-societe#indicateurs-hse-eau-' + key, 't': metric['title'],
+                             'd': clip(metric['target']), 's': hse['title']})
         if name == 'ar-projets':
             rows = json.loads((ROOT / 'assets/data/project-factsheets.json').read_text(encoding='utf-8'))['projects']
             data.append({'u': '/ar-projets#fiches-projets', 't': 'ملخّصات المشاريع الستة الأخرى',
