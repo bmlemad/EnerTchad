@@ -27,9 +27,19 @@ export const CRITICAL_FILES = ['scripts/critical/pole.json', 'scripts/critical/j
 // (elles le sont en arrière-plan dès le début ; « w » = bascule demandée, en attente). Appliquées une à une dans l'ordre
 // d'arrivée, des états intermédiaires de la cascade produisaient par moments un décalage compté plein écran (CLS 1,0 sur
 // l'accueil : 1 chargement sur 12 dès que l'image du héros arrive vite). À « load », bascule forcée (« f ») quoi qu'il arrive.
-export const loader = hero => '(function(){var l=document.querySelectorAll("link[data-et-defer]"),d=0,r=0,w=0,f=0;function late(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}function done(){if(r)return;r=1;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.setAttribute("data-et-css","")})})}function chk(){if(!d){if(w)go();return}for(var i=0;i<l.length;i++){if(!l[i].sheet&&!l[i].etErr)return}done()}for(var j=0;j<l.length;j++){l[j].addEventListener("load",chk);l[j].addEventListener("error",function(){this.etErr=1;chk()})}function go(){if(d)return;if(!f)for(var k=0;k<l.length;k++){if(!l[k].sheet&&!l[k].etErr){w=1;return}}d=1;for(var i=0;i<l.length;i++){l[i].media=l[i].getAttribute("data-media")||"all"}chk()}' +
-  (hero === 'load' ? '' : hero ? 'var m=document.querySelector(' + JSON.stringify(hero) + ');if(m&&!m.complete){m.addEventListener("load",late);m.addEventListener("error",late)}else go();' : 'go();') +
-  'addEventListener("load",function(){f=1;go();setTimeout(done,5000)})})()';
+// 13 décembre 2026 (QA-07) : quand la page porte une image d'en-tête, le téléchargement des feuilles différées ne démarre
+// qu'à l'arrivée de cette image (« delay » : les liens portent data-h au lieu de href). Mesure en ligne, Slow 4G, CPU ×4,
+// chargements alternés : l'image de 37 Ko mettait 1,2 s à arriver parce qu'elle partageait le débit avec ces feuilles ;
+// plus grand élément, médiane : Tchad 2,28 → 1,94 s, Récit 2,27 → 1,99 s, Projets 2,34 → 1,51 s, Logistique 2,33 → 1,93 s.
+// Contrepartie mesurée : les feuilles complètes s'appliquent environ 0,3 s plus tard (2,55 → 2,83 s sur Tchad).
+// Sans image d'en-tête, rien ne change (essai sur Stratégie : aucun gain, 0,3 s de retard). Replis : démarrage forcé
+// 3 s après l'exécution du chargeur et à « load » ; à « load », la bascule n'est forcée qu'après 4 s si des feuilles manquent.
+export const loader = (hero, delay = false) => '(function(){var l=document.querySelectorAll("link[data-et-defer]"),d=0,r=0,w=0,f=0;' + (delay ? 'function st(){for(var i=0;i<l.length;i++){var h=l[i].getAttribute("data-h");if(h){l[i].removeAttribute("data-h");l[i].href=h}}}' : '') + 'function late(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}function done(){if(r)return;r=1;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.setAttribute("data-et-css","")})})}function chk(){if(!d){if(w)go();return}for(var i=0;i<l.length;i++){if(!l[i].sheet&&!l[i].etErr)return}done()}for(var j=0;j<l.length;j++){l[j].addEventListener("load",chk);l[j].addEventListener("error",function(){this.etErr=1;chk()})}function go(){if(d)return;if(!f)for(var k=0;k<l.length;k++){if(!l[k].sheet&&!l[k].etErr){w=1;return}}d=1;for(var i=0;i<l.length;i++){l[i].media=l[i].getAttribute("data-media")||"all"}chk()}' +
+  (delay
+    ? 'var m=document.querySelector(' + JSON.stringify(hero) + ');function hl(){st();late()}if(m&&!m.complete){m.addEventListener("load",hl);m.addEventListener("error",hl);setTimeout(st,3000)}else{st();go()}' +
+      'addEventListener("load",function(){st();go();setTimeout(function(){f=1;go()},4000);setTimeout(done,9000)})})()'
+    : (hero === 'load' ? '' : hero ? 'var m=document.querySelector(' + JSON.stringify(hero) + ');if(m&&!m.complete){m.addEventListener("load",late);m.addEventListener("error",late)}else go();' : 'go();') +
+      'addEventListener("load",function(){f=1;go();setTimeout(done,5000)})})()');
 export const LOADER = loader('.pp-hero-img');
 // Lot 41 : avant l'arrivée des feuilles différées, les icônes sociales du pied de page (SVG sans
 // taille propre) s'affichaient à 348 px puis retombaient à 16-18 px : décalage compté dans le CLS
@@ -68,6 +78,9 @@ export function inlineCritical(html, page, versions) {
   if (hrefs.map(nameOf).join(',') !== set.order.join(',')) return html;
   if (!hrefs.every(h => h.startsWith('/assets/chrome/'))) return html;
   for (const name of set.order) if (!set.sheets[name] || versions[name] !== set.sheets[name].v) return html;
+  const hero = set.hero === undefined ? '.pp-hero-img' : set.hero;
+  // Démarrage différé des feuilles : seulement si l'image d'en-tête attendue est bien dans la page.
+  const delay = typeof hero === 'string' && /^\.[\w-]+$/.test(hero) && new RegExp(`<img\\b[^>]*\\bclass="(?:[^"]*\\s)?${hero.slice(1)}(?:\\s[^"]*)?"`).test(html);
   let out = html;
   for (let i = links.length - 1; i >= 0; i--) {
     const tag = links[i][0], at = links[i].index;
@@ -75,11 +88,11 @@ export function inlineCritical(html, page, versions) {
     const css = set.sheets[nameOf(hrefs[i])].css;
     const first = i === 0;
     const repl = (css || first ? `<style data-et-crit>${first ? FOOT_GUARD : ''}${css}</style>` : '') +
-      `<link rel="stylesheet" media="not all" data-et-defer${media ? ` data-media="${media}"` : ''} href="${hrefs[i]}">`;
+      `<link rel="stylesheet" media="not all" data-et-defer${media ? ` data-media="${media}"` : ''} ${delay ? 'data-h' : 'href'}="${hrefs[i]}">`;
     out = out.slice(0, at) + repl + out.slice(at + tag.length);
   }
   const at = out.lastIndexOf('</body>');
-  const tail = `<noscript>${links.map(m => m[0]).join('')}</noscript><script id="et-defer-css">${loader(set.hero === undefined ? '.pp-hero-img' : set.hero)}</script>`;
+  const tail = `<noscript>${links.map(m => m[0]).join('')}</noscript><script id="et-defer-css">${loader(hero, delay)}</script>`;
   return out.slice(0, at) + tail + out.slice(at);
 }
 
