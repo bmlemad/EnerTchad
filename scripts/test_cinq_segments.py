@@ -4,9 +4,14 @@ EnerTchad compte cinq segments — Exploration & Production, Transport & Logisti
 (accueil /petrochimie/), Distribution & Commercialisation (accueil /aval/), Ingénierie & Services — et trois
 fonctions techniques. Le raffinage quitte la distribution pour rejoindre la pétrochimie ; les adresses ne changent pas.
 
+13 décembre 2026 (décision du DG, « Détache ingénierie et services des segments cœur du métier pétrolier ») : la chaîne
+compte quatre segments numérotés 01 à 04 ; Ingénierie & Services reste, hors numérotation, « au service des quatre ».
+Première étape (accueil, Le Groupe, menu) : la règle 2 ci-dessous n'est plus appliquée ; elle sera inversée (« cinq
+segments » refusé) quand le reste du site et les PDF auront suivi.
+
 Échoue si une page, une donnée ou un index de recherche publié :
   1. nomme encore le segment « Raffinage & Distribution » / « Refining & Distribution » ;
-  2. annonce « 4 / quatre / four » segments ;
+  2. (suspendue le 13 décembre 2026, voir ci-dessus) annonce « 4 / quatre / four » segments ;
   3. porte un compteur data-count dont la valeur diffère du nombre affiché.
 Exceptions : communiqués et articles datés (jamais réécrits), listes Communiqués et Presse qui reprennent leur texte,
 étiquettes de catégorie d'articles datés reprises dans les listes, notes « formulation corrigée le 23 octobre 2026 »,
@@ -37,10 +42,6 @@ for f in files:
         if DATED_TAG.search(s[max(0, m.start() - 30):m.start()]) or re.match(r'[\s\u00a0]*·[\s\u00a0]*(?:Économie|Economy)', s[m.end():m.end() + 16]):
             continue
         gaps.append(f'{f}: « {m.group(0)} » — le segment s’appelle Raffinage & Pétrochimie (/petrochimie/) ou Distribution & Commercialisation (/aval/)')
-    for m in FOUR.finditer(s):
-        if FOUR_OK.search(s[max(0, m.start() - 160):m.end() + 40]):
-            continue
-        gaps.append(f'{f}: « {re.sub(r"<[^>]+>", " ", m.group(0))} » — cinq segments (organisation du 2 décembre 2026)')
     for m in re.finditer(r'<(\w+)[^>]*\bdata-count="([^"]+)"[^>]*>(.*?)</\1>', s, re.S):
         txt = html.unescape(re.sub(r'<[^>]+>', '', m.group(3))).replace(' ', ' ').replace(' ', ' ')
         num = re.search(r'\d[\d ]*(?:[.,]\d+)?', txt)
@@ -51,5 +52,5 @@ for f in files:
         if not ok:
             gaps.append(f'{f}: compteur data-count="{m.group(2)}" mais texte « {txt.strip()[:40]} »')
 
-print('\n'.join(gaps) or f'Cinq segments : OK ({n} fichiers lus)')
+print('\n'.join(gaps) or f'Segments : OK ({n} fichiers lus)')
 sys.exit(1 if gaps else 0)

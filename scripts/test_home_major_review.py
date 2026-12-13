@@ -97,8 +97,9 @@ class HomepageReview(unittest.TestCase):
   # 7 décembre 2026 : le statut est dit une fois dans le héros ; le bloc Vision garde le chiffre « 0 actif en exploitation à ce jour »
   self.assertIn('Operating assets to date' if en else 'Actif en exploitation à ce jour',vision)
   # refonte du 23 novembre 2026 : la chaîne de valeur se lit dans les quatre grandes cartes des métiers, numérotées
+  # 13 décembre 2026 (décision du DG) : Ingénierie & Services sort de la numérotation de la chaîne, « au service des quatre »
   chain=re.search(r'<section id="chaine".*?</section>',main,re.S)[0]
-  self.assertEqual(re.findall(r'<p class="hm-seg-k">([^<]+)</p>',chain),['01 · Produce','02 · Transport','03 · Refine, transform','04 · Distribute, sell','05 · Develop'] if en else ['01 · Produire','02 · Transporter','03 · Raffiner, transformer','04 · Distribuer, vendre','05 · Développer'])
+  self.assertEqual(re.findall(r'<p class="hm-seg-k">([^<]+)</p>',chain),['01 · Produce','02 · Transport','03 · Refine, transform','04 · Distribute, sell','Serving all four'] if en else ['01 · Produire','02 · Transporter','03 · Raffiner, transformer','04 · Distribuer, vendre','Au service des quatre'])
   # refonte « verre institutionnel » du 24 novembre 2026 : communiqués et carrières quittent le corps de l'accueil
   # (communiqués → Centre de connaissances, carrières → barre utilitaire et pied de page)
   self.assertNotIn('id="actualites-accueil"',main)
