@@ -73,7 +73,9 @@ export function inlineCritical(html, page, versions) {
   const end = html.indexOf('</head>');
   const close = html.lastIndexOf('</body>');
   if (end < 0 || close < end) return html;
-  const links = [...html.slice(0, end).matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)];
+  // 13 décembre 2026 : la feuille de la barre du bas posée par lib/mobile-bar.js (1,5 Ko) reste bloquante et hors jeu :
+  // elle ne change pas la liste des feuilles qu'un jeu critique compare.
+  const links = [...html.slice(0, end).matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)].filter(m => !m[0].includes('id="nezbar-autonome"'));
   const hrefs = links.map(m => (m[0].match(/\bhref="([^"]+)"/) || [])[1] || '');
   if (hrefs.map(nameOf).join(',') !== set.order.join(',')) return html;
   if (!hrefs.every(h => h.startsWith('/assets/chrome/'))) return html;
