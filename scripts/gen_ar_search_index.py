@@ -66,6 +66,14 @@ def build():
     data = []
     for name in PAGES:
         data.extend(entries(name))
+        if name == 'ar-projets':
+            rows = json.loads((ROOT / 'assets/data/project-factsheets.json').read_text(encoding='utf-8'))['projects']
+            data.append({'u': '/ar-projets#fiches-projets', 't': 'ملخّصات المشاريع الستة الأخرى',
+                         'd': 'الموقع والحالة المؤرّخة والمرحلة الموثّقة والقرار التالي والمصدر.', 's': 'المشاريع والمواقع'})
+            for key, project in rows.items():
+                ar = project['ar']
+                data.append({'u': '/ar-projets#projet-' + key, 't': ar['title'],
+                             'd': clip(ar['location']), 's': 'المشاريع والمواقع'})
     return json.dumps(data, ensure_ascii=False, indent=1) + '\n'
 
 

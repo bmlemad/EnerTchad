@@ -8,7 +8,7 @@ for(const language of ['fr','en'])for(const width of [320,1440]){
     await page.goto(new URL(en?'/projets-en#avancement':'/projets#avancement',base).href,{waitUntil:'networkidle'});
     await refuseMeasurement(page);
     const cards=page.locator('[data-project-reference]');await expect(cards).toHaveCount(7);
-    await expect(page.locator('.et-project-proof')).toHaveCount(6);
+    await expect(cards.locator('[data-project-facts]')).toHaveCount(6);
     const announcement=cards.first().locator('[data-project-evidence="announcement"]');
     await cards.first().locator('summary').click();
     await expect(announcement.locator('time')).toHaveAttribute('datetime','2026-12-02');
