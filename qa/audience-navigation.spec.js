@@ -22,6 +22,11 @@ for (const [lang, language] of Object.entries(languages)) {
         await page.evaluate(() => document.querySelector('#et-consent')?.remove());
         if (mobile) await toggle.click();
         await expect(audience).toBeVisible();
+        if (ar && !mobile) {
+          const strip = await audience.boundingBox();
+          const search = await header.locator('#arh-srch').boundingBox();
+          expect(Math.abs(strip.y + strip.height / 2 - search.y - search.height / 2)).toBeLessThan(20);
+        }
       }
 
       for (const [label, href] of audiences[lang].links) {
