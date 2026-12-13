@@ -18,8 +18,8 @@
       "evidence_status": "published",
       "document_date": "2026-11",
       "document_updated": "2026-12",
-      "bytes": 70419,
-      "git_blob_sha": "1b7e2806126d959f66a203bac8b8bcd06849cb3e"
+      "bytes": 70309,
+      "git_blob_sha": "5a0e2b3f60ab5e099aca4732a8a6fb53f9ee98a5"
     },
     {
       "id": "data-book",
@@ -34,8 +34,8 @@
       "evidence_status": "published",
       "document_date": "2026-11",
       "document_updated": "2026-12",
-      "bytes": 13021,
-      "git_blob_sha": "6bbdaa9d940c8409037f6baa07a0b32a208534ce"
+      "bytes": 13034,
+      "git_blob_sha": "885bc88c1ed7c3d8c9cab02a5382f99938caf48f"
     },
     {
       "id": "progress-2026",
@@ -51,8 +51,8 @@
       "document_date": "2026-11",
       "document_updated": "2026-12",
       "version": "2026",
-      "bytes": 66696,
-      "git_blob_sha": "3ed70e6d1d626c42c803d93442818ad4ed6c7eb2"
+      "bytes": 58905,
+      "git_blob_sha": "2734d65ae91be4466d6b3ad976e9dd4ec4545eb2"
     },
     {
       "id": "investor-calendar-fr",
@@ -247,8 +247,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 93438,
-      "git_blob_sha": "f7ef9621c2b9483148f280433a25688f5bfe937b"
+      "bytes": 93581,
+      "git_blob_sha": "0b904e96d3a0720e2751c6224126709a55707a2f"
     },
     {
       "id": "brochure-en",
@@ -263,8 +263,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 91002,
-      "git_blob_sha": "28d605a55762d590472132de767abceeb7f6719b"
+      "bytes": 90799,
+      "git_blob_sha": "f61121cd1a9020414093918dcbf12136b3dcc347"
     },
     {
       "id": "factsheet-ar",
