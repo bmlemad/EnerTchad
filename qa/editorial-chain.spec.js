@@ -12,7 +12,7 @@ for (const width of [390, 1440]) {
     const cards = chain.locator('article');
     await expect(cards).toHaveCount(5);
     await expect(cards.locator('.pp-k')).toHaveText([
-      '01 · Produire', '02 · Transporter', '03 · Raffiner, transformer', '04 · Distribuer, vendre', '05 · Développer'
+      '01 · Produire', '02 · Transporter', '03 · Raffiner, transformer', '04 · Distribuer, vendre', 'Au service des quatre'
     ]);
     await expect(cards.last().getByRole('link', { name: 'Ingénierie & Services' })).toHaveAttribute('href', '/ingenierie-services');
     await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/aval/rig-rig');
@@ -52,7 +52,7 @@ for (const width of [390, 1440]) {
     await open(page, '/tchad-en');
     const chain = page.locator('#chaine-integree');
     await expect(chain.locator('.pp-k')).toHaveText([
-      '01 · Produce', '02 · Transport', '03 · Refine, transform', '04 · Distribute, sell', '05 · Develop'
+      '01 · Produce', '02 · Transport', '03 · Refine, transform', '04 · Distribute, sell', 'Serving all four'
     ]);
     await expect(chain.locator('.pp-grid')).toHaveCSS('display', 'grid');
     await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/aval/rig-rig-en');
