@@ -13,9 +13,9 @@ async function open(page, path) {
 
 const versions = [
   { language: 'fr', home: '/', company: '/societe', investor: '/investisseurs', strategy: '/strategie', dashboard: '/cibles-2030', refinery: '/aval/rig-rig',
-    focus: /Les actifs industriels.*au Tchad/, surplus: /zéro exportation tant que le Tchad importe ses carburants/, price: /coût du brut livré/, proposed: /La première implantation envisagée se situe/ },
+    focus: /Les actifs industriels.*au Tchad/, surplus: /zéro exportation tant que le Tchad importe ses carburants/, price: /coût d’approvisionnement du produit/, proposed: /La première implantation envisagée se situe/ },
   { language: 'en', home: '/index-en', company: '/societe-en', investor: '/investisseurs-en', strategy: '/strategie-en', dashboard: '/cibles-2030-en', refinery: '/aval/rig-rig-en',
-    focus: /industrial assets.*located in Chad/, surplus: /zero exports while Chad imports fuel/, price: /delivered crude cost/, proposed: /The first proposed site lies/ },
+    focus: /industrial assets.*located in Chad/, surplus: /zero exports while Chad imports fuel/, price: /product supply cost/, proposed: /The first proposed site lies/ },
   { language: 'ar', home: '/ar', company: '/ar-societe', investor: '/ar-investisseurs', strategy: '/ar-societe',
     focus: /المشاريع الصناعية في تشاد/, surplus: /بعدم التصدير ما دامت تشاد تستورد وقودها/ }
 ];
