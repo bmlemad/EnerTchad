@@ -1091,6 +1091,16 @@
       "source": "/impact-en/",
       "destination": "/communautes-en",
       "permanent": true
+    },
+    {
+      "source": "/communique",
+      "destination": "/communiques",
+      "permanent": true
+    },
+    {
+      "source": "/communique/",
+      "destination": "/communiques",
+      "permanent": true
     }
   ],
   "headers": [

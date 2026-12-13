@@ -305,6 +305,8 @@ https://enertchad.netlify.app/* https://enertchad.com/:splat 301!
 /impact-en /communautes-en 308!
 /impact-en.html /communautes-en 308!
 /impact-en/ /communautes-en 308!
+/communique /communiques 308!
+/communique/ /communiques 308!
 /boutique /aval/boutique.html 200
 /boutique/en/clients /clients-en.html 200
 /boutique/clients /clients.html 200

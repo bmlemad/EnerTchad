@@ -1119,3 +1119,33 @@ html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabin
 html:not(:has(link#premium-chrome)) #nav.nx .nx-bar{background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important}
 /* et-lot29-verre:end */
 
+
+/* 13 décembre 2026 (audit des sous-pages) : la fenêtre de recherche Ctrl+K s’affichait sans mise en forme
+   sur 125 pages, dont les 44 communiqués, Investisseurs et les sous-pages Amont/Aval en anglais : ses règles
+   n’étaient que dans x_00bf8a1c8438.css et c_c79b7a1d9fec.css, absentes de ces pages. nav_a.css est chargé
+   par toutes les pages qui ont la recherche ; les règles y sont recopiées telles quelles. */
+
+.cmdk-panel{animation:ckIn .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes ckIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
+.ck-k{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;padding:0 5px;margin-right:3px;border:1px solid var(--hair);border-radius:5px;background:rgba(255,255,255,.04);font-size:0.6875rem;color:#C4D0E2}
+.cmdk-group{font-family:var(--fm);font-size:0.6875rem;letter-spacing:.14em;text-transform:uppercase;color:#8EA0BC;padding:12px 14px 5px}
+.cmdk-item{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:11px;text-decoration:none;border:1px solid transparent;transition:background .14s,border-color .14s}
+.cmdk-item .ci-ic{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(90,167,240,.10);color:var(--blue-l)}
+.cmdk-item .ci-tx{min-width:0}
+.cmdk-item .ci-t{font-family:var(--fd);font-size:.94rem;color:var(--cream);display:block;line-height:1.25}
+.cmdk-item .ci-k{font-size:.74rem;color:var(--muted-l,#9FB0C9);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdk-item.on{background:rgba(90,167,240,.13);border-color:rgba(90,167,240,.32)}
+.cmdk-item.on .ci-t{color:var(--et-white,#fff)}
+.cmdk-item.on .ci-ic{background:rgba(232,195,106,.16);color:var(--gold-l)}
+.cmdk-item .ci-go{margin-left:auto;color:var(--gold-l);opacity:0;transform:translateX(-4px);transition:.16s}
+.cmdk-item.on .ci-go{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.cmdk-panel{animation:none}.cmdk-item,.cmdk-item .ci-go{transition:none}}
+
+/* 13 décembre 2026 (audit des sous-pages) : sur ordinateur, les 12 onglets des sous-pages Amont se
+   chevauchaient (rétrécis jusqu’à 44 px, texte en nowrap). Les onglets gardent leur largeur ; sous 1241 px
+   la barre défile, comme avant (verre-2026.css) ; au-delà, ils passent à la ligne : une souris sans molette
+   horizontale ne pourrait pas faire défiler une barre dont l’ascenseur est masqué. */
+nav.pp-sub .pp-wrap>a{flex:none}
+/* Lignes serrées : l’écart de 30 px entre onglets (gap prioritaire de pole-premium.css) vaut aussi entre les lignes ;
+   une marge basse de -30 px l’annule entre les lignes, et 30 px de marge intérieure rendent la place à la dernière. */
+@media (min-width:1241px){nav.pp-sub .pp-wrap{flex-wrap:wrap;padding-bottom:30px}nav.pp-sub .pp-wrap>a{margin-bottom:-30px}}

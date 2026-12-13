@@ -109,9 +109,9 @@ export function renderSubsite(html, page, space, hosted = false) {
   const all = nodes(output);
   const oldNav = all.find(n => n.attribs?.id === 'nav');
   if (!oldNav) throw Error('Missing main navigation in ' + page.source);
-  const mobileNav = all.find(n => n.attribs?.id === 'nezBar');
   const replacements = [[oldNav.startIndex, oldNav.endIndex + 1, header]];
-  if (mobileNav) replacements.push([mobileNav.startIndex, mobileNav.endIndex + 1, '']);
+  // 13 décembre 2026 (signalement du DG) : la barre du bas mobile (#nezBar) était retirée de l'Atlas et de l'Espace
+  // clients, seules pages du site sans elle sur téléphone ; elle est désormais conservée, comme partout ailleurs.
   if (space === 'boutique' && page.kind !== 'clients') {
     const hero = all.find(n => n.attribs?.id === 'top-pole' && /(?:^|\s)pp-hero(?:\s|$)/.test(n.attribs?.class || ''));
     const wrap = hero?.children?.find(n => /(?:^|\s)pp-wrap(?:\s|$)/.test(n.attribs?.class || ''));

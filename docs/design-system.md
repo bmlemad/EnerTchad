@@ -486,3 +486,12 @@ de chiffres (`.vi-band .pp-cell`, `.pp-box`) à 58 % d'opacité et 20 px de flou
 - Pas de classe `.et-glass-card` ajoutée : les réglages portent sur les éléments existants.
 
 Contrôles : `qa/glass-chrome-contract.spec.js`, `qa/verre-maison.spec.js`.
+
+## Cohérence des sous-pages (13 décembre 2026)
+
+Audit des 117 sous-pages en ligne (en-tête, fil d'Ariane, pied de page, paires FR/EN, métadonnées) : structure homogène. Corrigé :
+
+- **Recherche Ctrl+K** : ses règles vivaient dans `x_00bf8a1c8438.css` et `c_c79b7a1d9fec.css`, absentes de 125 pages sur 309 (communiqués, Investisseurs, sous-pages Amont/Aval anglaises…) où la fenêtre s'affichait sans mise en forme. Elles sont recopiées dans `nav_a.css`, chargé par toute page qui a la recherche.
+- **Onglets des sous-pages** (`nav.pp-sub`) : les onglets ne rétrécissent plus. Sous 1241 px la barre défile ; au-delà, elle passe à la ligne (lignes serrées par une marge basse de -30 px qui annule l'écart prioritaire de `pole-premium.css`).
+- **Barre du bas mobile** : l'Atlas et l'Espace clients la gardent (`scripts/next/subsites.mjs`) ; le Calculateur et le Configurateur la reçoivent au build (`lib/mobile-bar.js`, feuille autonome `nezbar-autonome.css`, hors jeux critiques). Les pages arabes ont leur barre `#arBar`.
+- **`/communique/`** : redirigé vers `/communiques` (`redirects.json`), au lieu d'une erreur 403.
