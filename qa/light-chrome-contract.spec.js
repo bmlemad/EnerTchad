@@ -1,6 +1,6 @@
 // Lot 102 (choix du DG, 2 novembre 2026) : chrome allégé — contrat mesuré dans le navigateur.
 // 13 décembre 2026 (choix du DG : « garder l'en-tête actuel ») : à partir de 1 241 px, l'en-tête comprend une bande d'outils
-// (.et-utility-bar : 90 secondes, Rechercher, FR · EN, ع, Présenter un besoin ; 37 px mesurés) au-dessus de la barre principale
+// (.et-utility-bar : Fournisseurs, Investisseurs, Presse, 90 secondes, Rechercher, FR · EN, ع, Présenter un besoin ; 37 px mesurés) au-dessus de la barre principale
 // (108 px), soit 146 px en haut comme défilé ; avec le bandeau de consentement (61 à 70 px), 216 px au plus. Les plafonds
 // ci-dessous (bande ≤ 40, barre ≤ 110, en-tête ≤ 150, chrome fixe ≤ 220) remplacent ceux du lot 102 (110 et 200 px, sans bande).
 // SITE_URL=http://localhost:8802/ npx playwright test qa/light-chrome-contract.spec.js
@@ -54,7 +54,7 @@ test.describe('chrome allégé — règle hybride du lot 102', () => {
         if (width >= 1241) {
           expect(top.ubar, label + ' bande d\'outils présente').toBeGreaterThan(0);
           expect(top.ubar, label + ' bande d\'outils').toBeLessThanOrEqual(40);
-          expect(top.utools, label + ' outils de la bande').toBe(5);
+          expect(top.utools, label + ' outils de la bande').toBe(8); // 13 déc. 2026 : Fournisseurs, Investisseurs et Presse ajoutés à la bande
           expect(top.overflow, label + ' débordement').toBeLessThanOrEqual(0);
           expect(top.bar, label + ' barre principale').toBeLessThanOrEqual(110);
           expect(top.nav, label + ' en-tête en haut').toBeLessThanOrEqual(150);
