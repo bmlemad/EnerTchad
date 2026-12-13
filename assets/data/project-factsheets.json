@@ -1,0 +1,131 @@
+{
+  "reviewed": "2026-12-13",
+  "projects": {
+    "intervention-ep": {
+      "source": { "path": "/communique/cp-2026-017", "date": "2026-11-30", "reference": "CP-2026-017" },
+      "fr": {
+        "title": "Force d’intervention E&P et consortiums",
+        "location": "Tchad. Les blocs et les sites d’intervention restent à définir.",
+        "milestone": "Annonce d’un partenaire pour l’activation des puits. Le communiqué ne documente aucun consortium constitué ni aucune intervention réalisée.",
+        "decision": "Sélectionner les blocs à examiner et confirmer le périmètre, les partenaires, les accords et les autorisations avant d’engager une intervention."
+      },
+      "en": {
+        "title": "E&P intervention team and consortia",
+        "location": "Chad. The blocks and intervention sites have yet to be defined.",
+        "milestone": "A partner for artificial lift was announced. The release documents no established consortium or completed intervention.",
+        "decision": "Select candidate blocks and confirm scope, partners, agreements and approvals before committing to fieldwork."
+      },
+      "ar": {
+        "title": "فريق التدخل في الاستكشاف والإنتاج والائتلافات",
+        "location": "تشاد. لم تُحدَّد بعد الكتل النفطية ومواقع التدخل.",
+        "milestone": "الإعلان عن شريك للرفع الاصطناعي في الآبار. ولا يوثّق البيان تشكيل ائتلاف أو تنفيذ أعمال ميدانية.",
+        "decision": "اختيار الكتل المرشحة وتحديد نطاق العمل والشركاء والاتفاقات والتراخيص قبل الالتزام بأي تدخل ميداني."
+      }
+    },
+    "pilotes-eor": {
+      "source": { "path": "/communique/cp-2026-021", "date": "2026-12-03", "reference": "CP-2026-021" },
+      "fr": {
+        "title": "Pilotes EOR sur champs matures",
+        "location": "Bassins de Doba et de Bongor, zones à évaluer. Aucun champ pilote confirmé.",
+        "milestone": "La récupération assistée sur champs matures avec des intrants locaux figure parmi les objectifs annoncés. Aucun essai en champ ni résultat de pilote n’est publié.",
+        "decision": "Confirmer l’accès à un champ, la compatibilité du réservoir, les résultats de laboratoire et le protocole avant de décider d’un pilote."
+      },
+      "en": {
+        "title": "Enhanced oil recovery pilots on mature fields",
+        "location": "Doba and Bongor basins are areas to assess. No pilot field has been confirmed.",
+        "milestone": "Enhanced recovery on mature fields using local inputs was listed among the announced objectives. No field test or pilot result has been published.",
+        "decision": "Confirm field access, reservoir compatibility, laboratory results and the trial protocol before deciding whether to run a pilot."
+      },
+      "ar": {
+        "title": "تجارب الاستخلاص المعزّز في الحقول الناضجة",
+        "location": "حوضا دوبا وبونغور منطقتان مقترحتان للتقييم. لم يُعتمَد حقل للتجربة.",
+        "milestone": "أُدرج الاستخلاص المعزّز في الحقول الناضجة باستخدام مواد محلية ضمن الأهداف المعلنة. ولم تُنشر نتائج تجربة ميدانية أو مشروع تجريبي.",
+        "decision": "تأكيد إتاحة الوصول إلى الحقل وملاءمة المكمن ونتائج المختبر وبروتوكول الاختبار قبل اتخاذ قرار بإجراء التجربة."
+      }
+    },
+    "tchadium-mobile": {
+      "source": { "path": "/communique/cp-2026-016", "date": "2026-11-28", "reference": "CP-2026-016" },
+      "fr": {
+        "title": "Stations EnerTchad et unités mobiles",
+        "location": "N’Djamena, Moundou, Sarh et Abéché font partie des zones envisagées pour le réseau. Les emplacements et les itinéraires restent à confirmer.",
+        "milestone": "Présentation publique d’un déploiement par étapes du réseau fixe, avec des stations pilotes envisagées. Aucun site ouvert ni déploiement d’unités mobiles n’est documenté par ce communiqué.",
+        "decision": "Retenir les premiers sites et vérifier l’approvisionnement, la sécurité, les homologations et la viabilité économique. Évaluer séparément les besoins des unités mobiles."
+      },
+      "en": {
+        "title": "EnerTchad stations and mobile units",
+        "location": "N’Djamena, Moundou, Sarh and Abéché are among the proposed areas. Individual sites and routes remain to be confirmed.",
+        "milestone": "A phased plan for the fixed network, including possible pilot stations, was presented publicly. The release documents no site opening or deployment of mobile units.",
+        "decision": "Select initial sites and verify supply, safety, approvals and viability. Assess mobile-unit needs separately."
+      },
+      "ar": {
+        "title": "محطات إينيرتشاد ووحدات التوزيع المتنقلة",
+        "location": "انجمينا وموندو وسارح وأبشي من المناطق المقترحة للشبكة. ولم تُعتمَد بعد المواقع والمسارات.",
+        "milestone": "نُشرت خطة مرحلية للشبكة الثابتة تشمل محطات تجريبية مقترحة. ولا يوثّق البيان افتتاح موقع أو نشر وحدات متنقلة.",
+        "decision": "اختيار المواقع الأولى والتحقّق من الإمداد والسلامة والموافقات والجدوى الاقتصادية. وتقييم احتياجات الوحدات المتنقلة على حدة."
+      }
+    },
+    "water-to-value": {
+      "source": { "path": "/journal-eau-de-production", "date": "2026-06-29" },
+      "fr": {
+        "title": "Traitement et valorisation de l’eau de production",
+        "location": "Sites pétroliers au Tchad. Aucun site de pilote identifié dans les sources publiques.",
+        "milestone": "Aucun jalon de réalisation publié. Le Carnet décrit des pistes de traitement, de réutilisation et de réinjection.",
+        "decision": "Choisir un site d’essai, caractériser l’eau et vérifier les solutions de traitement et les conditions HSE et réglementaires avant tout pilote."
+      },
+      "en": {
+        "title": "Produced-water treatment and reuse",
+        "location": "Oilfield sites in Chad. Public sources identify no pilot site.",
+        "milestone": "No implementation milestone has been published. The Journal outlines treatment, reuse and reinjection options.",
+        "decision": "Select a test site, characterise the water, and assess treatment options and HSE and regulatory conditions before any pilot."
+      },
+      "ar": {
+        "title": "معالجة المياه المصاحبة للإنتاج وإعادة استخدامها",
+        "location": "مواقع نفطية في تشاد. ولا تحدّد المصادر العامة موقعًا للتجربة.",
+        "milestone": "لم يُنشر أي إنجاز تنفيذي. ويعرض المقال خيارات المعالجة وإعادة الاستخدام وإعادة الحقن.",
+        "decision": "اختيار موقع للاختبار وتحليل خصائص المياه وتقييم المعالجة وشروط الصحة والسلامة والبيئة والمتطلبات التنظيمية قبل أي تجربة."
+      }
+    },
+    "engrais-sedigui": {
+      "source": { "path": "/journal-gaz-sedigui", "date": "2026-07-07" },
+      "fr": {
+        "title": "Engrais à partir du gaz de Sédigui",
+        "location": "Sédigui, bassin du Lac Tchad, comme source de gaz envisagée. Site industriel à déterminer.",
+        "milestone": "Aucun jalon de réalisation publié. Le Carnet décrit une filière possible du gaz vers l’ammoniac et les engrais.",
+        "decision": "Vérifier l’accès au gaz, sa disponibilité et sa qualité, puis la faisabilité industrielle, le marché et le financement avant une décision d’investissement."
+      },
+      "en": {
+        "title": "Fertiliser from Sédigui gas",
+        "location": "Sédigui, in the Lake Chad basin, is a potential gas source. The industrial site has yet to be determined.",
+        "milestone": "No implementation milestone has been published. The Journal describes one possible pathway from gas to ammonia and fertiliser.",
+        "decision": "Verify gas access, availability and quality, then assess industrial feasibility, the market and financing before an investment decision."
+      },
+      "ar": {
+        "title": "إنتاج الأسمدة من غاز سيديغي",
+        "location": "سيديغي في حوض بحيرة تشاد مصدر محتمل للغاز. ولم يُحدَّد الموقع الصناعي.",
+        "milestone": "لم يُنشر أي إنجاز تنفيذي. ويعرض المقال مسارًا محتملاً لتحويل الغاز إلى الأمونيا والأسمدة.",
+        "decision": "التحقّق من إتاحة الوصول إلى الغاز وتوافره وجودته، ثم دراسة الجدوى الصناعية والسوق والتمويل قبل اتخاذ قرار استثماري."
+      }
+    },
+    "micro-reseaux": {
+      "source": { "path": "/journal-hybride-gaz-solaire", "date": "2026-07-03" },
+      "fr": {
+        "title": "Hybridation et micro-réseaux",
+        "location": "Sites industriels et localités à étudier au Tchad. Aucune implantation de micro-réseau confirmée.",
+        "milestone": "Aucun jalon de réalisation publié. Le Carnet décrit un scénario d’alimentation hybride gaz-solaire pour les sites.",
+        "decision": "Sélectionner les sites d’étude, mesurer les besoins et les ressources, puis vérifier le modèle économique et les autorisations avant de décider d’un démonstrateur."
+      },
+      "en": {
+        "title": "Hybrid power and micro-grids",
+        "location": "Industrial sites and communities in Chad are to be assessed. No micro-grid location has been confirmed.",
+        "milestone": "No implementation milestone has been published. The Journal describes a hybrid gas and solar power scenario for sites.",
+        "decision": "Select sites for study, measure demand and available resources, and verify the commercial model and approvals before deciding on a demonstration project."
+      },
+      "ar": {
+        "title": "الطاقة الهجينة والشبكات المصغّرة",
+        "location": "مواقع صناعية وتجمّعات سكانية في تشاد قيد التقييم. ولم يُعتمَد موقع لشبكة مصغّرة.",
+        "milestone": "لم يُنشر أي إنجاز تنفيذي. ويعرض المقال سيناريو لإمداد المواقع بالطاقة الهجينة من الغاز والشمس.",
+        "decision": "اختيار مواقع الدراسة وقياس الطلب والموارد المتاحة والتحقّق من النموذج الاقتصادي والتراخيص قبل اتخاذ قرار بشأن مشروع تجريبي."
+      }
+    }
+  }
+}
