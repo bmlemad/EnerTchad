@@ -16,6 +16,7 @@ for (const width of [390, 1440]) {
       if (width === 390) await page.locator(lang === 'ar' ? '#arh-tog' : '#navTog').click();
       const entry = menu.locator(lang === 'ar' ? `:scope > a[href="${projects}"]` : `:scope > .nav-item > a[href="${projects}"]`);
       await expect(entry).toHaveText(label);
+      await expect(entry).toBeVisible();
       const bounds = await entry.boundingBox();
       expect(bounds.x).toBeGreaterThanOrEqual(0);
       expect(bounds.x + bounds.width).toBeLessThanOrEqual(width + 2);
