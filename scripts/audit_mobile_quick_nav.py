@@ -10,6 +10,13 @@ for page in root.rglob('*.html'):
  for bar in re.findall(r'<nav\b[^>]*\bid="nezBar"[^>]*>.*?</nav>',text,re.S):
   links=re.findall(r'<a\b[^>]*>.*?</a>',bar,re.S)
   modern = 'data-et-modern="industrial"' in text
+  # 13 décembre 2026 (#624) : barre autonome posée au build (lib/mobile-bar.js) sur les pages hors gabarit commun
+  # (Calculateur, Configurateur, maquette Rig-Rig…) : trois liens et sa propre feuille, pas premium-chrome.css.
+  if 'class="nez-auto"' in bar:
+   assert len(links)==3,str(page)+': wrong quick navigation count (barre autonome)'
+   assert f'nezbar-autonome.css?v={VERSIONS["nezbar-autonome.css"]}' in text,str(page)+': feuille de la barre autonome absente'
+   count+=1
+   continue
   assert len(links)==(3 if modern else 5),str(page)+': wrong quick navigation count'
   # Lot 26 : version de cache = empreinte du contenu publie (scripts/next/fingerprint.mjs).
   assert f'premium-chrome.css?v={VERSIONS["premium-chrome.css"]}' in text,str(page)+': shared stylesheet version missing'
