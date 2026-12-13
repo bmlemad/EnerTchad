@@ -73,7 +73,7 @@
     },
     {
      "for": "/nos-activites",
-     "label": "Afficher les cinq segments d’activité",
+     "label": "Afficher les activités",
      "overview": [
       "Vue d’ensemble des activités",
       "/nos-activites"
@@ -101,7 +101,7 @@
       ],
       [
        "Ingénierie & Services",
-       "05 · Développer",
+       "Au service des quatre",
        "/ingenierie-services"
       ]
      ],
@@ -216,7 +216,7 @@
     },
     {
      "for": "/nos-activites-en",
-     "label": "Show the five business segments",
+     "label": "Show the activities",
      "overview": [
       "Overview of our activities",
       "/nos-activites-en"
@@ -244,7 +244,7 @@
       ],
       [
        "Engineering & Services",
-       "05 · Develop",
+       "Serving all four",
        "/pole-enerconseils-en"
       ]
      ],

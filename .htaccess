@@ -1136,6 +1136,12 @@ RewriteRule ^impact\-en\.html$ https://%{HTTP_HOST}/communautes-en [R=308,END,NE
 # /impact-en/ /communautes-en 308!
 RewriteRule ^impact\-en/$ https://%{HTTP_HOST}/communautes-en [R=308,END,NE]
 
+# /communique /communiques 308!
+RewriteRule ^communique$ https://%{HTTP_HOST}/communiques [R=308,END,NE]
+
+# /communique/ /communiques 308!
+RewriteRule ^communique/$ https://%{HTTP_HOST}/communiques [R=308,END,NE]
+
 # /boutique /aval/boutique.html 200
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
