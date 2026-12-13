@@ -18,8 +18,13 @@ async function homeLink(page, locale, width, path) {
   await open(page, locale.home);
   if (locale.lang === 'ar') {
     if (width < 768) await page.locator('#arh-tog').click();
-    await page.locator('#arh-mega-group > summary').click();
-    await page.locator(`#arh-mega-group a[href="${path}"]`).click();
+    // 13 décembre 2026 : Presse, Fournisseurs et Investisseurs sont sortis du menu « Le Groupe » pour la bande d'outils de l'en-tête arabe.
+    if (await page.locator(`#arh-mega-group a[href="${path}"]`).count()) {
+      await page.locator('#arh-mega-group > summary').click();
+      await page.locator(`#arh-mega-group a[href="${path}"]`).click();
+    } else {
+      await page.locator(`header.arh a[href="${path}"]`).first().click();
+    }
   } else {
     if (width < 768) await page.locator('footer [data-et-footer-access] .pft-acc-btn').click();
     await page.locator(`footer a[href="${path}"]`).first().click();
