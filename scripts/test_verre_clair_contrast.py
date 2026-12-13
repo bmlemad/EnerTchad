@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Lot verre clair (23 novembre 2026) : bornes de contraste du fond de lumières et du verre de contenu.
 
-Le fond (assets/chrome/verre-2026.css, couche et-verre) mêle la couleur de papier et trois lumières (or, bleu,
-vert) ; le verre des surfaces y ajoute une teinte à 50 %. Un flou ou un fondu ne produit que des moyennes : le
+Le fond (assets/chrome/verre-2026.css, couche et-verre) mêle la couleur de papier et, depuis le fond épuré du
+13 décembre 2026, deux tons voisins en haut et en bas de page (--vc-haut, --vc-bas) à la place des trois lumières ; le verre des surfaces y ajoute une teinte à 50 %. Un flou ou un fondu ne produit que des moyennes : le
 fond effectif sous un texte reste entre le plus clair et le plus sombre de ces arrêts. On vérifie donc, par
 calcul et pour chaque thème, le pire arrêt :
  - en clair, chaque arrêt du fond (seul ou sous le verre) garde une luminance relative >= 0,78 ;
@@ -59,7 +59,7 @@ for theme, sel in (('clair', 'html.et-plight'), ('sombre', 'html:not(.et-plight)
     if not t:
         errors.append(f'{theme} : jetons --vc-* introuvables ({sel})')
         continue
-    stops = [color(t[k])[0] for k in ('--vc-fond', '--vc-or', '--vc-bleu', '--vc-vert')]
+    stops = [color(t[k])[0] for k in ('--vc-fond', '--vc-haut', '--vc-bas')]
     glass, alpha = color(t['--vc-verre'])
     under = [tuple(alpha * g + (1 - alpha) * s for g, s in zip(glass, st)) for st in stops]
     op, bound = BOUND[theme]
