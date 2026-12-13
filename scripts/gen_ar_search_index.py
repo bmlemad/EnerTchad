@@ -66,6 +66,12 @@ def build():
     data = []
     for name in PAGES:
         data.extend(entries(name))
+        if name == 'ar-societe':
+            local = json.loads((ROOT / 'assets/data/local-content.json').read_text(encoding='utf-8'))['ar']
+            data.append({'u': '/ar-societe#contenu-local', 't': local['title'], 'd': clip(local['intro']), 's': 'الشركة'})
+            for key, metric in local['metrics'].items():
+                data.append({'u': '/ar-societe#contenu-local-' + key, 't': metric['title'],
+                             'd': clip(metric['target']), 's': local['title']})
         if name == 'ar-projets':
             rows = json.loads((ROOT / 'assets/data/project-factsheets.json').read_text(encoding='utf-8'))['projects']
             data.append({'u': '/ar-projets#fiches-projets', 't': 'ملخّصات المشاريع الستة الأخرى',
