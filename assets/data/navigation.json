@@ -1,5 +1,5 @@
 {
- "note": "Navigation revue le 27 novembre 2026 : Groupe, Activités, Solutions clients, Impact, Investisseurs, Ressources ; Contact permanent. Adresses existantes conservées. Les cinq segments relèvent des Activités. Les ressources restent accessibles depuis le menu global. 1er décembre 2026 (décision du DG) : « Impact » devient « Durabilité » et mène au portail /durabilite (cinq piliers) ; la page Impact reste en ligne comme pilier contenu local. 12 décembre 2026 (décision du DG, architecture « opérateur intégré mono-pays ») : en-tête à six entrées — Le Groupe, Activités (pôles 01 à 05), Projets et implantations, Engagements, Investisseurs, Carnets & Documents ; l’entrée « Ingénierie & Services » quitte l’en-tête (pôle 05 sous Activités), les segments et les projets ne sont plus répétés sous Le Groupe, Cibles 2030 relève des seuls Engagements.",
+ "note": "Navigation revue le 27 novembre 2026 : Groupe, Activités, Solutions clients, Impact, Investisseurs, Ressources ; Contact permanent. Adresses existantes conservées. Les cinq segments relèvent des Activités. Les ressources restent accessibles depuis le menu global. 1er décembre 2026 (décision du DG) : « Impact » devient « Durabilité » et mène au portail /durabilite (cinq piliers) ; la page Impact reste en ligne comme pilier contenu local. 12 décembre 2026 (décision du DG, architecture « opérateur intégré mono-pays ») : en-tête à six entrées — Le Groupe, Activités (pôles 01 à 05), Projets et implantations, Engagements, Investisseurs, Carnets & Documents ; l’entrée « Ingénierie & Services » quitte l’en-tête (pôle 05 sous Activités), les segments et les projets ne sont plus répétés sous Le Groupe, Cibles 2030 relève des seuls Engagements. 13 décembre 2026 : accès directs Fournisseurs, Investisseurs et Presse dans une zone dédiée. Projets et implantations reste une entrée principale. Le Groupe présente l’organisation, Activités présente les cinq pôles.",
  "header": {
   "fr": {
    "links": [
@@ -18,10 +18,6 @@
     [
      "Engagements",
      "/engagements"
-    ],
-    [
-     "Investisseurs",
-     "/investisseurs"
     ],
     [
      "Carnets & Documents",
@@ -59,21 +55,16 @@
        "/leadership"
       ],
       [
-       "Fournisseurs",
-       "Achats et référencement",
-       "/achats"
-      ],
-      [
        "Carrières",
        "Métiers et candidatures",
        "/carrieres"
       ]
      ],
      "columns": [
-      "Le Groupe",
-      "Organisation & accès"
+      "Identité et stratégie",
+      "Direction et carrières"
      ],
-     "split": 3,
+     "split": 2,
      "spotlight": [
       "Gouvernance",
       "Consulter le cadre et les responsabilités du Groupe.",
@@ -114,11 +105,6 @@
        "/ingenierie-services"
       ]
      ],
-     "extra": [
-      "Projets & jalons",
-      "État publié et prérequis",
-      "/projets"
-     ],
      "id": "activites"
     },
     {
@@ -149,11 +135,6 @@
        "Sources & méthode",
        "Vérifier les chiffres",
        "/sources"
-      ],
-      [
-       "Espace presse",
-       "Communiqués et ressources médias",
-       "/presse"
       ]
      ]
     }
@@ -180,10 +161,6 @@
     [
      "Commitments",
      "/engagements-en"
-    ],
-    [
-     "Investors",
-     "/investisseurs-en"
     ],
     [
      "Journal & Documents",
@@ -221,21 +198,16 @@
        "/leadership-en"
       ],
       [
-       "Suppliers",
-       "Procurement and registration",
-       "/achats-en"
-      ],
-      [
        "Careers",
        "Skills and applications",
        "/carrieres-en"
       ]
      ],
      "columns": [
-      "The Group",
-      "Organisation & access"
+      "Identity and strategy",
+      "Leadership and careers"
      ],
-     "split": 3,
+     "split": 2,
      "spotlight": [
       "Governance",
       "Explore the Group’s governance framework and responsibilities.",
@@ -276,11 +248,6 @@
        "/pole-enerconseils-en"
       ]
      ],
-     "extra": [
-      "Projects & milestones",
-      "Published status and prerequisites",
-      "/projets-en"
-     ],
      "id": "activites"
     },
     {
@@ -311,11 +278,6 @@
        "Sources & method",
        "Check the figures",
        "/sources-en"
-      ],
-      [
-       "Press room",
-       "Press releases and media resources",
-       "/presse-en"
       ]
      ]
     }
@@ -602,11 +564,11 @@
   },
   {
    "id": "c",
-   "label": "Projets",
+   "label": "Projets et implantations",
    "description": "Sept projets envisagés : état publié, prérequis et justificatifs.",
    "overview": [
     "Vue d’ensemble",
-    "Feuille de route",
+    "Projets et implantations",
     "/projets"
    ],
    "groups": [
@@ -1057,11 +1019,11 @@
   },
   {
    "id": "c",
-   "label": "Projects",
+   "label": "Projects and locations",
    "description": "Eight proposed projects: published status, prerequisites and evidence.",
    "overview": [
     "Overview",
-    "Roadmap",
+    "Projects and locations",
     "/projets-en"
    ],
    "groups": [
@@ -1337,5 +1299,58 @@
     "/contact-en?profil=invest#ctForm"
    ]
   }
- ]
+ ],
+ "audiences": {
+  "fr": {
+   "label": "Accès par public",
+   "links": [
+    [
+     "Fournisseurs",
+     "/achats"
+    ],
+    [
+     "Investisseurs",
+     "/investisseurs"
+    ],
+    [
+     "Presse",
+     "/presse"
+    ]
+   ]
+  },
+  "en": {
+   "label": "Audience links",
+   "links": [
+    [
+     "Suppliers",
+     "/achats-en"
+    ],
+    [
+     "Investors",
+     "/investisseurs-en"
+    ],
+    [
+     "Press",
+     "/presse-en"
+    ]
+   ]
+  },
+  "ar": {
+   "label": "روابط حسب الفئة",
+   "links": [
+    [
+     "المورّدون",
+     "/ar-contact#achats"
+    ],
+    [
+     "المستثمرون",
+     "/ar-investisseurs"
+    ],
+    [
+     "الصحافة",
+     "/ar-presse"
+    ]
+   ]
+  }
+ }
 }
