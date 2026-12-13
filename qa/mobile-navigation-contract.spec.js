@@ -21,8 +21,8 @@ test.describe('mobile navigation — drawer, main links and keyboard state', () 
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
       const items = page.locator('#navLinks .nav-item > a.nx-direct');
-      await expect(items).toHaveCount(6); // 12 déc. 2026 : six entrées
-      for (let i = 0; i < 6; i++) await expect(items.nth(i)).toBeVisible();
+      await expect(items).toHaveCount(5); // Les accès par public forment une zone dédiée.
+      for (let i = 0; i < 5; i++) await expect(items.nth(i)).toBeVisible();
       await expect(page.locator('#navLinks .nav-trigger[aria-controls]')).toHaveCount(0);
       await expect(page.locator('#navLinks .nx-util-m a.cta')).toBeVisible();
       await expect(page.locator('#navLinks .nx-util-m a.cta')).toHaveText("Présenter un besoin");
