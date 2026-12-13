@@ -11,7 +11,7 @@ const anchor = '#indicateurs-hse-eau';
 
 for (const [lang, [home, hub]] of Object.entries(routes)) {
   for (const width of [390, 1440]) {
-    test(`forms, anchors and interactive — HSE indicators ${lang} ${width}`, async ({ page }) => {
+    test(`forms, anchors and interactive — sustainability indicators ${lang} ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(new URL(home, base).href, { waitUntil: 'load' });
@@ -23,7 +23,7 @@ for (const [lang, [home, hub]] of Object.entries(routes)) {
 
       const section = page.locator(anchor);
       await expect(section.locator('time')).toHaveAttribute('datetime', data.reviewed);
-      await expect(section.locator('[data-local-metric]')).toHaveCount(3);
+      await expect(section.locator('[data-local-metric]')).toHaveCount(5);
       for (const [key, record] of Object.entries(data[lang].metrics)) {
         const card = section.locator(`[data-local-metric="${key}"]`);
         await expect(card.getByRole('heading')).toHaveText(record.title);
@@ -51,7 +51,7 @@ for (const [lang, [home, hub]] of Object.entries(routes)) {
       const other = lang === 'ar' ? 'fr' : 'ar';
       await section.locator(`.local-content-languages [hreflang="${other}"]`).click();
       await expect(page).toHaveURL(new URL(routes[other][1] + anchor, base).href);
-      await expect(page.locator(anchor + ' [data-local-metric]')).toHaveCount(3);
+      await expect(page.locator(anchor + ' [data-local-metric]')).toHaveCount(5);
     });
   }
 }

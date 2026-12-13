@@ -1,9 +1,9 @@
 {
-  "reviewed": "2026-12-13",
+  "reviewed": "2026-12-14",
   "fr": {
-    "title": "Indicateurs HSE, méthane et eau",
-    "linkLabel": "Indicateurs HSE, méthane et eau",
-    "intro": "Revue des sources publiques d’EnerTchad. Les objectifs et les méthodes de suivi sont présentés séparément des résultats d’exploitation.",
+    "title": "Indicateurs de durabilité",
+    "linkLabel": "Indicateurs de durabilité",
+    "intro": "Revue des sources publiques d’EnerTchad. Les objectifs, les résultats publiés et les méthodes de suivi sont présentés pour chaque domaine.",
     "reviewLabel": "Informations publiques revues le",
     "labels": [
       "Objectifs",
@@ -67,13 +67,55 @@
             "/journal-eau-de-production"
           ]
         ]
+      },
+      "biodiversite": {
+        "title": "Biodiversité",
+        "target": "Établir un état initial par ouvrage avant toute décision de construire. Éviter les habitats sensibles dès le choix des sites, réduire les impacts, restaurer les zones touchées et, si nécessaire, traiter les impacts résiduels par des mesures compensatoires. Aucun objectif chiffré de surface restaurée n’est publié.",
+        "result": "Le plan environnemental publié décrit la démarche envisagée. Aucun état initial par projet ni résultat chiffré de suivi des habitats ou de restauration n’est publié.",
+        "method": "Délimiter l’aire d’étude de chaque projet. Cartographier les habitats sensibles et relever les espèces et les usages selon des protocoles et des saisons documentés. Suivre séparément les hectares perturbés et ceux en cours de restauration, puis vérifier la restauration selon des critères de terrain.",
+        "period": "État initial avant toute décision de construire. Suivi par site selon les saisons et les jalons du plan de gestion, puis revue annuelle après le démarrage des travaux.",
+        "sources": [
+          [
+            "Plan environnemental et suivi par ouvrage",
+            "/engagements#plan-environnemental"
+          ],
+          [
+            "Engagements concernant la biodiversité",
+            "/durabilite#biodiversite"
+          ]
+        ]
+      },
+      "gouvernance": {
+        "title": "Gouvernance",
+        "target": "Formaliser les organes et les chartes de leurs comités. Publier les documents de gouvernance et rendre compte du contrôle interne, de l’éthique et de l’audit. Les référentiels et certifications visés conservent leur statut d’objectif.",
+        "result": "Le communiqué du 14 octobre 2026 présente les dirigeants désignés par les fondateurs, sous réserve de confirmation par l’assemblée constitutive. Le tableau public indique un commissaire aux comptes engagé et aucun rapport d’audit émis. Le code d’éthique et de conduite figure parmi les pièces publiées.",
+        "method": "Tenir un registre des décisions et documents avec organe responsable, date, statut et justificatif. Vérifier les nominations et chartes avec les procès-verbaux signés. Suivre les réunions, déclarations d’intérêts et actions correctives. Ne publier que des données agrégées sur les alertes pour préserver la confidentialité.",
+        "period": "Mise à jour à chaque jalon de constitution ou décision formalisée. Revue annuelle à partir du premier exercice complet. Première édition du rapport de durabilité visée dans les six mois suivant sa clôture.",
+        "sources": [
+          [
+            "État publié de la gouvernance",
+            "/gouvernance#etat-publie"
+          ],
+          [
+            "Comités et état des pièces",
+            "/gouvernance#comites"
+          ],
+          [
+            "Présentation de la gouvernance · CP-2026-012",
+            "/communique/cp-2026-012"
+          ],
+          [
+            "Publications et échéances",
+            "/rapports#a-paraitre"
+          ]
+        ]
       }
     }
   },
   "en": {
-    "title": "HSE, methane and water indicators",
-    "linkLabel": "HSE, methane and water indicators",
-    "intro": "Review of EnerTchad’s public sources. Targets and reporting methods are presented separately from operating results.",
+    "title": "Sustainability indicators",
+    "linkLabel": "Sustainability indicators",
+    "intro": "Review of EnerTchad’s public sources. Each area presents its targets, published results and reporting methods.",
     "reviewLabel": "Public information reviewed on",
     "labels": [
       "Targets",
@@ -137,13 +179,55 @@
             "/journal-eau-de-production-en"
           ]
         ]
+      },
+      "biodiversite": {
+        "title": "Biodiversity",
+        "target": "Establish a baseline for each development before any decision to build. Avoid sensitive habitats during siting, reduce impacts, restore affected areas and address residual impacts through offsets where necessary. No numerical restoration-area target has been published.",
+        "result": "The published environmental plan describes the proposed approach. No project-level baseline, quantitative habitat monitoring result or restoration outcome has been published.",
+        "method": "Define each project’s study area. Map sensitive habitats and record species and local uses under documented protocols and seasons. Track hectares disturbed separately from hectares undergoing restoration, then verify restoration against field criteria.",
+        "period": "Baseline before any decision to build. Monitor by site, season and management-plan milestones, then review annually after work starts.",
+        "sources": [
+          [
+            "Environmental plan and project monitoring",
+            "/engagements-en#plan-environnemental"
+          ],
+          [
+            "Biodiversity commitments",
+            "/durabilite-en#biodiversite"
+          ]
+        ]
+      },
+      "gouvernance": {
+        "title": "Governance",
+        "target": "Formalise governing bodies and committee charters. Publish governance documents and report on internal controls, ethics and audit. Intended frameworks and certifications remain targets.",
+        "result": "The 14 October 2026 release identifies leaders designated by the founders, subject to confirmation by the constituent meeting. The public dashboard lists an engaged statutory auditor and no audit report issued. The code of ethics and conduct is listed among the published documents.",
+        "method": "Maintain a register of decisions and documents with the responsible body, date, status and evidence. Verify appointments and charters against signed minutes. Track meetings, declarations of interest and corrective actions. Publish only aggregate whistleblowing figures to protect confidentiality.",
+        "period": "Update at each incorporation milestone or formal decision. Review annually from the first full financial year. The first sustainability report is targeted within six months of that year’s close.",
+        "sources": [
+          [
+            "Published governance status",
+            "/gouvernance-en#etat-publie"
+          ],
+          [
+            "Committees and document status",
+            "/gouvernance-en#comites"
+          ],
+          [
+            "Governance announcement · CP-2026-012",
+            "/communique/cp-2026-012-en"
+          ],
+          [
+            "Publications and deadlines",
+            "/rapports-en#a-paraitre"
+          ]
+        ]
       }
     }
   },
   "ar": {
-    "title": "مؤشرات الصحة والسلامة والبيئة والميثان والمياه",
-    "linkLabel": "مؤشرات الصحة والسلامة والبيئة والميثان والمياه",
-    "intro": "مراجعة مصادر إينيرتشاد العامة. تُعرض الأهداف وطرق المتابعة بصورة منفصلة عن النتائج التشغيلية.",
+    "title": "مؤشرات الاستدامة",
+    "linkLabel": "مؤشرات الاستدامة",
+    "intro": "مراجعة مصادر إينيرتشاد العامة. يُعرض لكل مجال أهدافه ونتائجه المنشورة وطرق متابعته.",
     "reviewLabel": "تاريخ مراجعة المعلومات العامة",
     "labels": [
       "الأهداف",
@@ -211,6 +295,54 @@
           [
             "خيارات المعالجة وإعادة الاستخدام",
             "/journal-eau-de-production",
+            "fr"
+          ]
+        ]
+      },
+      "biodiversite": {
+        "title": "التنوّع البيولوجي",
+        "target": "إعداد وصف للحالة البيئية الأولية لكل منشأة قبل اتخاذ قرار البناء. وتجنّب الموائل الحساسة عند اختيار المواقع وتقليل الآثار واستعادة المناطق المتضرّرة ومعالجة الآثار المتبقية بالتعويض عند الحاجة. لم يُنشر هدف رقمي لمساحة المناطق المراد استعادتها.",
+        "result": "تصف الخطة البيئية المنشورة النهج المقترح. ولم تُنشر دراسة للحالة الأولية خاصة بمشروع أو نتائج رقمية لرصد الموائل أو استعادتها.",
+        "method": "تحديد نطاق الدراسة لكل مشروع. ورسم خرائط الموائل الحساسة وتسجيل الأنواع والاستخدامات المحلية وفق بروتوكولات ومواسم موثّقة. ومتابعة المساحات المتأثرة والمساحات قيد الاستعادة بصورة منفصلة بالهكتار، والتحقّق من الاستعادة وفق معايير ميدانية.",
+        "period": "توثيق الحالة الأولية قبل قرار البناء. ثم المتابعة لكل موقع حسب المواسم ومراحل خطة الإدارة، والمراجعة سنويًا بعد بدء الأعمال.",
+        "sources": [
+          [
+            "الخطة البيئية والمتابعة لكل منشأة",
+            "/engagements#plan-environnemental",
+            "fr"
+          ],
+          [
+            "الالتزامات المتعلقة بالتنوّع البيولوجي",
+            "/durabilite#biodiversite",
+            "fr"
+          ]
+        ]
+      },
+      "gouvernance": {
+        "title": "الحوكمة",
+        "target": "إضفاء الطابع الرسمي على هيئات الحوكمة ومواثيق لجانها. ونشر وثائق الحوكمة والإبلاغ عن الرقابة الداخلية والنزاهة والتدقيق. وتظل الأطر والشهادات المرغوبة أهدافًا.",
+        "result": "يعرض بيان ١٤ أكتوبر ٢٠٢٦ القيادات التي سمّاها المؤسسون، رهناً بتأكيد الجمعية التأسيسية. ويشير جدول الحوكمة المنشور إلى تكليف مراقب الحسابات وإلى عدم صدور تقرير تدقيق بعد. وترد مدونة الأخلاقيات والسلوك ضمن الوثائق المنشورة.",
+        "method": "الاحتفاظ بسجل للقرارات والوثائق يبيّن الجهة المسؤولة والتاريخ والحالة والإثبات. ومراجعة التعيينات والمواثيق بالرجوع إلى المحاضر الموقّعة. ومتابعة الاجتماعات وإقرارات المصالح والإجراءات التصحيحية. وتُنشر بيانات البلاغات بصورة مجمّعة حفاظًا على السرية.",
+        "period": "التحديث عند كل مرحلة من مراحل التأسيس أو عند صدور قرار رسمي. ومراجعة سنوية ابتداءً من أول سنة مالية كاملة. ويُستهدف نشر أول تقرير للاستدامة خلال ستة أشهر من إقفالها.",
+        "sources": [
+          [
+            "حالة الحوكمة المنشورة",
+            "/gouvernance#etat-publie",
+            "fr"
+          ],
+          [
+            "اللجان وحالة الوثائق",
+            "/gouvernance#comites",
+            "fr"
+          ],
+          [
+            "بيان الحوكمة · CP-2026-012",
+            "/communique/cp-2026-012",
+            "fr"
+          ],
+          [
+            "المنشورات ومواعيدها",
+            "/rapports#a-paraitre",
             "fr"
           ]
         ]
