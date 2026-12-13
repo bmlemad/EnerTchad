@@ -9,10 +9,10 @@ for path in ROOT.rglob('*.html'):
     if 'data-et-modern="industrial"' not in text:
         continue
     if 'id="navLinks"' in text:
-        # 27 novembre 2026 : sept entrées globales, y compris dans les ressources.
-        # 12 décembre 2026 : six entrées depuis « Architecture, lot 1 » (#599), qui a fusionné deux entrées de l'en-tête.
-        expected = 6
+        expected = 5
         assert len(re.findall(r'class="nav-trigger(?: [^"]*)?"', text)) == expected, f'{path}: {expected} header links'
+        audiences = re.findall(r'<div class="et-audience-links et-audience-(?:desktop|mobile)"[^>]*>(.*?)</div>', text, re.S)
+        assert len(audiences) == 2 and all(len(re.findall(r'<a\b', group)) == 3 for group in audiences), f'{path}: three audience links in both layouts'
     for bar in re.findall(r'<nav\b[^>]*id="nezBar"[^>]*>.*?</nav>', text, re.S):
         assert len(re.findall(r'<a\b', bar)) == 3, str(path)
     count += 1
@@ -44,4 +44,4 @@ for path in ['services-tiers.html', 'services-tiers-en.html']:
     text = (ROOT / path).read_text()
     assert len(set(re.findall(r'service=(\w+)#ctForm', text))) == 4, path
 assert count > 200
-print(f'Modernisation verified: {count} pages; 6 menus, 3 mobile actions, 8 service pages, 16 project cards and 2 document libraries')
+print(f'Modernisation verified: {count} pages; 5 menu entries, 3 audience links, 3 mobile actions, 8 service pages, 16 project cards and 2 document libraries')
