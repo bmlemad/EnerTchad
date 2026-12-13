@@ -54,9 +54,17 @@ html{--et-verre-heros:rgba(12,22,38,.96)}
 @media (max-width:760px){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)!important}}
 @media (prefers-reduced-transparency:reduce){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important}}
-html.et-plight{--vc-fond:#f6f4ee;--vc-or:rgb(248,231,192);--vc-bleu:rgb(220,233,250);--vc-vert:rgb(214,240,222);--vc-verre:rgba(255,255,255,.92);--vc-reflet:rgba(255,255,255,.85);--vc-filet:rgba(16,26,44,.12);--vc-ombre:0 12px 32px -16px rgba(16,26,44,.22);--vc-bande:rgba(10,18,32,.9)}
-html:not(.et-plight){--vc-fond:#0a1220;--vc-or:rgb(36,28,10);--vc-bleu:rgb(12,28,56);--vc-vert:rgb(8,34,25);--vc-verre:rgba(18,30,52,.92);--vc-reflet:rgba(255,255,255,.09);--vc-filet:rgba(255,255,255,.10);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.6);--vc-bande:rgba(6,12,22,.6)}
-html{background-color:var(--vc-fond)!important;background-image:radial-gradient(42% 32% at 10% 14%,var(--vc-or),transparent 72%),radial-gradient(40% 30% at 92% 40%,var(--vc-bleu),transparent 72%),radial-gradient(46% 34% at 30% 82%,var(--vc-vert),transparent 72%)!important;background-size:100% 1800px!important;background-repeat:repeat-y!important;background-attachment:scroll!important}
+/*
+   Fond épuré (13 décembre 2026, demande « améliore et modernise le background du site », piste A retenue sur aperçus) :
+   les trois halos colorés (or, bleu, vert) répétés tous les 1 800 px sont remplacés par une surface unie, à peine
+   plus claire en haut de page (--vc-haut, sur 600 px) et à peine plus dense en bas (--vc-bas). Les calques décoratifs
+   hérités des feuilles plus anciennes (grain, halos et points lumineux portés par html::before, body::before et
+   body::after) ne sont plus dessinés : recensement sur les 326 pages construites, aucun ne porte d'image de contenu.
+   Le tracé du Tchad (motif-tchad.svg) reste. Le Configurateur et la maquette Rig-Rig gardent leur propre fond. */
+html.et-plight{--vc-fond:#f6f4ee;--vc-haut:#fcfbf8;--vc-bas:#f0ede4;--vc-verre:rgba(255,255,255,.92);--vc-reflet:rgba(255,255,255,.85);--vc-filet:rgba(16,26,44,.12);--vc-ombre:0 12px 32px -16px rgba(16,26,44,.22);--vc-bande:rgba(10,18,32,.9)}
+html:not(.et-plight){--vc-fond:#0a1220;--vc-haut:#101c31;--vc-bas:#070d18;--vc-verre:rgba(18,30,52,.92);--vc-reflet:rgba(255,255,255,.09);--vc-filet:rgba(255,255,255,.10);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.6);--vc-bande:rgba(6,12,22,.6)}
+html{background-color:var(--vc-fond)!important;background-image:linear-gradient(180deg,var(--vc-haut) 0,var(--vc-fond) 600px,var(--vc-fond) 60%,var(--vc-bas) 100%)!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
+html::before,body::before,body::after{content:none!important}
 body{background-color:transparent!important;background-image:none!important}
 #main-content,#main-content section:not(.hm-dark):not(.et-ed):not(.vi-band){background-color:transparent!important}
 html.et-plight canvas[id^="uni54"]{opacity:.3}
