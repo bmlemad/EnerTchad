@@ -416,7 +416,7 @@ def build_inst(region, lang, img, keep_cmdk=True, tokens=()):
     subnav = ''
     if toc:
         pole = len(toc[0]) == 3
-        lab_nav = ('Pages du pôle' if lang == 'fr' else 'Division pages') if pole else t['sub']
+        lab_nav = ('Pages du segment' if lang == 'fr' else 'Segment pages') if pole else t['sub']
         subnav = f'<nav class="pp-sub" aria-label="{lab_nav}"><div class="pp-wrap">' + ''.join(
             f'<a href="{escape(x[0])}"' + (' aria-current="page"' if len(x) == 3 and x[2] else '') + f'>{escape(x[1])}</a>'
             for x in toc[:14]) + '</div></nav>'
