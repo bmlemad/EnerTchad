@@ -1,0 +1,102 @@
+{
+  "reviewed": "2026-12-13",
+  "fr": {
+    "title": "Contenu local au Tchad",
+    "intro": "Trois indicateurs distincts suivent les achats sourcés au Tchad, les emplois directs occupés par des Tchadiens et la formation. Les périodes et méthodes de calcul ci-dessous sont proposées pour le premier suivi. À la date de revue, aucun résultat chiffré comparable n’est publié pour ces indicateurs.",
+    "reviewLabel": "Informations publiques revues le",
+    "linkLabel": "Contenu local · objectifs, résultats et méthode",
+    "labels": ["Objectif", "Résultat publié", "Méthode proposée", "Période de suivi proposée", "Sources publiques"],
+    "metrics": {
+      "achats-locaux": {
+        "title": "Achats locaux",
+        "target": "80 % des achats sourcés au Tchad à l’horizon 2030.",
+        "result": "Aucun taux de dépenses d’achats sourcées au Tchad n’est publié. Le partenariat annoncé pour les achats locaux décrit une organisation prévue.",
+        "method": "Diviser la valeur des achats admissibles sourcés au Tchad par la valeur totale des achats admissibles d’EnerTchad sur le même périmètre. Rapprocher les factures, la comptabilité fournisseurs et les justificatifs de sourcing. Distinguer les achats auprès de fournisseurs établis au Tchad de la valeur effectivement créée au Tchad.",
+        "period": "Par exercice comptable, avec un point de départ au premier exercice disposant de données consolidées.",
+        "sources": [["Cibles ESG publiées", "/cibles-2030#donnees-esg"], ["Organisation des achats · CP-2026-017", "/communique/cp-2026-017"]]
+      },
+      "emplois-tchadiens": {
+        "title": "Emplois tchadiens",
+        "target": "80 % de personnel tchadien dans les effectifs directs d’EnerTchad à l’horizon 2030.",
+        "result": "Aucun nombre d’emplois directs ni taux d’effectif opérationnel n’est publié. L’équipe fondatrice est annoncée 100 % tchadienne. Ce chiffre porte sur les fondateurs.",
+        "method": "Diviser l’effectif direct tchadien moyen par l’effectif direct total moyen, à partir des effectifs mensuels du registre RH sur le périmètre EnerTchad déclaré. Présenter séparément les emplois chez les sous-traitants lorsqu’ils peuvent être documentés.",
+        "period": "Par exercice, à partir des premières embauches documentées.",
+        "sources": [["Cibles ESG et repère sur l’équipe fondatrice", "/cibles-2030#donnees-esg"], ["Projet de recrutement · CP-2026-015", "/communique/cp-2026-015"]]
+      },
+      "formation": {
+        "title": "Formation",
+        "target": "Développer les parcours techniques, l’alternance et le transfert de savoir-faire en amont de la montée en charge. Aucune cible chiffrée de participants ou d’heures n’est publiée.",
+        "result": "Aucun nombre de personnes formées ni volume d’heures n’est publié. L’accord de principe annoncé pour la formation HSE porte sur une collaboration envisagée.",
+        "method": "Compter une seule fois par période les personnes ayant terminé au moins un parcours. Additionner séparément les heures effectivement suivies et documentées. Vérifier les données avec les feuilles de présence et les attestations de fin de parcours.",
+        "period": "Par exercice, à partir des premières sessions effectivement dispensées et documentées.",
+        "sources": [["Parcours envisagés de l’Académie EnerTchad", "/tchaditude/#academie"], ["Accord de principe HSE · CP-2026-022", "/communique/cp-2026-022"]]
+      }
+    }
+  },
+  "en": {
+    "title": "Local content in Chad",
+    "intro": "Three separate indicators track procurement sourced in Chad, direct jobs held by Chadians and training. The methods and reporting periods below are proposed for initial reporting. As of the review date, no comparable numerical results have been published for these indicators.",
+    "reviewLabel": "Public information reviewed on",
+    "linkLabel": "Local content · targets, results and methodology",
+    "labels": ["Target", "Published result", "Proposed methodology", "Proposed reporting period", "Public sources"],
+    "metrics": {
+      "achats-locaux": {
+        "title": "Local procurement",
+        "target": "80% of procurement sourced in Chad by 2030.",
+        "result": "No share of procurement spending sourced in Chad has been published. The announced local procurement partnership describes the proposed arrangements.",
+        "method": "Divide the value of eligible procurement sourced in Chad by the total value of eligible EnerTchad procurement in the same scope. Reconcile invoices, supplier accounting and sourcing records. Report spending with suppliers based in Chad separately from the value actually created in Chad.",
+        "period": "By financial year, starting with the first year with consolidated data.",
+        "sources": [["Published ESG targets", "/cibles-2030-en#donnees-esg"], ["Procurement arrangements · CP-2026-017", "/communique/cp-2026-017-en"]]
+      },
+      "emplois-tchadiens": {
+        "title": "Chadian employment",
+        "target": "80% Chadian personnel in EnerTchad’s directly employed workforce by 2030.",
+        "result": "No direct job count or operating workforce share has been published. The founding team is reported to be 100% Chadian. That figure refers to the founders.",
+        "method": "Divide the average Chadian direct headcount by the total average direct headcount, using monthly HR records within the declared EnerTchad reporting scope. Report contractor employment separately where records are available.",
+        "period": "By financial year, starting with the first documented hires.",
+        "sources": [["ESG targets and founding-team figure", "/cibles-2030-en#donnees-esg"], ["Recruitment plans · CP-2026-015", "/communique/cp-2026-015-en"]]
+      },
+      "formation": {
+        "title": "Training",
+        "target": "Develop technical training, work-study and skills transfer ahead of the operational ramp-up. No numerical target for participants or hours has been published.",
+        "result": "No trainee count or training hours have been published. The announced HSE training agreement in principle concerns a proposed collaboration.",
+        "method": "Count each person who completes at least one programme once per period. Separately total actual, documented hours attended. Verify the figures against attendance records and completion certificates.",
+        "period": "By financial year, starting with the first documented sessions that take place.",
+        "sources": [["Proposed EnerTchad Academy programmes", "/pole-tchaditude-en#academie"], ["HSE agreement in principle · CP-2026-022", "/communique/cp-2026-022-en"]]
+      }
+    }
+  },
+  "ar": {
+    "title": "المحتوى المحلي في تشاد",
+    "intro": "تتابع إينيرتشاد ثلاثة مؤشرات منفصلة: المشتريات من داخل تشاد، والوظائف المباشرة التي يشغلها تشاديون، والتدريب. وتُقترح الطرق والفترات التالية لإعداد أول تقرير. وحتى تاريخ المراجعة، لم تُنشر نتائج رقمية قابلة للمقارنة لهذه المؤشرات.",
+    "reviewLabel": "تاريخ مراجعة المعلومات العامة",
+    "linkLabel": "المحتوى المحلي: الأهداف والنتائج وطريقة القياس",
+    "labels": ["الهدف", "النتيجة المنشورة", "طريقة القياس المقترحة", "فترة المتابعة المقترحة", "المصادر العامة"],
+    "metrics": {
+      "achats-locaux": {
+        "title": "المشتريات المحلية",
+        "target": "استهداف ٨٠٪ من المشتريات من داخل تشاد بحلول ٢٠٣٠.",
+        "result": "لم تُنشر نسبة الإنفاق على المشتريات من داخل تشاد. وتصف الشراكة المعلنة للمشتريات المحلية الترتيبات المقترحة.",
+        "method": "قسمة قيمة المشتريات المؤهلة من داخل تشاد على إجمالي قيمة مشتريات إينيرتشاد المؤهلة ضمن النطاق نفسه. وتُطابق الفواتير وحسابات المورّدين ووثائق التوريد. ويُفصل الإنفاق لدى المورّدين المقيمين في تشاد عن القيمة المضافة فعليًا داخل البلاد.",
+        "period": "لكل سنة مالية، ابتداءً من أول سنة تتوافر عنها بيانات مجمّعة.",
+        "sources": [["الأهداف البيئية والاجتماعية والحوكمة", "/cibles-2030#donnees-esg", "fr"], ["تنظيم المشتريات · CP-2026-017", "/communique/cp-2026-017", "fr"]]
+      },
+      "emplois-tchadiens": {
+        "title": "الوظائف التي يشغلها تشاديون",
+        "target": "استهداف ٨٠٪ من العاملين مباشرة لدى إينيرتشاد من التشاديين بحلول ٢٠٣٠.",
+        "result": "لم يُنشر عدد الوظائف المباشرة أو نسبة التشاديين ضمن القوى العاملة التشغيلية. وأُعلن أن فريق المؤسسين تشادي بنسبة ١٠٠٪، ويخصّ هذا الرقم المؤسسين.",
+        "method": "قسمة متوسط عدد العاملين التشاديين مباشرة على متوسط إجمالي العاملين مباشرة، استنادًا إلى السجلات الشهرية للموارد البشرية ضمن نطاق إينيرتشاد المعلن. وتُعرض وظائف المتعاقدين من الباطن بشكل منفصل متى توافرت وثائقها.",
+        "period": "لكل سنة مالية، ابتداءً من أولى التعيينات الموثّقة.",
+        "sources": [["الأهداف وبيانات فريق المؤسسين", "/cibles-2030#donnees-esg", "fr"], ["خطط التوظيف · CP-2026-015", "/communique/cp-2026-015", "fr"]]
+      },
+      "formation": {
+        "title": "التدريب",
+        "target": "تطوير التدريب الفني والتعلّم بالتناوب ونقل المهارات قبل توسّع العمليات. ولم يُنشر هدف رقمي لعدد المشاركين أو ساعات التدريب.",
+        "result": "لم يُنشر عدد المتدرّبين أو ساعات التدريب. والاتفاق المبدئي المعلن بشأن التدريب على الصحة والسلامة والبيئة يخصّ تعاونًا مقترحًا.",
+        "method": "احتساب كل شخص أتمّ برنامجًا واحدًا على الأقل مرة واحدة في الفترة. وتُجمع ساعات التدريب الفعلية الموثّقة بصورة منفصلة، وتُراجع باستخدام سجلات الحضور وشهادات الإتمام.",
+        "period": "لكل سنة مالية، ابتداءً من أولى الدورات التي تُنفَّذ وتُوثَّق فعليًا.",
+        "sources": [["برامج أكاديمية إينيرتشاد المقترحة", "/tchaditude/#academie", "fr"], ["اتفاق مبدئي للصحة والسلامة والبيئة · CP-2026-022", "/communique/cp-2026-022", "fr"]]
+      }
+    }
+  }
+}
