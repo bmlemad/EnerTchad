@@ -1,0 +1,220 @@
+{
+  "reviewed": "2026-12-13",
+  "fr": {
+    "title": "Indicateurs HSE, méthane et eau",
+    "linkLabel": "Indicateurs HSE, méthane et eau",
+    "intro": "Revue des sources publiques d’EnerTchad. Les objectifs et les méthodes de suivi sont présentés séparément des résultats d’exploitation.",
+    "reviewLabel": "Informations publiques revues le",
+    "labels": [
+      "Objectifs",
+      "Résultats publiés",
+      "Méthode",
+      "Période",
+      "Sources publiques"
+    ],
+    "metrics": {
+      "hse": {
+        "title": "Santé, sécurité et environnement",
+        "target": "Appliquer le droit d’arrêt, les permis de travail et l’analyse des risques dès le premier chantier. Publier les indicateurs HSE annoncés. Aucune cible chiffrée de taux n’est publiée.",
+        "result": "Aucune heure travaillée sur un site EnerTchad n’est déclarée dans le tableau public. Les taux ne sont donc pas calculables. L’accord de principe avec AfrikSafe documente une collaboration envisagée.",
+        "method": "Rapprocher les heures réellement travaillées et le registre d’incidents, salariés et sous-traitants compris. Rapporter les accidents enregistrables (TRIR) et les accidents avec arrêt (LTIF) à un million d’heures. Suivre les décès par 100 millions d’heures (FAR) et comptabiliser les événements de sécurité des procédés de niveaux 1 et 2 selon le cadre publié.",
+        "period": "Dès le premier chantier, puis consolidation annuelle. Indiquer la période, le périmètre, les heures et les règles de classement.",
+        "sources": [
+          [
+            "Cadre HSE et définitions",
+            "/cadre-hse#mesures"
+          ],
+          [
+            "Tableau public HSE",
+            "/cadre-hse#publication"
+          ],
+          [
+            "Accord de principe AfrikSafe · CP-2026-022",
+            "/communique/cp-2026-022"
+          ]
+        ]
+      },
+      "methane": {
+        "title": "Émissions de méthane",
+        "target": "Mettre en place une déclaration fondée sur la mesure en s’appuyant sur OGMP 2.0. Aucune cible numérique d’intensité méthane n’est publiée. Le zéro torchage de routine à l’horizon 2030 est un objectif distinct.",
+        "result": "Aucune émission ni intensité de méthane d’exploitation n’est publiée pour EnerTchad. Les estimations de torchage pour le Tchad concernent le secteur national.",
+        "method": "Recenser les sources sur le périmètre déclaré. Indiquer les émissions en tonnes de CH₄, la part mesurée ou estimée et le niveau OGMP 2.0. Pour l’intensité, préciser le volume de gaz commercialisé, les conversions et le périmètre du calcul. Suivre séparément le gaz torché en m³ par catégorie.",
+        "period": "Par année civile, dès les premières opérations. Indiquer les dates couvertes si la première année est partielle.",
+        "sources": [
+          [
+            "Objectifs méthane et torchage",
+            "/amont/methane-torchage#cibles"
+          ],
+          [
+            "Indicateurs et calendrier",
+            "/amont/methane-torchage#publication"
+          ]
+        ]
+      },
+      "eau": {
+        "title": "Eau de production",
+        "target": "Étudier le traitement, la réutilisation et la réinjection de l’eau de production, avec un objectif de zéro rejet de cette eau non traitée en surface. Les conditions de rejet et de réinjection restent soumises aux études et autorisations.",
+        "result": "Aucun volume de production, de réutilisation, de réinjection ou de rejet d’EnerTchad n’est publié. Les données historiques de Doba concernent le secteur.",
+        "method": "Relever en m³ l’eau de production collectée, réutilisée, réinjectée et rejetée, séparément des prélèvements d’eau douce. Vérifier le bilan par site avec les compteurs et les registres, en rapprochant les stocks et les transferts. Documenter par analyses la qualité de l’eau avant réinjection ou rejet autorisé.",
+        "period": "Suivi proposé par site et par mois dès le premier pilote instrumenté ou la première exploitation, puis consolidation annuelle.",
+        "sources": [
+          [
+            "Eau de production · objectifs et contexte",
+            "/amont/eau#detail"
+          ],
+          [
+            "Water-to-Value · pistes de traitement et réutilisation",
+            "/journal-eau-de-production"
+          ]
+        ]
+      }
+    }
+  },
+  "en": {
+    "title": "HSE, methane and water indicators",
+    "linkLabel": "HSE, methane and water indicators",
+    "intro": "Review of EnerTchad’s public sources. Targets and reporting methods are presented separately from operating results.",
+    "reviewLabel": "Public information reviewed on",
+    "labels": [
+      "Targets",
+      "Published results",
+      "Method",
+      "Period",
+      "Public sources"
+    ],
+    "metrics": {
+      "hse": {
+        "title": "Health, safety and environment",
+        "target": "Apply stop-work authority, work permits and risk assessments from the first worksite. Publish the announced HSE indicators. No numerical rate target has been published.",
+        "result": "The public table reports no hours worked at an EnerTchad site, so rates cannot yet be calculated. The AfrikSafe agreement in principle documents a proposed collaboration.",
+        "method": "Reconcile actual hours worked with the incident register, covering employees and contractors. Report recordable injuries (TRIR) and lost-time injuries (LTIF) per million hours, fatalities (FAR) per 100 million hours, and counts of Tier 1 and Tier 2 process safety events under the published framework.",
+        "period": "From the first worksite, then consolidated annually. State the period, scope, hours and classification rules.",
+        "sources": [
+          [
+            "HSE framework and definitions",
+            "/cadre-hse-en#mesures"
+          ],
+          [
+            "Public HSE table",
+            "/cadre-hse-en#publication"
+          ],
+          [
+            "AfrikSafe agreement in principle · CP-2026-022",
+            "/communique/cp-2026-022-en"
+          ]
+        ]
+      },
+      "methane": {
+        "title": "Methane emissions",
+        "target": "Set up measurement-based reporting drawing on OGMP 2.0. No numerical methane intensity target has been published. Zero routine flaring by 2030 is a separate objective.",
+        "result": "No operational methane emissions or intensity have been published for EnerTchad. Flaring estimates for Chad describe the national sector.",
+        "method": "Inventory sources within the reporting boundary. Report emissions in tonnes of CH₄, measured and estimated shares, and the OGMP 2.0 level. For intensity, state the marketed-gas volume, conversions and calculation boundary. Track flared gas separately in m³ by category.",
+        "period": "By calendar year from the first operations. State the dates covered if the first year is partial.",
+        "sources": [
+          [
+            "Methane and flaring objectives",
+            "/amont/methane-torchage-en#cibles"
+          ],
+          [
+            "Indicators and reporting schedule",
+            "/amont/methane-torchage-en#publication"
+          ]
+        ]
+      },
+      "eau": {
+        "title": "Produced water",
+        "target": "Assess produced-water treatment, reuse and reinjection, with a target of zero untreated produced-water discharge to the surface. Discharge and reinjection conditions remain subject to studies and approvals.",
+        "result": "EnerTchad has published no volumes for produced water, reuse, reinjection or discharge. Historical Doba data describe the sector.",
+        "method": "Record produced water collected, reused, reinjected and discharged in m³, separately from freshwater withdrawals. Reconcile meters, operating records, storage and transfers by site. Use water-quality analyses before reinjection or authorised discharge.",
+        "period": "Proposed monthly tracking by site from the first metered pilot or operating site, followed by annual consolidation.",
+        "sources": [
+          [
+            "Produced water · objectives and context",
+            "/amont/eau-en#detail"
+          ],
+          [
+            "Water-to-Value · treatment and reuse options",
+            "/journal-eau-de-production-en"
+          ]
+        ]
+      }
+    }
+  },
+  "ar": {
+    "title": "مؤشرات الصحة والسلامة والبيئة والميثان والمياه",
+    "linkLabel": "مؤشرات الصحة والسلامة والبيئة والميثان والمياه",
+    "intro": "مراجعة مصادر إينيرتشاد العامة. تُعرض الأهداف وطرق المتابعة بصورة منفصلة عن النتائج التشغيلية.",
+    "reviewLabel": "تاريخ مراجعة المعلومات العامة",
+    "labels": [
+      "الأهداف",
+      "النتائج المنشورة",
+      "الطريقة",
+      "الفترة",
+      "المصادر العامة"
+    ],
+    "metrics": {
+      "hse": {
+        "title": "الصحة والسلامة والبيئة",
+        "target": "تطبيق حق إيقاف العمل وتصاريح العمل وتحليل المخاطر منذ أول موقع عمل. ونشر مؤشرات الصحة والسلامة والبيئة المعلنة. لم يُنشر هدف رقمي للمعدلات.",
+        "result": "لا يسجّل الجدول العام ساعات عمل في أي موقع لإينيرتشاد، لذلك لا يمكن حساب المعدلات بعد. ويوثّق الاتفاق المبدئي مع أفريك سيف تعاونًا مقترحًا.",
+        "method": "مطابقة ساعات العمل الفعلية مع سجل الحوادث للموظفين والمتعاقدين. تُحسب الإصابات القابلة للتسجيل والإصابات التي تؤدي إلى التوقف عن العمل لكل مليون ساعة، والوفيات لكل مئة مليون ساعة. وتُحصى حوادث سلامة العمليات من المستويين الأول والثاني وفق الإطار المنشور.",
+        "period": "منذ أول موقع عمل ثم تجميع سنوي. يُذكر نطاق المتابعة والفترة وساعات العمل وقواعد تصنيف الحوادث.",
+        "sources": [
+          [
+            "إطار الصحة والسلامة والبيئة والتعاريف",
+            "/cadre-hse#mesures",
+            "fr"
+          ],
+          [
+            "جدول المؤشرات المنشور",
+            "/cadre-hse#publication",
+            "fr"
+          ],
+          [
+            "الاتفاق المبدئي مع أفريك سيف · CP-2026-022",
+            "/communique/cp-2026-022",
+            "fr"
+          ]
+        ]
+      },
+      "methane": {
+        "title": "انبعاثات الميثان",
+        "target": "إعداد تقارير تستند إلى القياس بالاسترشاد بإطار OGMP 2.0. لم يُنشر هدف رقمي لكثافة انبعاثات الميثان. أما وقف الحرق الروتيني بحلول ٢٠٣٠ فهو هدف مستقل.",
+        "result": "لم تُنشر بيانات تشغيلية عن انبعاثات الميثان أو كثافتها لدى إينيرتشاد. وتخصّ تقديرات حرق الغاز في تشاد القطاع الوطني.",
+        "method": "حصر مصادر الانبعاثات ضمن نطاق التقرير. تُعرض كمية الميثان بالأطنان ونسبة القياسات والتقديرات ومستوى الإبلاغ وفق OGMP 2.0. وعند حساب الكثافة يُذكر حجم الغاز المسوَّق والتحويلات ونطاق الحساب. ويُتابع حجم الغاز المحروق منفصلاً بالمتر المكعب حسب الفئة.",
+        "period": "لكل سنة تقويمية ابتداءً من أولى العمليات، مع تحديد التواريخ التي يغطيها أول تقرير إذا كانت السنة غير كاملة.",
+        "sources": [
+          [
+            "أهداف الميثان وحرق الغاز",
+            "/amont/methane-torchage#cibles",
+            "fr"
+          ],
+          [
+            "المؤشرات ومواعيد النشر",
+            "/amont/methane-torchage#publication",
+            "fr"
+          ]
+        ]
+      },
+      "eau": {
+        "title": "المياه المصاحبة للإنتاج",
+        "target": "دراسة معالجة المياه المصاحبة وإعادة استخدامها وحقنها، بهدف منع تصريفها غير معالجة على السطح. وتخضع شروط التصريف وإعادة الحقن للدراسات والتراخيص.",
+        "result": "لم تنشر إينيرتشاد أحجام المياه المصاحبة أو المعاد استخدامها أو المحقونة أو المصروفة. وتخصّ بيانات دوبا التاريخية القطاع.",
+        "method": "تسجيل المياه المصاحبة المجمّعة والمعاد استخدامها والمحقونة والمصروفة بالمتر المكعب، وفصلها عن سحب المياه العذبة. تُطابق قراءات العدادات والسجلات والمخزون والتحويلات لكل موقع. وتُوثّق جودة المياه بالتحاليل قبل إعادة الحقن أو التصريف المصرّح به.",
+        "period": "متابعة شهرية مقترحة لكل موقع ابتداءً من أول مشروع تجريبي مزوَّد بالعدادات أو أول موقع تشغيلي، ثم تجميع سنوي.",
+        "sources": [
+          [
+            "المياه المصاحبة وأهداف إدارتها",
+            "/amont/eau#detail",
+            "fr"
+          ],
+          [
+            "خيارات المعالجة وإعادة الاستخدام",
+            "/journal-eau-de-production",
+            "fr"
+          ]
+        ]
+      }
+    }
+  }
+}
