@@ -9,7 +9,7 @@
     #nav.nx #mLang {display:inline-flex!important}
   }
   @media(max-width:470px) {
-    #nav.nx .nav-cta {flex:0 0 auto;gap:6px}
+    #nav.nx .nav-cta {flex:0 0 auto;gap:6px!important}
     #nav.nx .nav-in.nx-bar {gap:8px!important}
     #nav.nx #navSearch,#nav.nx #navTog {flex:0 0 44px!important;width:44px;min-width:44px}
   }
@@ -527,17 +527,17 @@ html:not(.et-plight):not(.et-jlight) .et-proj-legend span,html:not(.et-plight):n
 
 @media print{
   #nav,.pp-sub,.nx-util,.pgr,.pft,footer.pft,.et-skip,#readbar{display:none}
-  html,body{background:var(--et-white,#fff);color:#111}
+  html,body{background:var(--et-white,#fff)!important;color:#111}
   main.ppl{display:block}
-  .pp-hero,.pp-mist,main.ppl>section{background:var(--et-white,#fff)!important;color:#111!important;box-shadow:none}
-  .pp-hero{min-height:0;padding:22px 0}
+  .pp-hero,.pp-mist,main.ppl>section{background:var(--et-white,#fff)!important;color:#111!important;box-shadow:none!important}
+  .pp-hero{min-height:0;padding:22px 0!important}
   .pp-hero-img{display:none}
-  .pp-wrap{width:100%!important;max-width:none;padding-left:0;padding-right:0}
-  .pp-cell,.pp-box,.pp-block,.pp-grid>*{box-shadow:none;break-inside:avoid}
+  .pp-wrap{width:100%!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
+  .pp-cell,.pp-box,.pp-block,.pp-grid>*{box-shadow:none!important;break-inside:avoid}
   a{color:#111!important;text-decoration:none!important}
-  a[href]::after{content:""}
+  a[href]::after{content:""!important}
   h1,h2,h3,p,li,span,b,strong{color:#111!important;-webkit-text-fill-color:#111!important}
-  main.ppl>section{content-visibility:visible;contain:none}
+  main.ppl>section{content-visibility:visible!important;contain:none}
 }
 
 
@@ -790,7 +790,7 @@ html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not
 html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11):not(#k12):not(#k13):not(#k14):not(#k15):not(#k16):not(#k17):not(#k18):not(#k19):not(#k20):not(#k21):not(#k22):not(#k23):not(#k24):not(#k25) footer.pft.pft-acc .pft-acc-btn{cursor:pointer!important;min-height:48px!important;padding:0 2px!important;box-sizing:border-box!important}
 html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11):not(#k12):not(#k13):not(#k14):not(#k15):not(#k16):not(#k17):not(#k18):not(#k19):not(#k20):not(#k21):not(#k22):not(#k23):not(#k24):not(#k25) footer.pft.pft-acc .pft-acc-btn:focus-visible{outline:2px solid var(--pf-gold)!important;outline-offset:2px!important}
 html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11):not(#k12):not(#k13):not(#k14):not(#k15):not(#k16):not(#k17):not(#k18):not(#k19):not(#k20):not(#k21):not(#k22):not(#k23):not(#k24):not(#k25) footer.pft.pft-acc .pft-acc-btn i{display:block;color:inherit!important;width:8px;height:8px;border-right:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s!important}
-html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11):not(#k12):not(#k13):not(#k14):not(#k15):not(#k16):not(#k17):not(#k18):not(#k19):not(#k20):not(#k21):not(#k22):not(#k23):not(#k24):not(#k25) footer.pft.pft-acc .pft-acc-btn[aria-expanded="true"] i{transform:rotate(-135deg) translate(-2px,-2px)}
+html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11):not(#k12):not(#k13):not(#k14):not(#k15):not(#k16):not(#k17):not(#k18):not(#k19):not(#k20):not(#k21):not(#k22):not(#k23):not(#k24):not(#k25) footer.pft.pft-acc .pft-acc-btn[aria-expanded="true"] i{transform:rotate(-135deg) translate(-2px,-2px)!important}
 html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11):not(#k12):not(#k13):not(#k14):not(#k15):not(#k16):not(#k17):not(#k18):not(#k19):not(#k20):not(#k21):not(#k22):not(#k23):not(#k24):not(#k25) footer.pft.pft-acc .pft-acc-panel{padding:0 2px 12px}
 html footer.pft.pft-acc .pft-acc-panel[hidden]{display:none}
 html:not(#k0):not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6):not(#k7):not(#k8):not(#k9):not(#k10):not(#k11):not(#k12):not(#k13):not(#k14):not(#k15):not(#k16):not(#k17):not(#k18):not(#k19):not(#k20):not(#k21):not(#k22):not(#k23):not(#k24):not(#k25) footer.pft .foot-legal{font-size:.75rem}
@@ -968,7 +968,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   .et-search-close:focus-visible {outline:3px solid var(--et-gold-brand,#e8c36a)!important;outline-offset:2px!important}
   .et-nav-live {position:absolute;width:1px;height:1px;padding:0;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
   @media(max-width:360px) {
-    #nav #navSearch {display:inline-flex}
+    #nav #navSearch {display:inline-flex!important}
   }
   @media(max-width:767px) {
     #nav .nav-links .nav-item .nx-mega {width:auto!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
@@ -991,18 +991,18 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
     }
   }
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
-    #nav.nx,.sp-top.et-al,.pp-sub,#nezBar,#nav .nx-mega,.svc-top {background:var(--et-glass-solid)}
+    #nav.nx,.sp-top.et-al,.pp-sub,#nezBar,#nav .nx-mega,.svc-top {background:var(--et-glass-solid)!important}
   }
   @media(prefers-reduced-transparency:reduce) {
     #nav.nx,.sp-top.et-al,.pp-sub,#nezBar,#nav .nx-mega,.svc-top,
     #nav .nav-links.open,.sp-top details[open]>nav {
-      background:var(--et-glass-solid);
-      -webkit-backdrop-filter:none;backdrop-filter:none;
-      box-shadow:none;
+      background:var(--et-glass-solid)!important;
+      -webkit-backdrop-filter:none;backdrop-filter:none!important;
+      box-shadow:none!important;
     }
   }
   @media print {
-    #nav.nx,.sp-top.et-al,.pp-sub,#nezBar {box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+    #nav.nx,.sp-top.et-al,.pp-sub,#nezBar {box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}
   }
 }
 
@@ -1024,7 +1024,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   html[data-et-modern] #nezBar a {min-width:0;min-height:54px!important;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}
   html[data-et-modern] #nezBar .et-mobile-label-long {display:block;white-space:normal!important;font-size:12px}
   html[data-et-modern] #nezBar .et-mobile-label-short {display:none}
-  .mod-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0!important}
+  .mod-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px;margin:28px 0!important}
   .mod-card {min-width:0;padding:24px!important;border:1px solid var(--et-glass-line)!important;border-radius:18px;background:var(--et-glass-dense)!important;color:var(--et-glass-ink);box-shadow:none}
   .mod-card a,.mod-doc-shell a {color:inherit!important;text-underline-offset:4px!important}
   .mod-status {border-inline-start:3px solid #b98a35;padding-inline-start:12px!important}
@@ -1042,7 +1042,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   html[data-et-modern] [hidden] {display:none!important}
   @media(max-width:900px) and (orientation:portrait),(max-width:900px) and (min-height:451px) {html[data-et-modern] #nezBar {display:grid!important}}
   @media(max-width:767px) {
-    .mod-grid,.mod-service-fields,.mod-filters {grid-template-columns:1fr}
+    .mod-grid,.mod-service-fields,.mod-filters {grid-template-columns:1fr!important}
     .mod-card {padding:20px!important}
     html[data-et-modern] #nav .nx-mega .pn-links {max-height:none!important;overflow:visible!important}
     html[data-et-modern] #main-content h1 {font-size:clamp(2rem,8vw,3rem)!important}
@@ -1057,7 +1057,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   #nav #mLang,#nav #mLang b {color:var(--et-glass-ink)!important;-webkit-text-fill-color:var(--et-glass-ink)!important}
   body:has(.et-theme-hdr) #plightBtn {display:none}
   /* 7 décembre 2026 (pied de page « version mesurée ») : de 901 à 1 240 px et en paysage bas seulement ; ailleurs le bouton est rangé par corporate-architecture.css (ligne légale sur ordinateur, rangée avec les préférences sur mobile). */
-  @media(min-width:901px) and (max-width:1240px),(max-width:900px) and (orientation:landscape) and (max-height:450px){footer #lum-ctl.et-display-footer {position:relative;inset:auto!important;margin:20px auto;width:fit-content;z-index:10}}
+  @media(min-width:901px) and (max-width:1240px),(max-width:900px) and (orientation:landscape) and (max-height:450px){footer #lum-ctl.et-display-footer {position:relative!important;inset:auto!important;margin:20px auto!important;width:fit-content;z-index:10!important}}
   /* La marge basse de ce bouton, dernier enfant du pied, traversait le pied et laissait une bande de 20 px sous la page (inspection du 25 novembre, constat 8) : le pied la contient désormais. */
   footer.pft {display:flow-root}
   footer .et-display-footer #lum-btn {position:static;inset:auto;min-width:44px;min-height:44px}
@@ -1090,7 +1090,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 
 /* Lot 28 (M4) : en paysage telephone (hauteur <= 450 px), la sous-navigation des pages premium ne colle plus
    sous l en-tete (77 + 51 px = 37 % de 343 px) ; #nezBar y est deja masque (bundle_core_a1.css). */
-@media (orientation:landscape) and (max-height:450px){html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-sub{position:relative;top:auto}}
+@media (orientation:landscape) and (max-height:450px){html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-sub{position:relative!important;top:auto!important}}
 /* Lot 28 (M5) : <picture> autour de la photo du heros (source portrait des telephones) : la boite
    n entre pas dans la grille du heros, l image reste positionnee par rapport a lui. */
 .pp-hero>picture{display:contents}
