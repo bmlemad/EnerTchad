@@ -14,6 +14,7 @@ for (const [lang, version] of Object.entries(versions)) {
       const viewport = { width, height: 900 };
       const hub = version.hub + '#contenu-local';
       await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(new URL(version.home, base).href, { waitUntil: 'load' });
       await page.evaluate(() => document.querySelector('#et-consent')?.remove());
       const access = page.locator(`#impact a[href="${hub}"]`);
@@ -47,7 +48,11 @@ for (const [lang, version] of Object.entries(versions)) {
       const training = panel.locator('.local-content-index a[href="#contenu-local-formation"]');
       await training.click();
       await expect(page).toHaveURL(new URL(version.hub + '#contenu-local-formation', base).href);
-      await expect(panel.locator('[data-local-metric="formation"] h3')).toBeInViewport();
+      const trainingTitle = panel.locator('[data-local-metric="formation"] h3');
+      await expect(trainingTitle).toBeInViewport();
+      await expect.poll(() => trainingTitle.evaluate(heading =>
+        heading.getBoundingClientRect().top - document.querySelector('#nav, header.arh').getBoundingClientRect().bottom
+      )).toBeGreaterThanOrEqual(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
 
       const other = lang === 'ar' ? 'fr' : 'ar';
