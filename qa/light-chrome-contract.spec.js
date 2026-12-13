@@ -1,4 +1,8 @@
 // Lot 102 (choix du DG, 2 novembre 2026) : chrome allégé — contrat mesuré dans le navigateur.
+// 13 décembre 2026 (choix du DG : « garder l'en-tête actuel ») : à partir de 1 241 px, l'en-tête comprend une bande d'outils
+// (.et-utility-bar : 90 secondes, Rechercher, FR · EN, ع, Présenter un besoin ; 37 px mesurés) au-dessus de la barre principale
+// (108 px), soit 146 px en haut comme défilé ; avec le bandeau de consentement (61 à 70 px), 216 px au plus. Les plafonds
+// ci-dessous (bande ≤ 40, barre ≤ 110, en-tête ≤ 150, chrome fixe ≤ 220) remplacent ceux du lot 102 (110 et 200 px, sans bande).
 // SITE_URL=http://localhost:8802/ npx playwright test qa/light-chrome-contract.spec.js
 //  - ≥ 1 241 px (lot 127 ; 1 536 px au lot 102) : barre utilitaire masquée, ses trois liens (FR · EN, ع, bouton Investisseurs ; lot 124 : plus de « 90 secondes ») à droite de
 //    la barre principale, sans débordement ; barre de 109 px au plus, en haut comme défilée.
@@ -18,8 +22,8 @@ const MEASURE = () => {
   const subStuck = sub && getComputedStyle(sub).position === 'sticky';
   const inner = navin ? navin.getBoundingClientRect().right - parseFloat(getComputedStyle(navin).paddingRight) : 0;
   return {
-    nav: vis(nav), util: vis(q('#nav .nx-util')), subPos: sub ? getComputedStyle(sub).position : null, sub: subStuck ? vis(sub) : 0,
-    fused: [...document.querySelectorAll('#nav .nx-cta .nx-fused')].filter(a => getComputedStyle(a).display !== 'none').length,
+    nav: vis(nav), ubar: vis(q('#nav .et-utility-bar')), bar: vis(navin),
+    utools: [...document.querySelectorAll('#nav .et-utility-bar a, #nav .et-utility-bar button')].filter(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0).length, subPos: sub ? getComputedStyle(sub).position : null, sub: subStuck ? vis(sub) : 0,
     overflow: cta ? Math.round(cta.getBoundingClientRect().right - inner) : 0,
     consent: vis(con), consentBottom: con && !con.hidden ? Math.round(innerHeight - con.getBoundingClientRect().bottom) : null,
     consentParas: con ? con.querySelectorAll('p').length : null,
@@ -48,16 +52,19 @@ test.describe('chrome allégé — règle hybride du lot 102', () => {
         expect(top.consent, label + ' consentement affiché').toBeGreaterThan(0);
         expect(top.consentParas, label + ' paragraphes du bandeau').toBe(2);
         if (width >= 1241) {
-          expect(top.util, label + ' barre utilitaire').toBe(0);
-          expect(top.fused, label + ' liens fusionnés').toBe(3);
+          expect(top.ubar, label + ' bande d\'outils présente').toBeGreaterThan(0);
+          expect(top.ubar, label + ' bande d\'outils').toBeLessThanOrEqual(40);
+          expect(top.utools, label + ' outils de la bande').toBe(5);
           expect(top.overflow, label + ' débordement').toBeLessThanOrEqual(0);
-          expect(top.nav, label + ' barre en haut').toBeLessThanOrEqual(110);
+          expect(top.bar, label + ' barre principale').toBeLessThanOrEqual(110);
+          expect(top.nav, label + ' en-tête en haut').toBeLessThanOrEqual(150);
         }
         if (width >= 1241) {
-          expect(scrolled.nav, label + ' barre défilée').toBeLessThanOrEqual(110);
+          expect(scrolled.nav, label + ' en-tête défilé').toBeLessThanOrEqual(150);
           expect(top.consent, label + ' bande de consentement').toBeLessThanOrEqual(80);
-          expect(scrolled.nav + scrolled.sub + scrolled.consent + scrolled.nez, label + ' chrome fixe').toBeLessThanOrEqual(200);
+          expect(scrolled.nav + scrolled.sub + scrolled.consent + scrolled.nez, label + ' chrome fixe').toBeLessThanOrEqual(220);
         } else {
+          expect(top.ubar, label + ' pas de bande d\'outils sous 1 241 px').toBe(0);
           expect(top.nez, label + ' barre basse visible').toBeGreaterThan(0);
           expect(top.consentBottom, label + ' bande au-dessus de la barre basse').toBeGreaterThanOrEqual(top.nez - 1);
         }

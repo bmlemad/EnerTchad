@@ -94,6 +94,8 @@ L’en-tête principal (`#nav`, 267 pages françaises et anglaises) se limite au
 
 ### Bande d'outils supprimée (lot 127, 14 novembre 2026)
 
+> 13 décembre 2026 (choix du DG) : l'en-tête actuel est conservé. À partir de 1 241 px il porte de nouveau une bande d'outils (`.et-utility-bar`, 37 px : 90 secondes, Rechercher, FR · EN, ع, Présenter un besoin) au-dessus de la barre principale (108 px), soit 146 px. Le contrat `qa/light-chrome-contract.spec.js` est aligné : bande ≤ 40 px, barre ≤ 110 px, en-tête ≤ 150 px, chrome fixe ≤ 220 px. Le paragraphe ci-dessous décrit l'état du 14 novembre.
+
 La bande d'outils au-dessus de l'en-tête (FR · EN, ع, Rechercher, bouton « Investisseurs ») n'existe plus à aucune largeur : avec cinq liens au lieu de six menus, la fusion du lot 102 tient dès 1 241 px (seuil ramené de 1 536 px dans `allege-2026.css` et `nav_a.js`), les liens de langue et le bouton rejoignent la droite de la barre principale, la recherche reste l'icône de la barre. Sous 1 241 px, le tiroir mobile est inchangé. En passant : le « EN » de FR · EN reprend la couleur du lien (il était presque blanc sur fond clair en thème clair).
 
 ### Tiroir arabe : bouton « إبداء الاهتمام » (lot 128, 15 novembre 2026)
