@@ -39,6 +39,8 @@ jobs:
         run: python3 scripts/test_menu_source_unique.py
       - name: Check the five-segment organisation (25 November 2026)
         run: python3 scripts/test_cinq_segments.py
+      - name: Check the Inter fallback font and the declared header heights (14 December 2026)
+        run: python3 scripts/test_inter_repli.py
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'

@@ -173,7 +173,7 @@ html.et-plight .jn-lead,html.et-jlight .jn-lead{border-color:rgba(26,35,48,.18)}
       metier, cadre par --jx, legende comme une figure.
    —————————————————————————————————————————————————————————————— */
 
-:root{--fe:var(--fd,'Space Grotesk','Inter',system-ui,sans-serif)}
+:root{--fe:var(--fd,'Space Grotesk','Inter',InterRepli,system-ui,sans-serif)}
 
 /* ——— 1. les etiquettes ——— */
 .jn-mast-top,
@@ -311,9 +311,10 @@ html.et-plight:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):no
 .jn-sujets .topic-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--hair,rgba(120,170,220,.22));font-size:.82rem;font-weight:550;line-height:1.25}
 .jn-sujets .topic-chip b:not(#_){width:8px;height:8px;border-radius:50%;background:var(--tc,var(--et-gold-brand,#E8C36A))!important;flex:none}
 .jn-sujets .topic-chip i{font-style:normal;color:var(--tc,var(--et-gold-brand,#E8C36A))}
-/* Hauteur de la barre de navigation connue des le premier affichage : le script ne fait plus que confirmer la valeur,
-   la page ne descend plus de 72 px apres chargement (CLS). 77 px mobile, 93 px tablette, 144 px grand ecran. */
-:root{--nav-h:77px}@media(min-width:481px){:root{--nav-h:93px}}@media(min-width:1241px){:root{--nav-h:144px}}
+/* Hauteur de la barre de navigation connue des le premier affichage : le script ne fait plus que confirmer la valeur.
+   14 decembre 2026 : valeurs realignees sur la barre mesuree en ligne (64 px jusqu'a 1240 px, 146 px au-dela) ; les
+   anciennes (77, 93, 144) dataient d'avant la barre a 64 px et faisaient remonter l'en-tete d'article de 13 a 29 px. */
+:root{--nav-h:64px}@media(min-width:1241px){:root{--nav-h:146px}}
 /* Petits textes (8 octobre 2026, maquette validee) : etiquettes, dates et rubriques de 9,3 a 10,9 px portees a 11,5 px (0,72 rem) minimum, toutes largeurs. */
 html .lie560-c i,html .prt560 .pk,html .jn-river time,html .jn-fil time,html .jn-river i,html .jn-lead .jn-kick,html .jn-art .jn-kick,html .jn-dep-h span,html .jn-mast-top{font-size:.75rem}
 html .jn-dep-h h2,html .jn-fil h2,html .jn-rep h2{font-size:.76rem!important}

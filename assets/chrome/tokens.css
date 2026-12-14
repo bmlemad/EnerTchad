@@ -31,9 +31,9 @@
   --et-hair-ink:rgba(26,35,48,.16);
   --et-hair-glow:rgba(90,167,240,.12);
 
-  --et-font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --et-font-sans:"Inter",InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif;
   --et-font-display:"Instrument Serif","Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D","Iowan Old Style",Georgia,serif;
-  --et-font-mark:"National Park","Inter",system-ui,sans-serif;
+  --et-font-mark:"National Park","Inter",InterRepli,system-ui,sans-serif;
   --et-font-data:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --et-font-ar:"Noto Sans Arabic",system-ui,sans-serif;
   --et-font-ar-display:"Noto Naskh Arabic",Georgia,serif;

@@ -1,4 +1,4 @@
-footer.pft{background:#101b2d;color:#f3f1ec;border-top:1px solid #68758a;padding:40px 0;font:400 15px/1.6 Inter,system-ui,sans-serif}
+footer.pft{background:#101b2d;color:#f3f1ec;border-top:1px solid #68758a;padding:40px 0;font:400 15px/1.6 Inter,InterRepli,system-ui,sans-serif}
 footer.pft .wrap{width:min(1200px,calc(100% - 48px));margin:auto}
 footer.pft .pft-motto{font:italic clamp(30px,4vw,52px)/1.15 Georgia,serif;margin:0 0 28px}
 footer.pft .foot-news{padding:20px 0;border-block:1px solid #68758a;margin-bottom:28px}
