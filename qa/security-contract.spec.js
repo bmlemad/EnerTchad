@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/amont/', '/aval/', '/greentech/', '/contact', '/investisseurs'];
+const paths = ['/', '/amont/', '/aval/', '/transition-energetique/', '/contact', '/investisseurs'];
 
 test('security — external links opened in new contexts have safe opener semantics', async ({ browser }) => {
   for (const path of paths) {

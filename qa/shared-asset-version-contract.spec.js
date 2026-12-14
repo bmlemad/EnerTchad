@@ -13,10 +13,10 @@ const paths = [
   '/cibles-2030', '/cibles-2030-en',
   '/solutions', '/solutions-en',
   '/aval/reseau', '/aval/reseau-en',
-  '/amont/', '/intermediaire/', '/aval/', '/greentech/',
-  '/tchaditude/', '/enerconseils/',
-  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-greentech-en',
-  '/pole-enertech-en', '/pole-enerchimie-en', '/pole-tchaditude-en', '/pole-enerconseils-en'
+  '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/',
+  '/academie/', '/enerconseils/',
+  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/energy-transition-en',
+  '/technologies-en', '/pole-enerchimie-en', '/academie-en', '/engineering-services-en'
 ];
 
 // Lot 104 (2 nov. 2026) : depuis le lot 26 les ressources de /assets/chrome portent ?v=<12 hex du SHA-256 du contenu>

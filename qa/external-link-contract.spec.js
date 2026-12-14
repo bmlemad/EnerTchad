@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/amont/', '/aval/', '/greentech/', '/contact', '/investisseurs'];
+const paths = ['/', '/amont/', '/aval/', '/transition-energetique/', '/contact', '/investisseurs'];
 
 test('navigation — external web links use explicit HTTPS destinations', async ({ browser }) => {
   for (const path of paths) {

@@ -11,7 +11,7 @@ const LINE = /\/assets\/img\/p\/|\/assets\/img\/(chantier-ferraillage|casques-ch
 // la photo de raffinerie ouvrait 39 pages, répartition par sujet via FIRST) ; le test attendait encore « refining ».
 const cases = [
   ['amont/index.html', 'upstream'], ['pole-amont-en.html', 'upstream'], ['achats.html', 'clients'],
-  ['investisseurs.html', 'engineering'], ['communautes.html', 'communautes-eau'], ['tchaditude/index.html', 'formation-talents'],
+  ['investisseurs.html', 'engineering'], ['communautes.html', 'communautes-eau'], ['academie/index.html', 'formation-talents'],
   ['intermediaire/index.html', 'transport'], ['petrochimie/index.html', 'petrochemicals'], ['aval/produits.html', 'station-service']
 ];
 for (const [file, photo] of cases) test(`photo réaliste en héros : ${file}`, () => {
@@ -35,7 +35,7 @@ test('chaque photo a ses quatre variantes', () => {
 
 test('bounded hero photos preserve copy, focal points and a single matching preload',()=>{
   const nodes=html=>{const all=[],walk=n=>{all.push(n);(n.children||[]).forEach(walk)};htmlToDOM(html).forEach(walk);return all};
-  for(const file of ['index.html','index-en.html','groupe.html','groupe-en.html','carrieres.html','contact-en.html','tchadium.html','amont/index.html']){
+  for(const file of ['index.html','index-en.html','groupe.html','groupe-en.html','carrieres.html','contact-en.html','stations.html','amont/index.html']){
     const source=fs.readFileSync(file,'utf8'),out=withRealisticImages(source),all=nodes(out);
     assert.equal(withRealisticImages(out),out,file);
     assert.equal(all.filter(n=>n.attribs?.['data-et-bg-layout']).length,1,file);

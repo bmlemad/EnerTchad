@@ -15,9 +15,9 @@ test('forms, anchors and interactive — engineering migration keeps links, tran
   await expect(page.locator('#ingenierie')).toBeVisible();
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical);
   await expect(page.locator('meta[name=robots]').first()).toHaveAttribute('content', /index,\s*follow,\s*max-image-preview:large/);
-  await expect(page.locator('link[rel=alternate][hreflang=en]')).toHaveAttribute('href', 'https://enertchad.com/pole-enerconseils-en');
+  await expect(page.locator('link[rel=alternate][hreflang=en]')).toHaveAttribute('href', 'https://enertchad.com/engineering-services-en');
   await expect(page.locator('#navLinks a.nx-direct[href="/nos-activites"]')).toHaveAttribute('aria-current', 'true'); // 12 déc. 2026 : pôle 05 sous Activités
-  await page.goto(link('/pole-enerconseils-en'));
+  await page.goto(link('/engineering-services-en'));
   await expect(page.locator('link[rel=alternate][hreflang=fr]')).toHaveAttribute('href', canonical);
 
   const sitemap = await (await request.get(link('/sitemap.xml'))).text();

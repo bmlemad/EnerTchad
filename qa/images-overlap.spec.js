@@ -7,14 +7,14 @@ const { test, expect } = require('@playwright/test');
 // 8 pages en défaut avant correctif, 0 après. Ce contrat garde les pages d'entrée des pôles et quelques gabarits à scène.
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const pages = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/greentech/', '/enertech/', '/tchaditude/', '/enerconseils/',
-  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/pole-greentech-en', '/pole-enertech-en',
-  '/pole-tchaditude-en', '/pole-enerconseils-en', '/gouvernance', '/boutique/clients', '/aval/raffinage', '/carrieres', '/cadre-hse'];
+const pages = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
+  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/energy-transition-en', '/technologies-en',
+  '/academie-en', '/engineering-services-en', '/gouvernance', '/boutique/clients', '/aval/raffinage', '/carrieres', '/cadre-hse'];
 
 for (const width of [390, 1440]) test(`mobile navigation — secondary scene artwork and frame ${width}`, async ({browser}) => {
   test.setTimeout(180000);
   const page=await browser.newPage({viewport:{width,height:900}});
-  for(const path of ['/journal-former-avant-extraire','/journal-former-avant-extraire-en','/journal-criblage-eor','/journal-criblage-eor-en','/gouvernance','/gouvernance-en','/amont/developpement','/amont/developpement-en','/aval/reseau','/aval/reseau-en','/enerconseils/','/pole-enerconseils-en']){
+  for(const path of ['/journal-former-avant-extraire','/journal-former-avant-extraire-en','/journal-criblage-eor','/journal-criblage-eor-en','/gouvernance','/gouvernance-en','/amont/developpement','/amont/developpement-en','/aval/reseau','/aval/reseau-en','/enerconseils/','/engineering-services-en']){
     await page.goto(new URL(path,base).href,{waitUntil:'networkidle'});
     if (path.startsWith('/journal-')) {
       const image = page.locator('.im-journal [data-journal-visual] img');

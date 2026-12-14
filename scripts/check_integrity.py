@@ -149,8 +149,8 @@ EXPECTED_ROUTES = [
     'index.html', 'index-en.html', 'ar.html',
     'ar-poles.html',
     'amont/index.html', 'intermediaire/index.html', 'aval/index.html',
-    'petrochimie/index.html', 'greentech/index.html',
-    'enertech/index.html', 'tchaditude/index.html', 'enerconseils/index.html',
+    'petrochimie/index.html', 'transition-energetique/index.html',
+    'technologies/index.html', 'academie/index.html', 'enerconseils/index.html',
 ]
 for route in EXPECTED_ROUTES:
     if not exists(route):
@@ -169,8 +169,8 @@ for route in EXPECTED_HUBS:
 # (cibles hreflang « en » des pages françaises) — elles ne doivent plus être redirigées.
 EXPECTED_EN_POLES = [
     '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en',
-    '/pole-enerchimie-en', '/pole-greentech-en', '/pole-enertech-en',
-    '/pole-tchaditude-en', '/pole-enerconseils-en',
+    '/pole-enerchimie-en', '/energy-transition-en', '/technologies-en',
+    '/academie-en', '/engineering-services-en',
 ]
 redirect_sources = set()
 if os.path.exists('redirects.json'):
