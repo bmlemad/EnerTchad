@@ -157,6 +157,11 @@ jobs:
               ;;
           esac
           exit "$budget_rc"
+      - name: Generate the downloadable Cibles 2030 reports
+        run: |
+          npm install --no-save --no-package-lock playwright@1.65.2
+          npx playwright install --with-deps chromium
+          node scripts/next/sustainability-pdfs.mjs
       - name: Package for OVH Apache
         run: python3 scripts/ovh/package.py --output /tmp/EnerTchad-OVH.zip
       - name: Publish verified static files to the existing hosting branch
