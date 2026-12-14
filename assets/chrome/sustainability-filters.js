@@ -11,6 +11,8 @@
   const shareFeedback = filters.querySelector('[data-esg-share-feedback]');
   const shareInput = filters.querySelector('[data-esg-share-url]');
   const filterControls = Object.entries({ theme, status });
+  const languagePaths = Array.from(panel.querySelectorAll('.esg-language a[href]'), link => link.pathname);
+  const defaultLanguageLinks = new WeakMap();
   const headers = JSON.parse(exportButton.dataset.esgExport);
   const root = document.documentElement;
   const summary = filters.querySelector('[data-esg-count]');
@@ -49,6 +51,7 @@
     } else {
       pdfLink.removeAttribute('href');
     }
+    updateLanguageLinks();
   }
 
   theme.addEventListener('change', update);
@@ -85,14 +88,29 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
   });
 
-  function shareUrl() {
-    const url = new URL(shareButton.dataset.esgShare, location.origin);
+  function filteredUrl(path) {
+    const url = new URL(path, location.origin);
     for (const [key, select] of filterControls) {
       if (select.value) url.searchParams.set(key, select.value);
     }
     url.hash = panel.id;
-    return url.href;
+    return url;
   }
+
+  function updateLanguageLinks() {
+    for (const path of languagePaths) {
+      const url = filteredUrl(path);
+      const links = document.querySelectorAll(`a[href="${path}"], a[href="${path}#${panel.id}"], a[href^="${path}?"]`);
+      for (const link of links) {
+        const current = link.getAttribute('href');
+        if (!defaultLanguageLinks.has(link)) defaultLanguageLinks.set(link, current);
+        const target = url.search ? url.pathname + url.search + url.hash : defaultLanguageLinks.get(link);
+        if (current !== target) link.setAttribute('href', target);
+      }
+    }
+  }
+
+  const shareUrl = () => filteredUrl(shareButton.dataset.esgShare).href;
 
   shareButton.addEventListener('click', async () => {
     const url = shareUrl();
