@@ -105,14 +105,31 @@
        "/ingenierie-services"
       ]
      ],
-     "id": "activites"
+     "id": "activites",
+     "extras": [
+      [
+       "Académie EnerTchad",
+       "Capital humain & relève",
+       "/academie/"
+      ],
+      [
+       "Technologies",
+       "Avec le partenaire STIM SA",
+       "/technologies/"
+      ],
+      [
+       "Durabilité",
+       "Avec le partenaire STIM SA",
+       "/transition-energetique/"
+      ]
+     ]
     },
     {
      "id": "ressources",
      "for": "/carnets",
      "label": "Explorer les ressources",
      "overview": [
-      "Toutes les ressources",
+      "Centre de Connaissances",
       "/savoirs"
      ],
      "links": [
@@ -142,6 +159,10 @@
    "brief": [
     "90 secondes",
     "/en-bref"
+   ],
+   "client": [
+    "Espace clients",
+    "/boutique/clients"
    ]
   },
   "en": {
@@ -248,14 +269,31 @@
        "/engineering-services-en"
       ]
      ],
-     "id": "activites"
+     "id": "activites",
+     "extras": [
+      [
+       "EnerTchad Academy",
+       "Human capital & next generation",
+       "/academie-en"
+      ],
+      [
+       "Technology",
+       "With partner STIM SA",
+       "/technologies-en"
+      ],
+      [
+       "Sustainability",
+       "With partner STIM SA",
+       "/energy-transition-en"
+      ]
+     ]
     },
     {
      "id": "ressources",
      "for": "/carnets-en",
      "label": "Explore resources",
      "overview": [
-      "All resources",
+      "Knowledge Center",
       "/savoirs-en"
      ],
      "links": [
@@ -285,6 +323,10 @@
    "brief": [
     "90 seconds",
     "/en-bref-en"
+   ],
+   "client": [
+    "Customer space",
+    "/boutique/en/clients"
    ]
   }
  },
@@ -1008,7 +1050,7 @@
        "/nos-activites-en#besoins"
       ],
       [
-       "Client area",
+       "Customer space",
        "Fuels, services, shop",
        "/boutique/en/clients"
       ]
