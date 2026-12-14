@@ -495,3 +495,7 @@ Audit des 117 sous-pages en ligne (en-tête, fil d'Ariane, pied de page, paires 
 - **Onglets des sous-pages** (`nav.pp-sub`) : les onglets ne rétrécissent plus. Sous 1241 px la barre défile ; au-delà, elle passe à la ligne (lignes serrées par une marge basse de -30 px qui annule l'écart prioritaire de `pole-premium.css`).
 - **Barre du bas mobile** : l'Atlas et l'Espace clients la gardent (`scripts/next/subsites.mjs`) ; le Calculateur et le Configurateur la reçoivent au build (`lib/mobile-bar.js`, feuille autonome `nezbar-autonome.css`, hors jeux critiques). Les pages arabes ont leur barre `#arBar`.
 - **`/communique/`** : redirigé vers `/communiques` (`redirects.json`), au lieu d'une erreur 403.
+
+## 14 décembre 2026 — thème clair : blanc institutionnel
+
+Décision du Directeur Général : le thème clair est blanc. Le papier crème (#FAF8F3, #F6F4EE et leurs variantes en transparence) devient #FFFFFF partout : fond de page (`--vc-fond`, `--vc-haut`, `--vc-bas`), verre de la barre et des menus (`--et-verre`, `--et-glass-*`), `--et-paper`, bandes de l'accueil. Les mentions antérieures du crème dans ce document décrivent l'état d'avant cette date. Contrastes : le blanc est plus clair que le crème, tous les rapports mesurés sur #FAF8F3 montent. Thème sombre inchangé.
