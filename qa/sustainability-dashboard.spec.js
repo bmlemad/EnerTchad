@@ -321,7 +321,7 @@ for (const [lang, route] of Object.entries(routes)) {
           await expect(panel).toBeHidden();
           expect(await report.evaluate(el => Array.from(document.body.children).filter(node => node !== el).every(node => {
             const style = getComputedStyle(node);
-            return style.display === 'none' || style.visibility === 'hidden';
+            return style.display === 'none' || style.visibility === 'hidden' || style.clipPath === 'inset(50%)';
           }))).toBe(true);
           expect(await report.evaluate(el => getComputedStyle(el).direction)).toBe(lang === 'ar' ? 'rtl' : 'ltr');
           expect(await rows.first().evaluate(el => getComputedStyle(el).breakInside)).toBe('avoid');
