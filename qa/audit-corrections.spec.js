@@ -36,7 +36,11 @@ for (const path of ['/contact','/contact-en']) {
     await open(page,path);
     const sheets=page.locator('head link[rel="stylesheet"][href*="/assets/chrome/"]');
     expect(await sheets.count()).toBeGreaterThanOrEqual(5);
-    await expect(page.locator('head link[data-et-defer]')).toHaveCount(0);
+    // 13 décembre 2026 (#642) : Contact reçoit son style essentiel en ligne, le reste des feuilles est différé.
+    // La mise en page arrive donc avec le HTML : soit aucune feuille différée, soit le style essentiel présent dans l'en-tête.
+    if (await page.locator('head link[data-et-defer]').count()) {
+      expect(await page.locator('head style[data-et-crit]').count()).toBeGreaterThan(0);
+    }
     const form=page.locator('#ctForm');
     await expect(form).toBeVisible();
     await expect(form.locator('[type="submit"]')).toBeVisible();
