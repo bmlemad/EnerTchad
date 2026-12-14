@@ -43,7 +43,7 @@
      et les surfaces opaques. */
 @layer et-verre;
 @layer et-verre{
-html.et-plight{--et-verre:rgba(250,248,243,.95);--et-verre-plein:rgba(250,248,243,.96);--et-verre-menu:#faf8f3;--et-verre-filet:rgba(16,26,44,.14)}
+html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-menu:#ffffff;--et-verre-filet:rgba(16,26,44,.14)}
 html:not(.et-plight){--et-verre:rgba(12,22,38,.95);--et-verre-plein:rgba(12,22,38,.96);--et-verre-menu:#0c1626;--et-verre-filet:rgba(255,255,255,.14)}
 html{--et-verre-heros:rgba(12,22,38,.96)}
 #nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)!important;border-bottom:1px solid var(--et-verre-filet)!important;box-shadow:none!important}
@@ -61,7 +61,7 @@ html{--et-verre-heros:rgba(12,22,38,.96)}
    hérités des feuilles plus anciennes (grain, halos et points lumineux portés par html::before, body::before et
    body::after) ne sont plus dessinés : recensement sur les 326 pages construites, aucun ne porte d'image de contenu.
    Le tracé du Tchad (motif-tchad.svg) reste. Le Configurateur et la maquette Rig-Rig gardent leur propre fond. */
-html.et-plight{--vc-fond:#f6f4ee;--vc-haut:#fcfbf8;--vc-bas:#f0ede4;--vc-verre:rgba(255,255,255,.92);--vc-reflet:rgba(255,255,255,.85);--vc-filet:rgba(16,26,44,.12);--vc-ombre:0 12px 32px -16px rgba(16,26,44,.22);--vc-bande:rgba(10,18,32,.9)}
+html.et-plight{--vc-fond:#ffffff;--vc-haut:#ffffff;--vc-bas:#ffffff;--vc-verre:rgba(255,255,255,.92);--vc-reflet:rgba(255,255,255,.85);--vc-filet:rgba(16,26,44,.12);--vc-ombre:0 12px 32px -16px rgba(16,26,44,.22);--vc-bande:rgba(10,18,32,.9)}
 html:not(.et-plight){--vc-fond:#0a1220;--vc-haut:#101c31;--vc-bas:#070d18;--vc-verre:rgba(18,30,52,.92);--vc-reflet:rgba(255,255,255,.09);--vc-filet:rgba(255,255,255,.10);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.6);--vc-bande:rgba(6,12,22,.6)}
 html{background-color:var(--vc-fond)!important;background-image:linear-gradient(180deg,var(--vc-haut) 0,var(--vc-fond) 600px,var(--vc-fond) 60%,var(--vc-bas) 100%)!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
 html::before,body::before,body::after{content:none!important}
@@ -88,7 +88,7 @@ html:not(.et-plight) canvas[id^="uni54"]{opacity:.18}
 #main-content .atc-map{border-radius:18px!important}
 #main-content :is(.atlas-note,summary.atl-h){background-color:var(--vc-verre)!important;background-image:none;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 #main-content .atlas-note{border-width:1px!important;border-style:solid;border-radius:18px}
-@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#faf8f3}html:not(.et-plight){--vc-verre:#121e34;--vc-fond:#0c1626}}
+@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#ffffff}html:not(.et-plight){--vc-verre:#121e34;--vc-fond:#0c1626}}
 @media print{html{background:#fff!important}}
 @media (forced-colors:active){html{background-image:none!important}}
 /*
@@ -138,7 +138,7 @@ html.et-plight figure.vcx svg text[fill="#E8C36A"]{fill:#7a5a12}
 html.et-plight figure.vcx svg text[fill="#5AA7F0"]{fill:#155fa8}
 html.et-plight figure.vcx svg text[fill="#F2B45A"]{fill:#8a4b08}
 html.et-plight figure.vcx svg text[fill="#D889BE"]{fill:#8e2f6f}
-html.et-plight #et-consent{background:rgba(250,248,243,.8)!important;background-image:none;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border-top:1px solid rgba(16,26,44,.14)!important;box-shadow:0 -12px 32px -16px rgba(16,26,44,.22)!important}
+html.et-plight #et-consent{background:rgba(255,255,255,.8)!important;background-image:none;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border-top:1px solid rgba(16,26,44,.14)!important;box-shadow:0 -12px 32px -16px rgba(16,26,44,.22)!important}
 html.et-plight #et-consent :is(p,span,strong,em){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
 html.et-plight #et-consent a{color:#155fa8!important;-webkit-text-fill-color:#155fa8}
 html.et-plight #et-consent button{border:1px solid rgba(16,26,44,.28)!important}

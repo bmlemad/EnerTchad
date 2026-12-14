@@ -38,7 +38,7 @@
 /* et-tokens:start */
 :root{
   --et-white:#FFFFFF;
-  --et-paper:#FAF8F3;
+  --et-paper:#ffffff;
   --et-mist:#F4F5F7;
   --et-night:#0A1422;
   --et-night-2:#0F1B2C;
@@ -937,9 +937,9 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
     --et-glass-reflect:rgba(255,255,255,.10);
   }
   html:is(.et-plight,.et-jlight),html:not(.sp-dark):has(.sp-top) {
-    --et-glass-light:rgba(250,248,243,.82);
-    --et-glass-dense:rgba(250,248,243,.96);
-    --et-glass-solid:#faf8f3;
+    --et-glass-light:rgba(255,255,255,.82);
+    --et-glass-dense:rgba(255,255,255,.96);
+    --et-glass-solid:#ffffff;
     --et-glass-ink:#0a1a2f;
     --et-glass-line:rgba(16,26,44,.14)!important;
     --et-glass-reflect:rgba(255,255,255,.65);
@@ -1117,7 +1117,7 @@ img.et-logo{height:44px!important;width:auto!important}
 /* Lot 29 (B2) : un seul style de focus clavier — anneau or 2 px decale de 2 px, lisere nuit 4 px. */
 @layer et-glass{
 :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #C9A24A!important;outline-offset:2px!important;box-shadow:0 0 0 4px var(--et-ink-900,#0A1A2F)!important}
-html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#FAF8F3)!important;outline-color:var(--et-gold-700,#7A5A12)!important}
+html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#ffffff)!important;outline-color:var(--et-gold-700,#7A5A12)!important}
 }
 /* et-lot29-focus:end */
 

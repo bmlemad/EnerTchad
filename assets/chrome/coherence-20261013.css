@@ -17,7 +17,7 @@ html.et-plight #nav .nav-cta .et-theme-hdr:focus-visible,html.et-jlight #nav .na
 @media print{.et-theme-hdr{display:none}}
 
 /* ---------- 7. En-tête des pages React ---------- */
-.sp-top.et-al{--al-bg:rgba(250,248,243,.94);--al-line:rgba(16,26,44,.08);--al-pill:rgba(16,26,44,.04);--al-muted:var(--et-ink-600,#4B5870);--al-ink:var(--et-ink-900,#0A1A2F);--al-small:#2B3446;--al-cta-bg:var(--et-ink-900,#0A1A2F);--al-cta-ink:var(--et-white,#fff);--al-links:rgba(16,26,44,.05);--al-links-sh:inset 0 2px 5px rgba(16,26,44,.18),inset 0 -1px 0 rgba(255,255,255,.75),0 1px 0 rgba(255,255,255,.55);--al-gold:#8A6A1F;--al-focus:var(--et-ink-900,#0A1A2F);background:var(--al-bg);color:var(--al-ink);border-bottom:1px solid var(--al-line);backdrop-filter:blur(18px) saturate(1.5)}
+.sp-top.et-al{--al-bg:rgba(255,255,255,.94);--al-line:rgba(16,26,44,.08);--al-pill:rgba(16,26,44,.04);--al-muted:var(--et-ink-600,#4B5870);--al-ink:var(--et-ink-900,#0A1A2F);--al-small:#2B3446;--al-cta-bg:var(--et-ink-900,#0A1A2F);--al-cta-ink:var(--et-white,#fff);--al-links:rgba(16,26,44,.05);--al-links-sh:inset 0 2px 5px rgba(16,26,44,.18),inset 0 -1px 0 rgba(255,255,255,.75),0 1px 0 rgba(255,255,255,.55);--al-gold:#8A6A1F;--al-focus:var(--et-ink-900,#0A1A2F);background:var(--al-bg);color:var(--al-ink);border-bottom:1px solid var(--al-line);backdrop-filter:blur(18px) saturate(1.5)}
 html.sp-dark .sp-top.et-al{--al-bg:rgba(13,22,38,.94);--al-line:rgba(255,255,255,.08);--al-pill:rgba(0,0,0,.18);--al-muted:var(--et-slate-300,#A9B4C4);--al-ink:var(--et-snow,#F1F3F6);--al-small:var(--et-slate-300,#A9B4C4);--al-cta-bg:var(--et-snow,#F1F3F6);--al-cta-ink:var(--et-night,#0A1422);--al-links:rgba(0,0,0,.22);--al-links-sh:inset 0 2px 6px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.05);--al-gold:var(--et-gold-300,#D9B567);--al-focus:var(--et-gold-300,#D9B567)}
 .sp-top.et-al a{color:var(--al-ink);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
 .sp-top.et-al a:focus-visible,.sp-top.et-al button:focus-visible,.sp-top.et-al summary:focus-visible{outline:3px solid var(--al-focus);outline-offset:2px}
@@ -88,7 +88,7 @@ html.sp-dark .sp-top.et-al{--al-bg:rgba(13,22,38,.94);--al-line:rgba(255,255,255
 /* et-lot29-focus:start */
 /* Lot 29 (B2) : un seul style de focus clavier — anneau or 2 px decale de 2 px, lisere 4 px. */
 :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #C9A24A;outline-offset:2px;box-shadow:0 0 0 4px var(--et-ink-900,#0A1A2F)}
-html:not(.sp-dark) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#FAF8F3);outline-color:var(--et-gold-700,#7A5A12)}
+html:not(.sp-dark) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#ffffff);outline-color:var(--et-gold-700,#7A5A12)}
 /* et-lot29-focus:end */
 
 /* QA du 3 décembre 2026 : mêmes zones tactiles dans le footer des outils

@@ -280,7 +280,7 @@ for (const theme of ['clair', 'sombre']) {
       const inRow = ['lum-ctl', 'et-consent-settings'].map(id => { const r2 = document.getElementById(id).getBoundingClientRect(); return r2.top >= legal.top - 4 && r2.bottom <= fr.bottom; });
       return { bg: c.backgroundColor, radius: c.borderBottomLeftRadius, tops, right: p.getBoundingClientRect().right, footerH: Math.round(fr.height), inRow, cta: !!f.querySelector('.pft-cta a[href="/contact#ctForm"]') };
     });
-    expect(['rgb(250, 248, 243)', 'rgb(15, 27, 44)']).toContain(r.bg);
+    expect(['rgb(255, 255, 255)', 'rgb(250, 248, 243)', 'rgb(15, 27, 44)']).toContain(r.bg); // clair : blanc institutionnel depuis le 14 décembre 2026 (avant : papier crème rgb(250, 248, 243))
     expect(r.radius).toBe('18px');
     expect(new Set(r.tops).size, 'cinq segments sur une ligne').toBe(1);
     expect(r.right).toBeLessThanOrEqual(1440);

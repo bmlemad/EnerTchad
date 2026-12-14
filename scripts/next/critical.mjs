@@ -130,7 +130,7 @@ export function earlyConsent(html) {
 const VERRE_CSS = readFileSync(new URL('../../assets/chrome/verre-2026.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '\n').trim();
 const FOOTER_CONTROL_CONTRAST = '@layer et-verre{'
   + 'html footer.pft.pft-acc .pft-acc-btn{background:#101D30!important;color:#F1F3F6!important;border-radius:4px!important}'
-  + 'html.et-plight footer.pft.pft-acc .pft-acc-btn{background:#FAF8F3!important;color:#18273A!important}'
+  + 'html.et-plight footer.pft.pft-acc .pft-acc-btn{background:#ffffff!important;color:#18273A!important}'
   + 'html footer.pft.pft-acc .pft-acc-btn span{color:inherit!important;-webkit-text-fill-color:currentColor!important}}';
 export const VERRE_TAG = '<style data-et-verre>' + VERRE_CSS + FOOTER_CONTROL_CONTRAST + '</style>';
 const VERRE_RX = /<nav\b[^>]*\bid="nav"|<header class="arh|<nav\b[^>]*\bet-space-header\b|id="nezBar"|<nav\b[^>]*\bpp-sub\b/;
@@ -195,7 +195,7 @@ function latestOf(lang) {
 }
 const LATEST = { fr: latestOf('fr'), en: latestOf('en') };
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const LATEST_CSS = '<style data-et-latest>.hm-latest{background:var(--et-paper,#faf8f3);color:var(--et-ink-900,#0A1A2F);border-bottom:1px solid rgba(16,26,44,.14);padding:10px 24px;font-size:.92rem;line-height:1.5}html:not(.et-plight) .hm-latest{background:var(--et-night-2,#0F1B2C);color:var(--et-snow,#F1F3F6);border-bottom-color:rgba(255,255,255,.14)}.hm-latest .hm-latest-row{margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.hm-latest strong{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.hm-latest .hm-latest-row>*{display:inline-block;max-width:100%}.hm-latest a{color:inherit;text-decoration:underline;text-underline-offset:.2em}.hm-latest .hm-latest-all{margin-left:auto;text-decoration:none}.hm-latest .hm-latest-sep{opacity:.5}.hm-latest .et-inner{max-width:1280px;margin-inline:auto}</style>';
+const LATEST_CSS = '<style data-et-latest>.hm-latest{background:var(--et-paper,#ffffff);color:var(--et-ink-900,#0A1A2F);border-bottom:1px solid rgba(16,26,44,.14);padding:10px 24px;font-size:.92rem;line-height:1.5}html:not(.et-plight) .hm-latest{background:var(--et-night-2,#0F1B2C);color:var(--et-snow,#F1F3F6);border-bottom-color:rgba(255,255,255,.14)}.hm-latest .hm-latest-row{margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.hm-latest strong{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}.hm-latest .hm-latest-row>*{display:inline-block;max-width:100%}.hm-latest a{color:inherit;text-decoration:underline;text-underline-offset:.2em}.hm-latest .hm-latest-all{margin-left:auto;text-decoration:none}.hm-latest .hm-latest-sep{opacity:.5}.hm-latest .et-inner{max-width:1280px;margin-inline:auto}</style>';
 // Six blocs (décision du DG, 12 novembre 2026) : l'accueil ne garde que vision, activités, impact, leadership, investisseurs et
 // contact ; la bande « Dernière publication » passe sous le héros du Centre de connaissances (/savoirs, FR et EN), où mènent le
 // menu et le pied de page. Même calcul, mêmes sources, même gabarit ; contrôle : scripts/test_home_latest.py.
