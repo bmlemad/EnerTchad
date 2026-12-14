@@ -15,7 +15,7 @@ const box = locator => locator.evaluate(el => {
 });
 
 // Depuis #268 (pôles allégés), /aval/ et /amont/ n'ont plus de boutons de module : le contrôle porte sur les pages qui en ont.
-for (const path of ['/enerconseils/', '/pole-enerconseils-en']) {
+for (const path of ['/enerconseils/', '/engineering-services-en']) {
   test(`mobile navigation — module buttons share the square house button ${path}`, async ({ browser }) => {
     const page = await open(browser, path);
     const buttons = page.locator('.mod-button');
@@ -55,7 +55,7 @@ for (const [path, width] of [['/', 1440], ['/', 390], ['/index-en', 1440]]) {
 // (#0A1A2F), des libellés canoniques. Pages relevées avant correction avec des arrondis de 8 ou 10 px, des hauteurs de 44 à
 // 52 px, un second or, un bleu, des pilules de 40 px ; ces tests échouent sur l'export précédent.
 const ACTIONS = 'main :is(.pp-btn,.mod-button,.mod-preview,.isv-cta,.btn,.fl-cta,.et-primary,.et-secondary,.ec-primary,#ctSend,#sfForm button[type=submit])';
-for (const path of ['/', '/greentech/', '/intermediaire/collecte', '/publications', '/achats', '/contact', '/amont/', '/atlas/cadre-sectoriel', '/carnets', '/aval/reseau', '/boutique/clients', '/pole-aval-en']) {
+for (const path of ['/', '/transition-energetique/', '/intermediaire/collecte', '/publications', '/achats', '/contact', '/amont/', '/atlas/cadre-sectoriel', '/carnets', '/aval/reseau', '/boutique/clients', '/pole-aval-en']) {
   test(`mobile navigation — action buttons share one geometry and one gold ${path}`, async ({ browser }) => {
     const page = await open(browser, path);
     // Les boutons apparaissent avec une transition : on parcourt la page puis on laisse les couleurs se poser.

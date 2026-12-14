@@ -9,7 +9,7 @@ on:
       - 'assets/chrome/u2_75a2c4383ddf.js'
       - 'assets/chrome/hub-aval-base.css'
       - 'aval/index.html'
-      - 'enertech/index.html'
+      - 'technologies/index.html'
       - 'scripts/next/subsites.mjs'
       - 'assets/chrome/subsites.css'
   # Hebdomadaire et a la demande : lancee a chaque envoi, cette QA (toutes les pages,
@@ -55,6 +55,9 @@ jobs:
         run: |
           npm install --no-save --no-package-lock @playwright/test@1.55.0
           npx playwright@1.55.0 install --with-deps chromium
+      - name: Générer les PDF Cibles 2030 pour la prévisualisation
+        if: github.event_name == 'pull_request'
+        run: node scripts/next/sustainability-pdfs.mjs
       - name: Attendre le déploiement de production
         if: github.event_name != 'pull_request'
         run: |

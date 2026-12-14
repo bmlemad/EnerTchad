@@ -82,7 +82,7 @@ T = {
          ('pipeline-800.webp', 800, 534, 'Illustration: pipeline and storage tanks', '02 · Transport', 'Transport &amp; Logistics', '<b>3</b> targeted depot hubs · the country’s reserve', '/pole-intermediaire-en', 'Explore transport'),
          ('raffinerie-jour-800.webp', 800, 534, 'Illustration: columns, tanks and flare of a refinery', '03 · Transform', 'Refining &amp; petrochemicals', '<b>2,000 b/d</b> per mini-refinery train · first site selected: Rig-Rig', '/pole-enerchimie-en', 'Explore refining and petrochemicals'),
          ('station-nuit-fig.webp', 700, 466, 'Illustration: service station at night', '04 · Distribute', 'Distribution', '<b>12</b> fixed stations targeted · 23 provinces targeted', '/pole-aval-en', 'Explore distribution')],
-  c_note='Drawn illustrations, not EnerTchad facilities. Targets are objectives: no asset in operation to date. <a href="/cibles-2030-en">All targets, pole by pole</a> · <a href="/pole-enerconseils-en#ingenierie">Develop: engineering &amp; advisory</a>.',
+  c_note='Drawn illustrations, not EnerTchad facilities. Targets are objectives: no asset in operation to date. <a href="/cibles-2030-en">All targets, pole by pole</a> · <a href="/engineering-services-en#ingenierie">Develop: engineering &amp; advisory</a>.',
   n_eyebrow='News', n_h2='Press releases and decisions.', n_all=('/communiques-en', 'All press releases'),
   i_eyebrow='Impact &amp; commitments', i_h2='What must stay in the country.',
   i_lead='Jobs, local content, environment, territories: the advantage EnerTchad aims for would not be the oil, but what stays in Chad. Each card says whether the data is published.',

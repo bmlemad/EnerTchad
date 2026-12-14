@@ -10,8 +10,8 @@ for(const en of [false,true])for(const width of [320,1440]){
       ['/intermediaire/','/pole-intermediaire-en','intermediaire','',''],
       ['/aval/','/pole-aval-en','aval','b2b',''],
       ['/petrochimie/','/pole-enerchimie-en','petrochimie','',''],
-      ['/enerconseils/','/pole-enerconseils-en','ingenierie','ep',''],
-      ['/greentech/','/pole-greentech-en','transition','','']
+      ['/enerconseils/','/engineering-services-en','ingenierie','ep',''],
+      ['/transition-energetique/','/energy-transition-en','transition','','']
     ]){
       await page.goto(new URL(en?english:fr,base).href,{waitUntil:'networkidle'});
       await refuseOptionalMeasurement(page);
@@ -70,7 +70,7 @@ for(const language of ['fr','en'])for(const width of [320,390,1440]){
 for(const language of ['fr','en'])for(const width of [320,1440]){
   test(`forms, anchors and interactive — engineering mission entry ${language} ${width}`,async({browser})=>{
     const page=await browser.newPage({viewport:{width,height:900}}),en=language==='en';
-    await page.goto(new URL(en?'/pole-enerconseils-en':'/enerconseils/',base).href,{waitUntil:'networkidle'});
+    await page.goto(new URL(en?'/engineering-services-en':'/enerconseils/',base).href,{waitUntil:'networkidle'});
     await refuseOptionalMeasurement(page);
     await expect(page.locator('[data-engineering-brief]')).toHaveCount(4);
     await page.locator('#ingenierie a[href*="service=faisabilite"]').click();

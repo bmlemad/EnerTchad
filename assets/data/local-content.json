@@ -29,7 +29,7 @@
         "result": "Aucun nombre de personnes formées ni volume d’heures n’est publié. L’accord de principe annoncé pour la formation HSE porte sur une collaboration envisagée.",
         "method": "Compter une seule fois par période les personnes ayant terminé au moins un parcours. Additionner séparément les heures effectivement suivies et documentées. Vérifier les données avec les feuilles de présence et les attestations de fin de parcours.",
         "period": "Par exercice, à partir des premières sessions effectivement dispensées et documentées.",
-        "sources": [["Parcours envisagés de l’Académie EnerTchad", "/tchaditude/#academie"], ["Accord de principe HSE · CP-2026-022", "/communique/cp-2026-022"]]
+        "sources": [["Parcours envisagés de l’Académie EnerTchad", "/academie/#academie"], ["Accord de principe HSE · CP-2026-022", "/communique/cp-2026-022"]]
       }
     }
   },
@@ -62,7 +62,7 @@
         "result": "No trainee count or training hours have been published. The announced HSE training agreement in principle concerns a proposed collaboration.",
         "method": "Count each person who completes at least one programme once per period. Separately total actual, documented hours attended. Verify the figures against attendance records and completion certificates.",
         "period": "By financial year, starting with the first documented sessions that take place.",
-        "sources": [["Proposed EnerTchad Academy programmes", "/pole-tchaditude-en#academie"], ["HSE agreement in principle · CP-2026-022", "/communique/cp-2026-022-en"]]
+        "sources": [["Proposed EnerTchad Academy programmes", "/academie-en#academie"], ["HSE agreement in principle · CP-2026-022", "/communique/cp-2026-022-en"]]
       }
     }
   },
@@ -95,7 +95,7 @@
         "result": "لم يُنشر عدد المتدرّبين أو ساعات التدريب. والاتفاق المبدئي المعلن بشأن التدريب على الصحة والسلامة والبيئة يخصّ تعاونًا مقترحًا.",
         "method": "احتساب كل شخص أتمّ برنامجًا واحدًا على الأقل مرة واحدة في الفترة. وتُجمع ساعات التدريب الفعلية الموثّقة بصورة منفصلة، وتُراجع باستخدام سجلات الحضور وشهادات الإتمام.",
         "period": "لكل سنة مالية، ابتداءً من أولى الدورات التي تُنفَّذ وتُوثَّق فعليًا.",
-        "sources": [["برامج أكاديمية إينيرتشاد المقترحة", "/tchaditude/#academie", "fr"], ["اتفاق مبدئي للصحة والسلامة والبيئة · CP-2026-022", "/communique/cp-2026-022", "fr"]]
+        "sources": [["برامج أكاديمية إينيرتشاد المقترحة", "/academie/#academie", "fr"], ["اتفاق مبدئي للصحة والسلامة والبيئة · CP-2026-022", "/communique/cp-2026-022", "fr"]]
       }
     }
   }

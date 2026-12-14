@@ -229,10 +229,10 @@ export const deferScripts = html => html.replace(DEFER_RX, '<script defer src="$
 // Technologies · EnerTech, dans les 217 pages FR/EN qui portent ce menu (une seule règle au lieu de
 // 217 sources). Page courante marquée aria-current comme les autres entrées. Idempotent.
 const NAV_CAPS = {
-  fr: { tech: '/enertech/', green: ['/greentech/', 'Durabilité', 'Eau, torchage, HSE-Q', 'greentech/index.html'],
-        human: ['/tchaditude/', 'Capital humain', 'Académie EnerTchad : formation, relève', 'tchaditude/index.html'] },
-  en: { tech: '/pole-enertech-en', green: ['/pole-greentech-en', 'Sustainability', 'Water, flaring, HSE-Q', 'pole-greentech-en.html'],
-        human: ['/pole-tchaditude-en', 'Human capital', 'EnerTchad Academy: training, next generation', 'pole-tchaditude-en.html'] },
+  fr: { tech: '/technologies/', green: ['/transition-energetique/', 'Durabilité', 'Eau, torchage, HSE-Q', 'transition-energetique/index.html'],
+        human: ['/academie/', 'Capital humain', 'Académie EnerTchad : formation, relève', 'academie/index.html'] },
+  en: { tech: '/technologies-en', green: ['/energy-transition-en', 'Sustainability', 'Water, flaring, HSE-Q', 'energy-transition-en.html'],
+        human: ['/academie-en', 'Human capital', 'EnerTchad Academy: training, next generation', 'academie-en.html'] },
 };
 export function navCapabilities(html, page = '') {
   for (const lang of ['fr', 'en']) {

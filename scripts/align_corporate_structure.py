@@ -120,8 +120,8 @@ def activities(text, en):
     def capabilities(section):
         section = re.sub(r'<a href="/(?:petrochimie/|pole-enerchimie-en)">[^<]*</a>', '', section)
         if en:
-            for a, b in [('/greentech/', '/pole-greentech-en'), ('/enertech/', '/pole-enertech-en'),
-                         ('/tchaditude/', '/pole-tchaditude-en'), ('/enerconseils/', '/pole-enerconseils-en')]:
+            for a, b in [('/transition-energetique/', '/energy-transition-en'), ('/technologies/', '/technologies-en'),
+                         ('/academie/', '/academie-en'), ('/enerconseils/', '/engineering-services-en')]:
                 section = section.replace(f'href="{a}"', f'href="{b}"')
         return section
     return replace_block(text, r'<section aria-labelledby="pp-h3">.*?</section>', capabilities)
@@ -238,10 +238,10 @@ def main():
         institutional = {'societe.html', 'societe-en.html', 'faq.html', 'faq-en.html',
                          'presse.html', 'presse-en.html', 'brochure.html', 'brochure-en.html', 'charte.html', 'charte-en.html',
                          'cibles-2030.html', 'cibles-2030-en.html', 'plan-du-site.html', 'plan-du-site-en.html',
-                         'pole-enerchimie-en.html', 'pole-tchaditude-en.html', 'pole-enertech-en.html',
-                         'pole-greentech-en.html', 'pole-enerconseils-en.html'}
-        capability_hubs = {'petrochimie/index.html', 'tchaditude/index.html', 'enertech/index.html',
-                           'greentech/index.html', 'enerconseils/index.html'}
+                         'pole-enerchimie-en.html', 'academie-en.html', 'technologies-en.html',
+                         'energy-transition-en.html', 'engineering-services-en.html'}
+        capability_hubs = {'petrochimie/index.html', 'academie/index.html', 'technologies/index.html',
+                           'transition-energetique/index.html', 'enerconseils/index.html'}
         if page.name in institutional or page.as_posix() in capability_hubs:
             # A company timeline contains historical release summaries.
             if page.name in ('societe.html', 'societe-en.html'):

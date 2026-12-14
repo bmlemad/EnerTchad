@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const routes = ['/', '/index-en', '/tchad', '/tchad-en', '/atlas/carte', '/atlas/carte-en', '/atlas/infrastructures', '/atlas/infrastructures-en', '/aval/reseau', '/aval/reseau-en', '/cibles-2030', '/cibles-2030-en', '/enertech/outils', '/enertech/outils-en', '/petrochimie/chimie-eor', '/petrochimie/chimie-eor-en'];
+const routes = ['/', '/index-en', '/tchad', '/tchad-en', '/atlas/carte', '/atlas/carte-en', '/atlas/infrastructures', '/atlas/infrastructures-en', '/aval/reseau', '/aval/reseau-en', '/cibles-2030', '/cibles-2030-en', '/technologies/outils', '/technologies/outils-en', '/petrochimie/chimie-eor', '/petrochimie/chimie-eor-en'];
 
 for (const width of [320, 1440]) {
   for (const route of routes) {
@@ -11,7 +11,7 @@ for (const width of [320, 1440]) {
       if (await consent.isVisible()) await consent.click();
       const notice = page.getByRole('button', { name: /^(J’ai compris|Got it|I understand)$/i });
       if (await notice.isVisible()) await notice.click();
-      if (route.startsWith('/enertech/outils')) await page.locator('button[data-app="basins"]').click();
+      if (route.startsWith('/technologies/outils')) await page.locator('button[data-app="basins"]').click();
       // Some Atlas maps intentionally live in expandable editorial chapters.
       for (const detail of await page.locator('details:has(.et-map)').all()) {
         if (!(await detail.getAttribute('open'))) await detail.locator(':scope > summary').click();

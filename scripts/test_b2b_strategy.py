@@ -23,7 +23,7 @@ class B2BPreparationTests(unittest.TestCase):
             blocks = customer_blocks(en)
             self.assertIn('/contact' + suffix + '?profil=b2b#ctForm', blocks['industriels'])
             self.assertIn('/contact' + suffix + '?profil=ep#ctForm', blocks['operateurs'])
-            self.assertIn('/pole-enerconseils-en#ingenierie' if en else '/enerconseils/#ingenierie', blocks['operateurs'])
+            self.assertIn('/engineering-services-en#ingenierie' if en else '/enerconseils/#ingenierie', blocks['operateurs'])
 
 
 if __name__ == '__main__':

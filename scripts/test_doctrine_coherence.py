@@ -52,6 +52,12 @@ RULES = [
     # communiqués publiés, les adresses et les mots-clés de recherche en minuscules.
     ('plus de sous-marques de segment (14/12)', re.compile(
         r"(?<![A-Za-z/._\-#'])(?:EnerTech|GreenTech|Tchaditude|TchadiTude|EnerConseils)(?![A-Za-z])")),
+    # Marques de produits et de plateformes : même décision. NRJ+ est conservée ; EnerGS est une société partenaire.
+    # Les titres de communiqués publiés, repris tels quels dans les listes, restent intacts.
+    ('plus de sous-marques de produits ni de plateformes (14/12)', re.compile(
+        r"(?<![A-Za-z/._\-#'])(?<!présente )(?<!presents )(?<!carburants, )(?<!fuels, )(?<!NRJ\+, )(?<!lubrifiants )(?<!services )(?<!and )(?<!Unclosed )(?<!فالور )"
+        r"(?:Tchadium|EnerClub|EnerPro|EnerLub|TchadiValeur|EnerVision|EnerField|EnerScope|EnerBuild|EnerRun|EnerRevive|EnerClose"
+        r"|EnerCamp|EnerSupply|EnerSkills)(?![A-Za-z])")),
 ]
 
 

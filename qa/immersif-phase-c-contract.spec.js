@@ -15,7 +15,7 @@ const picks = [
   // 7 décembre 2026 : /intermediaire/collecte n'a plus de scène — sa section « engagements » a été retirée le 4 décembre (ec1033c13).
   ['/intermediaire/logistique', 'corridor-flux', 'camion-route'],
   ['/intermediaire/services', 'inter-services', 'complexe-industriel'], ['/intermediaire/sites', 'sit-jalons', 'village-sahel'],
-  ['/enertech/outils', 'out-usages', 'lac-tchad-espace'],
+  ['/technologies/outils', 'out-usages', 'lac-tchad-espace'],
   // Lot 133 : pages racine
   ['/societe', 'g568-z', 'pipeline'], ['/engagements', 'esg', 'lac-tchad-espace'], ['/innovation', 'inn-terrain', 'solaire-champ'],
   ['/projets', 'feuille-de-route', 'unite-petrochimie'], ['/carrieres', 'metiers', 'chantier-ferraillage'],

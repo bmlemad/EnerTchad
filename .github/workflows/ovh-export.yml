@@ -22,6 +22,11 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
       - run: npm run check:migration
+      - name: Generate the downloadable Cibles 2030 reports
+        run: |
+          npm install --no-save --no-package-lock playwright@1.65.2
+          npx playwright install --with-deps chromium
+          node scripts/next/sustainability-pdfs.mjs
       - run: python3 scripts/ovh/package.py --output /tmp/EnerTchad-OVH.zip
       - run: sudo apt-get update -qq
       - run: sudo apt-get install -y --no-install-recommends apache2-bin php-cli

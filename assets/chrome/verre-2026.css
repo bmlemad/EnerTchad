@@ -67,8 +67,6 @@ html{background-color:var(--vc-fond)!important;background-image:linear-gradient(
 html::before,body::before,body::after{content:none!important}
 body{background-color:transparent!important;background-image:none!important}
 #main-content,#main-content section:not(.hm-dark):not(.et-ed):not(.vi-band){background-color:transparent!important}
-html.et-plight canvas[id^="uni54"]{opacity:.3}
-html:not(.et-plight) canvas[id^="uni54"]{opacity:.18}
 #main-content section.hm-dark,#main-content section.et-ed{background-color:var(--vc-bande)!important}
 #main-content :is(.pp-cell,.pp-box,.pp-step,.mod-card,.hm-car,blockquote,td,th):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){background-color:var(--vc-verre)!important;background-image:none;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 #main-content :is(td,th){box-shadow:none}
@@ -187,7 +185,7 @@ html.et-plight footer.pft :is(.foot-legal,.foot-col,.pft-grid,h3,.pft-acc-panel)
       en thème sombre, marine dense et filet or au lieu du bloc clair qui crevait la page ; titre ramené à l'échelle des
       titres de section, paragraphe à 72 caractères. Thème clair : couleurs inchangées.
    3. Motif Tchad (#uni544, injecté par da_glass.js à la place du canvas de rubans) : contour du Tchad, isolignes
-      décoratives, Cameroun en pointillé, corridor Douala–N'Djamena (bleu) et oléoduc Doba–Kribi (or) ; bassins de Doba (or), Bongor (bleu)
+      décoratives, Cameroun en pointillé, corridor Douala–N'Djamena (bleu) ; bassins de Doba (or), Bongor (bleu)
       et du Lac Tchad (vert) en anneaux pointillés et champs en points, repris de la carte de l'Atlas (atlas/carte.html,
       repères indicatifs). Tracés stylisés, non cartographiques. */
 /* Flou du chrome et sous-navigation mobile — 12 décembre 2026 (constats mesurés sur /achats après le lot du fond Tchad).
@@ -200,31 +198,32 @@ html.et-plight footer.pft :is(.foot-legal,.foot-col,.pft-grid,h3,.pft-acc-panel)
       Au-delà, rien ne change : la rangée la plus longue (/aval/raffinage) tient sans défiler. */
 body{isolation:auto!important}
 @media (max-width:1240px){nav.pp-sub .pp-wrap>a{flex:none}}
-#uni544.et-motif{position:fixed;top:0;right:0;width:min(60vw,860px);height:100vh;z-index:-1;pointer-events:none}
+#uni544.et-motif{position:fixed;top:0;right:0;width:min(60vw,860px);height:100vh;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent 92%);mask-image:linear-gradient(to left,#000 35%,transparent 92%)}
 #uni544.et-motif svg{display:block;width:100%;height:100%}
 #uni544 path,#uni544 circle{vector-effect:non-scaling-stroke}
-#uni544 .mt-iso,#uni544 .mt-td,#uni544 .mt-cm,#uni544 .mt-ol,#uni544 .mt-co{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#uni544 .mt-iso,#uni544 .mt-td,#uni544 .mt-cm,#uni544 .mt-co{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #uni544 .mt-iso{stroke:#9FB3C8;stroke-width:1;opacity:.16}
 #uni544 .mt-td{stroke:#C9D4E0;stroke-width:1.3;opacity:.28}
 #uni544 .mt-cm{stroke:#C9D4E0;stroke-width:1;stroke-dasharray:2 6;opacity:.14}
-#uni544 .mt-ol{stroke:#E8C36A;stroke-width:2;stroke-dasharray:14 10;opacity:.45;animation:etFlux 22s linear infinite}
-#uni544 .mt-co{stroke:#6FB7E8;stroke-width:2;stroke-dasharray:4 10;opacity:.4;animation:etFlux 30s linear infinite reverse}
+#uni544 .mt-co{stroke:#6FB7E8;stroke-width:1.5;stroke-dasharray:4 10;opacity:.32}
 #uni544 .mt-pt{fill:#E8C36A;opacity:.7}
 #uni544 .mt-bas{fill:none;stroke-width:1;stroke-dasharray:3 5;opacity:.3}#uni544 .mt-b1{stroke:#E8C36A}#uni544 .mt-b2{stroke:#5AA7F0}#uni544 .mt-b3{stroke:#34D399}
 #uni544 .mt-ch{fill:#F5F7FA;opacity:.55}
 html.et-plight #uni544 .mt-iso{stroke:#4A5668;opacity:.12}
 html.et-plight #uni544 .mt-td{stroke:#2A3648;opacity:.22}
 html.et-plight #uni544 .mt-cm{stroke:#2A3648;opacity:.12}
-html.et-plight #uni544 .mt-ol{stroke:#8A6210;opacity:.5}
-html.et-plight #uni544 .mt-co{stroke:#155FA8;opacity:.4}
+html.et-plight #uni544 .mt-co{stroke:#155FA8;opacity:.3}
 html.et-plight #uni544 .mt-pt{fill:#8A6210;opacity:.6}
 html.et-plight #uni544 .mt-b1{stroke:#8A6210}html.et-plight #uni544 .mt-b2{stroke:#155FA8}html.et-plight #uni544 .mt-b3{stroke:#0E7A55}html.et-plight #uni544 .mt-bas{opacity:.35}
 html.et-plight #uni544 .mt-ch{fill:#2A3648;opacity:.5}
-#uni544.is-pause *{animation-play-state:paused}
-@keyframes etFlux{to{stroke-dashoffset:-480}}
-@media (max-width:760px){#uni544.et-motif{width:130vw;right:-45vw;opacity:.7}}
-@media (prefers-reduced-motion:reduce){#uni544 *{animation:none!important}}
+@media (max-width:760px){#uni544.et-motif{width:130vw;right:-45vw;opacity:.45}}
 @media print{#uni544{display:none!important}}
+/* Fond — 14 décembre 2026 (audit du fond). Mesures sur la sortie : l'oléoduc Doba–Kribi dessiné sur toutes les pages alors
+   qu'il ne figure que dans l'Atlas ; deux tracés animés sans fin = 362 repeints en 3 s (accueil, 1 440 px, thème sombre) ;
+   lignes or et bleues derrière les colonnes de texte et les liens d'action. Corrections : oléoduc et point de Kribi retirés
+   du SVG ; motif fixe (aucune animation, donc ni pause d'onglet ni réglage prefers-reduced-motion à tenir) ; fondu vers la
+   gauche (mask-image) pour que le motif reste sous la marge droite ; corridor plus discret ; mobile à .45 ; règles du
+   canvas uni54, absent du site depuis le 12 décembre, supprimées. */
 /* Titre et largeur de texte de l'encadré .et-readiness : gardés ici, car seules des déclarations de cette couche passent devant les
    chaînes forcées des pages ; ses couleurs sombres sont dans le bloc de style des 8 pages qui le portent (12 décembre 2026). */
 body .et-readiness h2{font-size:clamp(1.5rem,2.4vw,1.85rem)!important;line-height:1.3!important;margin:0 0 10px!important}

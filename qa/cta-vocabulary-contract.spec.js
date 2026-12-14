@@ -8,7 +8,7 @@ const cases = [
     ['.et-hero a.et-secondary[href="/groupe#modele-integre"]', 'Découvrir le modèle intégré'],
   ]],
   ['/index-en', [
-    ['.et-hero a.et-primary[href="/pole-enerconseils-en#ingenierie"]', 'Explore Engineering & Services'],
+    ['.et-hero a.et-primary[href="/engineering-services-en#ingenierie"]', 'Explore Engineering & Services'],
     ['.et-hero a.et-secondary[href="/groupe-en#modele-integre"]', 'Explore the integrated model'],
   ]],
   ['/societe', [
