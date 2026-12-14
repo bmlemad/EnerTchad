@@ -472,6 +472,7 @@ for (const [lang, route] of Object.entries(routes)) {
             let link = inDashboard;
             if (surface === 'header') {
               if (lang === 'ar') {
+                if (isMobile) await page.locator('#arh-tog').tap();
                 link = page.locator(`.arh-lang a[lang="${other}"]`);
               } else if (isMobile) {
                 await page.locator('#navTog').tap();
@@ -481,6 +482,7 @@ for (const [lang, route] of Object.entries(routes)) {
               }
               await expect(link).toHaveAttribute('href', href);
             }
+            await expect(link).toBeVisible();
             await activate(link);
             await expect(page).toHaveURL(target.href);
             await expect(page.locator('html')).toHaveAttribute('lang', other);
