@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets/data/recherche-ar.json'
 PAGES = ['ar', 'ar-societe', 'ar-poles', 'ar-amont', 'ar-intermediaire', 'ar-aval', 'ar-leadership',
-         'ar-investisseurs', 'ar-presse', 'ar-contact', 'ar-cookies', 'ar-projets', 'ar-rig-rig']
+         'ar-investisseurs', 'ar-presse', 'ar-contact', 'ar-cookies', 'ar-projets', 'ar-rig-rig', 'ar-cibles-2030']
 
 
 def text(fragment):
