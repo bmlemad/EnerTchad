@@ -431,3 +431,79 @@ for (const [lang, route] of Object.entries(routes)) {
     });
   }
 }
+
+for (const [lang, route] of Object.entries(routes)) {
+  for (const width of [390, 1440]) {
+    test(`forms, anchors and interactive — sustainability dashboard language filters ${lang} ${width}`, async ({ browser }) => {
+      const isMobile = width < 768;
+      const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile, hasTouch: isMobile });
+      try {
+        const page = await context.newPage();
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const panel = page.locator('#donnees-esg');
+        const theme = panel.locator('#esg-filter-theme');
+        const status = panel.locator('#esg-filter-status');
+        const indicators = panel.locator('[data-esg-metric]:visible');
+        const keys = () => indicators.evaluateAll(items => items.map(item => item.dataset.esgMetric));
+        const activate = link => isMobile ? link.tap() : link.press('Enter');
+
+        for (const [other, alternate] of Object.entries(routes).filter(([code]) => code !== lang)) {
+          for (const [surface, selectedTheme, selectedStatus, count] of [
+            ['header', 'local', '0', 2],
+            ['dashboard', 'local', '2', 0]
+          ]) {
+            const origin = new URL(route + '?theme=hse&status=1&qa_tracking=discard#donnees-esg', base);
+            await page.goto(origin.href);
+            await page.evaluate(() => document.querySelector('#et-consent')?.remove());
+            await expect(theme).toHaveValue('hse');
+            await expect(status).toHaveValue('1');
+            await theme.selectOption(selectedTheme);
+            await status.selectOption(selectedStatus);
+            await expect(indicators).toHaveCount(count);
+            const expectedKeys = await keys();
+
+            const target = new URL(alternate + '#donnees-esg', base);
+            target.searchParams.set('theme', selectedTheme);
+            target.searchParams.set('status', selectedStatus);
+            const href = target.pathname + target.search + target.hash;
+            const inDashboard = panel.locator(`.esg-language a[hreflang="${other}"]`);
+            await expect(inDashboard).toHaveAttribute('href', href);
+
+            let link = inDashboard;
+            if (surface === 'header') {
+              if (lang === 'ar') {
+                if (isMobile) await page.locator('#arh-tog').tap();
+                link = page.locator(`.arh-lang a[lang="${other}"]`);
+              } else if (isMobile) {
+                await page.locator('#navTog').tap();
+                link = page.locator(`.nx-util-m a[href="${href}"]`);
+              } else {
+                link = page.locator(other === 'ar' ? '#nav .nx-langx' : '#nav .nx-lang');
+              }
+              await expect(link).toHaveAttribute('href', href);
+            }
+            await expect(link).toBeVisible();
+            await activate(link);
+            await expect(page).toHaveURL(target.href);
+            await expect(page.locator('html')).toHaveAttribute('lang', other);
+            if (other === 'ar') await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+            await expect(theme).toHaveValue(selectedTheme);
+            await expect(status).toHaveValue(selectedStatus);
+            await expect(indicators).toHaveCount(count);
+            expect(await keys()).toEqual(expectedKeys);
+
+            const back = panel.locator(`.esg-language a[hreflang="${lang}"]`);
+            const returnUrl = new URL(route + target.search + target.hash, base);
+            await expect(back).toHaveAttribute('href', returnUrl.pathname + returnUrl.search + returnUrl.hash);
+            await page.evaluate(() => document.querySelector('#et-consent')?.remove());
+            await panel.locator('[data-esg-reset]').click();
+            await expect(back).toHaveAttribute('href', route + '#donnees-esg');
+            await expect(indicators).toHaveCount(11);
+          }
+        }
+      } finally {
+        await context.close();
+      }
+    });
+  }
+}
