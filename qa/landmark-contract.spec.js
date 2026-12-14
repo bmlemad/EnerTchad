@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/contact'];
+const paths = ['/', '/index-en', '/ar', '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/', '/contact'];
 
 test('accessibility — primary landmarks remain unique and navigation is labeled', async ({ browser }) => {
   for (const path of paths) {

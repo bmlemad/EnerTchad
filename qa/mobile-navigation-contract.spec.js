@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 // Contrat du tiroir principal et de son raccourci vers le formulaire de contact.
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/contact'];
+const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/', '/contact'];
 
 test.describe('mobile navigation — drawer, main links and keyboard state', () => {
   for (const path of paths) {

@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/', '/contact'];
+const paths = ['/', '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/', '/contact'];
 
 test('images — visible content images have meaningful alt text and decorative images are explicit', async ({ browser }) => {
   for (const path of paths) {

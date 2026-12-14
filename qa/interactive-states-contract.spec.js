@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const hubs = ['/', '/amont/', '/intermediaire/', '/aval/', '/greentech/'];
+const hubs = ['/', '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/'];
 
 test.describe('interactive states — hub controls and CTA integrity', () => {
   for (const path of hubs) {

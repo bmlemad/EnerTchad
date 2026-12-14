@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/amont/', '/aval/', '/greentech/', '/contact'];
+const paths = ['/', '/amont/', '/aval/', '/transition-energetique/', '/contact'];
 
 test('performance — critical resource hints are valid and do not duplicate stylesheet preloads', async ({ browser }) => {
   for (const path of paths) {

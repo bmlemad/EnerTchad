@@ -12,8 +12,8 @@ const matrix = [
   ['/intermediaire/', 'fr', '/intermediaire/', { fr: '/intermediaire/', en: '/pole-intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
   ['/pole-intermediaire-en', 'en', '/pole-intermediaire-en', { fr: '/intermediaire/', en: '/pole-intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
   ['/ar-intermediaire', 'ar', '/ar-intermediaire', { fr: '/intermediaire/', en: '/pole-intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
-  ['/greentech/', 'fr', '/greentech/', { fr: '/greentech/', en: '/pole-greentech-en', 'x-default': '/greentech/' }],
-  ['/pole-greentech-en', 'en', '/pole-greentech-en', { fr: '/greentech/', en: '/pole-greentech-en', 'x-default': '/greentech/' }],
+  ['/transition-energetique/', 'fr', '/transition-energetique/', { fr: '/transition-energetique/', en: '/energy-transition-en', 'x-default': '/transition-energetique/' }],
+  ['/energy-transition-en', 'en', '/energy-transition-en', { fr: '/transition-energetique/', en: '/energy-transition-en', 'x-default': '/transition-energetique/' }],
 ];
 
 test('hubs — FR/EN/AR canonical and available hreflang mappings stay reciprocal', async ({ browser }) => {

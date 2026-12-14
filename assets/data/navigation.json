@@ -245,7 +245,7 @@
       [
        "Engineering & Services",
        "Serving all four",
-       "/pole-enerconseils-en"
+       "/engineering-services-en"
       ]
      ],
      "id": "activites"
@@ -515,17 +515,17 @@
       [
        "Durabilité",
        "Marque de STIM SA",
-       "/greentech/"
+       "/transition-energetique/"
       ],
       [
        "Technologies & données",
        "Marque de STIM SA",
-       "/enertech/"
+       "/technologies/"
       ],
       [
        "Formation & compétences · Académie EnerTchad",
        "Académie, relève",
-       "/tchaditude/"
+       "/academie/"
       ]
      ]
     },
@@ -661,7 +661,7 @@
       [
        "Transition énergétique",
        "Climat et énergie",
-       "/greentech/#transition"
+       "/transition-energetique/#transition"
       ]
      ]
     },
@@ -960,7 +960,7 @@
       [
        "Engineering & Services",
        "Develop",
-       "/pole-enerconseils-en"
+       "/engineering-services-en"
       ]
      ]
     },
@@ -970,17 +970,17 @@
       [
        "Sustainability",
        "A STIM SA brand",
-       "/pole-greentech-en"
+       "/energy-transition-en"
       ],
       [
        "Technology & data",
        "A STIM SA brand",
-       "/pole-enertech-en"
+       "/technologies-en"
       ],
       [
        "Training & skills · EnerTchad Academy",
        "Academy, next generation",
-       "/pole-tchaditude-en"
+       "/academie-en"
       ]
      ]
     },
@@ -1116,7 +1116,7 @@
       [
        "Energy transition",
        "Climate and energy",
-       "/pole-greentech-en#transition"
+       "/energy-transition-en#transition"
       ]
      ]
     },

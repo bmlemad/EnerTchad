@@ -13,8 +13,8 @@ for (const en of [false, true]) {
   // Lot 3 (1er décembre 2026, #374) : l'index « Toutes les pages du segment » rejoint le détail replié sur les quatre segments
   // industriels, et l'offre technique aussi sur Exploration & Production (ses liens d'action restent visibles sous les solutions).
   for (const [path, count] of en
-    ? [['/pole-amont-en', 8], ['/pole-aval-en', 8], ['/pole-intermediaire-en', 8], ['/pole-enerchimie-en', 5], ['/pole-greentech-en', 5], ['/pole-enerconseils-en', 4], ['/pole-enertech-en', 5], ['/pole-tchaditude-en', 4]]
-    : [['/amont/', 8], ['/aval/', 8], ['/intermediaire/', 8], ['/petrochimie/', 5], ['/greentech/', 5], ['/enerconseils/', 4], ['/enertech/', 5], ['/tchaditude/', 4]]) {
+    ? [['/pole-amont-en', 8], ['/pole-aval-en', 8], ['/pole-intermediaire-en', 8], ['/pole-enerchimie-en', 5], ['/energy-transition-en', 5], ['/engineering-services-en', 4], ['/technologies-en', 5], ['/academie-en', 4]]
+    : [['/amont/', 8], ['/aval/', 8], ['/intermediaire/', 8], ['/petrochimie/', 5], ['/transition-energetique/', 5], ['/enerconseils/', 4], ['/technologies/', 5], ['/academie/', 4]]) {
     test(`mobile navigation — pole detail folds ${path}`, async ({ browser }) => {
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -53,10 +53,10 @@ for (const en of [false, true]) {
     });
   }
   // Identifiants les plus liés depuis le reste du site (lot 141) : chacun ouvre sa rubrique, à 390 et 1440 px.
-  for (const [route, enRoute, id, other] of [['/aval/', '/pole-aval-en', 'chiffres', 'approche'], ['/greentech/', '/pole-greentech-en', 'hseq', 'impact'], ['/greentech/', '/pole-greentech-en', 'impact', 'hseq'],
-    ['/enerconseils/', '/pole-enerconseils-en', 'esg', 'cas'], ['/enertech/', '/pole-enertech-en', 'rd', 'socle'], ['/enertech/', '/pole-enertech-en', 'socle', 'rd'],
-    ['/enertech/', '/pole-enertech-en', 'recits', 'innovations'], ['/enertech/', '/pole-enertech-en', 'innovations', 'recits'],
-    ['/tchaditude/', '/pole-tchaditude-en', 'academie', 'partenariats'], ['/tchaditude/', '/pole-tchaditude-en', 'partenariats', 'academie']]) {
+  for (const [route, enRoute, id, other] of [['/aval/', '/pole-aval-en', 'chiffres', 'approche'], ['/transition-energetique/', '/energy-transition-en', 'hseq', 'impact'], ['/transition-energetique/', '/energy-transition-en', 'impact', 'hseq'],
+    ['/enerconseils/', '/engineering-services-en', 'esg', 'cas'], ['/technologies/', '/technologies-en', 'rd', 'socle'], ['/technologies/', '/technologies-en', 'socle', 'rd'],
+    ['/technologies/', '/technologies-en', 'recits', 'innovations'], ['/technologies/', '/technologies-en', 'innovations', 'recits'],
+    ['/academie/', '/academie-en', 'academie', 'partenariats'], ['/academie/', '/academie-en', 'partenariats', 'academie']]) {
     test(`mobile navigation — pole detail opens from a deep link ${lang} ${route}#${id}`, async ({ browser }) => {
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });

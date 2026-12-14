@@ -28,7 +28,7 @@ def main():
     sync="function sync(){\n    if(!react){var light=d.classList.contains(K);d.classList.toggle(K==='et-plight'?'et-jlight':'et-plight',light);}"
     if sync not in source:source=source.replace('function sync(){',sync)
     js.write_text(block(source,'et-visual',(ROOT/'scripts/visual-polish.js').read_text()))
-    kinds={'Configurateur_Service_Integre_v2.html':'config','enerconseils/index.html':'engineering','pole-enerconseils-en.html':'engineering','contact.html':'contact','contact-en.html':'contact'}
+    kinds={'Configurateur_Service_Integre_v2.html':'config','enerconseils/index.html':'engineering','engineering-services-en.html':'engineering','contact.html':'contact','contact-en.html':'contact'}
     excluded={'.git','.next','out','public','node_modules','reports','qa','docs','docs-sources','scripts'}
     for p in ROOT.rglob('*.html'):
         rel=p.relative_to(ROOT)

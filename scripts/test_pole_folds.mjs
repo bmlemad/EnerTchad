@@ -9,7 +9,7 @@ import { withPoleCompact } from '../lib/pole-compact.js';
 // 1er décembre 2026 (lot 3) : l'index des pages du segment se replie aussi, et l'offre technique de l'Exploration & Production.
 const pages = { 'amont/index.html': 8, 'pole-amont-en.html': 8, 'intermediaire/index.html': 8, 'pole-intermediaire-en.html': 8, 'aval/index.html': 8, 'pole-aval-en.html': 8, 'petrochimie/index.html': 5, 'pole-enerchimie-en.html': 5,
   // Lot 141 : les quatre pôles de service.
-  'greentech/index.html': 5, 'pole-greentech-en.html': 5, 'enerconseils/index.html': 4, 'pole-enerconseils-en.html': 4, 'enertech/index.html': 5, 'pole-enertech-en.html': 5, 'tchaditude/index.html': 4, 'pole-tchaditude-en.html': 4 };
+  'transition-energetique/index.html': 5, 'energy-transition-en.html': 5, 'enerconseils/index.html': 4, 'engineering-services-en.html': 4, 'technologies/index.html': 5, 'technologies-en.html': 5, 'academie/index.html': 4, 'academie-en.html': 4 };
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<summary>[\s\S]*?<\/summary>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const sorted = list => [...list].sort();
 
@@ -38,7 +38,7 @@ for (const [file, count] of Object.entries(pages)) test(`pole detail folds — $
 });
 
 test('pole detail folds — other pages are untouched', () => {
-  for (const file of ['index.html', 'contact.html', 'enertech/outils.html', 'amont/eor.html']) {
+  for (const file of ['index.html', 'contact.html', 'technologies/outils.html', 'amont/eor.html']) {
     const html = readFileSync(file, 'utf8');
     assert.equal(withPoleFolds(html), html);
   }

@@ -45,19 +45,19 @@ FR = [
         ('Transport & Logistique', 'Desserte du pays, réserve distribuée', '/intermediaire/'),
         ('Raffinage & distribution', 'Mini-raffinerie, stations, dernier km', '/aval/'),
         ('Pétrochimie', 'Méthanol, urée, bitume', '/petrochimie/'),
-        ('Technologies', 'EnerTech : numérique, données', '/enertech/'),
+        ('Technologies', 'EnerTech : numérique, données', '/technologies/'),
         ('Conseil', 'EnerConseils : études, audits', '/enerconseils/'),
         ('Solutions par besoin', 'Produire, acheminer, transformer', '/solutions'),
         ('Devenir client', 'Carburants, services, boutique', '/boutique/clients'),
     ], ('Outil', 'Calculateur du baril additionnel', 'Estimer le gain d’une récupération assistée', '/amont/calculateur-baril-additionnel')),
-    ('Durabilité', 'Des règles posées avant le premier baril : climat, territoires, sécurité, transparence.', '/greentech/', [
+    ('Durabilité', 'Des règles posées avant le premier baril : climat, territoires, sécurité, transparence.', '/transition-energetique/', [
         ('Engagements & indicateurs', 'Base, réalisé, cible, échéance', '/engagements'),
         ('Cibles 2030', 'Tableau de bord', '/cibles-2030'),
         ('Communautés & territoires', 'Contenu local, désenclavement', '/communautes'),
-        ('Capital humain', 'Tchaditude : académie, relève', '/tchaditude/'),
+        ('Capital humain', 'Tchaditude : académie, relève', '/academie/'),
         ('Paiements aux États', 'Les sept catégories ITIE', '/paiements-etats'),
         ('Éthique & conformité', 'Anti-corruption, alerte', '/ethique'),
-    ], ('Transition', '30 % et plus de renouvelables visés', 'Climat et énergie', '/greentech/#transition')),
+    ], ('Transition', '30 % et plus de renouvelables visés', 'Climat et énergie', '/transition-energetique/#transition')),
     ('Investisseurs', 'Un capital levé par paliers, avec des jalons datés.', '/investisseurs', [
         ('Thèse d’investissement', 'Pourquoi le Tchad, maintenant', '/investisseurs#these'),
         ('Modèle d’affaires', 'Chaque étage finance le suivant', '/investisseurs#modele'),
@@ -66,7 +66,7 @@ FR = [
         ('Publications & documents', 'Fiche, data book, mémorandum', '/publications'),
         ('Agenda investisseur', 'Prochains rendez-vous', '/investisseurs#agenda'),
         ('Gouvernance', 'Société anonyme OHADA', '/gouvernance'),
-        ('Partenariats', 'GCIC · OT, État, académique visés', '/tchaditude/#partenariats'),
+        ('Partenariats', 'GCIC · OT, État, académique visés', '/academie/#partenariats'),
     ], ('Échanger avec l’équipe', 'Manifester son intérêt', 'Statut, conditions et prochaines étapes', '/contact?profil=invest#ctForm')),
     ('Actualités', 'Communiqués, enquêtes techniques et interviews métier, datés.', '/carnets', [
         ('Carnets', 'Articles et interviews', '/carnets'),
@@ -77,7 +77,7 @@ FR = [
     ], ('Carnet', 'Première du genre', 'Une chaîne intégrée pensée au Tchad', '/journal-premiere-du-genre')),
     ('Carrières', 'Du puits à la pompe, une chaîne entière à faire tourner, avec la relève tchadienne d’abord.', '/carrieres', [
         ('Métiers & candidatures', 'Géosciences, forage, HSE, digital', '/carrieres'),
-        ('Académie Tchaditude', 'Transfert de compétences, relève', '/tchaditude/'),
+        ('Académie Tchaditude', 'Transfert de compétences, relève', '/academie/'),
         ('Former avant d’extraire', 'Carnet · l’académie', '/journal-former-avant-extraire'),
         ('Chef de chantier wellpads', 'Interview métier', '/journal-interview-wellpads'),
     ], ('Nous rejoindre', 'Les talents tchadiens d’abord', 'Familles de métiers ouvertes', '/carrieres')),
@@ -98,19 +98,19 @@ EN = [
         ('Transport & Logistics', 'Supplying the country, distributed reserve', '/intermediaire/'),
         ('Refining & distribution', 'Mini-refinery, stations, last mile', '/aval/'),
         ('Petrochemicals', 'Methanol, urea, bitumen', '/petrochimie/'),
-        ('Technologies', 'EnerTech: digital, data', '/enertech/'),
+        ('Technologies', 'EnerTech: digital, data', '/technologies/'),
         ('Advisory', 'EnerConseils: studies, audits', '/enerconseils/'),
         ('Solutions by need', 'Produce, move, transform', '/solutions'),
         ('Become a client', 'Fuels, services, shop', '/boutique/clients'),
     ], ('Tool', 'Additional barrel calculator', 'Estimate the gain from enhanced recovery', '/amont/calculateur-baril-additionnel')),
-    ('Sustainability', 'Rules set before the first barrel: climate, territories, safety, transparency.', '/greentech/', [
+    ('Sustainability', 'Rules set before the first barrel: climate, territories, safety, transparency.', '/transition-energetique/', [
         ('Commitments & indicators', 'Baseline, actual, target, deadline', '/engagements'),
         ('2030 targets', 'Dashboard', '/cibles-2030'),
         ('Communities & territories', 'Local content, opening up regions', '/communautes'),
-        ('Human capital', 'Tchaditude: academy, next generation', '/tchaditude/'),
+        ('Human capital', 'Tchaditude: academy, next generation', '/academie/'),
         ('Payments to governments', 'The seven EITI categories', '/paiements-etats'),
         ('Ethics & compliance', 'Anti-corruption, alert line', '/ethique'),
-    ], ('Transition', '30%+ renewables targeted', 'Climate and energy', '/greentech/#transition')),
+    ], ('Transition', '30%+ renewables targeted', 'Climate and energy', '/transition-energetique/#transition')),
     ('Investors', 'Capital raised in tiers, with dated milestones.', '/investisseurs', [
         ('Investment case', 'Why Chad, why now', '/investisseurs#these'),
         ('Business model', 'Each stage funds the next', '/investisseurs#modele'),
@@ -119,7 +119,7 @@ EN = [
         ('Publications & documents', 'Fact sheet, data book, memorandum', '/publications'),
         ('Investor calendar', 'Upcoming events', '/investisseurs#agenda'),
         ('Governance', 'OHADA public limited company', '/gouvernance'),
-        ('Partnerships', 'GCIC · OT, State, academia targeted', '/tchaditude/#partenariats'),
+        ('Partnerships', 'GCIC · OT, State, academia targeted', '/academie/#partenariats'),
     ], ('Speak with the team', 'Register interest', 'Status, conditions and next steps', '/contact-en?profil=invest#ctForm')),
     ('News', 'Press releases, technical features and job interviews, all dated.', '/carnets', [
         ('Journal', 'Articles and interviews', '/carnets'),
@@ -130,7 +130,7 @@ EN = [
     ], ('Journal', 'A first of its kind', 'An integrated chain designed in Chad', '/journal-premiere-du-genre')),
     ('Careers', 'From wellhead to pump, a whole chain to run, with Chad’s next generation first.', '/carrieres', [
         ('Jobs & applications', 'Geoscience, drilling, HSE, digital', '/carrieres'),
-        ('Tchaditude academy', 'Skills transfer, next generation', '/tchaditude/'),
+        ('Tchaditude academy', 'Skills transfer, next generation', '/academie/'),
         ('Train before we extract', 'Journal · the academy', '/journal-former-avant-extraire'),
         ('Wellpad site manager', 'Job interview', '/journal-interview-wellpads'),
     ], ('Join us', 'Chadian talent first', 'Open job families', '/carrieres')),
@@ -168,8 +168,8 @@ SECTIONS = [
 ]
 
 EN_HUB = {'/amont/': '/pole-amont-en', '/intermediaire/': '/pole-intermediaire-en', '/aval/': '/pole-aval-en',
-          '/petrochimie/': '/pole-enerchimie-en', '/enertech/': '/pole-enertech-en', '/enerconseils/': '/pole-enerconseils-en',
-          '/greentech/': '/pole-greentech-en', '/tchaditude/': '/pole-tchaditude-en', '/enerconseils/atlas': '/enerconseils/atlas-en'}
+          '/petrochimie/': '/pole-enerchimie-en', '/technologies/': '/technologies-en', '/enerconseils/': '/engineering-services-en',
+          '/transition-energetique/': '/energy-transition-en', '/academie/': '/academie-en', '/enerconseils/atlas': '/enerconseils/atlas-en'}
 NO_EN = {'/amont/calculateur-baril-additionnel'}
 
 

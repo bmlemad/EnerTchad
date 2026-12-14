@@ -6,7 +6,7 @@ const paths = [
   '/societe', '/societe-en', '/ar-societe',
   '/contact', '/contact-en', '/ar-contact',
   '/investisseurs', '/investisseurs-en', '/ar-investisseurs',
-  '/amont/', '/intermediaire/', '/aval/', '/greentech/',
+  '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/',
   '/recherche', '/recherche-en',
   '/publications', '/publications-en',
   '/nos-activites', '/nos-activites-en',
