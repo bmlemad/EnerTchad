@@ -14,7 +14,7 @@
     --et-ui-card-radius:18px;
     --et-ui-control-radius:0px; /* direction editoriale (11 novembre 2026) : actions et champs a aretes vives */
     --et-ui-shadow:0 8px 24px rgba(10,26,47,.06);
-    --et-ui-font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --et-ui-font:Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif;
     /* Titres : direction editoriale (11 novembre 2026). Une seule definition, ici ; les gabarits ne la surchargent plus. */
     --et-ui-display:'Instrument Serif',"Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D",Georgia,'Times New Roman',serif;
     --et-ui-heading-weight:400;

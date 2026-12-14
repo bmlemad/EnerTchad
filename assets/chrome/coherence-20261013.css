@@ -33,7 +33,7 @@ html.sp-dark .sp-top.et-al{--al-bg:rgba(13,22,38,.94);--al-line:rgba(255,255,255
 .sp-top.et-al .et-al-brand{gap:12px;flex:0 0 auto}
 .sp-top.et-al .et-al-mk{width:44px;height:44px;flex-shrink:0}
 .sp-top.et-al .sp-brand::before{content:none}
-.sp-top.et-al .et-al-tx{display:flex;flex-direction:column;font:700 17.28px/1.3 "National Park",Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--al-ink)}
+.sp-top.et-al .et-al-tx{display:flex;flex-direction:column;font:700 17.28px/1.3 "National Park",Inter,InterRepli,system-ui,sans-serif;letter-spacing:-.01em;color:var(--al-ink)}
 .sp-top.et-al .et-al-tx>span{color:var(--al-ink)}
 .sp-top.et-al .et-al-tx>span>span{color:var(--al-gold)}
 .sp-top.et-al .et-al-tx small{margin-top:2px;font:500 11px/1.3 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--al-small)}
@@ -69,7 +69,7 @@ html.sp-dark .sp-top.et-al{--al-bg:rgba(13,22,38,.94);--al-line:rgba(255,255,255
 @media print{.sp-top.et-al .et-al-util{display:none}}
 
 /* ---------- 8. Fil d'Ariane des pages React ---------- */
-.sp .sp-crumb{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 22px;padding:0;font:500 .84rem/1.4 Inter,system-ui,sans-serif;color:var(--sp-muted,var(--et-ink-600,#4B5870))}
+.sp .sp-crumb{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 22px;padding:0;font:500 .84rem/1.4 Inter,InterRepli,system-ui,sans-serif;color:var(--sp-muted,var(--et-ink-600,#4B5870))}
 .sp .sp-crumb a{display:inline-block;padding:6px 0;margin:-6px 0;color:var(--sp-ink,var(--et-ink-900,#0A1A2F));text-decoration:underline;text-decoration-color:rgba(183,139,50,.6);text-decoration-thickness:1px;text-underline-offset:4px}
 .sp .sp-crumb a:hover{text-decoration-color:currentColor}
 .sp .sp-crumb a:focus-visible{outline:2px solid var(--sp-gold,#b78b32);outline-offset:3px}

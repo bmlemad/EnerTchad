@@ -28,7 +28,7 @@ SRC = r'''
 @font-face{font-family:"National Park";src:url("/assets/fonts/NationalPark-Bold-latin.woff2") format("woff2");font-weight:700;font-display:swap}
 
 @P{--pn-bg:#FFFFFF;--pn-ink:#0A1A2F;--pn-ink2:#4B5870;--pn-line:#E3E6EB;--pn-gold:#B8913A;--pn-gold-ink:#7A5A12;--pn-mist:#F4F5F7;
-  --pn-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--pn-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+  --pn-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--pn-sans:"Inter",InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif}
 @D #nav.pn{--pn-bg:#0A1422;--pn-ink:#F1F3F6;--pn-ink2:#A9B4C4;--pn-line:#22314A;--pn-gold:#D9B567;--pn-gold-ink:#D9B567;--pn-mist:#0F1B2C}
 
 @P{background:var(--pn-bg)!important;border:0!important;border-bottom:1px solid var(--pn-line)!important;box-shadow:none!important;
@@ -131,7 +131,7 @@ SRC = r'''
 @F .foot-social a{opacity:1!important;color:var(--pf-ink)!important;border:1px solid var(--pf-line)!important;border-radius:0!important;background:none!important}
 @F .foot-col{border:0!important;background:none!important;padding:0!important}
 @F .foot-col h3::before,@F .foot-col h3::after,@F .foot-legal::before,@F .foot-legal::after,@F .foot-grid::before,@F .foot-grid::after{display:none!important}
-@F .foot-col h3{font:600 .7rem/1 "Inter",system-ui,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--pf-gold)!important;margin:0 0 18px!important;border:0!important;padding:0!important}
+@F .foot-col h3{font:600 .7rem/1 "Inter",InterRepli,system-ui,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--pf-gold)!important;margin:0 0 18px!important;border:0!important;padding:0!important}
 @F .foot-col h3 button{font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;color:var(--pf-gold)!important;-webkit-text-fill-color:var(--pf-gold)!important;background:none!important;border:0!important;padding:10px 0!important;width:100%!important;text-align:left!important;min-height:44px!important}
 @F .foot-col a{display:block!important;color:var(--pf-ink)!important;text-decoration:none!important;padding:7px 0!important;font-size:.95rem!important;background:none!important}
 @F .foot-col a:hover,@F .pft-contact a:hover,@F .foot-legal a:hover{color:var(--pf-gold)!important}

@@ -65,9 +65,9 @@
   --et-hair-ink:rgba(26,35,48,.16);
   --et-hair-glow:rgba(90,167,240,.12);
 
-  --et-font-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --et-font-sans:"Inter",InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif;
   --et-font-display:"Instrument Serif","Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D","Iowan Old Style",Georgia,serif;
-  --et-font-mark:"National Park","Inter",system-ui,sans-serif;
+  --et-font-mark:"National Park","Inter",InterRepli,system-ui,sans-serif;
   --et-font-data:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --et-font-ar:"Noto Sans Arabic",system-ui,sans-serif;
   --et-font-ar-display:"Noto Naskh Arabic",Georgia,serif;
@@ -115,7 +115,7 @@ html:not(.et-plight,.et-jlight){
 @font-face{font-family:"National Park";src:url("/assets/fonts/NationalPark-Bold-latin.woff2") format("woff2");font-weight:700;font-display:swap}
 
 html #nav.pn{--pn-bg:var(--et-white,#FFFFFF);--pn-ink:var(--et-ink-900,#0A1A2F);--pn-ink2:var(--et-ink-600,#4B5870);--pn-line:var(--et-line-light,#E3E6EB);--pn-gold:var(--et-gold-500,#B8913A);--pn-gold-ink:var(--et-gold-700,#7A5A12);--pn-mist:var(--et-mist,#F4F5F7);
-  --pn-serif:"Instrument Serif","Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D","Iowan Old Style",Georgia,serif;--pn-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+  --pn-serif:"Instrument Serif","Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D","Iowan Old Style",Georgia,serif;--pn-sans:"Inter",InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif}
 html:not(.et-plight,.et-jlight):not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) #nav.pn{--pn-bg:var(--et-night,#0A1422);--pn-ink:var(--et-snow,#F1F3F6);--pn-ink2:var(--et-slate-300,#A9B4C4);--pn-line:var(--et-line-dark,#22314A);--pn-gold:var(--et-gold-300,#D9B567);--pn-gold-ink:var(--et-gold-300,#D9B567);--pn-mist:var(--et-night-2,#0F1B2C)}
 
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) #nav.pn{border:0!important;color:var(--pn-ink)!important;font-family:var(--pn-sans)}
@@ -217,7 +217,7 @@ html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-social a{opacity:1;color:var(--pf-ink);border:1px solid var(--pf-line)!important;border-radius:0!important;background:none!important}
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-col{border:0!important;background:none;padding:0!important}
 html footer.pft .foot-col h3::before,html footer.pft .foot-col h3::after,html footer.pft .foot-legal::before,html footer.pft .foot-legal::after,html footer.pft .foot-grid::before,html footer.pft .foot-grid::after{display:none}
-html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-col h3{font:600 .75rem/1 "Inter",system-ui,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--pf-gold)!important;margin:0 0 18px!important;border:0!important;padding:0}
+html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-col h3{font:600 .75rem/1 "Inter",InterRepli,system-ui,sans-serif!important;letter-spacing:.22em!important;text-transform:uppercase;color:var(--pf-gold)!important;margin:0 0 18px!important;border:0!important;padding:0}
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-col h3 button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--pf-gold);-webkit-text-fill-color:var(--pf-gold)!important;background:none;border:0;padding:10px 0!important;width:100%!important;text-align:left;min-height:44px!important}
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-col a{display:block;color:var(--pf-ink);text-decoration:none;padding:7px 0;font-size:.95rem;background:none}
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-col a:hover,html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .pft-contact a:hover,html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .foot-legal a:hover{color:var(--pf-gold)!important}
@@ -1011,10 +1011,10 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 /* et-modern:start */
 @layer et-glass {
   [data-page-share] {min-width:44px;min-height:44px}
-  html[data-et-modern] #main-content {font-family:Inter,system-ui,sans-serif!important}
-  html[data-et-modern] #main-content h1 {font-family:Inter,system-ui,sans-serif!important;font-size:clamp(2.1rem,4.6vw,4rem)!important;line-height:1.12!important;font-weight:600!important;letter-spacing:-.045em!important;max-width:24ch!important}
-  html[data-et-modern] #main-content h2 {font-family:Inter,system-ui,sans-serif!important;font-size:clamp(1.6rem,3vw,2.3rem)!important;line-height:1.2!important;font-weight:600!important;letter-spacing:-.025em!important}
-  html[data-et-modern] #main-content h3 {font-family:Inter,system-ui,sans-serif!important;font-size:1.13rem!important;line-height:1.4!important;font-weight:650!important;letter-spacing:0!important}
+  html[data-et-modern] #main-content {font-family:Inter,InterRepli,system-ui,sans-serif!important}
+  html[data-et-modern] #main-content h1 {font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:clamp(2.1rem,4.6vw,4rem)!important;line-height:1.12!important;font-weight:600!important;letter-spacing:-.045em!important;max-width:24ch!important}
+  html[data-et-modern] #main-content h2 {font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:clamp(1.6rem,3vw,2.3rem)!important;line-height:1.2!important;font-weight:600!important;letter-spacing:-.025em!important}
+  html[data-et-modern] #main-content h3 {font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:1.13rem!important;line-height:1.4!important;font-weight:650!important;letter-spacing:0!important}
   html[data-et-modern] #main-content>section {padding-block:clamp(36px,5vw,72px)!important;background:var(--et-glass-solid)!important;color:var(--et-glass-ink)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
   html[data-et-modern] #main-content.et-home>section :is(h2,h3,p,b,span,a) {color:var(--et-glass-ink)!important}
   html[data-et-modern] #main-content .mod-signature {font:italic clamp(1.05rem,2vw,1.4rem)/1.5 Georgia,serif!important;margin:16px 0!important;color:#ead29b!important}
@@ -1028,12 +1028,12 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   .mod-card {min-width:0;padding:24px!important;border:1px solid var(--et-glass-line)!important;border-radius:18px;background:var(--et-glass-dense)!important;color:var(--et-glass-ink);box-shadow:none}
   .mod-card a,.mod-doc-shell a {color:inherit!important;text-underline-offset:4px!important}
   .mod-status {border-inline-start:3px solid #b98a35;padding-inline-start:12px!important}
-  .mod-button,.mod-preview,.mod-filters button {display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px!important;border:1px solid var(--et-glass-ink)!important;border-radius:0;color:var(--et-glass-ink)!important;background:transparent;font:600 1rem/1.4 Inter,system-ui,sans-serif;text-decoration:none!important;cursor:pointer}
+  .mod-button,.mod-preview,.mod-filters button {display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px 22px!important;border:1px solid var(--et-glass-ink)!important;border-radius:0;color:var(--et-glass-ink)!important;background:transparent;font:600 1rem/1.4 Inter,InterRepli,system-ui,sans-serif;text-decoration:none!important;cursor:pointer}
   .mod-service-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px;margin:0!important}
   .mod-service-fields dd {margin:0!important;line-height:1.7}
   .mod-filters {display:grid;grid-template-columns:2fr repeat(3,1fr);gap:16px;align-items:end}
-  .mod-filters label {font:600 .85rem/1.5 Inter,system-ui,sans-serif;display:block;min-width:0}
-  .mod-filters input,.mod-filters select {width:100%;box-sizing:border-box;margin-top:8px!important;min-height:48px!important;padding:10px!important;border:1px solid var(--et-glass-ink)!important;border-radius:8px!important;background:var(--et-glass-solid)!important;color:var(--et-glass-ink)!important;font:400 1rem/1.5 Inter,system-ui,sans-serif!important}
+  .mod-filters label {font:600 .85rem/1.5 Inter,InterRepli,system-ui,sans-serif;display:block;min-width:0}
+  .mod-filters input,.mod-filters select {width:100%;box-sizing:border-box;margin-top:8px!important;min-height:48px!important;padding:10px!important;border:1px solid var(--et-glass-ink)!important;border-radius:8px!important;background:var(--et-glass-solid)!important;color:var(--et-glass-ink)!important;font:400 1rem/1.5 Inter,InterRepli,system-ui,sans-serif!important}
   .mod-doc-shell {min-width:0;display:flex;flex-direction:column;gap:12px;height:100%}
   .mod-context {padding:16px;border-inline-start:3px solid #b98a35;background:var(--et-glass-dense)!important;color:var(--et-glass-ink)}
   .mod-preview-dialog {box-sizing:border-box;width:min(100% - 24px,1000px)!important;height:min(90vh,900px)!important;max-height:90svh;padding:20px;border:1px solid var(--et-glass-line);border-radius:16px;background:var(--et-glass-solid)!important;color:var(--et-glass-ink);overflow:auto}
@@ -1125,11 +1125,11 @@ html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabin
 /* Lot 29 (B1) : pages arabes dans le systeme commun (data-et-modern="industrial") — titres en
    Noto Naskh Arabic (H1/H2, 500), texte et H3 en Noto Sans Arabic, interlettrage nul. */
 @layer et-glass{
-html[lang=ar] #main-content,html[lang=ar] #main-content.et-home{font-family:"Noto Sans Arabic",Inter,system-ui,sans-serif!important}
-html[lang=ar] #main-content :is(h1,h2,h4),html[lang=ar] #main-content.et-home :is(h1,h2){font-family:"Noto Naskh Arabic","Noto Sans Arabic",Inter,sans-serif!important;letter-spacing:0!important;font-weight:500!important}
+html[lang=ar] #main-content,html[lang=ar] #main-content.et-home{font-family:"Noto Sans Arabic",Inter,InterRepli,system-ui,sans-serif!important}
+html[lang=ar] #main-content :is(h1,h2,h4),html[lang=ar] #main-content.et-home :is(h1,h2){font-family:"Noto Naskh Arabic","Noto Sans Arabic",Inter,InterRepli,sans-serif!important;letter-spacing:0!important;font-weight:500!important}
 html[lang=ar] #main-content :is(h1,h2){line-height:1.4!important}
 html[lang=ar] #main-content h1{max-width:none!important}
-html[lang=ar] #main-content h3{font-family:"Noto Sans Arabic",Inter,sans-serif!important;font-weight:700!important;letter-spacing:0}
+html[lang=ar] #main-content h3{font-family:"Noto Sans Arabic",Inter,InterRepli,sans-serif!important;font-weight:700!important;letter-spacing:0}
 }
 /* et-lot29-ar:end */
 
@@ -1202,7 +1202,7 @@ html body #nezBar.nez-cache{transform:translateY(calc(100% + 2px))!important;poi
 .tj-svg:not(#_):not(#__) .tj-trait{stroke:#E3BC62;stroke-width:2.6;stroke-linecap:round;fill:none}
 .tj-svg:not(#_):not(#__) .tj-dot{fill:#E3BC62;stroke:#0B1422;stroke-width:2}
 .tj-svg:not(#_):not(#__) .tj-l1{font-family:var(--fm,ui-monospace,monospace);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;fill:rgba(233,238,245,.72)}
-.tj-svg:not(#_):not(#__) .tj-l2{font-family:var(--fb,Inter,system-ui,sans-serif);font-size:15.5px;font-weight:700;fill:#fff}
+.tj-svg:not(#_):not(#__) .tj-l2{font-family:var(--fb,Inter,InterRepli,system-ui,sans-serif);font-size:15.5px;font-weight:700;fill:#fff}
 .tj-svg:not(#_):not(#__) a.tj-a,.tj-svg:not(#_):not(#__) a.tj-a text{text-decoration:none}
 .tj-svg:not(#_):not(#__) a.tj-a:focus-visible{outline:2px solid #E3BC62;outline-offset:3px}
 html.et-plight .tj-svg:not(#_):not(#__) .tj-trait{stroke:#A8822C}
@@ -1224,7 +1224,7 @@ main a[href^="/credits-photos#"]:not(#_):not(#__){display:inline-block;padding-b
    Les couleurs ne changent pas. En-tête, pied de page et pages en arabe hors périmètre. */
 
 /* 1. Sur-titres de section : un seul style (l'accueil, les carnets et les pages d'outils utilisaient la chasse fixe à 11-12 px) */
-html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.pp-k:not(h2),h2#pp-conv,.hm-eyebrow,.jkick,.more-k,.cb-k,.kick,.atlas-kicker,.jn-kick,.prt560 .pk,.sec-next>a){font-family:var(--pp-sans,"Inter",system-ui,sans-serif)!important;font-size:12px!important;font-weight:600;letter-spacing:.2em!important;line-height:1.4!important;text-transform:uppercase}
+html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.pp-k:not(h2),h2#pp-conv,.hm-eyebrow,.jkick,.more-k,.cb-k,.kick,.atlas-kicker,.jn-kick,.prt560 .pk,.sec-next>a){font-family:var(--pp-sans,"Inter",InterRepli,system-ui,sans-serif)!important;font-size:12px!important;font-weight:600;letter-spacing:.2em!important;line-height:1.4!important;text-transform:uppercase}
 
 /* 2. Étiquettes de carte et libellés courts : 12 px */
 html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):not(#ty6):not(#ty7):not(#ty8):not(#ty9):not(#ty10):not(#ty11):not(#ty12):not(#ty13):not(#ty14):not(#ty15):not(#ty16):not(#ty17):not(#ty18):not(#ty19):not(#ty20):not(#ty21):not(#ty22):not(#ty23):not(#ty24):not(#ty25):not(#ty26):not(#ty27):not(#ty28):not(#ty29) body :is(.pp-cell>span:first-child,.pp-lab,.pp-toc>span,figure.jn-fig>figcaption>b,figure.jn-fig>figcaption>span,.jn-date,.jn-art time,.jn-river time,.stats>div>.k,.et-product-specs span,.divc .dn,.pipe-ops>div>div,.stoiip-wrap>div>div,.atl-dc>p:not(.lead2),.wrap>p.note,.jn-fil time,.pp-cell>time:first-child,.isv-k,.ppl-tile>i,.ppl-ft>i,.et-proj-legend>span,.ctl>.hint,.et-dr-foot>span,.stoiip-row>div,.ppmap-src,.cops-map>figcaption,.pp-stats>.pp-cap,.jtab>caption,.sp-statusline>span,.sp-mapnote,.hz .hk,.osec,table thead th,table tbody th){font-size:12px!important}
