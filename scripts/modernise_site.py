@@ -314,7 +314,7 @@ def main():
         if name in ('index.html', 'index-en.html'):
             new = home(new, en)
         new = service_offer(new, name, en)
-        if name in ('enerconseils/index.html', 'pole-enerconseils-en.html'):
+        if name in ('enerconseils/index.html', 'engineering-services-en.html'):
             new = engineering(new, en)
         if name in ('projets.html', 'projets-en.html'):
             new = projects(new, en)

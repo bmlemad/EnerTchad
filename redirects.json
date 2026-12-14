@@ -223,32 +223,32 @@
     },
     {
       "source": "/hseq-en",
-      "destination": "/pole-greentech-en#hseq",
+      "destination": "/energy-transition-en#hseq",
       "permanent": true
     },
     {
       "source": "/hseq-en.html",
-      "destination": "/pole-greentech-en#hseq",
+      "destination": "/energy-transition-en#hseq",
       "permanent": true
     },
     {
       "source": "/patrimoine-en",
-      "destination": "/pole-greentech-en#patrimoine",
+      "destination": "/energy-transition-en#patrimoine",
       "permanent": true
     },
     {
       "source": "/patrimoine-en.html",
-      "destination": "/pole-greentech-en#patrimoine",
+      "destination": "/energy-transition-en#patrimoine",
       "permanent": true
     },
     {
       "source": "/transition-en",
-      "destination": "/pole-greentech-en#transition",
+      "destination": "/energy-transition-en#transition",
       "permanent": true
     },
     {
       "source": "/transition-en.html",
-      "destination": "/pole-greentech-en#transition",
+      "destination": "/energy-transition-en#transition",
       "permanent": true
     },
     {
@@ -418,152 +418,152 @@
     },
     {
       "source": "/pole-greentech",
-      "destination": "/greentech/",
+      "destination": "/transition-energetique/",
       "permanent": true
     },
     {
       "source": "/pole-greentech.html",
-      "destination": "/greentech/",
+      "destination": "/transition-energetique/",
       "permanent": true
     },
     {
       "source": "/pole-greentech-hseq",
-      "destination": "/greentech/#hseq",
+      "destination": "/transition-energetique/#hseq",
       "permanent": true
     },
     {
       "source": "/pole-greentech-hseq.html",
-      "destination": "/greentech/#hseq",
+      "destination": "/transition-energetique/#hseq",
       "permanent": true
     },
     {
       "source": "/pole-greentech-impact",
-      "destination": "/greentech/#impact",
+      "destination": "/transition-energetique/#impact",
       "permanent": true
     },
     {
       "source": "/pole-greentech-impact.html",
-      "destination": "/greentech/#impact",
+      "destination": "/transition-energetique/#impact",
       "permanent": true
     },
     {
       "source": "/pole-greentech-patrimoine",
-      "destination": "/greentech/#patrimoine",
+      "destination": "/transition-energetique/#patrimoine",
       "permanent": true
     },
     {
       "source": "/pole-greentech-patrimoine.html",
-      "destination": "/greentech/#patrimoine",
+      "destination": "/transition-energetique/#patrimoine",
       "permanent": true
     },
     {
       "source": "/pole-greentech-transition",
-      "destination": "/greentech/#transition",
+      "destination": "/transition-energetique/#transition",
       "permanent": true
     },
     {
       "source": "/pole-greentech-transition.html",
-      "destination": "/greentech/#transition",
+      "destination": "/transition-energetique/#transition",
       "permanent": true
     },
     {
       "source": "/pole-enertech",
-      "destination": "/enertech/",
+      "destination": "/technologies/",
       "permanent": true
     },
     {
       "source": "/pole-enertech.html",
-      "destination": "/enertech/",
+      "destination": "/technologies/",
       "permanent": true
     },
     {
       "source": "/pole-enertech-innovations",
-      "destination": "/enertech/#innovations",
+      "destination": "/technologies/#innovations",
       "permanent": true
     },
     {
       "source": "/pole-enertech-innovations.html",
-      "destination": "/enertech/#innovations",
+      "destination": "/technologies/#innovations",
       "permanent": true
     },
     {
       "source": "/pole-enertech-outils",
-      "destination": "/enertech/outils",
+      "destination": "/technologies/outils",
       "permanent": true
     },
     {
       "source": "/pole-enertech-outils.html",
-      "destination": "/enertech/outils",
+      "destination": "/technologies/outils",
       "permanent": true
     },
     {
       "source": "/pole-enertech-rd",
-      "destination": "/enertech/#rd",
+      "destination": "/technologies/#rd",
       "permanent": true
     },
     {
       "source": "/pole-enertech-rd.html",
-      "destination": "/enertech/#rd",
+      "destination": "/technologies/#rd",
       "permanent": true
     },
     {
       "source": "/pole-enertech-recits",
-      "destination": "/enertech/#recits",
+      "destination": "/technologies/#recits",
       "permanent": true
     },
     {
       "source": "/pole-enertech-recits.html",
-      "destination": "/enertech/#recits",
+      "destination": "/technologies/#recits",
       "permanent": true
     },
     {
       "source": "/pole-enertech-socle",
-      "destination": "/enertech/#socle",
+      "destination": "/technologies/#socle",
       "permanent": true
     },
     {
       "source": "/pole-enertech-socle.html",
-      "destination": "/enertech/#socle",
+      "destination": "/technologies/#socle",
       "permanent": true
     },
     {
       "source": "/pole-enertalents",
-      "destination": "/tchaditude/",
+      "destination": "/academie/",
       "permanent": true
     },
     {
       "source": "/pole-enertalents.html",
-      "destination": "/tchaditude/",
+      "destination": "/academie/",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-academie",
-      "destination": "/tchaditude/#academie",
+      "destination": "/academie/#academie",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-academie.html",
-      "destination": "/tchaditude/#academie",
+      "destination": "/academie/#academie",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-partenariats",
-      "destination": "/tchaditude/#partenariats",
+      "destination": "/academie/#partenariats",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-partenariats.html",
-      "destination": "/tchaditude/#partenariats",
+      "destination": "/academie/#partenariats",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-rayonnement",
-      "destination": "/tchaditude/#rayonnement",
+      "destination": "/academie/#rayonnement",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-rayonnement.html",
-      "destination": "/tchaditude/#rayonnement",
+      "destination": "/academie/#rayonnement",
       "permanent": true
     },
     {
@@ -733,62 +733,62 @@
     },
     {
       "source": "/enertalents",
-      "destination": "/tchaditude/",
+      "destination": "/academie/",
       "permanent": true
     },
     {
       "source": "/enertalents/:path*",
-      "destination": "/tchaditude/:path*",
+      "destination": "/academie/:path*",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-en",
-      "destination": "/pole-tchaditude-en",
+      "destination": "/academie-en",
       "permanent": true
     },
     {
       "source": "/pole-enertalents-en.html",
-      "destination": "/pole-tchaditude-en",
+      "destination": "/academie-en",
       "permanent": true
     },
     {
       "source": "/og-enertalents.jpg",
-      "destination": "/og-tchaditude.jpg",
+      "destination": "/og-academie.jpg",
       "permanent": true
     },
     {
       "source": "/tchaditech",
-      "destination": "/enertech/",
+      "destination": "/technologies/",
       "permanent": true
     },
     {
       "source": "/tchaditech/",
-      "destination": "/enertech/",
+      "destination": "/technologies/",
       "permanent": true
     },
     {
       "source": "/pole-tchaditech-en",
-      "destination": "/pole-enertech-en",
+      "destination": "/technologies-en",
       "permanent": true
     },
     {
       "source": "/pole-tchaditech-en.html",
-      "destination": "/pole-enertech-en",
+      "destination": "/technologies-en",
       "permanent": true
     },
     {
       "source": "/og-tchaditech.jpg",
-      "destination": "/og-enertech.jpg",
+      "destination": "/og-technologies.jpg",
       "permanent": true
     },
     {
       "source": "/og-tchaditech-en.jpg",
-      "destination": "/og-enertech-en.jpg",
+      "destination": "/og-technologies-en.jpg",
       "permanent": true
     },
     {
       "source": "/enertalents/",
-      "destination": "/tchaditude/",
+      "destination": "/academie/",
       "permanent": true
     },
     {
@@ -818,182 +818,182 @@
     },
     {
       "source": "/enerconseils/conseil-en",
-      "destination": "/pole-enerconseils-en#conseil",
+      "destination": "/engineering-services-en#conseil",
       "permanent": true
     },
     {
       "source": "/enerconseils/audits-en",
-      "destination": "/pole-enerconseils-en#audits",
+      "destination": "/engineering-services-en#audits",
       "permanent": true
     },
     {
       "source": "/enerconseils/esg-en",
-      "destination": "/pole-enerconseils-en#esg",
+      "destination": "/engineering-services-en#esg",
       "permanent": true
     },
     {
       "source": "/greentech/hseq-en",
-      "destination": "/pole-greentech-en#hseq",
+      "destination": "/energy-transition-en#hseq",
       "permanent": true
     },
     {
       "source": "/greentech/impact-en",
-      "destination": "/pole-greentech-en#impact",
+      "destination": "/energy-transition-en#impact",
       "permanent": true
     },
     {
       "source": "/greentech/transition-en",
-      "destination": "/pole-greentech-en#transition",
+      "destination": "/energy-transition-en#transition",
       "permanent": true
     },
     {
       "source": "/greentech/patrimoine-en",
-      "destination": "/pole-greentech-en#patrimoine",
+      "destination": "/energy-transition-en#patrimoine",
       "permanent": true
     },
     {
       "source": "/greentech/hseq",
-      "destination": "/greentech/#hseq",
+      "destination": "/transition-energetique/#hseq",
       "permanent": true
     },
     {
       "source": "/greentech/impact",
-      "destination": "/greentech/#impact",
+      "destination": "/transition-energetique/#impact",
       "permanent": true
     },
     {
       "source": "/greentech/transition",
-      "destination": "/greentech/#transition",
+      "destination": "/transition-energetique/#transition",
       "permanent": true
     },
     {
       "source": "/greentech/patrimoine",
-      "destination": "/greentech/#patrimoine",
+      "destination": "/transition-energetique/#patrimoine",
       "permanent": true
     },
     {
       "source": "/tchaditude/academie-en",
-      "destination": "/pole-tchaditude-en#academie",
+      "destination": "/academie-en#academie",
       "permanent": true
     },
     {
       "source": "/tchaditude/services-en",
-      "destination": "/pole-tchaditude-en#services",
+      "destination": "/academie-en#services",
       "permanent": true
     },
     {
       "source": "/tchaditude/rayonnement-en",
-      "destination": "/pole-tchaditude-en#rayonnement",
+      "destination": "/academie-en#rayonnement",
       "permanent": true
     },
     {
       "source": "/tchaditude/partenariats-en",
-      "destination": "/pole-tchaditude-en#partenariats",
+      "destination": "/academie-en#partenariats",
       "permanent": true
     },
     {
       "source": "/tchaditude/academie",
-      "destination": "/tchaditude/#academie",
+      "destination": "/academie/#academie",
       "permanent": true
     },
     {
       "source": "/tchaditude/services",
-      "destination": "/tchaditude/#services",
+      "destination": "/academie/#services",
       "permanent": true
     },
     {
       "source": "/tchaditude/rayonnement",
-      "destination": "/tchaditude/#rayonnement",
+      "destination": "/academie/#rayonnement",
       "permanent": true
     },
     {
       "source": "/tchaditude/partenariats",
-      "destination": "/tchaditude/#partenariats",
+      "destination": "/academie/#partenariats",
       "permanent": true
     },
     {
       "source": "/enertech/socle-en",
-      "destination": "/pole-enertech-en#socle",
+      "destination": "/technologies-en#socle",
       "permanent": true
     },
     {
       "source": "/enertech/rd-en",
-      "destination": "/pole-enertech-en#rd",
+      "destination": "/technologies-en#rd",
       "permanent": true
     },
     {
       "source": "/enertech/innovations-en",
-      "destination": "/pole-enertech-en#innovations",
+      "destination": "/technologies-en#innovations",
       "permanent": true
     },
     {
       "source": "/enertech/recits-en",
-      "destination": "/pole-enertech-en#recits",
+      "destination": "/technologies-en#recits",
       "permanent": true
     },
     {
       "source": "/enertech/socle",
-      "destination": "/enertech/#socle",
+      "destination": "/technologies/#socle",
       "permanent": true
     },
     {
       "source": "/enertech/rd",
-      "destination": "/enertech/#rd",
+      "destination": "/technologies/#rd",
       "permanent": true
     },
     {
       "source": "/enertech/innovations",
-      "destination": "/enertech/#innovations",
+      "destination": "/technologies/#innovations",
       "permanent": true
     },
     {
       "source": "/enertech/recits",
-      "destination": "/enertech/#recits",
+      "destination": "/technologies/#recits",
       "permanent": true
     },
     {
       "source": "/tchaditech/socle-en",
-      "destination": "/pole-enertech-en#socle",
+      "destination": "/technologies-en#socle",
       "permanent": true
     },
     {
       "source": "/tchaditech/rd-en",
-      "destination": "/pole-enertech-en#rd",
+      "destination": "/technologies-en#rd",
       "permanent": true
     },
     {
       "source": "/tchaditech/innovations-en",
-      "destination": "/pole-enertech-en#innovations",
+      "destination": "/technologies-en#innovations",
       "permanent": true
     },
     {
       "source": "/tchaditech/recits-en",
-      "destination": "/pole-enertech-en#recits",
+      "destination": "/technologies-en#recits",
       "permanent": true
     },
     {
       "source": "/tchaditech/socle",
-      "destination": "/enertech/#socle",
+      "destination": "/technologies/#socle",
       "permanent": true
     },
     {
       "source": "/tchaditech/rd",
-      "destination": "/enertech/#rd",
+      "destination": "/technologies/#rd",
       "permanent": true
     },
     {
       "source": "/tchaditech/innovations",
-      "destination": "/enertech/#innovations",
+      "destination": "/technologies/#innovations",
       "permanent": true
     },
     {
       "source": "/tchaditech/recits",
-      "destination": "/enertech/#recits",
+      "destination": "/technologies/#recits",
       "permanent": true
     },
     {
       "source": "/tchaditech/:path*",
-      "destination": "/enertech/:path*",
+      "destination": "/technologies/:path*",
       "permanent": true
     },
     {
@@ -1029,8 +1029,7 @@
     {
       "source": "/Dossier_Investisseur_EnerTchad.pptx",
       "destination": "/Fiche_Investisseur_EnerTchad.pdf",
-      "permanent": true,
-      "statusCode": 301
+      "permanent": true
     },
     {
       "source": "/essentiel",
@@ -1100,6 +1099,301 @@
     {
       "source": "/communique/",
       "destination": "/communiques",
+      "permanent": true
+    },
+    {
+      "source": "/tchaditude",
+      "destination": "/academie/",
+      "permanent": true
+    },
+    {
+      "source": "/tchaditude/",
+      "destination": "/academie/",
+      "permanent": true
+    },
+    {
+      "source": "/tchaditude/index",
+      "destination": "/academie/",
+      "permanent": true
+    },
+    {
+      "source": "/tchaditude/index.html",
+      "destination": "/academie/",
+      "permanent": true
+    },
+    {
+      "source": "/tchaditude/:path*",
+      "destination": "/academie/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/enertech",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/index",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/index.html",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/enertech/:path*",
+      "destination": "/technologies/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/greentech",
+      "destination": "/transition-energetique/",
+      "permanent": true
+    },
+    {
+      "source": "/greentech/",
+      "destination": "/transition-energetique/",
+      "permanent": true
+    },
+    {
+      "source": "/greentech/index",
+      "destination": "/transition-energetique/",
+      "permanent": true
+    },
+    {
+      "source": "/greentech/index.html",
+      "destination": "/transition-energetique/",
+      "permanent": true
+    },
+    {
+      "source": "/greentech/:path*",
+      "destination": "/transition-energetique/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/pole-tchaditude-en",
+      "destination": "/academie-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-tchaditude-en.html",
+      "destination": "/academie-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-enertech-en",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-enertech-en.html",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-greentech-en",
+      "destination": "/energy-transition-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-greentech-en.html",
+      "destination": "/energy-transition-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-enerconseils-en",
+      "destination": "/engineering-services-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-enerconseils-en.html",
+      "destination": "/engineering-services-en",
+      "permanent": true
+    },
+    {
+      "source": "/tchadium-en",
+      "destination": "/stations-en",
+      "permanent": true
+    },
+    {
+      "source": "/tchadium-en.html",
+      "destination": "/stations-en",
+      "permanent": true
+    },
+    {
+      "source": "/tchadium",
+      "destination": "/stations",
+      "permanent": true
+    },
+    {
+      "source": "/tchadium.html",
+      "destination": "/stations",
+      "permanent": true
+    },
+    {
+      "source": "/og-tchaditude.jpg",
+      "destination": "/og-academie.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-tchaditude-en.jpg",
+      "destination": "/og-academie-en.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-enertech.jpg",
+      "destination": "/og-technologies.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-enertech-en.jpg",
+      "destination": "/og-technologies-en.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-greentech.jpg",
+      "destination": "/og-transition-energetique.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-greentech-en.jpg",
+      "destination": "/og-transition-energetique-en.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-enerconseils.jpg",
+      "destination": "/og-ingenierie-services.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/og-enerconseils-en.jpg",
+      "destination": "/og-ingenierie-services-en.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/hseq-en",
+      "destination": "/energy-transition-en#hseq",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/impact-en",
+      "destination": "/energy-transition-en#impact",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/transition-en",
+      "destination": "/energy-transition-en#transition",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/patrimoine-en",
+      "destination": "/energy-transition-en#patrimoine",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/hseq",
+      "destination": "/transition-energetique/#hseq",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/impact",
+      "destination": "/transition-energetique/#impact",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/transition",
+      "destination": "/transition-energetique/#transition",
+      "permanent": true
+    },
+    {
+      "source": "/transition-energetique/patrimoine",
+      "destination": "/transition-energetique/#patrimoine",
+      "permanent": true
+    },
+    {
+      "source": "/academie/academie-en",
+      "destination": "/academie-en#academie",
+      "permanent": true
+    },
+    {
+      "source": "/academie/services-en",
+      "destination": "/academie-en#services",
+      "permanent": true
+    },
+    {
+      "source": "/academie/rayonnement-en",
+      "destination": "/academie-en#rayonnement",
+      "permanent": true
+    },
+    {
+      "source": "/academie/partenariats-en",
+      "destination": "/academie-en#partenariats",
+      "permanent": true
+    },
+    {
+      "source": "/academie/academie",
+      "destination": "/academie/#academie",
+      "permanent": true
+    },
+    {
+      "source": "/academie/services",
+      "destination": "/academie/#services",
+      "permanent": true
+    },
+    {
+      "source": "/academie/rayonnement",
+      "destination": "/academie/#rayonnement",
+      "permanent": true
+    },
+    {
+      "source": "/academie/partenariats",
+      "destination": "/academie/#partenariats",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/socle-en",
+      "destination": "/technologies-en#socle",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/rd-en",
+      "destination": "/technologies-en#rd",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/innovations-en",
+      "destination": "/technologies-en#innovations",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/recits-en",
+      "destination": "/technologies-en#recits",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/socle",
+      "destination": "/technologies/#socle",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/rd",
+      "destination": "/technologies/#rd",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/innovations",
+      "destination": "/technologies/#innovations",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/recits",
+      "destination": "/technologies/#recits",
       "permanent": true
     }
   ],

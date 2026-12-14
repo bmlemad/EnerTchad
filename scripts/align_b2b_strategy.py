@@ -91,7 +91,7 @@ def customer_blocks(en):
     contact = '/contact' + suffix
     b2b = contact + '?profil=b2b#ctForm'
     ep = contact + '?profil=ep#ctForm'
-    engineering = '/pole-enerconseils-en#ingenierie' if en else '/enerconseils/#ingenierie'
+    engineering = '/engineering-services-en#ingenierie' if en else '/enerconseils/#ingenierie'
     oilfield = '/amont/services-ep-en' if en else '/amont/services-ep'
     if en:
         return {

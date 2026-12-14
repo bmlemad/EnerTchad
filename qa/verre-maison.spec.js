@@ -74,7 +74,7 @@ for (const theme of ['clair', 'sombre']) {
 
 // Lot 3 du 1er décembre 2026 (« NEXT ») : les gabarits hérités (journal, boutique, fiches produits, outils, glossaire, contact)
 // prennent les deux mêmes recettes. Lot 4 (même soir) : leurs grandes surfaces passent aussi aux deux rayons 18 et 28 px (images exclues).
-const HERITES = ['/intermediaire/sites-en', '/atlas/bassins-champs', '/cibles-2030', '/aval/reseau-en', '/journal-corridor-doba-kribi', '/journal-atlas-secteur-en', '/boutique/en/', '/petrochimie/produits-en', '/enertech/outils-en', '/glossaire-petrolier-en', '/contact-en', '/nos-activites-en'];
+const HERITES = ['/intermediaire/sites-en', '/atlas/bassins-champs', '/cibles-2030', '/aval/reseau-en', '/journal-corridor-doba-kribi', '/journal-atlas-secteur-en', '/boutique/en/', '/petrochimie/produits-en', '/technologies/outils-en', '/glossaire-petrolier-en', '/contact-en', '/nos-activites-en'];
 for (const theme of ['clair', 'sombre']) {
   for (const path of HERITES) {
     test(`${path} ${theme} : deux recettes de verre, deux rayons`, async ({ browser }) => {
@@ -106,7 +106,7 @@ for (const theme of ['clair', 'sombre']) {
 
 // 7 décembre 2026 (audit verre, choix du DG : filet 1 px) : une seule épaisseur de filet sur les surfaces de verre hors scènes
 // (les liserés or de 2 px des bandes et scènes restent des accents), un seul voile pour le verre posé sur photo (88 % depuis le verre architectural du 8 décembre 2026, 58 % avant).
-const MATIERE = ['/investisseurs', '/amont/services-ep-en', '/enertech/outils-en', '/gouvernance', '/journal-corridor-doba-kribi', '/carrieres'];
+const MATIERE = ['/investisseurs', '/amont/services-ep-en', '/technologies/outils-en', '/gouvernance', '/journal-corridor-doba-kribi', '/carrieres'];
 for (const theme of ['clair', 'sombre']) {
   for (const path of MATIERE) {
     test(`${path} ${theme} : filet de 1 px, voile de scène unique`, async ({ browser }) => {

@@ -26,10 +26,10 @@ test('an English page gets the English image in og, twitter and JSON-LD', () => 
 
 test('French and Arabic pages keep the French image and get the current version', () => {
   for (const lang of ['fr', 'ar']) {
-    const out = withEnShareImages(`<html lang="${lang}"><head>${head('og-greentech')}</head></html>`);
-    assert.equal((out.match(/og-greentech\.jpg\?v=20261203b/g) || []).length, 3);
-    assert(!/og-greentech-en\.jpg/.test(out));
-    assert(!/og-greentech\.jpg(?!\?v=20261203b)/.test(out));
+    const out = withEnShareImages(`<html lang="${lang}"><head>${head('og-transition-energetique')}</head></html>`);
+    assert.equal((out.match(/og-transition-energetique\.jpg\?v=20261203b/g) || []).length, 3);
+    assert(!/og-transition-energetique-en\.jpg/.test(out));
+    assert(!/og-transition-energetique\.jpg(?!\?v=20261203b)/.test(out));
     assert.equal(withEnShareImages(out), out);
   }
 });

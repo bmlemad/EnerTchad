@@ -11,7 +11,7 @@ class SearchNavigationTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         cases = {
             'fr': {'/amont/services-ep': 'ingénierie', '/enerconseils': 'ingénierie', '/boutique/clients': 'gestion flottes', '/aval/distribution': 'approvisionnement carburants'},
-            'en': {'/amont/services-ep-en': 'engineering', '/pole-enerconseils-en': 'engineering', '/boutique/en/clients': 'fleet management', '/aval/distribution-en': 'fuel supply'},
+            'en': {'/amont/services-ep-en': 'engineering', '/engineering-services-en': 'engineering', '/boutique/en/clients': 'fleet management', '/aval/distribution-en': 'fuel supply'},
         }
         for lang, offers in cases.items():
             index = root / f'assets/data/recherche-{lang}.json'

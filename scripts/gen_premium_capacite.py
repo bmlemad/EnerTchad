@@ -23,18 +23,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_premium_pole as P  # noqa: E402
 from gen_premium_pole import sp, inner, text, head_block, SUBNAV_JS  # noqa: E402
 
-DUR = (('Durabilité', '/greentech/'), ('Sustainability', '/pole-greentech-en'))
+DUR = (('Durabilité', '/transition-energetique/'), ('Sustainability', '/energy-transition-en'))
 ACT = (('Nos activités', '/nos-activites'), ('What we do', '/nos-activites-en'))
 CAPS = [
     # page, langue, heros, (image conviction, largeur, hauteur), rubrique du fil d Ariane (None : la page est le hub)
-    ('greentech/index.html', 'fr', 'solaire-champ', ('acacia-couchant', 800, 533), None),
-    ('enertech/index.html', 'fr', 'code-numerique', ('datacenter', 800, 449), ACT),
-    ('tchaditude/index.html', 'fr', 'village-sahel', ('casques-chantier', 700, 933), DUR),
+    ('transition-energetique/index.html', 'fr', 'solaire-champ', ('acacia-couchant', 800, 533), None),
+    ('technologies/index.html', 'fr', 'code-numerique', ('datacenter', 800, 449), ACT),
+    ('academie/index.html', 'fr', 'village-sahel', ('casques-chantier', 700, 933), DUR),
     ('enerconseils/index.html', 'fr', 'lac-tchad-espace', ('piste-desert', 800, 640), ACT),
-    ('pole-greentech-en.html', 'en', 'solaire-champ', ('acacia-couchant', 800, 533), None),
-    ('pole-enertech-en.html', 'en', 'code-numerique', ('datacenter', 800, 449), ACT),
-    ('pole-tchaditude-en.html', 'en', 'village-sahel', ('casques-chantier', 700, 933), DUR),
-    ('pole-enerconseils-en.html', 'en', 'lac-tchad-espace', ('piste-desert', 800, 640), ACT),
+    ('energy-transition-en.html', 'en', 'solaire-champ', ('acacia-couchant', 800, 533), None),
+    ('technologies-en.html', 'en', 'code-numerique', ('datacenter', 800, 449), ACT),
+    ('academie-en.html', 'en', 'village-sahel', ('casques-chantier', 700, 933), DUR),
+    ('engineering-services-en.html', 'en', 'lac-tchad-espace', ('piste-desert', 800, 640), ACT),
 ]
 ALT = {
     'solaire-champ': ('Champ de panneaux solaires', 'Solar panel field'),
