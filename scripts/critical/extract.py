@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """CSS critique v4 — union sur plusieurs pages d'un gabarit, clé = nom de feuille.
 collect(base, path, acc) ajoute à acc les règles appliquées au-dessus du pli (CDP, texte source),
-pour 412×915 et 1440×900, thèmes clair et sombre. emit(acc) rend {nom: css} en ordre source.
+pour 360×800, 412×915 et 1440×900, thèmes clair et sombre. emit(acc) rend {nom: css} en ordre source.
 python3 crit4.py <base> <sortie.json> <page> [<page>…]"""
 import gzip
 import json
@@ -18,7 +18,12 @@ MARK = r"""
   return n; })()
 """
 INIT = "try{localStorage.setItem('et-plight','%s');localStorage.setItem('et-jlight','%s');localStorage.setItem('et-audience-consent-v3',JSON.stringify({value:'denied',time:Date.now()}))}catch(e){}"
-CONTEXTS = ((412, 915, True), (1440, 900, False))
+# 14 décembre 2026 : 360×800 ajouté. Extraites à 412 px seulement, les règles réservées aux téléphones étroits
+# (@media max-width 360 à 400 px) manquaient au style essentiel : sur ces écrans le premier écran changeait de
+# hauteur à l'arrivée des feuilles (Projets EN, Contact EN, cadre sectoriel de l'Atlas, investisseurs en arabe).
+# EXTRACT_CONTEXTS="360x800m,393x852m" remplace la liste pour une extraction ciblée (m = téléphone).
+import os as _os
+CONTEXTS = tuple((int(a), int(b.rstrip('m')), b.endswith('m')) for a, b in (x.split('x') for x in _os.environ['EXTRACT_CONTEXTS'].split(','))) if _os.environ.get('EXTRACT_CONTEXTS') else ((360, 800, True), (412, 915, True), (1440, 900, False))
 
 
 def new_acc():
