@@ -73,6 +73,10 @@
   .fam small { margin-left:6px; font:500 12px/1 var(--body); letter-spacing:0; color:var(--mute); font-variant-numeric:tabular-nums; }
   #chips { position:fixed; left:0; right:0; bottom:var(--fh); display:flex; gap:6px; padding:8px 16px; overflow-x:auto; scrollbar-width:none; }
   #chips::-webkit-scrollbar { display:none; }
+  /* 14 December 2026: same correction as the French page — the card ships with its opening content and the two button
+     rows keep their height before the script runs (measured online, phone: layout shift 0.169). */
+  #fams { min-height:31px; }
+  #chips { min-height:49px; }
   .chip { flex:0 0 auto; display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; background:var(--panel); padding:9px 14px 9px 11px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
   .chip:hover { background:rgba(13,18,28,.94); border-color:rgba(255,255,255,.24); }
   .chip[aria-pressed="true"] { border-color:var(--gold); color:var(--gold-ink); background:var(--gold); font-weight:600; }
@@ -115,19 +119,19 @@
 <section id="card" class="glass" aria-live="polite">
   <div class="cardhead">
     <div>
-      <div class="eyebrow" id="ce">Stage 1</div>
-      <h2 id="ct">Overview</h2>
+      <div class="eyebrow" id="ce">Stage 1 · overview</div>
+      <h2 id="ct">The first train</h2>
     </div>
     <div class="step">
       <button id="prev" class="glass" aria-label="Previous unit">‹</button>
       <button id="next" class="glass" aria-label="Next unit">›</button>
     </div>
   </div>
-  <p id="cp" tabindex="0"></p>
+  <p id="cp" tabindex="0">EnerTchad's first targeted mini-refinery: one modular train of 2,000 b/d and its gasoline unit, installed at the field, at Rig-Rig, in Kanem. The plant would run 24 hours a day. Crude and gas come from the neighbouring Sédigui and Rig-Rig fields. The site is run from a control room, with crude metering, fire and gas detection and a satellite link. Diesel, gasoline, kerosene and LPG would leave by truck for the depot hubs.</p>
   <div class="stats">
-    <div class="stat"><b id="k1"></b><span id="l1"></span></div>
-    <div class="stat"><b id="k2"></b><span id="l2"></span></div>
-    <div class="stat"><b id="k3"></b><span id="l3"></span></div>
+    <div class="stat"><b id="k1">2,000 b/d</b><span id="l1">one refining train</span></div>
+    <div class="stat"><b id="k2">1.6 MW</b><span id="l2">power plant, 8 × 200 kW</span></div>
+    <div class="stat"><b id="k3">24/7</b><span id="l3">continuous operation targeted</span></div>
   </div>
   <div class="flows" aria-label="Flow colours">
     <span><i class="dot" style="--c:var(--crude)"></i>Crude</span>
