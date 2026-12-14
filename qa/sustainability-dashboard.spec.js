@@ -319,7 +319,7 @@ for (const [lang, route] of Object.entries(routes)) {
             fields: [target, result, method, period],
             sources: sources.map(([name, url]) => {
               const samePage = url.split('#')[0] === documentUrl;
-              return [name, url, samePage ? url.replace('#', '?#') : url];
+              return [name, url, samePage ? url.replace('#', '?view=source#') : url];
             })
           })));
           const actualHeadings = await rows.locator('dt').allTextContents();
