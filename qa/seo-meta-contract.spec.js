@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/index-en', '/ar', '/amont/', '/aval/', '/greentech/', '/contact'];
+const paths = ['/', '/index-en', '/ar', '/amont/', '/aval/', '/transition-energetique/', '/contact'];
 
 test('SEO — representative pages expose coherent canonical, robots and social metadata', async ({ browser }) => {
   for (const path of paths) {

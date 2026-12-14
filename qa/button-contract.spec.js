@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/amont/', '/aval/', '/greentech/', '/contact'];
+const paths = ['/', '/amont/', '/aval/', '/transition-energetique/', '/contact'];
 
 test('interaction — visible buttons are named and enabled states are truthful', async ({ browser }) => {
   for (const path of paths) {

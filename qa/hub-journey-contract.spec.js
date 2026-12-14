@@ -5,7 +5,7 @@ const journeys = [
   ['/amont/', ['/amont/services-ep', '/boutique/clients', '/contact']],
   ['/aval/', ['/boutique/', '/boutique/clients', '/contact']],
   ['/intermediaire/', ['/configurateur-service-integre', '/boutique/clients', '/contact']],
-  ['/greentech/', ['/greentech/#transition', '/boutique/clients', '/contact']]
+  ['/transition-energetique/', ['/transition-energetique/#transition', '/boutique/clients', '/contact']]
 ];
 
 test('hub journeys — primary CTAs expose intentional destinations', async ({ page }) => {

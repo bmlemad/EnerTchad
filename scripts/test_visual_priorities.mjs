@@ -21,7 +21,7 @@ for(const path of ['contact.html','contact-en.html'])test(`contact shortcut pres
   assert.equal(withVisualPriorities(out),out);
 });
 test('engineering image and preloads use existing fingerprinted technical assets; unrelated pages stay unchanged',()=>{
-  for(const path of ['enerconseils/index.html','pole-enerconseils-en.html']){
+  for(const path of ['enerconseils/index.html','engineering-services-en.html']){
     const out=withVisualPriorities(read(path));
     assert(!out.includes('lac-tchad-espace'));
     assert(out.includes('complexe-industriel-1400.webp?v='));

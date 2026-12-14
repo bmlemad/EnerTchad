@@ -7,7 +7,7 @@ const cases = [
   { path: '/ar', lang: 'ar', dir: 'rtl', locale: 'ar_TD' },
   { path: '/amont/', lang: 'fr', dir: 'ltr' },
   { path: '/aval/', lang: 'fr', dir: 'ltr' },
-  { path: '/greentech/', lang: 'fr', dir: 'ltr' },
+  { path: '/transition-energetique/', lang: 'fr', dir: 'ltr' },
   { path: '/contact', lang: 'fr', dir: 'ltr' }
 ];
 

@@ -15,7 +15,7 @@ class SiteAuditTests(unittest.TestCase):
                     self.assertIn(f'aria-labelledby="{anchor}-title"', source)
             measures = re.search(r'<section id="mesure"[\s\S]*?</section>', source)[0]
             self.assertEqual(measures.count('class="pp-cell"'), 6)
-            for link in (f'/projets{suffix}', f'/investisseurs{suffix}', f'/tchadium{suffix}', f'/cibles-2030{suffix}'):
+            for link in (f'/projets{suffix}', f'/investisseurs{suffix}', f'/stations{suffix}', f'/cibles-2030{suffix}'):
                 self.assertIn(f'href="{link}"', source)
             self.assertIn('aucun export tant que le pays importe' if not suffix else 'no export as long as the country imports', source)
 
@@ -30,7 +30,7 @@ class SiteAuditTests(unittest.TestCase):
             self.assertIn('besoin en fonds de roulement' if not suffix else 'working capital', source)
 
     def test_tchadium_scope_excludes_refining_in_pages_and_build_source(self):
-        for path in ('tchadium.html', 'tchadium-en.html', 'lib/tchadium-positioning.js'):
+        for path in ('stations.html', 'stations-en.html', 'lib/tchadium-positioning.js'):
             source = (ROOT / path).read_text()
             self.assertNotIn('Commercialisation couvre le raffinage', source, path)
             self.assertNotIn('Marketing segment covers refining', source, path)

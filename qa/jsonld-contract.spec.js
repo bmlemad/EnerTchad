@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const paths = ['/', '/amont/', '/aval/', '/greentech/', '/contact'];
+const paths = ['/', '/amont/', '/aval/', '/transition-energetique/', '/contact'];
 
 test('SEO — JSON-LD blocks are valid JSON and use canonical absolute URLs', async ({ browser }) => {
   for (const path of paths) {
