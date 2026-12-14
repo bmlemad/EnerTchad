@@ -60,3 +60,93 @@ for (const [lang, route] of Object.entries(routes)) {
     });
   }
 }
+
+const filterLabels = {
+  fr: ['Thème', 'Statut', 'Réinitialiser les filtres', 'Aucun indicateur'],
+  en: ['Theme', 'Status', 'Reset filters', 'No indicators'],
+  ar: ['الموضوع', 'الحالة', 'إعادة ضبط عوامل التصفية', 'لا توجد مؤشرات']
+};
+const filterCounts = {
+  '': [11, 4, 5, 2],
+  hse: [6, 2, 4, 0],
+  local: [3, 2, 1, 0],
+  gouvernance: [2, 0, 0, 2]
+};
+
+for (const [lang, route] of Object.entries(routes)) {
+  for (const width of [320, 390, 1440]) {
+    test(`forms, anchors and interactive — sustainability dashboard filters ${lang} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(new URL(route + '#donnees-esg', base).href);
+      await page.evaluate(() => document.querySelector('#et-consent')?.remove());
+      const panel = page.locator('#donnees-esg');
+      const [themeLabel, statusLabel, resetLabel, emptyLabel] = filterLabels[lang];
+      const theme = panel.getByRole('combobox', { name: themeLabel, exact: true });
+      const status = panel.getByRole('combobox', { name: statusLabel, exact: true });
+      const reset = panel.getByRole('button', { name: resetLabel });
+      const count = panel.locator('[data-esg-count]');
+      const empty = panel.locator('[data-esg-empty]');
+      const visibleCards = panel.locator('[data-esg-metric]:visible');
+      const number = new Intl.NumberFormat(lang);
+
+      await expect(visibleCards).toHaveCount(11);
+      await theme.focus();
+      await page.keyboard.press('Tab');
+      await expect(status).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(reset).toBeFocused();
+
+      for (const control of [theme, status, reset]) {
+        const box = await control.boundingBox();
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.x).toBeGreaterThanOrEqual(-1);
+        expect(box.x + box.width).toBeLessThanOrEqual(width + 2);
+      }
+
+      for (const [group, counts] of Object.entries(filterCounts)) {
+        await theme.selectOption(group);
+        for (const [index, state] of ['', '0', '1', '2'].entries()) {
+          await status.selectOption(state);
+          const expected = counts[index];
+          await expect(visibleCards).toHaveCount(expected);
+          await expect(count).toHaveText(`${number.format(expected)} / ${number.format(11)}`);
+          if (expected === 0) {
+            await expect(empty).toBeVisible();
+            await expect(empty).toContainText(emptyLabel);
+            await expect(panel.locator('[data-esg-group]:visible')).toHaveCount(0);
+          } else {
+            await expect(empty).toBeHidden();
+            for (const card of await visibleCards.all()) {
+              if (state) await expect(card.locator('[data-esg-state]')).toHaveAttribute('data-esg-state', state);
+              if (group) await expect(card.locator('xpath=../..')).toHaveAttribute('data-esg-group', group);
+            }
+          }
+        }
+      }
+
+      await reset.focus();
+      await page.keyboard.press('Enter');
+      await expect(theme).toHaveValue('');
+      await expect(status).toHaveValue('');
+      await expect(visibleCards).toHaveCount(11);
+      await expect(reset).toBeFocused();
+      await expect(panel.locator('[data-esg-group]:visible')).toHaveCount(3);
+    });
+  }
+}
+
+
+test('forms, anchors and interactive — sustainability dashboard without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    for (const route of Object.values(routes)) {
+      await page.goto(new URL(route + '#donnees-esg', base).href);
+      const panel = page.locator('#donnees-esg');
+      await expect(panel.locator('[data-esg-filters]')).toBeHidden();
+      await expect(panel.locator('[data-esg-metric]:visible')).toHaveCount(11);
+    }
+  } finally {
+    await context.close();
+  }
+});
