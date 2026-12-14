@@ -5,11 +5,13 @@
    ; bassins de Doba, Bongor et du Lac Tchad et champs repris de la carte de l Atlas (atlas/carte.html,
    reperes indicatifs ; generateur : boite englobante du Tchad). Traces stylises, non cartographiques. Pas de reseaux futurs.
    SVG (motif-tchad.svg) charge puis insere en ligne pour que le theme (et-plight) s applique ; styles dans verre-2026.css.
-   Motif fixe depuis le 14 decembre 2026 : plus aucune animation (l oleoduc Doba-Kribi, reserve a l Atlas, est retire). */
+   Motif fixe depuis le 14 decembre 2026 : plus aucune animation (l oleoduc Doba-Kribi, reserve a l Atlas, est retire).
+   L adresse du SVG porte ?v= : le fichier est servi avec max-age=3600 et stale-while-revalidate=86400 ; changer ce
+   parametre a chaque modification du SVG, sinon les navigateurs gardent l ancien trace jusqu a 25 h. */
 (function(){
 if(document.getElementById('uni544'))return;
 var d=document.createElement('div');d.id='uni544';d.className='et-motif';d.setAttribute('aria-hidden','true');
-fetch('/assets/chrome/motif-tchad.svg').then(function(r){return r.ok?r.text():''}).then(function(t){if(t.indexOf('<svg')===0)d.innerHTML=t}).catch(function(){});
+fetch('/assets/chrome/motif-tchad.svg?v=20261214').then(function(r){return r.ok?r.text():''}).then(function(t){if(t.indexOf('<svg')===0)d.innerHTML=t}).catch(function(){});
 document.body.prepend(d);
 })();
 
