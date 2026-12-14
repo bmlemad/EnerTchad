@@ -110,7 +110,10 @@
       const list = printNode(printNode(details, 'dd'), 'ul');
       for (const [label, url] of sources) {
         const link = printNode(printNode(list, 'li'), 'a', label);
-        link.href = url;
+        const source = new URL(url);
+        // An empty query keeps a same-page source an external link in the PDF.
+        if (url.split('#')[0] === location.href.split('#')[0]) source.search = '?';
+        link.href = source.href;
         printNode(link, 'bdi', url, 'esg-print-url').dir = 'ltr';
       }
     }
