@@ -73,6 +73,11 @@
   .fam small { margin-left:6px; font:500 12px/1 var(--body); letter-spacing:0; color:var(--mute); font-variant-numeric:tabular-nums; }
   #chips { position:fixed; left:0; right:0; bottom:var(--fh); display:flex; gap:6px; padding:8px 16px; overflow-x:auto; scrollbar-width:none; }
   #chips::-webkit-scrollbar { display:none; }
+  /* 14 décembre 2026 : la fiche est écrite dans la page avec son contenu d'ouverture (étape 1, vue d'ensemble) et les deux
+     rangées de boutons gardent leur hauteur avant l'arrivée du script — mesure en ligne, téléphone : décalage 0,154,
+     la fiche passant de 232 à 465 px quand le script la remplissait. */
+  #fams { min-height:31px; }
+  #chips { min-height:49px; }
   .chip { flex:0 0 auto; display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; background:var(--panel); padding:9px 14px 9px 11px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
   .chip:hover { background:rgba(13,18,28,.94); border-color:rgba(255,255,255,.24); }
   .chip[aria-pressed="true"] { border-color:var(--gold); color:var(--gold-ink); background:var(--gold); font-weight:600; }
@@ -115,19 +120,19 @@
 <section id="card" class="glass" aria-live="polite">
   <div class="cardhead">
     <div>
-      <div class="eyebrow" id="ce">Étape 1</div>
-      <h2 id="ct">Vue d'ensemble</h2>
+      <div class="eyebrow" id="ce">Étape 1 · vue d'ensemble</div>
+      <h2 id="ct">Le premier train</h2>
     </div>
     <div class="step">
       <button id="prev" class="glass" aria-label="Équipement précédent">‹</button>
       <button id="next" class="glass" aria-label="Équipement suivant">›</button>
     </div>
   </div>
-  <p id="cp" tabindex="0"></p>
+  <p id="cp" tabindex="0">Première mini-raffinerie visée par EnerTchad : un train modulaire de 2 000 b/j et son unité essence, installés au champ, à Rig-Rig, dans le Kanem. L'usine tournerait 24 heures sur 24. Le brut et le gaz viennent des champs voisins de Sédigui et de Rig-Rig. Le site est conduit depuis une salle de contrôle, avec comptage du brut, détection feu et gaz et liaison par satellite. Gazole, essence, kérosène et GPL partiraient par camions vers les hubs-dépôts.</p>
   <div class="stats">
-    <div class="stat"><b id="k1"></b><span id="l1"></span></div>
-    <div class="stat"><b id="k2"></b><span id="l2"></span></div>
-    <div class="stat"><b id="k3"></b><span id="l3"></span></div>
+    <div class="stat"><b id="k1">2 000 b/j</b><span id="l1">un train de raffinage</span></div>
+    <div class="stat"><b id="k2">1,6 MW</b><span id="l2">centrale, 8 × 200 kW</span></div>
+    <div class="stat"><b id="k3">24 h/24</b><span id="l3">marche continue visée</span></div>
   </div>
   <div class="flows" aria-label="Couleurs des flux">
     <span><i class="dot" style="--c:var(--crude)"></i>Brut</span>
