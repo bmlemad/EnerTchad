@@ -309,10 +309,19 @@ for (const [lang, route] of Object.entries(routes)) {
           const reportContent = await rows.evaluateAll(items => items.map(item => ({
             title: item.querySelector('h2').textContent,
             fields: Array.from(item.querySelectorAll('dd')).slice(0, 4).map(dd => dd.textContent),
-            sources: Array.from(item.querySelectorAll('li a')).map(link => [link.firstChild.textContent, link.href])
+            sources: Array.from(item.querySelectorAll('li a')).map(link => [
+              link.firstChild.textContent, link.querySelector('bdi').textContent, link.href
+            ])
           })));
-          expect(reportContent).toEqual(selected.map(([title, , , target, result, method, period, sources]) =>
-            ({ title, fields: [target, result, method, period], sources })));
+          const documentUrl = page.url().split('#')[0];
+          expect(reportContent).toEqual(selected.map(([title, , , target, result, method, period, sources]) => ({
+            title,
+            fields: [target, result, method, period],
+            sources: sources.map(([name, url]) => {
+              const samePage = url.split('#')[0] === documentUrl;
+              return [name, url, samePage ? url.replace('#', '?view=source#') : url];
+            })
+          })));
           const actualHeadings = await rows.locator('dt').allTextContents();
           expect(actualHeadings).toEqual(selected.flatMap(() => exportCopy[lang][1].slice(3)));
 
