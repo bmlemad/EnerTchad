@@ -1077,7 +1077,7 @@ html.et-plight #nav .logo-img{background-image:url("data:image/svg+xml,%3Csvg%20
 
 /* Feuille Activités de la barre mobile : panneau centré (17 oct. 2026) */
 #nezDim{position:fixed;inset:0;z-index:9998;background:rgba(5,12,22,.55)}
-#nezSheet{position:fixed;left:50%;z-index:9999;width:min(calc(100vw - 24px),420px);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--et-glass-solid,#faf8f3);color:var(--et-glass-ink,#0a1a2f);box-shadow:0 18px 48px rgba(0,0,0,.35);border:1px solid rgba(201,162,74,.35);transform:translate(-50%,-50%);animation:nzs .18s ease-out;outline:0}
+#nezSheet{position:fixed;left:50%;z-index:9999;width:min(calc(100vw - 24px),420px);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--et-glass-solid,#ffffff);color:var(--et-glass-ink,#0a1a2f);box-shadow:0 18px 48px rgba(0,0,0,.35);border:1px solid rgba(201,162,74,.35);transform:translate(-50%,-50%);animation:nzs .18s ease-out;outline:0}
 #nezDim[hidden],#nezSheet[hidden]{display:none}
 @keyframes nzs{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
 @media(prefers-reduced-motion:reduce){#nezSheet{animation:none}}
@@ -1110,7 +1110,7 @@ html:not(.et-plight):not(.et-jlight) #nav .brand .et-logo{color:#F8F5EA;--et-log
 /* et-lot29-focus:start */
 /* Lot 29 (B2) : un seul style de focus clavier — anneau or 2 px decale de 2 px, lisere 4 px. */
 :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #C9A24A;outline-offset:2px;box-shadow:0 0 0 4px var(--et-ink-900,#0A1A2F)}
-html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#FAF8F3);outline-color:var(--et-gold-700,#7A5A12)}
+html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#ffffff);outline-color:var(--et-gold-700,#7A5A12)}
 /* et-lot29-focus:end */
 
 /* et-lot29-verre:start */
