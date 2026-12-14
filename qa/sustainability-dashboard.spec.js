@@ -325,9 +325,9 @@ for (const [lang, route] of Object.entries(routes)) {
 }
 
 const shareCopy = {
-  fr: ['Copier le lien', 'Lien copié.', 'Copiez ce lien', 'Lien à partager'],
-  en: ['Copy link', 'Link copied.', 'Copy this link', 'Link to share'],
-  ar: ['نسخ الرابط', 'تم نسخ الرابط.', 'انسخ الرابط', 'رابط المشاركة']
+  fr: ['Copier le lien', 'Lien copié.', 'Copiez le lien ci-dessous pour partager cette vue.', 'Lien à partager'],
+  en: ['Copy link', 'Link copied.', 'Copy the link below to share this view.', 'Link to share'],
+  ar: ['نسخ الرابط', 'تم نسخ الرابط.', 'انسخ الرابط أدناه لمشاركة هذا العرض.', 'رابط المشاركة']
 };
 
 for (const [lang, route] of Object.entries(routes)) {
@@ -413,7 +413,7 @@ for (const [lang, route] of Object.entries(routes)) {
         await page.evaluate(() => { window.qaClipboardDenied = true; });
         await panel.locator('[data-esg-reset]').click();
         await click();
-        await expect(feedback).toContainText(manual);
+        await expect(feedback).toHaveText(manual);
         await expect(input).toBeVisible();
         await expect(input).toBeFocused();
         await expect(input).toHaveValue(new URL(route + '#donnees-esg', base).href);
