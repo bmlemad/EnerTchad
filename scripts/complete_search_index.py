@@ -21,9 +21,9 @@ SECTIONS = (
     ('/communique/', ('Communiqués', 'Press releases')), ('/atlas/', ('Atlas', 'Atlas')), ('/amont/', ('Exploration & Production', 'Exploration & Production')),
     ('/intermediaire/', ('Transport & Logistique', 'Transport & Logistics')), ('/aval/raffinage', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/aval/rig-rig', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')),
     ('/aval/', ('Distribution & Commercialisation', 'Distribution & Marketing')),
-    ('/petrochimie/', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/greentech/', ('GreenTech', 'GreenTech')),
-    ('/enertech/', ('EnerTech', 'EnerTech')), ('/ingenierie-services', ('Ingénierie & Services', 'Engineering & Services')),
-    ('/tchaditude/', ('Tchaditude', 'Tchaditude')), ('/boutique/', ('Solutions clients', 'Client solutions')),
+    ('/petrochimie/', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/greentech/', ('Durabilité', 'Sustainability')),
+    ('/enertech/', ('Technologies', 'Technology')), ('/ingenierie-services', ('Ingénierie & Services', 'Engineering & Services')),
+    ('/tchaditude/', ('Académie EnerTchad', 'EnerTchad Academy')), ('/boutique/', ('Solutions clients', 'Client solutions')),
     ('/journal-', ('Carnets', 'Notebooks')),
 )
 
