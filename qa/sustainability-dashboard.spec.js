@@ -271,7 +271,6 @@ for (const [lang, route] of Object.entries(routes)) {
         });
         await page.goto(new URL(route + '#donnees-esg', base).href);
         await page.evaluate(() => document.querySelector('#et-consent')?.remove());
-        const url = page.url();
         const panel = page.locator('#donnees-esg');
         const link = panel.getByRole('link', { name: pdfLabels[lang], exact: true });
         const theme = panel.locator('#esg-filter-theme');
@@ -300,6 +299,7 @@ for (const [lang, route] of Object.entries(routes)) {
           }
           const file = `enertchad-cibles-2030-${lang}-${selectedTheme || 'all'}-${selectedStatus || 'all'}.pdf`;
           await expect(link).toHaveAttribute('href', '/cibles-2030-pdf/' + file);
+          const url = page.url();
           const [download] = await Promise.all([
             page.waitForEvent('download'),
             isMobile ? link.tap() : link.press('Enter')
