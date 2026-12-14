@@ -1,7 +1,26 @@
 (() => {
+  const filterKeys = ['theme', 'status'];
+
+  function filterUrl(path, values) {
+    const url = new URL(path, location.origin);
+    for (const key of filterKeys) {
+      const value = values.get(key);
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    return url;
+  }
+
+  const relativeUrl = url => url.pathname + url.search + url.hash;
   const panel = document.querySelector('#donnees-esg');
   const filters = panel?.querySelector('[data-esg-filters]');
-  if (!filters) return;
+  if (!filters) {
+    const incoming = new URLSearchParams(location.search);
+    for (const link of document.querySelectorAll('[data-esg-backlink]')) {
+      link.setAttribute('href', relativeUrl(filterUrl(link.href, incoming)));
+    }
+    return;
+  }
 
   const theme = filters.querySelector('#esg-filter-theme');
   const status = filters.querySelector('#esg-filter-status');
@@ -13,6 +32,9 @@
   const filterControls = Object.entries({ theme, status });
   const languagePaths = Array.from(panel.querySelectorAll('.esg-language a[href]'), link => link.pathname);
   const defaultLanguageLinks = new WeakMap();
+  const factsheetLinks = Array.from(panel.querySelectorAll('[data-esg-factsheet]'),
+    link => [link, link.getAttribute('href')]);
+  const selectedFilters = () => new Map(filterControls.map(([key, select]) => [key, select.value]));
   const headers = JSON.parse(exportButton.dataset.esgExport);
   const root = document.documentElement;
   const summary = filters.querySelector('[data-esg-count]');
@@ -51,15 +73,25 @@
     } else {
       pdfLink.removeAttribute('href');
     }
-    updateLanguageLinks();
+    const selected = selectedFilters();
+    updateLanguageLinks(selected);
+    for (const [link, href] of factsheetLinks) {
+      link.setAttribute('href', relativeUrl(filterUrl(href, selected)));
+    }
   }
 
-  theme.addEventListener('change', update);
-  status.addEventListener('change', update);
+  function updateSelection() {
+    const url = filterUrl(location.href, selectedFilters());
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    update();
+  }
+
+  theme.addEventListener('change', updateSelection);
+  status.addEventListener('change', updateSelection);
   filters.querySelector('[data-esg-reset]').addEventListener('click', () => {
     theme.value = '';
     status.value = '';
-    update();
+    updateSelection();
   });
   function quoteCsv(value) {
     // Keep text from being interpreted as a spreadsheet formula.
@@ -88,29 +120,26 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
   });
 
-  function filteredUrl(path) {
-    const url = new URL(path, location.origin);
-    for (const [key, select] of filterControls) {
-      if (select.value) url.searchParams.set(key, select.value);
-    }
+  function dashboardUrl(path, values) {
+    const url = filterUrl(path, values);
     url.hash = panel.id;
     return url;
   }
 
-  function updateLanguageLinks() {
+  function updateLanguageLinks(selected) {
     for (const path of languagePaths) {
-      const url = filteredUrl(path);
+      const url = dashboardUrl(path, selected);
       const links = document.querySelectorAll(`a[href="${path}"], a[href="${path}#${panel.id}"], a[href^="${path}?"]`);
       for (const link of links) {
         const current = link.getAttribute('href');
         if (!defaultLanguageLinks.has(link)) defaultLanguageLinks.set(link, current);
-        const target = url.search ? url.pathname + url.search + url.hash : defaultLanguageLinks.get(link);
+        const target = url.search ? relativeUrl(url) : defaultLanguageLinks.get(link);
         if (current !== target) link.setAttribute('href', target);
       }
     }
   }
 
-  const shareUrl = () => filteredUrl(shareButton.dataset.esgShare).href;
+  const shareUrl = () => dashboardUrl(shareButton.dataset.esgShare, selectedFilters()).href;
 
   shareButton.addEventListener('click', async () => {
     const url = shareUrl();
@@ -129,13 +158,17 @@
     }
   });
 
-  const incoming = new URLSearchParams(location.search);
-  for (const [key, select] of filterControls) {
-    const value = incoming.get(key);
-    select.value = Array.from(select.options).some(option => option.value === value) ? value : '';
+  function restoreSelection() {
+    const incoming = new URLSearchParams(location.search);
+    for (const [key, select] of filterControls) {
+      const value = incoming.get(key);
+      select.value = Array.from(select.options).some(option => option.value === value) ? value : '';
+    }
+    update();
   }
 
-  window.addEventListener('pageshow', update);
-  update();
+  window.addEventListener('pageshow', restoreSelection);
+  window.addEventListener('popstate', restoreSelection);
+  restoreSelection();
   filters.hidden = false;
 })();
