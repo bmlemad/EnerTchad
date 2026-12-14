@@ -323,3 +323,111 @@ for (const [lang, route] of Object.entries(routes)) {
     });
   }
 }
+
+const shareCopy = {
+  fr: ['Copier le lien', 'Lien copié.', 'Copiez le lien ci-dessous pour partager cette vue.', 'Lien à partager'],
+  en: ['Copy link', 'Link copied.', 'Copy the link below to share this view.', 'Link to share'],
+  ar: ['نسخ الرابط', 'تم نسخ الرابط.', 'انسخ الرابط أدناه لمشاركة هذا العرض.', 'رابط المشاركة']
+};
+
+for (const [lang, route] of Object.entries(routes)) {
+  for (const width of [390, 1440]) {
+    test(`forms, anchors and interactive — sustainability dashboard share ${lang} ${width}`, async ({ browser }) => {
+      const isMobile = width < 768;
+      const context = await browser.newContext({ viewport: { width, height: 900 }, isMobile, hasTouch: isMobile });
+      const restored = await browser.newContext({ viewport: { width, height: 900 }, isMobile, hasTouch: isMobile });
+      try {
+        await context.addInitScript(() => {
+          Object.defineProperty(navigator, 'clipboard', {
+            configurable: true,
+            value: {
+              async writeText(value) {
+                if (window.qaClipboardDenied) throw new DOMException('Denied', 'NotAllowedError');
+                window.qaCopiedLink = value;
+              }
+            }
+          });
+        });
+        const page = await context.newPage();
+        const receiver = await restored.newPage();
+        const original = new URL(route + '?qa_tracking=discard#donnees-esg', base);
+        await page.goto(original.href);
+        await page.evaluate(() => document.querySelector('#et-consent')?.remove());
+        const [buttonLabel, copied, manual, linkLabel] = shareCopy[lang];
+        const panel = page.locator('#donnees-esg');
+        const button = panel.getByRole('button', { name: buttonLabel, exact: true });
+        const feedback = panel.locator('[data-esg-share-feedback]');
+        const input = panel.getByRole('textbox', { name: linkLabel, exact: true });
+        const theme = panel.locator('#esg-filter-theme');
+        const status = panel.locator('#esg-filter-status');
+        const click = () => isMobile ? button.tap() : button.press('Enter');
+
+        await expect(button).toBeVisible();
+        const box = await button.boundingBox();
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.x).toBeGreaterThanOrEqual(-1);
+        expect(box.x + box.width).toBeLessThanOrEqual(width + 2);
+        await expect(input).toBeHidden();
+
+        for (const [selectedTheme, selectedStatus, count] of [
+          ['', '', 11],
+          ['hse', '', 6],
+          ['', '2', 2],
+          ['local', '0', 2],
+          ['local', '2', 0]
+        ]) {
+          await theme.selectOption(selectedTheme);
+          await status.selectOption(selectedStatus);
+          const intended = new URL(route, base);
+          if (selectedTheme) intended.searchParams.set('theme', selectedTheme);
+          if (selectedStatus) intended.searchParams.set('status', selectedStatus);
+          intended.hash = 'donnees-esg';
+
+          await click();
+          await expect(feedback).toHaveText(copied);
+          const link = await page.evaluate(() => window.qaCopiedLink);
+          expect(link).toBe(intended.href);
+          await expect(page).toHaveURL(original.href);
+          const cards = panel.locator('[data-esg-metric]:visible');
+          await expect(cards).toHaveCount(count);
+          const expectedKeys = await cards.evaluateAll(items => items.map(item => item.dataset.esgMetric));
+
+          await receiver.goto(link);
+          const received = receiver.locator('#donnees-esg');
+          await expect(receiver.locator('html')).toHaveAttribute('lang', lang);
+          if (lang === 'ar') await expect(receiver.locator('html')).toHaveAttribute('dir', 'rtl');
+          await expect(received.locator('#esg-filter-theme')).toHaveValue(selectedTheme);
+          await expect(received.locator('#esg-filter-status')).toHaveValue(selectedStatus);
+          const visible = received.locator('[data-esg-metric]:visible');
+          await expect(visible).toHaveCount(count);
+          expect(await visible.evaluateAll(items => items.map(item => item.dataset.esgMetric))).toEqual(expectedKeys);
+          if (count === 0) {
+            await expect(received.locator('[data-esg-empty]')).toBeVisible();
+            await expect(received.locator('[data-esg-pdf]')).toBeDisabled();
+          } else {
+            await expect(received.locator('[data-esg-pdf]')).toHaveAttribute('href',
+              `/cibles-2030-pdf/enertchad-cibles-2030-${lang}-${selectedTheme || 'all'}-${selectedStatus || 'all'}.pdf`);
+          }
+        }
+
+        await page.evaluate(() => { window.qaClipboardDenied = true; });
+        await panel.locator('[data-esg-reset]').click();
+        await click();
+        await expect(feedback).toHaveText(manual);
+        await expect(input).toBeVisible();
+        await expect(input).toBeFocused();
+        await expect(input).toHaveValue(new URL(route + '#donnees-esg', base).href);
+        await theme.selectOption('hse');
+        await expect(input).toBeHidden();
+        await expect(feedback).toBeEmpty();
+
+        await receiver.goto(new URL(route + '?theme=unknown&status=0#donnees-esg', base).href);
+        await expect(receiver.locator('#esg-filter-theme')).toHaveValue('');
+        await expect(receiver.locator('#esg-filter-status')).toHaveValue('0');
+        await expect(receiver.locator('#donnees-esg [data-esg-metric]:visible')).toHaveCount(4);
+      } finally {
+        await Promise.all([context.close(), restored.close()]);
+      }
+    });
+  }
+}
