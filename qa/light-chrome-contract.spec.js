@@ -54,7 +54,7 @@ test.describe('chrome allégé — règle hybride du lot 102', () => {
         if (width >= 1241) {
           expect(top.ubar, label + ' bande d\'outils présente').toBeGreaterThan(0);
           expect(top.ubar, label + ' bande d\'outils').toBeLessThanOrEqual(40);
-          expect(top.utools, label + ' outils de la bande').toBe(8); // 13 déc. 2026 : Fournisseurs, Investisseurs et Presse ajoutés à la bande
+          expect(top.utools, label + ' outils de la bande').toBe(9); // 13 déc. 2026 : Fournisseurs, Investisseurs et Presse ajoutés à la bande ; 14 déc. 2026 (audit des menus, décision du DG) : Espace clients
           expect(top.overflow, label + ' débordement').toBeLessThanOrEqual(0);
           expect(top.bar, label + ' barre principale').toBeLessThanOrEqual(110);
           expect(top.nav, label + ' en-tête en haut').toBeLessThanOrEqual(150);
