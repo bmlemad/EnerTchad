@@ -47,6 +47,11 @@ RULES = [
     # 1er décembre 2026 : TchadiTech devient EnerTech (marque de STIM SA) ; l’ancien nom ne survit que dans les textes figés
     # et dans le rappel « la marque TchadiTech … sous le nom EnerTech » du bandeau de lib/stim-brands.js.
     ('TchadiTech devient EnerTech, marque de STIM SA (01/12)', re.compile(r"(?<!')TchadiTech")),
+    # 14 décembre 2026 (décision du DG) : plus de sous-marques sur le site. Les segments et activités portent leur nom
+    # (Académie EnerTchad, Technologies, Durabilité, Ingénierie & Services) ; les anciens noms ne survivent que dans les
+    # communiqués publiés, les adresses et les mots-clés de recherche en minuscules.
+    ('plus de sous-marques de segment (14/12)', re.compile(
+        r"(?<![A-Za-z/._\-#'])(?:EnerTech|GreenTech|Tchaditude|TchadiTude|EnerConseils)(?![A-Za-z])")),
 ]
 
 
@@ -72,7 +77,12 @@ def main():
             text = re.sub(r'\{[^{}]*— (?:Journal|Carnet)[^{}]*\}', '', text)
             # Commentaires de code (historique des décisions) : non publiés.
             text = re.sub(r'(?m)^\s*//.*$', '', text)
+        # Commentaires CSS et HTML : non publiés.
+        text = re.sub(r'/\*.*?\*/|<!--.*?-->', '', text, flags=re.S)
         for name, rx in RULES:
+            # Sources des PDF : alignées dans un lot à part (les PDF doivent être régénérés).
+            if '14/12' in name and rel.startswith('docs-sources/'):
+                continue
             for m in rx.finditer(text):
                 extrait = text[max(0, m.start() - 50):m.end() + 30].replace('\n', ' ')
                 errors.append(f'{rel} — {name} : « …{extrait}… »')
