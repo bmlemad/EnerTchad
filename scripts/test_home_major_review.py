@@ -43,7 +43,7 @@ class HomepageReview(unittest.TestCase):
   self.assertIn('Company in formation · no asset in operation' if en else 'Société en constitution · aucun actif en exploitation',main)
   self.assertIn('Target published · not measured' if en else 'Cible publiée · non mesurée',main)
   self.assertGreaterEqual(main.count('im-status-vise'),9)
-  self.assertIn('homologation des prix' if not en else 'price approval by the State',main)
+  self.assertIn('prix homologué' if not en else 'approved price',main)  # 14 déc. 2026 : prix homologué partout
   # refonte du 23 novembre 2026 (maquette validée par le DG) : sept sections — les six blocs plus « Actualités » —, dans l'ordre
   self.assertEqual(re.findall(r'<section id="([^"]+)"',main),[x[4:-1] for x in NEW_ORDER])
   # contact : quatre sorties, dont le besoin professionnel et le formulaire
@@ -83,8 +83,9 @@ class HomepageReview(unittest.TestCase):
   # vision (refonte du 23 novembre 2026) : bandeau de quatre chiffres clés, dont le zéro actif ; les trois piliers sont sur la page Société
   vision=re.search(r'<section id="vision".*?</section>',main,re.S)[0]
   self.assertEqual(vision.count('<li>'),0)
-  # 23 novembre 2026 (DG) : le prix à la pompe visé, environ la moitié du barème officiel 2026, remplace le nombre de segments.
-  self.assertEqual(re.findall(r'<dd>([^<]+)</dd>',vision),['100 M FCFA','≈\u00a0½','80%' if en else '80 %','0'])
+  # 23 novembre 2026 (DG) : le prix à la pompe visé remplace le nombre de segments.
+  # 14 décembre 2026 (DG) : « prix homologué partout » remplace « moitié du barème » ; le repère devient 23 provinces desservies.
+  self.assertEqual(re.findall(r'<dd>([^<]+)</dd>',vision),['100 M FCFA','23','80%' if en else '80 %','0'])
   # 24 novembre 2026 (verre institutionnel) : les cartes de communiqués quittent l'accueil pour le Centre de connaissances ;
   # seule la ligne « Dernier communiqué » sous le bandeau reste, écrite au build
   self.assertNotIn('data-et-news',main)
