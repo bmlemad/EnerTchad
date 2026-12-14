@@ -7,6 +7,10 @@
   const status = filters.querySelector('#esg-filter-status');
   const exportButton = filters.querySelector('[data-esg-export]');
   const pdfLink = filters.querySelector('[data-esg-pdf]');
+  const shareButton = filters.querySelector('[data-esg-share]');
+  const shareFeedback = filters.querySelector('[data-esg-share-feedback]');
+  const shareInput = filters.querySelector('[data-esg-share-url]');
+  const filterControls = Object.entries({ theme, status });
   const headers = JSON.parse(exportButton.dataset.esgExport);
   const root = document.documentElement;
   const summary = filters.querySelector('[data-esg-count]');
@@ -22,6 +26,8 @@
   const number = new Intl.NumberFormat(root.lang);
 
   function update() {
+    shareFeedback.textContent = '';
+    shareInput.hidden = true;
     let visible = 0;
     for (const { group, cards } of groups) {
       const matchesTheme = !theme.value || group.dataset.esgGroup === theme.value;
@@ -78,6 +84,38 @@
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
   });
+
+  function shareUrl() {
+    const url = new URL(shareButton.dataset.esgShare, location.origin);
+    for (const [key, select] of filterControls) {
+      if (select.value) url.searchParams.set(key, select.value);
+    }
+    url.hash = panel.id;
+    return url.href;
+  }
+
+  shareButton.addEventListener('click', async () => {
+    const url = shareUrl();
+    shareFeedback.textContent = '';
+    shareInput.hidden = true;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (shareUrl() === url) shareFeedback.textContent = shareFeedback.dataset.copied;
+    } catch {
+      if (shareUrl() !== url) return;
+      shareFeedback.textContent = shareFeedback.dataset.manual;
+      shareInput.value = url;
+      shareInput.hidden = false;
+      shareInput.focus();
+      shareInput.select();
+    }
+  });
+
+  const incoming = new URLSearchParams(location.search);
+  for (const [key, select] of filterControls) {
+    const value = incoming.get(key);
+    select.value = Array.from(select.options).some(option => option.value === value) ? value : '';
+  }
 
   window.addEventListener('pageshow', update);
   update();
