@@ -319,6 +319,10 @@ for (const [lang, route] of Object.entries(routes)) {
           await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
           await expect(report).toBeVisible();
           await expect(panel).toBeHidden();
+          expect(await report.evaluate(el => Array.from(document.body.children).filter(node => node !== el).every(node => {
+            const style = getComputedStyle(node);
+            return style.display === 'none' || style.visibility === 'hidden';
+          }))).toBe(true);
           expect(await report.evaluate(el => getComputedStyle(el).direction)).toBe(lang === 'ar' ? 'rtl' : 'ltr');
           expect(await rows.first().evaluate(el => getComputedStyle(el).breakInside)).toBe('avoid');
           const overflow = await report.evaluate(el => Array.from(el.querySelectorAll('h1,h2,dd,li')).some(
