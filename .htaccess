@@ -1238,6 +1238,7 @@ RewriteRule ^ - [END]
   Header always set Cache-Control "public, max-age=3600, stale-while-revalidate=86400" "expr=%{REQUEST_URI} =~ m#^/assets/data/.*$#"
   Header always set Cache-Control "public, max-age=604800, stale-while-revalidate=86400" "expr=%{REQUEST_URI} =~ m#^/assets/images/.*$#"
   Header always set Cache-Control "public, max-age=604800, stale-while-revalidate=86400" "expr=%{REQUEST_URI} =~ m#^/assets/img/.*$#"
+  Header always set Content-Disposition "attachment" "expr=%{REQUEST_URI} =~ m#^/cibles\-2030\-pdf/.*$#"
   <FilesMatch "\.html$">
     Header always set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
