@@ -6,7 +6,7 @@
 @M{
   --pp-paper:var(--et-white,#FFFFFF);--pp-mist:var(--et-mist,#F4F5F7);--pp-ink:var(--et-ink-900,#0A1A2F);--pp-ink2:var(--et-ink-600,#4B5870);--pp-line:var(--et-line-light,#E3E6EB);
   --pp-gold:var(--et-gold-500,#B8913A);--pp-gold-ink:var(--et-gold-700,#7A5A12);--pp-night-ink:#F3F1EC;--pp-night-2:#B4BDCB;--pp-gold-night:var(--et-gold-300,#D9B567);
-  --pp-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--pp-sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pp-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--pp-sans:"Inter",InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif;
   --pp-wrap:1200px;
   display:block;background:var(--pp-paper);color:var(--pp-ink);font:400 17px/1.6 var(--pp-sans);
   padding:0;margin:0;max-width:none;position:relative;z-index:1}
