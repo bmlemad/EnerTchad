@@ -86,8 +86,8 @@ def main():
         # Commentaires CSS et HTML : non publiés.
         text = re.sub(r'/\*.*?\*/|<!--.*?-->', '', text, flags=re.S)
         for name, rx in RULES:
-            # Sources des PDF : alignées dans un lot à part (les PDF doivent être régénérés).
-            if '14/12' in name and rel.startswith('docs-sources/'):
+            # Journal des régénérations des PDF : historique daté, cite les anciens noms.
+            if '14/12' in name and rel == 'docs-sources/README.md':
                 continue
             for m in rx.finditer(text):
                 extrait = text[max(0, m.start() - 50):m.end() + 30].replace('\n', ' ')
