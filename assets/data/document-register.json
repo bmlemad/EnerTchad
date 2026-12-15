@@ -34,8 +34,8 @@
       "evidence_status": "published",
       "document_date": "2026-11",
       "document_updated": "2026-12",
-      "bytes": 13161,
-      "git_blob_sha": "232d74cea8f4168c187690a8f6c8b9eb044514ae"
+      "bytes": 13164,
+      "git_blob_sha": "264cc80603f1df0711e014aadca3891c7a80b640"
     },
     {
       "id": "progress-2026",
@@ -51,8 +51,8 @@
       "document_date": "2026-11",
       "document_updated": "2026-12",
       "version": "2026",
-      "bytes": 59139,
-      "git_blob_sha": "48f773dbfb7aadfffe793dc066f3e85126082e4c"
+      "bytes": 59096,
+      "git_blob_sha": "5bb8af09ea8a1916811e5156aba30a133cbe6798"
     },
     {
       "id": "investor-calendar-fr",
@@ -167,8 +167,9 @@
       "status": "published",
       "evidence_status": "published",
       "document_date": "2026-10",
-      "bytes": 100851,
-      "git_blob_sha": "acf5934c6d59fe3191179a3867954025806b0eb2"
+      "document_updated": "2026-12",
+      "bytes": 91650,
+      "git_blob_sha": "b3f7b5cef5c3140038bb698b3c0351689a1e8af5"
     },
     {
       "id": "technical-midstream",
@@ -183,8 +184,8 @@
       "evidence_status": "published",
       "document_date": "2026-12",
       "document_updated": "2026-12",
-      "bytes": 65567,
-      "git_blob_sha": "0aed12540858fee4419bb0d9ae3e9477bfeda683"
+      "bytes": 65473,
+      "git_blob_sha": "45b77841af5a99e0cbd751ed100680a04fc27541"
     },
     {
       "id": "technical-midstream-en",
@@ -199,8 +200,8 @@
       "evidence_status": "published",
       "document_date": "2026-12",
       "document_updated": "2026-12",
-      "bytes": 65355,
-      "git_blob_sha": "59e1ad88bea6ac6049cf56ea1a9dcf92a13544d4"
+      "bytes": 65284,
+      "git_blob_sha": "e3d6ca145b809d1041eb22bf8184c91aca0a1504"
     },
     {
       "id": "technical-downstream",
@@ -215,8 +216,8 @@
       "evidence_status": "published",
       "document_date": "2026-10",
       "document_updated": "2026-12",
-      "bytes": 67395,
-      "git_blob_sha": "81bf260ff3552f67ac4d85a2ba65dcd3e88ae3d8"
+      "bytes": 67160,
+      "git_blob_sha": "a52b3909a56b02e381d838b0b37a4c73b7c59021"
     },
     {
       "id": "technical-downstream-en",
@@ -231,8 +232,8 @@
       "evidence_status": "published",
       "document_date": "2026-10",
       "document_updated": "2026-12",
-      "bytes": 66031,
-      "git_blob_sha": "7bf70799271f535e0140435c14bee5390ede753d"
+      "bytes": 65702,
+      "git_blob_sha": "a13eaeaea2fe2f1ea57fee9ad1cbda5e78c8371f"
     },
     {
       "id": "brochure-fr",
@@ -247,8 +248,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 93581,
-      "git_blob_sha": "0b904e96d3a0720e2751c6224126709a55707a2f"
+      "bytes": 93142,
+      "git_blob_sha": "34159b554b92ada7177370166ca06dd625ceefa0"
     },
     {
       "id": "brochure-en",
@@ -263,8 +264,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 90799,
-      "git_blob_sha": "f61121cd1a9020414093918dcbf12136b3dcc347"
+      "bytes": 90484,
+      "git_blob_sha": "b60f48cb3ea444b550fe25c0b1950ae00f8b2ac2"
     },
     {
       "id": "factsheet-ar",
