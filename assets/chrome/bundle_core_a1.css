@@ -2032,3 +2032,13 @@ html:not(.et-plight):not(.et-jlight) .nav-trigger.is-active:not(#e1):not(#e2){co
 
 /* Ch531 - la colonne chaine & capacites (8 pastilles) etait plus dense que ses voisines : deux colonnes. */
 footer .foot-poles{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;justify-items:start}
+
+/* 15 dec. 2026 (decision du DG) : sujets regroupes par segment (lib/segment-topics.js). */
+.seg-topics{box-sizing:border-box;max-width:1180px;margin:48px auto 0;padding:28px 20px 12px;border-top:1px solid rgba(127,140,160,.35)}
+.seg-topics-k{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.seg-topics h2{margin:0 0 14px;font-size:1.4rem;line-height:1.25}
+.seg-topics ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px;margin:0;padding:0;list-style:none}
+.seg-topics li a{display:block;padding:11px 0;border-bottom:1px solid rgba(127,140,160,.2);text-decoration:none}
+.seg-topics li a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.seg-topics a[aria-current]{font-weight:600}
+.seg-topics-all{margin:14px 0 0}
