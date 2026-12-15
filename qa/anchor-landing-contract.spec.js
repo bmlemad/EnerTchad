@@ -123,12 +123,6 @@ for (const viewport of viewports) {
   });
 }
 
-// Garde de structure : la règle du lot 119 est dans la feuille commune. Sans elle, la plupart des arrivées ci-dessus
-// échouent ; ce test donne la cause en une ligne.
-test('anchor landing rule is present in premium-chrome.css', async ({ page }) => {
-  await page.goto(new URL('/ethique', base).href, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  const href = await page.evaluate(() => { const l = document.querySelector('link[rel="stylesheet"][href*="premium-chrome.css"]'); return l && l.href; });
-  expect(href, 'premium-chrome.css is linked').toBeTruthy();
-  const css = await (await page.request.get(href)).text();
-  expect(css.replace(/\s+/g, '')).toContain('html:has(:target)main*{content-visibility:visible!important}');
-});
+// 15 décembre 2026 : la garde de structure « la règle du lot 119 est dans premium-chrome.css » est retirée avec la règle.
+// Le rendu différé a quitté le site le 22 novembre 2026 : la règle n'avait plus d'effet et coûtait un recalcul de style
+// de toute la page à chaque changement. Les arrivées sur ancre ci-dessus restent contrôlées.

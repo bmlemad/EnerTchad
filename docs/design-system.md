@@ -499,3 +499,7 @@ Audit des 117 sous-pages en ligne (en-tête, fil d'Ariane, pied de page, paires 
 ## 14 décembre 2026 — thème clair : blanc institutionnel
 
 Décision du Directeur Général : le thème clair est blanc. Le papier crème (#FAF8F3, #F6F4EE et leurs variantes en transparence) devient #FFFFFF partout : fond de page (`--vc-fond`, `--vc-haut`, `--vc-bas`), verre de la barre et des menus (`--et-verre`, `--et-glass-*`), `--et-paper`, bandes de l'accueil. Les mentions antérieures du crème dans ce document décrivent l'état d'avant cette date. Contrastes : le blanc est plus clair que le crème, tous les rapports mesurés sur #FAF8F3 montent. Thème sombre inchangé.
+
+## 15 décembre 2026 — règle d'arrivée sur ancre retirée
+
+`html:has(:target) main *{content-visibility:visible!important}` (lot 119) est retirée de `premium-chrome.css`. Sans rendu différé sur le site depuis le 22 novembre, elle n'avait plus d'effet ; accrochée à la racine, elle obligeait le navigateur à recalculer le style de toute la page à chaque changement. Mesure sur la page Réseau (2 600 éléments, processeur ralenti ×4, construction locale) : 14 à 15 recalculs de toute la page au chargement avec la règle, 6 sans. Ne pas réintroduire de `:has()` accroché à `html` ou `body` avec un sélecteur descendant large.

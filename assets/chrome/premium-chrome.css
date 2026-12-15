@@ -517,12 +517,10 @@ html:not(.et-plight):not(.et-jlight) .et-proj-legend span,html:not(.et-plight):n
 
 
 
-/* Lot 119 (12 novembre 2026) : arrivee sur une ancre. Quand l'adresse vise un element (:target), la page est rendue en
-   entier avant le saut : sinon les sections differees au-dessus de la cible se mesurent apres coup et le titre vise glisse
-   (sous l'en-tete, ou en bas de l'ecran). Sans fragment, le rendu differe reste en place. Releve des ancres du 11 novembre 2026. */
-@supports(selector(:has(*))){
-  html:has(:target) main *{content-visibility:visible!important}
-}
+/* Lot 119 (12 novembre 2026) : « html:has(:target) main *{content-visibility:visible!important} » rendait la page en entier
+   a l'arrivee sur une ancre. Retiree le 15 decembre 2026 : le rendu differe a quitte le site le 22 novembre, la regle
+   n'avait plus d'effet, mais accrochee a la racine elle faisait recalculer le style de TOUTE la page a chaque
+   changement (page Reseau, telephone lent simule : 14 a 15 recalculs complets au chargement, 6 sans elle). */
 
 
 @media print{
