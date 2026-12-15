@@ -61,3 +61,9 @@ html.et-plight .arh-sd-fr{color:#7A5410}
   html.arh-locked .arbar,html.arh-sd-on .arbar{display:none}
 }
 @media print{.arh-srch,.arh-sd,.arbar,.arbar-sp{display:none!important}}
+/* 15 decembre 2026 : arrivee sur une ancre des pages arabes. Decalage de repli sous la barre du haut (ar-search.js le
+   remplace par la mesure reelle) ; les marges d'ancre heritees (0, 96 ou 150 px selon la page) sont neutralisees pour que
+   toutes les cibles se posent au meme endroit. */
+html[lang="ar"]{scroll-padding-top:82px}
+@media(min-width:768px){html[lang="ar"]{scroll-padding-top:178px}}
+html[lang="ar"] main [id]{scroll-margin-top:0!important}
