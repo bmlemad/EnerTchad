@@ -203,9 +203,6 @@ def main_for(lang, it, prev_it, next_it, about, box, contact):
         + PRINT_CSS + PRINT_JS + '\n</main>')
 
 
-FROZEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'communique_about_frozen.json'), encoding='utf-8'))
-
-
 def build(lang):
     t = T[lang]
     page, items, about, box, contact = parse_list(lang)
@@ -218,15 +215,7 @@ def build(lang):
         if len(desc) > 158:
             desc = desc[:155].rsplit(' ', 1)[0] + '…'
         head = head_for(page, lang, it, desc)
-        # 30 novembre 2026 : les communiqués publiés gardent le paragraphe « À propos » de leur publication
-        about_it = FROZEN[lang] if int(it['num']) <= FROZEN['jusqu_a'] else about
-        # 1er décembre 2026 : paliers suivants (n° 17, publié avant le passage de TchadiTech à EnerTech)
-        if int(it['num']) > FROZEN['jusqu_a']:
-            for palier in FROZEN.get('paliers', []):
-                if int(it['num']) <= palier['jusqu_a']:
-                    about_it = palier[lang]
-                    break
-        main = main_for(lang, it, items[i - 1] if i else None, items[i + 1] if i + 1 < len(items) else None, about_it, box, contact)
+        main = main_for(lang, it, items[i - 1] if i else None, items[i + 1] if i + 1 < len(items) else None, about, box, contact)
         main = main.replace('</main>', sub_js + '\n</main>')
         # 20 novembre 2026 : l'en-tête repris de la liste envoyait le sélecteur de langue vers la liste de l'autre langue ; un script
         # corrigeait le lien après chargement. Il mène désormais au communiqué traduit dès le HTML (tous les liens de l'en-tête).
