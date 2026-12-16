@@ -1193,6 +1193,18 @@ RewriteRule ^pole\-tchaditude\-en$ https://%{HTTP_HOST}/academie-en [R=308,END,N
 # /pole-tchaditude-en.html /academie-en 308!
 RewriteRule ^pole\-tchaditude\-en\.html$ https://%{HTTP_HOST}/academie-en [R=308,END,NE]
 
+# /pole-tchaditude /academie/ 308!
+RewriteRule ^pole\-tchaditude$ https://%{HTTP_HOST}/academie/ [R=308,END,NE]
+
+# /pole-tchaditude.html /academie/ 308!
+RewriteRule ^pole\-tchaditude\.html$ https://%{HTTP_HOST}/academie/ [R=308,END,NE]
+
+# /enertech-en /technologies-en 308!
+RewriteRule ^enertech\-en$ https://%{HTTP_HOST}/technologies-en [R=308,END,NE]
+
+# /enertech-en.html /technologies-en 308!
+RewriteRule ^enertech\-en\.html$ https://%{HTTP_HOST}/technologies-en [R=308,END,NE]
+
 # /pole-enertech-en /technologies-en 308!
 RewriteRule ^pole\-enertech\-en$ https://%{HTTP_HOST}/technologies-en [R=308,END,NE]
 
