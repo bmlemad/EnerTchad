@@ -68,7 +68,7 @@ T = {
         'list_hint': 'Sélectionnez un nom pour le repérer sur la carte.',
         'groups': [('b-att', 'Attribués · sous licence'), ('b-lib', 'Libres · ouverts à l’attribution'),
                    ('b-chg', 'En cours de changement'), ('b-con', 'Concessions actives')],
-        'noname_lib': 'Parcelle libre sans nom', 'noname_con': 'Concession sans nom',
+        'noname_lib': 'Parcelle libre sans nom', 'noname_con': 'Concession sans nom (bassin de Doba)',
         'fields_prefix': 'Champs ', 'field_prefix': 'Champ ',
         # carte B
         'b': {
@@ -125,7 +125,7 @@ T = {
         'list_hint': 'Select a name to locate it on the map.',
         'groups': [('b-att', 'Awarded · under licence'), ('b-lib', 'Open · available for award'),
                    ('b-chg', 'Operator change under way'), ('b-con', 'Active concessions')],
-        'noname_lib': 'Unnamed open parcel', 'noname_con': 'Unnamed concession',
+        'noname_lib': 'Unnamed open parcel', 'noname_con': 'Unnamed concession (Doba basin)',
         'fields_prefix': 'Fields ', 'field_prefix': '',
         'b': {
             'aria': 'Map of the Doba–Kribi export pipeline (TOTCO–COTCO), 1,081 km: Doba fields, Komé, Dompta and Belabo pumping stations, Kribi pressure-reduction station and offshore floating terminal',
