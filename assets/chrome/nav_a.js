@@ -422,3 +422,27 @@ try{(function(){
   window.addEventListener('pageshow',refresh);
   refresh();
 }catch(e){}})();
+
+/* 15 decembre 2026 (QA des pages lourdes) : arrivee sur une ancre. Le navigateur vise l'ancre pendant le chargement, puis les
+   feuilles differees s'appliquent APRES l'evenement « load » : la page s'allonge au-dessus et le titre vise sort de l'ecran
+   (releve en ligne a 1440 px : 139 arrivees sur 1 200 posees entre 450 et 2 326 px du haut, dont tous les communiques).
+   Tant que le visiteur n'a touche a rien, la cible est reposee a sa place a chaque changement de hauteur de la page,
+   pendant 6 s apres « load », 12 fois au plus. Adresses a filtre (#cle=valeur) laissees de cote. */
+(function(){try{
+  var h=location.hash;if(!h||h.length<2||h.indexOf('=')>-1)return;
+  var id;try{id=decodeURIComponent(h.slice(1));}catch(e){return;}
+  var re=document.documentElement,fini=false,n=0,raf=0,ro=null;
+  function fin(){fini=true;if(ro)ro.disconnect();}
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,fin,{passive:true,once:true});});
+  function aligne(){
+    raf=0;if(fini)return;
+    var t=document.getElementById(id);if(!t)return;
+    var veut=(parseFloat(getComputedStyle(re).scrollPaddingTop)||0)+(parseFloat(getComputedStyle(t).scrollMarginTop)||0);
+    if(Math.abs(t.getBoundingClientRect().top-veut)<=24)return;
+    if(++n>12){fin();return;}
+    re.style.scrollBehavior='auto';t.scrollIntoView({block:'start'});re.style.scrollBehavior='';
+  }
+  function plan(){if(!raf&&!fini)raf=requestAnimationFrame(aligne);}
+  if(window.ResizeObserver&&document.body){ro=new ResizeObserver(plan);ro.observe(document.body);}
+  window.addEventListener('load',function(){plan();setTimeout(fin,6000);});
+}catch(e){}})();
