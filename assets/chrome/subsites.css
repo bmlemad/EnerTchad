@@ -78,3 +78,10 @@ html[data-et-space] #nav .et-al-tx.et-tag small{margin-top:0;font-size:11.5px;li
 :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #C9A24A;outline-offset:2px;box-shadow:0 0 0 4px var(--et-ink-900,#0A1A2F)}
 html:not(.sp-dark) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#ffffff);outline-color:var(--et-gold-700,#7A5A12)}
 /* et-lot29-focus:end */
+
+/* QA visuelle 16 déc. 2026 : garder les panneaux sous le chrome de 146 px, sans masquer la sélection. */
+@media(min-width:901px){
+  html[data-et-space] #order.order{top:162px;scroll-margin-top:162px}
+  html[data-et-space] #atc-panel{position:sticky;top:162px;align-self:start}
+}
+@media(max-width:900px){html[data-et-space] #order.order,html[data-et-space] #atc-panel{position:static;scroll-margin-top:16px}}
