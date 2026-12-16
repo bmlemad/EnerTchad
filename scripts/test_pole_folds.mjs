@@ -8,13 +8,13 @@ import { withPoleCompact } from '../lib/pole-compact.js';
 // Lot 136 : le détail des pages de pôle est regroupé avant le contact et replié ; aucun texte, lien ou identifiant ne disparaît.
 // 1er décembre 2026 (lot 3) : l'index des pages du segment se replie aussi, et l'offre technique de l'Exploration & Production.
 const pages = { 'amont/index.html': 8, 'pole-amont-en.html': 8, 'intermediaire/index.html': 8, 'pole-intermediaire-en.html': 8, 'aval/index.html': 8, 'pole-aval-en.html': 8, 'petrochimie/index.html': 5, 'pole-enerchimie-en.html': 5,
-  // Lot 141 : les quatre pôles de service.
+  // Lot 141 : les quatre points de service.
   'transition-energetique/index.html': 5, 'energy-transition-en.html': 5, 'enerconseils/index.html': 4, 'engineering-services-en.html': 4, 'technologies/index.html': 5, 'technologies-en.html': 5, 'academie/index.html': 4, 'academie-en.html': 4 };
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<summary>[\s\S]*?<\/summary>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const sorted = list => [...list].sort();
 
 for (const [file, count] of Object.entries(pages)) test(`pole detail folds — ${file}`, () => {
-  // Lot 3 : la page est d'abord raccourcie (lib/pole-compact.js, sans effet sur les pôles de service), comme au build.
+  // Lot 3 : la page est d'abord raccourcie (lib/pole-compact.js, sans effet sur les points de service), comme au build.
   const before = withPoleCompact(withVisualPriorities(readFileSync(file, 'utf8')));
   const after = withPoleFolds(before);
   assert.equal(withPoleFolds(after), after, 'idempotent');
