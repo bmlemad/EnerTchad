@@ -41,6 +41,8 @@ jobs:
         run: python3 scripts/test_cinq_segments.py
       - name: Check the Inter fallback font and the declared header heights (14 December 2026)
         run: python3 scripts/test_inter_repli.py
+      - name: Check that the glossary terms written in the pages match the script's table (16 December 2026)
+        run: node scripts/gen_glossaire_statique.mjs --check
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
