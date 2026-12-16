@@ -85,3 +85,39 @@
     if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (dlg.open) close(); else open(); }
   });
 })();
+
+/* 15 decembre 2026 (QA des pages lourdes) : arrivee sur une ancre. Le navigateur vise l'ancre pendant le chargement, puis les
+   feuilles differees s'appliquent APRES l'evenement « load » : la page s'allonge au-dessus et le titre vise sort de l'ecran
+   (releve en ligne a 1440 px : 139 arrivees sur 1 200 posees entre 450 et 2 326 px du haut, dont tous les communiques).
+   Tant que le visiteur n'a touche a rien, la cible est reposee a sa place a chaque changement de hauteur de la page,
+   pendant 6 s apres « load », 12 fois au plus. Adresses a filtre (#cle=valeur) laissees de cote. */
+
+/* Meme reglage pour les pages arabes, qui n'ont pas nav_a.js. En plus : le decalage d'ancre est mesure sur la barre du haut
+   (64 px sur telephone, 135 a 160 px au-dela de 768 px selon le retour a la ligne) ; il n'y en avait aucun, les titres vises
+   arrivaient sous la barre. */
+(function(){try{
+  var re0=document.documentElement;
+  function barre(){
+    var n=document.querySelectorAll('header,nav'),b=0,i,c,r;
+    for(i=0;i<n.length;i++){c=getComputedStyle(n[i]);if(c.position!=='fixed'&&c.position!=='sticky')continue;r=n[i].getBoundingClientRect();
+      if(r.width>=window.innerWidth*0.6&&r.top<=4&&r.bottom>0&&r.height<window.innerHeight*0.25&&r.bottom>b)b=r.bottom;}
+    if(b>0)re0.style.scrollPaddingTop=Math.round(b+18)+'px';
+  }
+  barre();window.addEventListener('load',barre);window.addEventListener('resize',barre);
+  var h=location.hash;if(!h||h.length<2||h.indexOf('=')>-1)return;
+  var id;try{id=decodeURIComponent(h.slice(1));}catch(e){return;}
+  var re=document.documentElement,fini=false,n=0,raf=0,ro=null;
+  function fin(){fini=true;if(ro)ro.disconnect();}
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){window.addEventListener(ev,fin,{passive:true,once:true});});
+  function aligne(){
+    raf=0;if(fini)return;
+    var t=document.getElementById(id);if(!t)return;
+    var veut=(parseFloat(getComputedStyle(re).scrollPaddingTop)||0)+(parseFloat(getComputedStyle(t).scrollMarginTop)||0);
+    if(Math.abs(t.getBoundingClientRect().top-veut)<=24)return;
+    if(++n>12){fin();return;}
+    re.style.scrollBehavior='auto';t.scrollIntoView({block:'start'});re.style.scrollBehavior='';
+  }
+  function plan(){if(!raf&&!fini)raf=requestAnimationFrame(aligne);}
+  if(window.ResizeObserver&&document.body){ro=new ResizeObserver(plan);ro.observe(document.body);}
+  window.addEventListener('load',function(){plan();setTimeout(fin,6000);});
+}catch(e){}})();
