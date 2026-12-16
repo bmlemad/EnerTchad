@@ -6,7 +6,7 @@
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("is-visible"); io.unobserve(e.target); }});
-    },{threshold:.12,rootMargin:"0px 0px -40px"});
+    },{threshold:0,rootMargin:"160px 0px 160px"});
     els.forEach(function(el){io.observe(el);});
   } else { els.forEach(function(el){el.classList.add("is-visible");}); }
   var counters=document.querySelectorAll("[data-et-counter]");
