@@ -1187,6 +1187,26 @@
       "permanent": true
     },
     {
+      "source": "/pole-tchaditude",
+      "destination": "/academie/",
+      "permanent": true
+    },
+    {
+      "source": "/pole-tchaditude.html",
+      "destination": "/academie/",
+      "permanent": true
+    },
+    {
+      "source": "/enertech-en",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/enertech-en.html",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
       "source": "/pole-enertech-en",
       "destination": "/technologies-en",
       "permanent": true

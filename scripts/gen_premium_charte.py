@@ -128,7 +128,7 @@ def sections(lang, gab):
         nt = [('Nuit', '#07111F', '', 'héros et appel à l’action'), ('Encre de nuit', L['pp-night-ink'], 'pp-night-ink', 'texte sur la nuit'),
               ('Encre de nuit seconde', L['pp-night-2'], 'pp-night-2', 'texte secondaire'), ('Or de nuit', L['pp-gold-night'], 'pp-gold-night', 'boutons et filets sur la nuit')]
         out.append(('couleurs', head('02', 'ch-h2', T[lang]['nav'][1], 'Encre, brume, or.',
-                                     'Une palette courte, définie par des variables : le thème sombre ne change que leurs valeurs. Les huit accents par pôle des versions précédentes ne sont plus utilisés.')
+                                     'Une palette courte, définie par des variables : le thème sombre ne change que leurs valeurs. Les huit accents par segment des versions précédentes ne sont plus utilisés.')
                     + '<div class="pp-blocks">'
                     + block('Thème clair', 'Le thème par défaut.', '<p>Texte en encre sur papier ; l’or encre porte les sur-titres et les chiffres.</p>' + swatches(lt))
                     + block('Thème sombre', 'Mêmes rôles, autres valeurs.', '<p>Suit le réglage du système ou le bouton de thème ; l’or s’éclaircit pour rester lisible.</p>' + swatches(dk))

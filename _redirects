@@ -324,6 +324,10 @@ https://enertchad.netlify.app/* https://enertchad.com/:splat 301!
 /greentech/* /transition-energetique/:splat 308!
 /pole-tchaditude-en /academie-en 308!
 /pole-tchaditude-en.html /academie-en 308!
+/pole-tchaditude /academie/ 308!
+/pole-tchaditude.html /academie/ 308!
+/enertech-en /technologies-en 308!
+/enertech-en.html /technologies-en 308!
 /pole-enertech-en /technologies-en 308!
 /pole-enertech-en.html /technologies-en 308!
 /pole-greentech-en /energy-transition-en 308!
