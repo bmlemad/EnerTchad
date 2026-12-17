@@ -8,7 +8,7 @@ test('document register — catalog is valid and every published file resolves',
 
   const catalog = await response.json();
   expect(catalog.schema_version).toBe('1.0');
-  expect(catalog.company_status).toBe('in_formation');
+  expect(catalog.company_status).toBe('registered');
   expect(Array.isArray(catalog.documents)).toBeTruthy();
   expect(catalog.documents.length).toBeGreaterThanOrEqual(8);
 
