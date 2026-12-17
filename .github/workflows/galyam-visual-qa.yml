@@ -51,12 +51,24 @@ jobs:
                 if (!name.startsWith('achats')) {
                   Object.assign(metrics, await anchor.evaluate(el => {
                     const grid = el.parentElement;
+                    const details = el.querySelector('.gp-partner-details');
                     return {
+                      detailColumns: details ? getComputedStyle(details).gridTemplateColumns.trim().split(/\s+/).length : 0,
+                      detailWidth: details ? Math.round(details.getBoundingClientRect().width) : 0,
                       partnerColumns: getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
                       partnerGridWidth: Math.round(grid.getBoundingClientRect().width),
                       galyamWidth: Math.round(el.getBoundingClientRect().width)
                     };
                   }));
+                }
+                if (name.startsWith('achats')) {
+                  const procurement = page.locator('#galyam');
+                  await procurement.evaluate(el => {
+                    window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 160), behavior:'instant'});
+                  });
+                  await page.screenshot({path:'qa-visual/'+name+'-'+width+'-procurement.png',animations:'disabled'});
+                } else {
+                  await anchor.screenshot({path:'qa-visual/'+name+'-'+width+'-partner-card.png',animations:'disabled'});
                 }
                 results.push({name,width,status:response.status(),...metrics,errors});
               } catch(e) { results.push({name,width,error:String(e),errors}); }
@@ -66,7 +78,7 @@ jobs:
           await browser.close();
           fs.writeFileSync('qa-visual/results.json',JSON.stringify(results,null,2));
           console.log(JSON.stringify(results,null,2));
-          if(results.some(r=>r.error||r.status!==200||r.scrollWidth>r.width+1||r.errors.length||(r.name==='ar-societe'&&r.dir!=='rtl')||(!r.name.startsWith('achats')&&(r.partnerColumns!==(r.width>=1100?3:r.width>=640?2:1)||Math.abs(r.partnerGridWidth-r.galyamWidth)>3)))) process.exitCode=1;
+          if(results.some(r=>r.error||r.status!==200||r.scrollWidth>r.width+1||r.errors.length||(r.name==='ar-societe'&&r.dir!=='rtl')||(!r.name.startsWith('achats')&&(r.partnerColumns!==(r.width>=1100?3:r.width>=640?2:1)||Math.abs(r.partnerGridWidth-r.galyamWidth)>3||r.detailColumns!==(r.width>=900?2:1)||r.detailWidth<=0||r.detailWidth>r.galyamWidth+1)))) process.exitCode=1;
           JS
       - uses: actions/upload-artifact@v7
         if: always()
