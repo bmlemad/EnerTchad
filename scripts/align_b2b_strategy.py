@@ -130,7 +130,7 @@ def customer_blocks(en):
                     'Review service regularly: complete and timely delivery, product conformity, consumption records and claim resolution.',
                 ], [(b2b, 'Present your requirements')]),
             'reperes-clients': block('reperes-clients', 'Commitments defined for each requirement',
-                'EnerTchad is a company in formation. Proposed capabilities are distinct from services currently available.', [
+                'EnerTchad is a newly incorporated company. Proposed capabilities are distinct from services currently available.', [
                     'Product, volume, location and service window confirmed before commitment.',
                     'Technical scope, quality evidence and responsibilities defined in the proposal.',
                     'Acceptance network and payment terms confirmed for each account.',
@@ -178,7 +178,7 @@ def customer_blocks(en):
                 'Suivre le service : livraisons complètes et ponctuelles, conformité, consommations et traitement des réclamations.',
             ], [(b2b, 'Présenter votre besoin')]),
         'reperes-clients': block('reperes-clients', 'Des engagements définis pour chaque besoin',
-            'EnerTchad est une société en constitution. Les capacités envisagées sont distinctes des services actuellement disponibles.', [
+            'EnerTchad est une société nouvellement constituée. Les capacités envisagées sont distinctes des services actuellement disponibles.', [
                 'Produit, volume, localisation et fenêtre de service confirmés avant engagement.',
                 'Périmètre technique, justificatifs qualité et responsabilités définis dans l’offre.',
                 'Réseau d’acceptation et conditions de paiement confirmés pour chaque compte.',
@@ -225,8 +225,8 @@ def customers(source, en):
         ('Cartes carburant, suivi de consommation et accès au réseau, partout au Tchad.', 'Gestion des consommations et périmètre d’acceptation à confirmer.'),
         ('Services parapétroliers intégrés, récupération assistée (EOR) et force d’intervention.', 'Études et missions techniques aval ou amont, selon les compétences mobilisées.'),
         ('Pour les opérateurs et consortiums\u00a0: une force d’intervention parapétrolière intégrée, de la sismique à la récupération…', 'Études et missions techniques aval ou amont, selon les compétences mobilisées.'),
-        ('Cibles de service d’une société en constitution — affichées, datées, opposables à l’ouverture commerciale.', 'Périmètre, disponibilité et conditions à confirmer avant engagement.'),
-        ('Un parcours simple, le même pour tous les profils. (processus cible · société en constitution)', 'Qualification, étude, offre et pilote adaptés à chaque besoin.'),
+        ('Cibles de service d’une société nouvellement constituée — affichées, datées, opposables à l’ouverture commerciale.', 'Périmètre, disponibilité et conditions à confirmer avant engagement.'),
+        ('Un parcours simple, le même pour tous les profils. (processus cible · société nouvellement constituée)', 'Qualification, étude, offre et pilote adaptés à chaque besoin.'),
     ] if not en else [
         ('One point of contact, the whole well cycle.', 'Engineering &amp; technical services'),
         ('From the framework order to on-site delivery.', 'Professional fuel supply'),
@@ -236,8 +236,8 @@ def customers(source, en):
         ('Fuel cards, consumption tracking and network access, everywhere in Chad.', 'Consumption controls and an acceptance area to be confirmed.'),
         ('Integrated oilfield services, enhanced oil recovery (EOR) and a task force.', 'Downstream and upstream technical assignments, subject to the expertise mobilised.'),
         ('For operators and consortia: an integrated oilfield-services task force, from seismic to enhanced recovery…', 'Scoped downstream and upstream technical assignments.'),
-        ('Service targets of a company in formation — published, dated, binding at commercial opening.', 'Scope, availability and terms confirmed before commitment.'),
-        ('A simple journey, the same for every profile. (target process · company in formation)', 'Qualification, assessment, proposal and pilot adapted to each requirement.'),
+        ('Service targets of a newly incorporated company — published, dated, binding at commercial opening.', 'Scope, availability and terms confirmed before commitment.'),
+        ('A simple journey, the same for every profile. (target process · newly incorporated company)', 'Qualification, assessment, proposal and pilot adapted to each requirement.'),
     ]):
         source = source.replace(old, new)
     # The supplier orientation card leads to procurement, not to a sales enquiry.
@@ -256,8 +256,8 @@ def commercial(source, en):
     cards = ''.join(f'<article class="pp-cell"><h3>{escape(t)}</h3><p>{escape(d)}</p>{link("/clients" + suffix + "#" + anchor, "Explore this offer" if en else "Découvrir cette offre")}</article>' for t, d, anchor in offers(en))
     method = ('Qualify demand and payment terms; assess the site when needed; prepare a scoped proposal; agree a paid pilot where appropriate; review service and collections before expansion.' if en else
               'Qualifier la demande et les conditions de paiement ; étudier le site si nécessaire ; préparer une offre cadrée ; convenir d’un pilote payant lorsque pertinent ; examiner le service et les encaissements avant toute extension.')
-    note = ('Company in formation. No commercial opening has taken place. Delivery areas, sourcing, storage, teams and authorisations must be confirmed before commitment. Neither network-wide acceptance nor credit is automatic.' if en else
-            'Société en constitution. L’ouverture commerciale n’a pas encore eu lieu. Zones de livraison, sourcing, stockage, équipes et autorisations sont à confirmer avant engagement. Ni l’acceptation sur tout le réseau ni le crédit ne sont automatiques.')
+    note = ('Newly incorporated company. No commercial opening has taken place. Delivery areas, sourcing, storage, teams and authorisations must be confirmed before commitment. Neither network-wide acceptance nor credit is automatic.' if en else
+            'Société nouvellement constituée. L’ouverture commerciale n’a pas encore eu lieu. Zones de livraison, sourcing, stockage, équipes et autorisations sont à confirmer avant engagement. Ni l’acceptation sur tout le réseau ni le crédit ne sont automatiques.')
     content = (f'<section id="detail" class="pp-compact"><div class="pp-wrap"><div class="pp-prose pp-prose-w"><h2>{title}</h2>'
                f'<p>{intro}</p><div class="pp-grid">{cards}</div><h3>' + ('A scoped commercial process' if en else 'Un parcours commercial cadré') + f'</h3><p>{method}</p>'
                '<h3>' + ('A relationship built on service' if en else 'Une relation fondée sur le service') + '</h3><p>'

@@ -197,7 +197,7 @@ def service_offer(text, page, en):
     title, need, work, output = (english, need_en, work_en, output_en) if en else (fr, need_fr, work_fr, output_fr)
     fields = [('Your need' if en else 'Votre besoin', need), ('Planned intervention' if en else 'Intervention envisagée', work), ('Expected outputs' if en else 'Livrables envisagés', output)]
     details = ''.join(f'<div><dt>{label}</dt><dd>{html.escape(value)}</dd></div>' for label, value in fields)
-    condition = ('Company in formation. Scope and delivery depend on data, studies, approvals, funding and qualified teams and partners.' if en else 'Société en constitution. Le périmètre et la réalisation dépendent des données, études, autorisations, financements et équipes et partenaires qualifiés.')
+    condition = ('Newly incorporated company. Scope and delivery depend on data, studies, approvals, funding and qualified teams and partners.' if en else 'Société nouvellement constituée. Le périmètre et la réalisation dépendent des données, études, autorisations, financements et équipes et partenaires qualifiés.')
     href = '/contact' + ('-en' if en else '') + '?' + urlencode({'profil': 'partenariat', 'service': key}) + '#ctForm'
     block = f'<section id="offre-services" aria-labelledby="mod-service-title"><div class="pp-wrap"><p class="pp-k">{"Project services · planned capability" if en else "Services projet · capacité prévue"}</p><h2 id="mod-service-title">{title}</h2><div class="mod-card"><dl class="mod-service-fields">{details}</dl><p>{condition}</p><a class="mod-button" href="{html.escape(href)}">{"Discuss this study" if en else "Discuter de cette étude"} →</a></div></div></section>'
     marker = '<section id="conviction"'

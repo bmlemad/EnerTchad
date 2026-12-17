@@ -40,7 +40,7 @@ class HomepageReview(unittest.TestCase):
   self.assertIn('80%',main) if en else self.assertIn('80 %',main)
   # 7 décembre 2026 (décision du DG, maquette validée) : la réserve « pas un résultat mesuré » quitte les cartes ; elle est portée
   # par une ligne de statut unique dans le héros, le badge or « Visé » et les drapeaux « Cible publiée · non mesurée ».
-  self.assertIn('Company in formation · no asset in operation' if en else 'Société en constitution · aucun actif en exploitation',main)
+  self.assertIn('Newly incorporated company · no asset in operation' if en else 'Société nouvellement constituée · aucun actif en exploitation',main)
   self.assertIn('Target published · not measured' if en else 'Cible publiée · non mesurée',main)
   self.assertGreaterEqual(main.count('im-status-vise'),9)
   self.assertIn('prix homologué' if not en else 'approved price',main)  # 14 déc. 2026 : prix homologué partout

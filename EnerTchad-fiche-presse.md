@@ -1,11 +1,11 @@
 # EnerTchad S.A. — Fiche de presse
 
-*Document de référence presse. Société en constitution : toutes les capacités et tous les chiffres d'activité sont des objectifs datés, non des actifs en exploitation.*
+*Document de référence presse. Société nouvellement constituée : toutes les capacités et tous les chiffres d'activité sont des objectifs datés, non des actifs en exploitation.*
 
 ## Identité
 - **Raison sociale** : EnerTchad S.A.
-- **Forme** : société anonyme de droit OHADA (AUSCGIE)
-- **Statut** : société en constitution
+- **Forme** : société anonyme à conseil d’administration de droit OHADA (AUSCGIE)
+- **Statut** : immatriculée au RCCM de N’Djamena le 13 novembre 2026
 - **Objet** : groupe énergétique intégré en construction — de l'exploration-production à la distribution
 - **Slogan** : « L'énergie du Tchad. Intégrée. »
 - **Valeurs** : Unité · Innovation · Durabilité
@@ -13,12 +13,13 @@
 
 ## Coordonnées
 - **Siège** : Radisson Blu, bureau 23, Quartier Sabangali, Cité du 1er Décembre, BP 6060, N'Djamena, Tchad
-- **RCCM** : immatriculation en cours
+- **RCCM** : TD-NDJ-01-2026-B14-00060 (immatriculée le 13 novembre 2026)
 - **Domaine** : enertchad.com
 - **Contact presse** : contact@enertchad.com · +235 30 16 26 26
 
 ## Capital (trajectoire visée)
-- Capital fondateur : 100 000 000 FCFA
+- Capital social : 12 000 000 FCFA
+- Apports fondateurs réunis : 100 000 000 FCFA
 - Levées suivantes : par paliers datés (cible), montants non publiés
 - Conseil pressenti : GCIC
 

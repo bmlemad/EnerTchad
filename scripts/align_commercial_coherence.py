@@ -225,8 +225,8 @@ def context_note(path, en):
                 'Le catalogue aide à préparer un besoin. Produits, conditionnements, points de service, prix applicables et paiement restent à confirmer. Préparer une demande n’ouvre ni vente, ni paiement, ni facilité de crédit.')
     else:
         title = 'Professional supply · progressive development' if en else 'Approvisionnement professionnel · développement progressif'
-        body = ('EnerTchad is a company in formation. The proposed launch prioritises qualified recurring professional demand in serviceable areas. Sourcing, stock, transport, approvals and financing must be confirmed. Hubs, mobile units and wider coverage depend on demonstrated demand and delivery economics.' if en else
-                'EnerTchad est une société en constitution. Le lancement envisagé privilégie les besoins professionnels récurrents qualifiés dans les zones desservables. Sourcing, stock, transport, autorisations et financement sont à confirmer. Hubs, unités mobiles et extension de couverture dépendent de la demande et de l’économie de desserte démontrées.')
+        body = ('EnerTchad is a newly incorporated company. The proposed launch prioritises qualified recurring professional demand in serviceable areas. Sourcing, stock, transport, approvals and financing must be confirmed. Hubs, mobile units and wider coverage depend on demonstrated demand and delivery economics.' if en else
+                'EnerTchad est une société nouvellement constituée. Le lancement envisagé privilégie les besoins professionnels récurrents qualifiés dans les zones desservables. Sourcing, stock, transport, autorisations et financement sont à confirmer. Hubs, unités mobiles et extension de couverture dépendent de la demande et de l’économie de desserte démontrées.')
     links = [(f'/boutique{"/en" if en else ""}/clients#industriels', 'Professional supply' if en else 'Approvisionnement'),
              (f'/boutique{"/en" if en else ""}/clients#flottes', 'Fleet management' if en else 'Gestion des flottes'),
              (f'/boutique{"/en" if en else ""}/clients#operateurs', 'Engineering' if en else 'Ingénierie')]

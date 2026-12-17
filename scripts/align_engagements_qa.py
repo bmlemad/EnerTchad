@@ -32,7 +32,7 @@ PLAN = {
 <div class="pp-cell"><div>Biodiversité</div><div>Zones humides, aires protégées et terres agricoles évitées dès le choix des tracés et des sites.</div></div>
 <div class="pp-cell"><div>Urgence</div><div>Plan d’intervention en cas de déversement, moyens prépositionnés et exercices.</div></div>
 <div class="pp-cell"><div>Fin de vie</div><div>Plan de réhabilitation établi dès la conception, provision constituée pendant l’exploitation (visé).</div></div>
-</div><div>Référentiels visés : <b>décret n° 630/<wbr>PR/<wbr>PM/<wbr>MEERH/<wbr>2010</b> · <b>ISO 14001</b> · <b>Normes de performance de la SFI</b>. Société en constitution : aucune étude d’impact n’a encore été menée.</div></div></div></section>
+</div><div>Référentiels visés : <b>décret n° 630/<wbr>PR/<wbr>PM/<wbr>MEERH/<wbr>2010</b> · <b>ISO 14001</b> · <b>Normes de performance de la SFI</b>. Société nouvellement constituée : aucune étude d’impact n’a encore été menée.</div></div></div></section>
 
 ''',
 'en': '''<section id="plan-environnemental" class="pp-mist" aria-labelledby="plan-env-t"><div class="pp-wrap"><div class="pp-head" data-vi><p class="pp-k">06 · Environmental plan</p><h2 id="plan-env-t">Before each project, an impact study. During it, a management plan.</h2></div><div class="pp-prose pp-prose-w"><p>No project has been committed to date. For each one, EnerTchad would follow the same sequence: the one set by Chadian law and expected by lenders. It is a targeted method, not a system in place.</p><div class="pp-grid" data-vi>
@@ -47,7 +47,7 @@ PLAN = {
 <div class="pp-cell"><div>Biodiversity</div><div>Wetlands, protected areas and farmland avoided from the choice of routes and sites.</div></div>
 <div class="pp-cell"><div>Emergencies</div><div>Spill response plan, pre-positioned equipment and drills.</div></div>
 <div class="pp-cell"><div>End of life</div><div>Rehabilitation plan drawn up at design stage, provision built up during operation (targeted).</div></div>
-</div><div>Standards targeted: <b>Decree No. 630/<wbr>PR/<wbr>PM/<wbr>MEERH/<wbr>2010</b> · <b>ISO 14001</b> · <b>IFC Performance Standards</b>. Company in formation: no impact study has been carried out yet.</div></div></div></section>
+</div><div>Standards targeted: <b>Decree No. 630/<wbr>PR/<wbr>PM/<wbr>MEERH/<wbr>2010</b> · <b>ISO 14001</b> · <b>IFC Performance Standards</b>. Newly incorporated company: no impact study has been carried out yet.</div></div></div></section>
 
 '''}
 
