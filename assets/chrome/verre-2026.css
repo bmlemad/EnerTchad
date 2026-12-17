@@ -302,10 +302,10 @@ html.et-plight footer.pft a:not(.lum-panel *) {color:var(--et-premium-link)!impo
 
 /* Explicit paired foregrounds: utility navigation, light editorial cards and
    the secondary Galyam action previously inherited the photographic white. */
-html.et-plight #nav.nx .nx-util :is(a,button,span,b,strong):not(.nx-invest):not(.nx-invest *) {
+html.et-plight #nav.nx :is(.nx-util,.et-utility-bar) :is(a,button,span,b,strong):not(.nx-invest):not(.nx-invest *) {
   color:var(--et-premium-petrol)!important;-webkit-text-fill-color:currentColor!important;
 }
-html.et-plight #nav.nx .nx-util :is(a,button):hover:not(.nx-invest) {color:#00665c!important}
+html.et-plight #nav.nx :is(.nx-util,.et-utility-bar) :is(a,button):hover:not(.nx-invest) {color:#00665c!important}
 html.et-plight #main-content .mod-card a[href*="leadership"] {
   color:#00665c!important;-webkit-text-fill-color:currentColor!important;
 }
@@ -330,4 +330,21 @@ html[data-et-space]:not(.et-plight) #nav .et-al-links>a[aria-current=page] {
   background:#d4a64a!important;color:#102a2a!important;-webkit-text-fill-color:#102a2a!important;
 }
 #main-content .ec-hero {background:var(--vc-verre)!important}
+
+/* The exported navigation uses .et-utility-bar, while some sources retain
+   .nx-util. Pair the light layout with the real first-paint foreground. */
+html.et-plight #nav.nx .et-utility-bar {
+  background:var(--et-verre)!important;color:#102a2a!important;
+}
+html.et-plight #main-content.et-home .hm-maquette-card {
+  background:var(--vc-verre)!important;border-color:var(--vc-filet)!important;
+  color:#1e293b!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important;
+}
+html.et-plight #main-content.et-home .hm-maquette-card :is(h3,p,span,strong) {
+  color:#1e293b!important;-webkit-text-fill-color:currentColor!important;
+}
+html.et-plight #main-content.et-home :is(.hm-maquette-card a,.et-map-hint a) {
+  color:#00665c!important;-webkit-text-fill-color:currentColor!important;
+}
+#main-content .gp-button::after {color:currentColor!important}
 }
