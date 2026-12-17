@@ -8,6 +8,8 @@ import { withYouTubeBadge } from '../../lib/youtube.js';
 import { withRigRigArchiveFeed } from '../../lib/rig-rig-coherence.js';
 import { withDirectMobileLinks } from '../../lib/project-architecture.js';
 import { withEngineeringRoute } from '../../lib/engineering-route.js';
+import { withGieStudy } from '../../lib/gie-study.js';
+import { withAtlasDirectoryLabels } from '../../lib/atlas-directory-labels.js';
 import { withNewsletterStatus } from '../../lib/newsletter.js';
 import { atlasPages, renderSubsite, commercialSitemap } from './subsites.mjs';
 import { hardenHtml, minifyCss } from './harden.mjs';
@@ -52,7 +54,7 @@ for (const page of manifest.pages) {
     }
   }
   if (!page.native) {
-    let expected = withEngineeringRoute(withYouTubeBadge(withNewsletterStatus(before.toString())));
+    let expected = withGieStudy(withAtlasDirectoryLabels(withEngineeringRoute(withYouTubeBadge(withNewsletterStatus(before.toString())))));
     const atlas = atlasPages.find(p => p.source === page.source);
     if (atlas) expected = renderSubsite(expected, atlas, 'atlas');
     assert.equal(hash(after),hash(hardenHtml(withEngineeringRoute(inlineCritical(rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(expected, page.source), page.source)))))), versions), page.source, versions)))),page.source); preserved++; continue;
