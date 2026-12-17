@@ -176,6 +176,7 @@ DocumentRoot "{OUT}"
                 assert body == (OUT / file).read_bytes(), (path, "identity body differs")
                 checks += 2
             assert (OUT / "contact-handler.php").is_file(), "contact receiver missing"
+            assert (OUT / "dataroom.php").is_file(), "data room gate missing"
             checks += 1
 
             def cache_control(path):
