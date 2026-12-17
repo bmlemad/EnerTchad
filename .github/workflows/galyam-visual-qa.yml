@@ -37,9 +37,27 @@ jobs:
                 await page.evaluate(() => document.fonts.ready);
                 const anchor = page.locator(name.startsWith('achats')?'#surplus-management':'#galyam');
                 await page.screenshot({path:'qa-visual/'+name+'-'+width+'-full.png',fullPage:true,animations:'disabled'});
-                await anchor.scrollIntoViewIfNeeded();
+                const refusal = page.locator('#et-consent .et-choices button').first();
+                if (await refusal.isVisible()) {
+                  await refusal.click();
+                  await page.locator('#et-consent').waitFor({state:'hidden'});
+                }
+                await anchor.evaluate(el => {
+                  const top = el.getBoundingClientRect().top + window.scrollY;
+                  window.scrollTo({top: Math.max(0, top - 160), behavior:'instant'});
+                });
                 await page.screenshot({path:'qa-visual/'+name+'-'+width+'-galyam.png',animations:'disabled'});
                 const metrics = await page.evaluate(() => ({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,dir:document.documentElement.dir}));
+                if (!name.startsWith('achats')) {
+                  Object.assign(metrics, await anchor.evaluate(el => {
+                    const grid = el.parentElement;
+                    return {
+                      partnerColumns: getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
+                      partnerGridWidth: Math.round(grid.getBoundingClientRect().width),
+                      galyamWidth: Math.round(el.getBoundingClientRect().width)
+                    };
+                  }));
+                }
                 results.push({name,width,status:response.status(),...metrics,errors});
               } catch(e) { results.push({name,width,error:String(e),errors}); }
               await page.close();
@@ -48,7 +66,7 @@ jobs:
           await browser.close();
           fs.writeFileSync('qa-visual/results.json',JSON.stringify(results,null,2));
           console.log(JSON.stringify(results,null,2));
-          if(results.some(r=>r.error||r.status!==200||r.scrollWidth>r.width+1||r.errors.length||(r.name==='ar-societe'&&r.dir!=='rtl'))) process.exitCode=1;
+          if(results.some(r=>r.error||r.status!==200||r.scrollWidth>r.width+1||r.errors.length||(r.name==='ar-societe'&&r.dir!=='rtl')||(!r.name.startsWith('achats')&&(r.partnerColumns!==(r.width>=1100?3:r.width>=640?2:1)||Math.abs(r.partnerGridWidth-r.galyamWidth)>3)))) process.exitCode=1;
           JS
       - uses: actions/upload-artifact@v7
         if: always()
