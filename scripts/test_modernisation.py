@@ -35,7 +35,7 @@ class ModernisationTests(unittest.TestCase):
                 result = service_offer(source, service[int(en)], en)
                 self.assertIn('service=' + service[2], result)
                 self.assertIn('profil=partenariat', result)
-                self.assertIn('Company in formation' if en else 'Société en constitution', result)
+                self.assertIn('Newly incorporated company' if en else 'Société nouvellement constituée', result)
                 self.assertIn('id="conviction"', result)
                 self.assertEqual(service_offer(result, service[int(en)], en), result)
 

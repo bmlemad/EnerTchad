@@ -13,7 +13,7 @@ def launch_presentation(text, name, en):
         text = text.replace('</head>', '<style id="et-launch-style">' + css + '</style>\n</head>', 1)
     if strategic:
         title = 'Status and published documents' if en else 'Statut et documents publiés'
-        status = ('EnerTchad is in formation. The industrial segments and projects describe a target programme. Implementation depends on financing, permits and formalised partnerships.' if en else 'EnerTchad est en constitution. Les segments industriels et les projets décrivent un programme cible. Leur réalisation dépend des financements, des autorisations et des partenariats formalisés.')
+        status = ('EnerTchad is newly incorporated. The industrial segments and projects describe a target programme. Implementation depends on financing, permits and formalised partnerships.' if en else 'EnerTchad vient d’être constituée. Les segments industriels et les projets décrivent un programme cible. Leur réalisation dépend des financements, des autorisations et des partenariats formalisés.')
         caveat = ('Published company documents describe the programme; they do not establish that an asset is operating or that a partner has committed.' if en else 'Les documents publiés par l’entreprise décrivent le programme ; ils ne constituent pas une preuve de mise en exploitation ni d’engagement d’un partenaire.')
         suffix = '-en' if en else ''
         labels = ('2026 progress report (PDF)', 'Investor factsheet (PDF)', 'Publications and dates') if en else ('Point d’étape 2026 (PDF)', 'Fiche investisseur (PDF)', 'Publications et dates')

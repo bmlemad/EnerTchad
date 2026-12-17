@@ -44,7 +44,7 @@ test('engineering assignments retain limits and outputs, add four scoping briefs
     assert.equal(all.filter(n=>n.attribs&&'data-engineering-brief' in n.attribs).length,4);
     for(const key of ['faisabilite','conception','assistance','suivi'])assert(after.includes('profil=ep&amp;service='+key));
     assert(after.includes('Livrables envisagés')||after.includes('Expected outputs'));
-    assert(after.includes('société en constitution')||after.includes('company in formation'));
+    assert(after.includes('société nouvellement constituée')||after.includes('newly incorporated company'));
     assert.equal((after.match(/id="ingenierie"/g)||[]).length,1);
   }
 });

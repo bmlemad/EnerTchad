@@ -88,7 +88,7 @@ test('client public-sector and closing actions reach the form without promising 
       const closing=all.find(n=>n.attribs?.id==='ensemble');
       assert(closing);
       assert(!/partout au Tchad|everywhere in Chad/.test(text(closing)));
-      assert.match(text(closing),page.language==='en'?/company in formation/:/société en constitution/);
+      assert.match(text(closing),page.language==='en'?/newly incorporated company/:/société nouvellement constituée/);
       assert(all.some(n=>n.name==='a'&&inBlock(n,'ensemble')&&n.attribs?.href===`/contact${suffix}#ctForm`));
       assert(all.some(n=>n.name==='a'&&inBlock(n,'ensemble')&&n.attribs?.href==='#orientation'));
     }

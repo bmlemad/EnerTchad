@@ -30,7 +30,7 @@ CHEV = ('<svg aria-hidden="true" focusable="false" width="11" height="11" viewBo
 # ---------------------------------------------------------------- contenu
 # (titre, intro, hub, [(libelle, sous-titre, lien)], (etiquette, titre, sous-titre, lien))
 FR = [
-    ('Qui sommes-nous', 'Un groupe énergétique intégré en construction, à capitaux tchadiens, société en constitution à N’Djamena.', '/societe', [
+    ('Qui sommes-nous', 'Un groupe énergétique intégré en construction, à capitaux tchadiens, société nouvellement constituée à N’Djamena.', '/societe', [
         ('La Société', 'Mission, vision, repères', '/societe'),
         ('Gouvernance', 'Société anonyme OHADA', '/gouvernance'),
         ('Éthique & conformité', 'Code de conduite, canal d’alerte', '/ethique'),
@@ -83,7 +83,7 @@ FR = [
     ], ('Nous rejoindre', 'Les talents tchadiens d’abord', 'Familles de métiers ouvertes', '/carrieres')),
 ]
 EN = [
-    ('About us', 'An integrated energy group under construction, with Chadian capital, a company in formation, based in N’Djamena.', '/societe', [
+    ('About us', 'An integrated energy group under construction, with Chadian capital, a newly incorporated company, based in N’Djamena.', '/societe', [
         ('The Company', 'Mission, vision, milestones', '/societe'),
         ('Governance', 'OHADA public limited company', '/gouvernance'),
         ('Ethics & compliance', 'Code of conduct, alert line', '/ethique'),

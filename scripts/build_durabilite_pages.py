@@ -29,16 +29,16 @@ FR = {
     'title': 'Durabilité — Émissions, sécurité, contenu local | EnerTchad',
     'og_title': 'Durabilité | EnerTchad',
     'desc': 'Cinq piliers de durabilité : émissions, sécurité, biodiversité, contenu local et gouvernance. '
-            'Ce qui est visé, comment ce sera mesuré, où ce sera publié. Société en constitution : aucun indicateur à ce jour.',
+            'Ce qui est visé, comment ce sera mesuré, où ce sera publié. Société nouvellement constituée : aucun indicateur à ce jour.',
     'crumb_label': 'Fil d’Ariane', 'home_label': 'Accueil', 'page_label': 'Durabilité',
     'alt': 'Illustration : champ de panneaux solaires',
     'kicker': 'Durabilité · cinq piliers',
     'h1': 'Durabilité, <em>par conception</em>.',
     'sublead': 'Émissions, sécurité, biodiversité, contenu local, gouvernance : ce que nous visons, comment nous le '
-               'mesurerons et où nous le publierons. <strong>Société en constitution</strong> : aucune opération, '
+               'mesurerons et où nous le publierons. <strong>Société nouvellement constituée</strong> : aucune opération, '
                'donc aucun indicateur à publier à ce jour.',
     'sub_label': 'Dans cette page',
-    'box': '<strong>Des engagements, pas des résultats.</strong> EnerTchad S.A. est en constitution : aucune licence, '
+    'box': '<strong>Des engagements, pas des résultats.</strong> EnerTchad S.A. vient d’être constituée : aucune licence, '
            'aucun actif, aucune opération. Cette page rassemble ce qui est déjà publié sur le site ; chaque pilier '
            'renvoie à la page qui le détaille.',
     'sections': [
@@ -93,7 +93,7 @@ FR = {
          [('/communautes', 'Impact & communautés')]),
         ('gouvernance', 'Gouvernance', '05 · Gouvernance',
          'Les règles publiées avant les chiffres.',
-         'Une société anonyme de droit OHADA, en constitution : les organes se mettent en place au rythme de la '
+         'Une société anonyme de droit OHADA, nouvellement constituée : les organes se mettent en place au rythme de la '
          'constitution, et chaque pièce porte son statut.',
          [('Contrôle', 'Commissaire aux comptes engagé',
            'Le Cabinet N Consulting est engagé ; conseil et comités seront nommés publiquement à mesure de leur '
@@ -120,16 +120,16 @@ EN = {
     'title': 'Sustainability — Emissions, safety, local content | EnerTchad',
     'og_title': 'Sustainability | EnerTchad',
     'desc': 'Five sustainability pillars: emissions, safety, biodiversity, local content and governance. What is '
-            'targeted, how it will be measured, where it will be published. Company in formation: no indicator to date.',
+            'targeted, how it will be measured, where it will be published. Newly incorporated company: no indicator to date.',
     'crumb_label': 'Breadcrumb', 'home_label': 'Home', 'page_label': 'Sustainability',
     'alt': 'Illustration: field of solar panels',
     'kicker': 'Sustainability · five pillars',
     'h1': 'Sustainability, <em>by design</em>.',
     'sublead': 'Emissions, safety, biodiversity, local content, governance: what we target, how we will measure it '
-               'and where we will publish it. <strong>Company in formation</strong>: no operations, so no indicator '
+               'and where we will publish it. <strong>Newly incorporated company</strong>: no operations, so no indicator '
                'to publish to date.',
     'sub_label': 'On this page',
-    'box': '<strong>Commitments, not results.</strong> EnerTchad S.A. is in formation: no licence, no asset, no '
+    'box': '<strong>Commitments, not results.</strong> EnerTchad S.A. is newly incorporated: no licence, no asset, no '
            'operations. This page brings together what is already published on the site; each pillar links to the '
            'page that details it.',
     'sections': [
@@ -180,7 +180,7 @@ EN = {
          [('/communautes-en', 'Impact & communities')]),
         ('gouvernance', 'Governance', '05 · Governance',
          'Rules published before figures.',
-         'A public limited company under OHADA law, in formation: governing bodies are set up as incorporation '
+         'A public limited company under OHADA law, newly incorporated: governing bodies are set up as incorporation '
          'proceeds, and each document states its status.',
          [('Control', 'Statutory auditor engaged',
            'Cabinet N Consulting is engaged; the board and committees will be named publicly as they are formalised.'),

@@ -49,8 +49,8 @@ def section(en):
         ('Assistance technique', 'Accompagner le maître d’ouvrage dans la revue des propositions techniques, la coordination des interfaces et la préparation des décisions.', 'Livrables envisagés : rapports de revue, registre des interfaces et notes de décision.'),
         ('Suivi de projets', 'Planifier les jalons, suivre la qualité, les coûts et les délais, puis préparer la réception et la mise en service avec des partenaires qualifiés.', 'Livrables envisagés : rapports d’avancement, registre des actions et dossiers de réception.'),
     ]
-    note = ('EnerTchad is a company in formation. These are planned capabilities, not evidence of current operations or completed assignments. Delivery is subject to studies, approvals, funding and the mobilisation of qualified teams and partners.' if en else
-            'EnerTchad est une société en constitution. Ces capacités sont prévues ; elles ne constituent pas des références de missions réalisées ni des activités en cours. Leur mise en œuvre reste soumise aux études, autorisations, financements et à la mobilisation d’équipes et de partenaires qualifiés.')
+    note = ('EnerTchad is a newly incorporated company. These are planned capabilities, not evidence of current operations or completed assignments. Delivery is subject to studies, approvals, funding and the mobilisation of qualified teams and partners.' if en else
+            'EnerTchad est une société nouvellement constituée. Ces capacités sont prévues ; elles ne constituent pas des références de missions réalisées ni des activités en cours. Leur mise en œuvre reste soumise aux études, autorisations, financements et à la mobilisation d’équipes et de partenaires qualifiés.')
     contact = '/contact-en#ctForm' if en else '/contact#ctForm'
     cta = 'Discuss an engineering project' if en else 'Échanger sur un projet d’ingénierie'
     items = ''.join(f'<article class="pp-cell"><h3>{escape(t)}</h3><p>{escape(d)}</p><p>{escape(o)}</p></article>' for t, d, o in cards)
