@@ -130,6 +130,8 @@ def apache_config():
              "# which mails the request or fails visibly (the page then offers email/WhatsApp).",
              "RewriteCond %{REQUEST_METHOD} =POST",
              "RewriteRule ^contact-received(?:-en|-ar)?(?:\\.html)?/?$ contact-handler.php [END]", "",
+             "# Investor data room (17 Dec 2026): PHP gate; private files live outside the web root.",
+             "RewriteRule ^salle-de-donnees/?$ dataroom.php [END]", "",
              "# Host-specific routing and legacy redirects, in their existing order.",
              *converted,
              "# Use OVH's HTTPS environment signal as well as Apache's native one.",
@@ -181,6 +183,8 @@ def main():
     recipient = max(set(addresses), key=addresses.count)
     handler = (ROOT / "scripts/ovh/contact.php").read_text(encoding="utf-8")
     (export / "contact-handler.php").write_text(handler.replace("{{RECIPIENT}}", recipient), encoding="utf-8")
+    # Investor data room: documents, access codes and journal stay in ../dataroom-private, never in the export.
+    (export / "dataroom.php").write_text((ROOT / "scripts/ovh/dataroom.php").read_text(encoding="utf-8"), encoding="utf-8")
     files = sorted(p for p in export.rglob("*") if p.is_file() and p.relative_to(export).as_posix() not in OMIT)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.output, "w", zipfile.ZIP_DEFLATED) as archive:

@@ -18,4 +18,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: php -l scripts/ovh/contact.php
+      - run: php -l scripts/ovh/dataroom.php
       - run: php -m | grep -ix mbstring

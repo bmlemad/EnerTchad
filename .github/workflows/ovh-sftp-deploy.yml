@@ -142,6 +142,25 @@ jobs:
       # son office ; elle est retirée le 12 décembre 2026 : à chaque passage elle effaçait puis renvoyait les quatre
       # images encore publiées dans assets/img/p, qui manquaient donc quelques secondes.
 
+      # 17 décembre 2026 (accord du DG) : salle de données investisseurs. Le dossier privé est créé à côté de www-git,
+      # hors du dossier servi ; l'empreinte du mot de passe administrateur y est déposée depuis le secret
+      # DATAROOM_ADMIN_PASSWORD, que le DG saisit lui-même dans GitHub. Sans secret, rien n'est fait.
+      - name: Data room — private folder and administrator hash (outside the web root)
+        env:
+          SSHPASS: ${{ secrets.OVH_SFTP_PASSWORD }}
+          DATAROOM_ADMIN_PASSWORD: ${{ secrets.DATAROOM_ADMIN_PASSWORD }}
+        run: |
+          if [ -z "$DATAROOM_ADMIN_PASSWORD" ]; then echo "Secret DATAROOM_ADMIN_PASSWORD absent : salle de données non configurée."; exit 0; fi
+          command -v sshpass >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends sshpass; }
+          umask 077
+          php -r 'echo password_hash(getenv("DATAROOM_ADMIN_PASSWORD"), PASSWORD_DEFAULT), "\n";' > "$RUNNER_TEMP/admin.hash"
+          printf '%s\n' '-mkdir dataroom-private' '-mkdir dataroom-private/docs' 'chmod 700 dataroom-private' \
+            'put '"$RUNNER_TEMP"'/admin.hash dataroom-private/admin.hash' 'chmod 600 dataroom-private/admin.hash' > "$RUNNER_TEMP/dr.batch"
+          sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=yes -oUserKnownHostsFile=$HOME/.ssh/known_hosts \
+            -oPreferredAuthentications=password,keyboard-interactive -oPubkeyAuthentication=no -oNumberOfPasswordPrompts=1 \
+            -b "$RUNNER_TEMP/dr.batch" "$OVH_USER@$OVH_HOST"
+          rm -f "$RUNNER_TEMP/admin.hash" "$RUNNER_TEMP/dr.batch"
+
       - name: Check the live site
         env:
           REV: ${{ steps.rev.outputs.rev }}
