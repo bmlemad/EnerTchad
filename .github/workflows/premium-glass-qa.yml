@@ -25,7 +25,7 @@ jobs:
       - run: npm run check:migration
       - run: python scripts/test_glass_chrome.py
       - run: |
-          pip install playwright
+          pip install playwright numpy pillow
           python -m playwright install --with-deps chromium webkit
           npm install --prefix /tmp/glass-a11y --no-save axe-core
       - name: Record 96 responsive cases and mobile lab metrics
@@ -40,9 +40,14 @@ jobs:
           python scripts/qa/premium-glass-preferences.py --base http://127.0.0.1:8766 --engine chromium || status=1
           python scripts/qa/premium-glass-preferences.py --base http://127.0.0.1:8766 --engine webkit || status=1
           exit "$status"
-      - name: Local commercial and Atlas journeys (no submissions)
+      - name: Local commercial, Atlas and search journeys (66 cases, no submissions)
         if: always()
-        run: python scripts/qa/premium-glass-journeys.py --serve out
+        run: python scripts/qa/premium-glass-journeys.py --serve out --axe /tmp/glass-a11y/node_modules/axe-core/axe.min.js
+      - name: Sample actual photographic title contrast (54 cases)
+        if: always()
+        run: |
+          python -m http.server 8770 --bind 127.0.0.1 --directory out >/tmp/glass-photo-server.log 2>&1 &
+          python scripts/qa/premium-glass-photo-contrast.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:

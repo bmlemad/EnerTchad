@@ -70,3 +70,20 @@ glyphes) a identifié un contraste ponctuel de 2,65:1 sur le H1 photographique
 du catalogue Boutique. Le voile desktop est renforcé localement, sans modifier
 la composition mobile où l'image est séparée du texte. Ce contrôle ciblé ne
 remplace pas le contrôle manuel de tous les textes, états et images.
+
+
+## États interactifs et non-régression photographique
+
+La matrice métier couvre 66 scénarios, en FR/EN et avec les parcours Flottes
+AR existants, sur 390/768/1440 px et dans les deux thèmes. Elle vérifie aussi
+le focus initial, la boucle clavier et la restitution du focus du devis,
+l'inertie de l'arrière-plan, et le comportement de la recherche à zéro résultat.
+Axe est exécuté avec les fenêtres de devis et de recherche ouvertes.
+Les styles du bouton de fermeture du devis et de la suggestion « Services
+parapétroliers » sont ajustés en clair, sans toucher à leurs actions.
+
+Le test `premium-glass-photo-contrast.py` échantillonne les arrière-plans
+effectivement affichés derrière les glyphes de 54 titres photographiques.
+Il conserve les deux captures (texte visible et masqué) pour revue manuelle,
+et échoue si le seuil de contraste applicable n'est pas atteint. Il dépend
+de NumPy et Pillow. Ce test ciblé ne constitue pas une certification WCAG.

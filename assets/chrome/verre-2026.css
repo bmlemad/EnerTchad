@@ -362,4 +362,15 @@ html.et-plight #main-content.et-home :is(.hm-maquette-card a,.et-map-hint a) {
   }
 }
 
+/* Open overlays must keep the paired foreground and action fill in both
+   themes, including empty-search suggestions generated dynamically. */
+html.et-plight[data-et-space="boutique"] #modal .mclose {
+  background:var(--et-premium-emerald)!important;
+  color:#fff!important;-webkit-text-fill-color:currentColor!important;
+}
+html.et-plight #cmdk-results :is(a[href$="services-ep"],a[href$="services-ep-en"]) {
+  background:var(--et-premium-gold)!important;
+  color:var(--et-premium-petrol)!important;-webkit-text-fill-color:currentColor!important;
+}
+
 }

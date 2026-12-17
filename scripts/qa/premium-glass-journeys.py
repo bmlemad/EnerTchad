@@ -16,14 +16,18 @@ async def main():
     p = argparse.ArgumentParser()
     p.add_argument('--base', default='http://127.0.0.1:8769')
     p.add_argument('--chromium')
+    p.add_argument('--axe', type=Path, help='axe-core JS bundle for open overlays')
+    p.add_argument('--jobs', type=int, default=3)
+    p.add_argument('--only', nargs='+', choices=['fleet','galyam','catalogue','atlas','search'])
     p.add_argument('--serve', type=Path, help='Serve an exported folder with pretty HTML paths')
     p.add_argument('--output', default='artifacts/premium-glass/journeys')
     args = p.parse_args()
     out = Path(args.output); out.mkdir(parents=True, exist_ok=True)
     cases = [(kind,lang,width,theme) for kind,langs in [
         ('fleet',['fr','en','ar']),('galyam',['fr','en']),
-        ('catalogue',['fr','en']),('atlas',['fr','en'])]
-        for lang in langs for width,theme in [(390,'light'),(1440,'dark')]]
+        ('catalogue',['fr','en']),('atlas',['fr','en']),('search',['fr','en'])]
+        for lang in langs for width in (390,768,1440) for theme in ('light','dark')
+        if not args.only or kind in args.only]
     results = []
     server = None
     if args.serve:
@@ -38,7 +42,7 @@ async def main():
             p.error('--serve requires loopback address 127.0.0.1')
         server = ThreadingHTTPServer((url.hostname, url.port), partial(PrettyHandler, directory=str(args.serve)))
         Thread(target=server.serve_forever, daemon=True).start()
-    sem = asyncio.Semaphore(3)
+    sem = asyncio.Semaphore(args.jobs)
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(executable_path=args.chromium)
         async def run(kind,lang,width,theme):
@@ -72,6 +76,11 @@ async def main():
                     if await refusal.is_visible(): await refusal.click()
                 async def snap(suffix):
                     await page.screenshot(path=str(out/f'{kind}-{lang}-{width}-{theme}-{suffix}.png'),animations='disabled')
+                async def overlay_axe():
+                    if not args.axe: return
+                    await page.evaluate(args.axe.read_text())
+                    result['axe'] = await page.evaluate("""async()=>{const a=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),incomplete:a.incomplete.map(v=>({id:v.id,nodes:v.nodes.length}))}}""")
+                    c['overlayAxe'] = not result['axe']['violations']
                 try:
                     if kind=='fleet':
                         await open_page('/ar' if ar else '/index-en' if en else '/')
@@ -106,9 +115,44 @@ async def main():
                         c['quotePreview'] = 'on' in (await page.locator('#modal').get_attribute('class')).split()
                         c['quoteSummary'] = bool((await page.locator('#msum').inner_text()).strip())
                         c['shareLinks'] = '?text=' in (await page.locator('#mWa').get_attribute('href')) and 'body=' in (await page.locator('#mMail').get_attribute('href'))
+                        c['dialogFocus'] = await page.evaluate("document.querySelector('#modal').contains(document.activeElement)")
+                        c['backgroundInert'] = await page.evaluate("!!document.querySelector('#main-content').closest('[inert]')")
+                        await page.keyboard.press('Shift+Tab')
+                        c['dialogWrapBack'] = await page.evaluate("document.activeElement === document.querySelector('#modal .mclose')")
+                        await page.keyboard.press('Tab')
+                        c['dialogWrapForward'] = await page.evaluate("document.activeElement === document.querySelector('#modal .mx')")
                         await snap('quote')
+                        await overlay_axe()
                         await page.keyboard.press('Escape')
                         c['escapeCloses'] = 'on' not in (await page.locator('#modal').get_attribute('class')).split()
+                        c['focusReturned'] = await page.locator('#oCta').evaluate("el=>document.activeElement===el")
+                        c['backgroundRestored'] = await page.evaluate("!document.querySelector('#main-content').closest('[inert]')")
+                    elif kind=='search':
+                        await open_page('/index-en' if en else '/')
+                        trigger=page.locator('#navSearch')
+                        await trigger.click()
+                        inp=page.locator('#cmdk-input')
+                        await inp.wait_for()
+                        c['inputFocused']=await inp.evaluate("el=>document.activeElement===el")
+                        await page.locator('#cmdk-option-0').wait_for()
+                        c['initialSelection']=await inp.get_attribute('aria-activedescendant')=='cmdk-option-0'
+                        await inp.fill('zzqaaucunresultat')
+                        await page.wait_for_function("document.querySelectorAll('#cmdk-results [role=option]').length===0")
+                        c['emptySelection']=not await inp.get_attribute('aria-activedescendant')
+                        c['expandedFalse']=await inp.get_attribute('aria-expanded')=='false'
+                        status='0 results' if en else '0 résultats'
+                        await page.wait_for_function("s=>document.querySelector('#cmdk [role=status]').textContent===s",arg=status)
+                        c['liveStatus']=True
+                        await inp.press('ArrowDown'); await inp.press('Enter')
+                        c['staysOpen']=await page.locator('#cmdk').is_visible()
+                        await snap('empty')
+                        await overlay_axe()
+                        await inp.fill('')
+                        await page.locator('#cmdk-option-0').wait_for()
+                        c['selectionRestored']=await inp.get_attribute('aria-activedescendant')=='cmdk-option-0'
+                        await inp.press('Escape')
+                        c['escapeCloses']=not await page.locator('#cmdk').is_visible()
+                        c['focusReturned']=await trigger.evaluate("el=>document.activeElement===el")
                     else:
                         await open_page('/atlas/carte-en' if en else '/atlas/carte')
                         for detail in await page.locator('details:has(.et-map)').all():
