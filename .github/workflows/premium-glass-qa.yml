@@ -40,6 +40,9 @@ jobs:
           python scripts/qa/premium-glass-preferences.py --base http://127.0.0.1:8766 --engine chromium || status=1
           python scripts/qa/premium-glass-preferences.py --base http://127.0.0.1:8766 --engine webkit || status=1
           exit "$status"
+      - name: Local commercial and Atlas journeys (no submissions)
+        if: always()
+        run: python scripts/qa/premium-glass-journeys.py --serve out
       - uses: actions/upload-artifact@v7
         if: always()
         with:

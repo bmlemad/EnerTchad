@@ -35,7 +35,8 @@ python scripts/qa/premium-glass.py --axe /path/to/axe.min.js --mobile-perf
 ```
 Le script requiert Playwright Python et Chromium. Il enregistre les captures
 des 16 routes × 2 thèmes × 3 tailles, les contrôles de débordement et de thème,
-les erreurs JS et les constats axe (WCAG 2.1 AA automatisés) sur mobile.
+les erreurs JS et les constats axe (WCAG 2.1 AA automatisés). Le workflow
+utilise aussi `--axe-all-viewports --strict-a11y`.
 La mesure réseau locale bridée (150 ms, 1,6 Mbit/s, CPU ×4) est indicative :
 elle ne remplace pas les mesures réelles de production ou sur iPhone.
 Le workflow de QA ne possède aucun droit d'écriture ni étape de publication.
@@ -55,6 +56,17 @@ rechargement, le RTL et le débordement en simulation iPhone. Il est exécuté
 en Chromium et en WebKit. WebKit sous Linux ne constitue pas une validation
 sur un iPhone réel, et axe ne constitue pas une certification WCAG.
 
-Le contrôle « Label in Name » sur desktop a conduit à inclure le slogan
-visible du logo et le texte FR · EN dans les noms accessibles de la
-navigation. Les destinations des liens sont inchangées.
+
+## Parcours et contraste photographique
+
+Les 18 parcours locaux (Flottes FR/EN/AR, Galyam, panier Boutique et carte
+Atlas FR/EN) testent les liens qualifiés, les champs préremplis, le brouillon,
+la préparation d'un devis, sa fermeture clavier et les contrôles cartographiques.
+Aucune requête externe ni soumission n'est autorisée. Rejouer :
+`python scripts/qa/premium-glass-journeys.py --serve out`.
+
+La vérification sur image rendue (échantillonnage des pixels derrière les
+glyphes) a identifié un contraste ponctuel de 2,65:1 sur le H1 photographique
+du catalogue Boutique. Le voile desktop est renforcé localement, sans modifier
+la composition mobile où l'image est séparée du texte. Ce contrôle ciblé ne
+remplace pas le contrôle manuel de tous les textes, états et images.

@@ -353,4 +353,13 @@ html.et-plight #main-content.et-home :is(.hm-maquette-card a,.et-map-hint a) {
   color:#00665c!important;-webkit-text-fill-color:currentColor!important;
 }
 #main-content .gp-button::after {color:currentColor!important}
+/* Boutique: retain the photograph but shield the text from bright station
+   canopy highlights. Mobile/tablet already separates text and the image. */
+@media(min-width:901px) {
+  html[data-et-space="boutique"] #main-content .pp-hero.pp-hero-s::before {
+    background:linear-gradient(90deg,rgba(7,17,31,.88) 0%,rgba(7,17,31,.79) 55%,rgba(7,17,31,.50) 78%,rgba(7,17,31,.16) 100%),
+      linear-gradient(180deg,rgba(7,17,31,.45),rgba(7,17,31,.10) 30%,rgba(7,17,31,.32) 62%,rgba(7,17,31,.95))!important;
+  }
+}
+
 }
