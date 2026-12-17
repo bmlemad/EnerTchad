@@ -26,9 +26,9 @@ for (const width of [390, 1440]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 
       await loadPage(page, '/projets' + suffix);
-      await expect(main.getByRole('link', { name: 'Rig-Rig (Kanem)', exact: true }).first()).toHaveAttribute('href', '/aval/rig-rig' + suffix);
+      await expect(main.getByRole('link', { name: 'Rig-Rig (Kanem)', exact: true }).first()).toHaveAttribute('href', '/petrochimie/rig-rig' + suffix);
 
-      await loadPage(page, '/aval/rig-rig' + suffix);
+      await loadPage(page, '/petrochimie/rig-rig' + suffix);
       await expect(main).toContainText(text.firstTrain);
       await expect(main).toContainText(text.extension);
 

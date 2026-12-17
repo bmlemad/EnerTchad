@@ -1,8 +1,8 @@
 const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com';
 const copies = [
-  ['fr', '/', '/projets', '/aval/rig-rig', 'Projets et implantations', 'Fiche de référence Rig-Rig', '2 000'],
-  ['en', '/index-en', '/projets-en', '/aval/rig-rig-en', 'Projects and locations', 'Rig-Rig project factsheet', '2,000'],
+  ['fr', '/', '/projets', '/petrochimie/rig-rig', 'Projets et implantations', 'Fiche de référence Rig-Rig', '2 000'],
+  ['en', '/index-en', '/projets-en', '/petrochimie/rig-rig-en', 'Projects and locations', 'Rig-Rig project factsheet', '2,000'],
   ['ar', '/ar', '/ar-projets', '/ar-rig-rig', 'المشاريع والمواقع', 'اطّلع على ملخّص المشروع بالعربية', '٢٬٠٠٠']
 ];
 for (const width of [390, 1440]) {
@@ -39,7 +39,7 @@ for (const width of [390, 1440]) {
         await expect(page.locator('#nav .nx-langx')).toHaveAttribute('href', '/ar-rig-rig');
         await expect(page.locator('main iframe[src*="maquette-rig-rig"]')).toHaveCount(1);
       } else {
-        await expect(page.locator('.arh-lang a[lang="en"]')).toHaveAttribute('href', '/aval/rig-rig-en');
+        await expect(page.locator('.arh-lang a[lang="en"]')).toHaveAttribute('href', '/petrochimie/rig-rig-en');
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
     });

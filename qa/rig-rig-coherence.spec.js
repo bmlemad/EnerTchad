@@ -36,7 +36,7 @@ for (const width of [390, 1440]) {
       const note = map.locator('[data-map-refinery]');
       await expect(note).toBeVisible();
       await expect(note).toContainText(translations[en ? 'en' : 'fr']);
-      await expect(note.getByRole('link')).toHaveAttribute('href', en ? '/aval/rig-rig-en' : '/aval/rig-rig');
+      await expect(note.getByRole('link')).toHaveAttribute('href', en ? '/petrochimie/rig-rig-en' : '/petrochimie/rig-rig');
       const picker = map.locator('select');
       if (kind === 'cadastre') {
         await expect(picker.locator('option', { hasText: /Moussoro/i })).toHaveCount(1);

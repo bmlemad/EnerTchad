@@ -40,7 +40,8 @@ class HomepageReview(unittest.TestCase):
   self.assertIn('80%',main) if en else self.assertIn('80 %',main)
   # 7 décembre 2026 (décision du DG, maquette validée) : la réserve « pas un résultat mesuré » quitte les cartes ; elle est portée
   # par une ligne de statut unique dans le héros, le badge or « Visé » et les drapeaux « Cible publiée · non mesurée ».
-  self.assertIn('Newly incorporated company · no asset in operation' if en else 'Société nouvellement constituée · aucun actif en exploitation',main)
+  # 17 décembre 2026 (décision du DG) : « actif pétrolier » — STIM SA, filiale, a une activité de services
+  self.assertIn('Newly incorporated company · no oil asset in operation' if en else 'Société nouvellement constituée · aucun actif pétrolier en exploitation',main)
   self.assertIn('Target published · not measured' if en else 'Cible publiée · non mesurée',main)
   self.assertGreaterEqual(main.count('im-status-vise'),9)
   self.assertIn('prix homologué' if not en else 'approved price',main)  # 14 déc. 2026 : prix homologué partout
@@ -96,7 +97,7 @@ class HomepageReview(unittest.TestCase):
   self.assertEqual(home_impact.count('class="hm-flag'),4)
   self.assertIn('Building an integrated energy group with Chadian capital.' if en else 'Construire un groupe énergétique intégré à capitaux tchadiens.',vision)
   # 7 décembre 2026 : le statut est dit une fois dans le héros ; le bloc Vision garde le chiffre « 0 actif en exploitation à ce jour »
-  self.assertIn('Operating assets to date' if en else 'Actif en exploitation à ce jour',vision)
+  self.assertIn('Operating oil assets to date' if en else 'Actif pétrolier en exploitation à ce jour',vision)
   # refonte du 23 novembre 2026 : la chaîne de valeur se lit dans les quatre grandes cartes des métiers, numérotées
   # 13 décembre 2026 (décision du DG) : Ingénierie & Services sort de la numérotation de la chaîne, « au service des quatre »
   chain=re.search(r'<section id="chaine".*?</section>',main,re.S)[0]
@@ -109,7 +110,7 @@ class HomepageReview(unittest.TestCase):
   investors=re.search(r'<section id="investisseurs-accueil".*?</section>',main,re.S)[0]
   self.assertEqual(investors.count('<li>'),3)
   self.assertIn('No subscription open to date' if en else 'Aucune souscription ouverte à ce jour',investors)
-  # leadership : les deux mandats désignés, sans autre carte
+  # leadership : les deux mandats (nommés par l’assemblée générale constitutive), sans autre carte
   leadership=re.search(r'<section id="gouvernance-accueil".*?</section>',main,re.S)[0]
   self.assertEqual(leadership.count('<article class="mod-card'),2)
   for banned in ('à fournir','À FOURNIR','to be provided','[NOM','Artificial Lift'):

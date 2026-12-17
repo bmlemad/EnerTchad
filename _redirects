@@ -374,6 +374,10 @@ https://enertchad.netlify.app/* https://enertchad.com/:splat 301!
 /technologies/rd /technologies/#rd 308!
 /technologies/innovations /technologies/#innovations 308!
 /technologies/recits /technologies/#recits 308!
+/aval/rig-rig /petrochimie/rig-rig 308!
+/aval/rig-rig.html /petrochimie/rig-rig 308!
+/aval/rig-rig-en /petrochimie/rig-rig-en 308!
+/aval/rig-rig-en.html /petrochimie/rig-rig-en 308!
 /boutique /aval/boutique.html 200
 /boutique/en/clients /clients-en.html 200
 /boutique/clients /clients.html 200
