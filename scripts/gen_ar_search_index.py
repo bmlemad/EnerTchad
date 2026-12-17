@@ -85,6 +85,9 @@ def build():
                 ar = project['ar']
                 data.append({'u': '/ar-projets#projet-' + key, 't': ar['title'],
                              'd': clip(ar['location']), 's': 'المشاريع والمواقع'})
+    data.append({'u': '/ar-societe#galyam', 't': 'Galyam Procurement — إدارة الفائض',
+                 'd': 'برنامج قيد الإعداد تتولى Galyam كامل مسؤوليته التشغيلية لتقاسم الموارد وتحسين استخدامها في قطاع النفط في تشاد.',
+                 's': 'صفحة', 'k': 'التصريح التأهيل المطابقة التثمين المتابعة المعدات المخزون'})
     return json.dumps(data, ensure_ascii=False, indent=1) + '\n'
 
 
