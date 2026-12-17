@@ -4,11 +4,11 @@
    Chrome keeps its existing dedicated glass layer; content cards use solid fills. */
 @layer et-design-system {
   :root {
-    --et-ui-ink:#0a1a2f;
+    --et-ui-ink:#1e293b;
     --et-ui-muted:#4b5870;
     --et-ui-surface:#fff;
     --et-ui-line:#dfe3e9;
-    --et-ui-action:#0a1a2f;
+    --et-ui-action:#007f73;
     --et-ui-action-text:#fff;
     --et-ui-focus:#80611e;
     --et-ui-card-radius:18px;
@@ -22,8 +22,8 @@
     --et-ui-h1-tracking:-.015em;
     --et-ui-h2-leading:1.06;
     --et-ui-h2-tracking:-.01em;
-    --et-ui-accent:#E3BC62;
-    --et-ui-accent-text:#0A1220;
+    --et-ui-accent:#D4A64A;
+    --et-ui-accent-text:#102A2A;
     --et-ui-gutter:clamp(20px,4vw,48px);
     --et-ui-section:clamp(48px,6vw,80px);
     --et-ui-h1:clamp(2.75rem,5.8vw,5.5rem);
@@ -33,10 +33,10 @@
   html:not(.et-plight,.et-jlight) {
     --et-ui-ink:#f1f3f6;
     --et-ui-muted:#b5c0d0;
-    --et-ui-surface:#172536;
-    --et-ui-line:#354154;
-    --et-ui-action:#e0bd70;
-    --et-ui-action-text:#0a1a2f;
+    --et-ui-surface:#102a2a;
+    --et-ui-line:#355451;
+    --et-ui-action:#d4a64a;
+    --et-ui-action-text:#102a2a;
     --et-ui-focus:#e0bd70;
     --et-ui-shadow:0 8px 24px rgba(0,0,0,.12);
   }

@@ -37,7 +37,7 @@ export function StrategicHeader({ name }) {
   // Header aligned on the corporate navigation (audit 2026-10-13, item 7): utility bar
   // (Contact, FR · EN, Arabic, Invest — the destinations of the corporate #nav), then
   // brand, page links and the theme switch (item 6, assets/chrome/coherence-20261013.js).
-  const languageLink = <a className="et-al-lang" href={'/' + (en ? name.slice(0, -3) : name + '-en')} hrefLang={en ? 'fr' : 'en'} lang={en ? 'fr' : 'en'} aria-label={en ? 'Version française' : 'English version'}>{en ? <><b>FR</b>{'\u00a0·\u00a0'}EN</> : <>FR{'\u00a0·\u00a0'}<b>EN</b></>}</a>;
+  const languageLink = <a className="et-al-lang" href={'/' + (en ? name.slice(0, -3) : name + '-en')} hrefLang={en ? 'fr' : 'en'} lang={en ? 'fr' : 'en'} aria-label={en ? 'FR · EN — Version française' : 'FR · EN — English version'}>{en ? <><b>FR</b>{'\u00a0·\u00a0'}EN</> : <>FR{'\u00a0·\u00a0'}<b>EN</b></>}</a>;
   // Arabic: no equivalent page, link to the closest Arabic page (as the ع link does across the site).
   const arabicLink = <a className="et-al-ar" href={investor ? '/ar-investisseurs' : '/ar'} aria-label={en ? 'Arabic version' : 'Version arabe'}><span lang="ar">ع</span></a>;
   const label = investor ? (en ? 'Investor Centre' : 'Centre investisseurs') : (en ? 'Essentials' : 'L’essentiel');
