@@ -20,12 +20,12 @@ function alphaOf(color) {
 
 test.describe('arabic mobile navigation — menu button and drawer', () => {
   for (const path of paths) {
-    for (const theme of themes) {
-      test(`${path} — ${theme.name} — 390px`, async ({ page }) => {
+    for (const theme of themes) for (const width of [390, 768, 900]) {
+      test(`${path} — ${theme.name} — ${width}px`, async ({ page }) => {
         await page.addInitScript(value => {
           try { localStorage.setItem('et-plight', value); localStorage.setItem('et-jlight', value); } catch (e) {}
         }, theme.value);
-        await page.setViewportSize({ width: 390, height: 844 });
+        await page.setViewportSize({ width, height: width === 390 ? 844 : 1024 });
         await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 45000 });
 
         const toggle = page.locator('header.arh #arh-tog');
@@ -113,6 +113,23 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
       await expect(page.locator('footer a[href="/recherche"]').first(), path + ' search stays in the footer').toBeAttached();
     });
   }
+
+  test('/ar — 900/901px breakpoint releases the drawer and keeps navigation usable', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 1024 });
+    await page.goto(new URL('/ar', base).href, { waitUntil: 'networkidle', timeout: 45000 });
+    const toggle = page.locator('#arh-tog');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('html')).toHaveClass(/arh-locked/);
+    await page.setViewportSize({ width: 901, height: 1024 });
+    await expect(toggle).toBeHidden();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('html')).not.toHaveClass(/arh-locked/);
+    await expect(page.locator('.arh-nav > a').first()).toBeVisible();
+    await page.setViewportSize({ width: 900, height: 1024 });
+    await expect(toggle).toBeVisible();
+    await expect(page.locator('#arh-drawer')).toBeHidden();
+  });
 
   test('/ar — « الالتزامات » ferme le tiroir et mène à la section #impact', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });

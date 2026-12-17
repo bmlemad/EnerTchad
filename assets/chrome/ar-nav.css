@@ -1,13 +1,13 @@
 /* Lot 108 : menu mobile des pages arabes (bouton .arh-tog et tiroir #arh-drawer posés au build par lib/ar-nav.js).
    Classes neuves, sans !important ni chaîne :not(#…) : aucune règle existante ne vise .arh-tog ni .arh-drawer.
    Ordinateur : le tiroir est transparent à la mise en page (display:contents), le bouton est caché.
-   Sous 767 px : une ligne marque + bouton ; le tiroir s'ouvre dessous, opaque dans les deux thèmes.
+   Jusqu'à 900 px : une ligne marque + bouton ; le tiroir s'ouvre dessous, opaque dans les deux thèmes.
    Lot 128 : le tiroir reprend le bouton « إبداء الاهتمام » (caché sous 900 px avant le lot 108).
    Sans JavaScript (pas de html.arh-js), le tiroir reste ouvert, comme l'en-tête d'avant.
    Les liens restent centrés : premium-chrome.css les centre par une chaîne de 27 identifiants qu'on ne reprend pas. */
 .arh-drawer{display:contents}
 .arh-tog{display:none}
-@media (max-width:767px){
+@media (max-width:900px){
   .arh-tog{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:0;margin-inline-start:auto;padding:0;background:none;color:inherit;border:1px solid color-mix(in srgb,currentColor 34%,transparent);border-radius:50%;cursor:pointer}
   .arh-tog:focus-visible{outline:2px solid var(--et-gold-300,#D9B567);outline-offset:3px}
   .arh-drawer{display:flex;flex-direction:column;align-items:stretch;gap:8px;flex:1 1 100%;min-width:0;padding:4px 0 12px;background:var(--et-night,#0A1422)}
@@ -46,7 +46,7 @@ html.et-plight .arh-sd{background:var(--et-paper,#ffffff);color:#0A1A2F}
 .arh-sd-fr{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;color:var(--et-gold-300,#D9B567);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 html.et-plight .arh-sd-fr{color:#7A5410}
 .arbar,.arbar-sp{display:none}
-@media (max-width:767px){
+@media (max-width:900px){
   .arh-srch{order:0;margin-inline-start:auto}
   .arh-srch+.arh-tog{margin-inline-start:0}
   .arh-sd{margin:8px auto auto;max-height:calc(100dvh - 16px)}
@@ -65,5 +65,8 @@ html.et-plight .arh-sd-fr{color:#7A5410}
    remplace par la mesure reelle) ; les marges d'ancre heritees (0, 96 ou 150 px selon la page) sont neutralisees pour que
    toutes les cibles se posent au meme endroit. */
 html[lang="ar"]{scroll-padding-top:82px}
-@media(min-width:768px){html[lang="ar"]{scroll-padding-top:178px}}
+@media(min-width:901px){html[lang="ar"]{scroll-padding-top:178px}}
 html[lang="ar"] main [id]{scroll-margin-top:0!important}
+
+/* La navigation du tiroir doit aussi sortir du rail horizontal tablette. */
+@layer et-glass{@media(min-width:768px) and (max-width:900px){html[lang=ar] .arh-drawer .arh-nav{flex-wrap:wrap!important;overflow:visible!important;gap:4px 12px!important}}}
