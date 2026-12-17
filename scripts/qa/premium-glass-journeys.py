@@ -10,7 +10,7 @@ from functools import partial
 from threading import Thread
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 async def main():
     p = argparse.ArgumentParser()
@@ -134,16 +134,16 @@ async def main():
                         inp=page.locator('#cmdk-input')
                         await inp.wait_for()
                         # The production search deliberately sets focus 30 ms after opening.
-                        await page.wait_for_function("document.activeElement===document.querySelector('#cmdk-input')")
+                        await expect(inp).to_be_focused(timeout=10000)
                         c['inputFocused']=True
                         await page.locator('#cmdk-option-0').wait_for()
                         c['initialSelection']=await inp.get_attribute('aria-activedescendant')=='cmdk-option-0'
                         await inp.fill('zzqaaucunresultat')
-                        await page.wait_for_function("document.querySelectorAll('#cmdk-results [role=option]').length===0")
+                        await expect(page.locator('#cmdk-results [role=option]')).to_have_count(0, timeout=10000)
                         c['emptySelection']=not await inp.get_attribute('aria-activedescendant')
                         c['expandedFalse']=await inp.get_attribute('aria-expanded')=='false'
                         status='0 results' if en else '0 résultats'
-                        await page.wait_for_function("s=>document.querySelector('#cmdk [role=status]').textContent===s",arg=status)
+                        await expect(page.locator('#cmdk [role=status]')).to_have_text(status, timeout=10000)
                         c['liveStatus']=True
                         await inp.press('ArrowDown'); await inp.press('Enter')
                         c['staysOpen']=await page.locator('#cmdk').is_visible()
