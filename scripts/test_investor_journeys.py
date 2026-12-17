@@ -32,9 +32,9 @@ class InvestorJourneyTests(unittest.TestCase):
         # 7 décembre 2026 (décision du DG, validée par le juriste) : statut dit une fois dans le héros, mention formelle
         # conservée dans l'encadré « Montants et échéances », pastilles « Visé » à la place des parenthèses répétées.
         for f, status, formal, word in (
-            ('investisseurs.html', 'Société nouvellement constituée</strong> · aucun actif en exploitation',
+            ('investisseurs.html', 'Société nouvellement constituée</strong> · aucun actif pétrolier en exploitation',
              'objectifs visés · société de droit OHADA nouvellement constituée — non des résultats acquis', 'nouvellement constituée'),
-            ('investisseurs-en.html', 'Newly incorporated company</strong> · no asset in operation',
+            ('investisseurs-en.html', 'Newly incorporated company</strong> · no oil asset in operation',
              'targeted objectives · an OHADA-law newly incorporated company — not achieved results', 'newly incorporated')):
             html = open(f, encoding='utf-8').read()
             body = html[html.index('<main'):html.index('</main>')]
