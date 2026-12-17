@@ -39,3 +39,22 @@ les erreurs JS et les constats axe (WCAG 2.1 AA automatisés) sur mobile.
 La mesure réseau locale bridée (150 ms, 1,6 Mbit/s, CPU ×4) est indicative :
 elle ne remplace pas les mesures réelles de production ou sur iPhone.
 Le workflow de QA ne possède aucun droit d'écriture ni étape de publication.
+
+## Contrôles complémentaires (17 décembre 2026)
+
+La recette « réduire la transparence » est désormais opaque pour le chrome,
+la barre utilitaire, les contrôles et les bandeaux de chiffres. Un test
+Chromium évalue les valeurs calculées via le média
+`prefers-reduced-transparency: reduce`, et vérifie l'absence de flou sur les
+surfaces visées. Le workflow audite axe aux trois dimensions et ne considère
+plus comme réussi un cas présentant des violations automatisées.
+
+`scripts/qa/premium-glass-preferences.py` contrôle le menu au clavier,
+le retour de focus lorsqu'il s'agit d'un tiroir, le thème après
+rechargement, le RTL et le débordement en simulation iPhone. Il est exécuté
+en Chromium et en WebKit. WebKit sous Linux ne constitue pas une validation
+sur un iPhone réel, et axe ne constitue pas une certification WCAG.
+
+Le contrôle « Label in Name » sur desktop a conduit à inclure le slogan
+visible du logo et le texte FR · EN dans les noms accessibles de la
+navigation. Les destinations des liens sont inchangées.

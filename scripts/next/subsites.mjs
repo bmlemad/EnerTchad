@@ -98,7 +98,7 @@ export function renderSubsite(html, page, space, hosted = false) {
   const themeButton = `<button type="button" class="et-theme-hdr" aria-pressed="false" aria-label="${themeLabel}" title="${themeLabel}"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4z" fill="currentColor"/></svg></button>`;
   // Exactly one a[lang] in #nav (the FR/EN switch, as before); the Arabic link carries
   // lang on its letter only. Class names et-space-top / et-space-links are kept for QA.
-  const languageSwitch = `<a class="et-al-lang" href="${pathFor(sibling)}" lang="${en ? 'fr' : 'en'}" aria-label="${en ? 'Version française' : 'English version'}" title="${en ? 'Français' : 'English'}">${en ? '<b>FR</b>&nbsp;·&nbsp;EN' : 'FR&nbsp;·&nbsp;<b>EN</b>'}</a>`;
+  const languageSwitch = `<a class="et-al-lang" href="${pathFor(sibling)}" lang="${en ? 'fr' : 'en'}" aria-label="${en ? 'FR · EN — Version française' : 'FR · EN — English version'}" title="${en ? 'Français' : 'English'}">${en ? '<b>FR</b>&nbsp;·&nbsp;EN' : 'FR&nbsp;·&nbsp;<b>EN</b>'}</a>`;
   const arabic = `<a class="et-al-ar" href="${navOrigin}/ar" aria-label="${en ? 'Arabic version' : 'Version arabe'}"><span lang="ar">ع</span></a>`;
   const contact = `${navOrigin}/contact${en ? '-en' : ''}`;
   // 20 novembre 2026 (revue des en-têtes) : l'Atlas est l'une des sept entrées du Centre de Connaissances ; sa barre y ramène.

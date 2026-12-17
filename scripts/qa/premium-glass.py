@@ -20,6 +20,8 @@ async def main():
     p=argparse.ArgumentParser()
     p.add_argument('--base',default='http://127.0.0.1:8765')
     p.add_argument('--axe')
+    p.add_argument('--axe-all-viewports',action='store_true',help='Run axe on desktop and tablet as well as mobile')
+    p.add_argument('--strict-a11y',action='store_true',help='Fail the run on any detected WCAG violation (manual review remains necessary)')
     p.add_argument('--output',default='artifacts/premium-glass')
     p.add_argument('--chromium', help='Optional Chromium executable; otherwise use Playwright browser')
     p.add_argument('--mobile-perf',action='store_true',help='Also measure a cold mobile navigation on six routes with CPU/network throttling')
@@ -69,7 +71,7 @@ async def main():
                             await page.screenshot(path=str(out/f'{label}-{theme}-{w}-detail.png'),animations='disabled')
                         else: result['anchorMissing']=True
                     # Full WCAG rules at mobile size; axe cannot assess every photographic/transparent background.
-                    if args.axe and w==390:
+                    if args.axe and (w==390 or args.axe_all_viewports):
                         await page.evaluate(pathlib.Path(args.axe).read_text())
                         a=await page.evaluate("""async()=>{const a=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:a.incomplete.map(v=>({id:v.id,count:v.nodes.length}))}}""")
                         result['axe']=a
@@ -114,7 +116,8 @@ async def main():
                 (out/'mobile-performance.json').write_text(json.dumps(performance,indent=2))
         await browser.close()
     bad=[r for r in records if r.get('status')!=200 or r.get('error') or r.get('errors') or r.get('scrollWidth',0)>r['width']+1 or r.get('anchorMissing') or r.get('themeToggle') is False or r.get('light')!=(r['theme']=='light') or (r['page'].endswith('-ar') and r.get('dir')!='rtl')]
-    print(f'{len(records)} browser cases; {len(bad)} technical failures (axe findings reported separately).')
-    return bool(bad)
+    violations=[r for r in records if r.get('axe',{}).get('violations')]
+    print(f'{len(records)} browser cases; {len(bad)} technical failures; {len(violations)} cases with axe violations.')
+    return bool(bad or (args.strict_a11y and violations))
 
 if __name__=='__main__': raise SystemExit(asyncio.run(main()))
