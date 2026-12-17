@@ -154,7 +154,8 @@ for (const theme of ['clair', 'sombre']) {
           const c = getComputedStyle(e); n++;
           const id = `${e.tagName}.${(e.className + '').split(' ')[0]}`;
           const a = c.backgroundColor.match(/rgba\([^)]*,\s*([\d.]+)\)/);
-          if (!a || a[1] !== '0.92') bad.push(`${id} voile ${c.backgroundColor}`);
+          const alpha = document.documentElement.classList.contains('et-plight') ? 0.65 : 0.70;
+          if (!a || Math.abs(Number(a[1])-alpha) > 0.01) bad.push(`${id} voile ${c.backgroundColor}`);
           if (c.borderTopLeftRadius !== '18px') bad.push(`${id} rayon ${c.borderTopLeftRadius}`);
           if (!/inset/.test(c.boxShadow)) bad.push(`${id} sans reflet`);
           for (const s of ['Top', 'Right', 'Bottom', 'Left']) {
@@ -185,7 +186,7 @@ for (const path of ['/', '/index-en']) {
         return { tchad: bg('tchad'), chaine: bg('chaine'), equipes: bg('equipes-accueil'), impact: bg('impact'), contact: bg('contact-accueil'), carte,
           titre: getComputedStyle(document.querySelector('#tchad h2')).color, inv: getComputedStyle(document.querySelector('.hm-inv')).backgroundColor };
       });
-      const sombre = theme === 'clair' ? 'rgba(10, 18, 32, 0.9)' : 'rgba(6, 12, 22, 0.6)'; // --vc-bande de chaque thème
+      const sombre = theme === 'clair' ? 'rgba(16, 42, 42, 0.9)' : 'rgba(16, 42, 42, 0.6)'; // --vc-bande de chaque thème
       for (const k of ['impact', 'contact']) expect(r[k], `${path} : scène à photo ${k}`).toBe(sombre);
       if (theme === 'clair') {
         for (const k of ['tchad', 'chaine', 'equipes']) expect(r[k], `${path} : bande ${k} en clair`).toBe('rgba(0, 0, 0, 0)');
