@@ -98,6 +98,11 @@ async def main():
                         await page.set_viewport_size({'width': 1440, 'height': 900})
                         cdp = await ctx.new_cdp_session(page)
                         await cdp.send('Emulation.setEmulatedMedia', {'features': [{'name': 'prefers-reduced-transparency', 'value': 'reduce'}]})
+                        # Apply the OS preference before navigation, as for a user
+                        # who has enabled it in system settings. Avoid sampling a
+                        # theme/viewport transition in its first animation frame.
+                        await page.reload(wait_until='load')
+                        await page.wait_for_timeout(400)
                         checks['prefersReducedTransparency'] = await page.evaluate("matchMedia('(prefers-reduced-transparency: reduce)').matches")
                         r['surfaces'] = await page.evaluate("""() => ['#nav','header.arh','.et-utility-bar','#nezBar','.pp-figs','.gp-panel','.atlas-card','.ec-offer'].map(s => {
                             const e = document.querySelector(s); if (!e || !e.getClientRects().length) return null;
