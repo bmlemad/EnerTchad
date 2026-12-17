@@ -19,7 +19,7 @@ test('every English share image exists next to its French original, at 1200 x 63
 
 test('an English page gets the English image in og, twitter and JSON-LD', () => {
   const out = withEnShareImages(`<html lang="en"><head>${head('og-amont')}</head></html>`);
-  assert.equal((out.match(/og-amont-en\.jpg\?v=20261203b/g) || []).length, 3);
+  assert.equal((out.match(/og-amont-en\.jpg\?v=20261217/g) || []).length, 3);
   assert(!/og-amont\.jpg/.test(out));
   assert.equal(withEnShareImages(out), out);
 });
@@ -27,9 +27,9 @@ test('an English page gets the English image in og, twitter and JSON-LD', () => 
 test('French and Arabic pages keep the French image and get the current version', () => {
   for (const lang of ['fr', 'ar']) {
     const out = withEnShareImages(`<html lang="${lang}"><head>${head('og-transition-energetique')}</head></html>`);
-    assert.equal((out.match(/og-transition-energetique\.jpg\?v=20261203b/g) || []).length, 3);
+    assert.equal((out.match(/og-transition-energetique\.jpg\?v=20261217/g) || []).length, 3);
     assert(!/og-transition-energetique-en\.jpg/.test(out));
-    assert(!/og-transition-energetique\.jpg(?!\?v=20261203b)/.test(out));
+    assert(!/og-transition-energetique\.jpg(?!\?v=20261217)/.test(out));
     assert.equal(withEnShareImages(out), out);
   }
 });
