@@ -3,16 +3,16 @@ const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com';
 const variants = {
   fr: {
-    routes: ['/achats', '/projets', '/cibles-2030', '/aval/rig-rig'],
+    routes: ['/achats', '/projets', '/cibles-2030', '/petrochimie/rig-rig'],
     procurement: '#operateurs', stock: /stock tampon au Tchad est envisagé/i,
     status: /à l’étude/i, stage: /scénario indicatif/i, output: /2 000/,
-    mapLink: '/aval/rig-rig#fiche-reference'
+    mapLink: '/petrochimie/rig-rig#fiche-reference'
   },
   en: {
-    routes: ['/achats-en', '/projets-en', '/cibles-2030-en', '/aval/rig-rig-en'],
+    routes: ['/achats-en', '/projets-en', '/cibles-2030-en', '/petrochimie/rig-rig-en'],
     procurement: '#operateurs', stock: /considering a buffer stock/i,
     status: /under study/i, stage: /indicative scenario/i, output: /2,000/,
-    mapLink: '/aval/rig-rig-en#fiche-reference'
+    mapLink: '/petrochimie/rig-rig-en#fiche-reference'
   },
   ar: {
     routes: ['/ar-contact', '/ar-projets', '/ar-projets', '/ar-rig-rig'],

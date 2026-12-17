@@ -15,7 +15,7 @@ for (const width of [390, 1440]) {
       '01 · Produire', '02 · Transporter', '03 · Raffiner, transformer', '04 · Distribuer, vendre', 'Au service des quatre'
     ]);
     await expect(cards.last().getByRole('link', { name: 'Ingénierie & Services' })).toHaveAttribute('href', '/ingenierie-services');
-    await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/aval/rig-rig');
+    await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/petrochimie/rig-rig');
     await expect(page.locator('#carte figure')).toContainText('Sédigui');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
 
@@ -55,7 +55,7 @@ for (const width of [390, 1440]) {
       '01 · Produce', '02 · Transport', '03 · Refine, transform', '04 · Distribute, sell', 'Serving all four'
     ]);
     await expect(chain.locator('.pp-grid')).toHaveCSS('display', 'grid');
-    await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/aval/rig-rig-en');
+    await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/petrochimie/rig-rig-en');
     await expect(chain).toContainText('2,000 barrels per day per train');
     await expect(page.locator('#carte figure')).toContainText('Sédigui');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
@@ -94,7 +94,7 @@ for (const width of [390, 1440]) {
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
       await expect(page.locator('main')).toContainText('٢٬٠٠٠ برميل');
       await expect(page.locator('main .pp-figs')).toContainText('قطاعات صناعية');
-      await expect(page.locator('main a[href="/aval/rig-rig"]')).toHaveAttribute('hreflang', 'fr');
+      await expect(page.locator('main a[href="/petrochimie/rig-rig"]')).toHaveAttribute('hreflang', 'fr');
       await expect(page.locator(topic)).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
       if (path === '/ar-poles') {
