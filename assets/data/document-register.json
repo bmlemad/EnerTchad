@@ -18,8 +18,8 @@
       "evidence_status": "published",
       "document_date": "2026-11",
       "document_updated": "2026-12",
-      "bytes": 70765,
-      "git_blob_sha": "bd1564215c28ff2fcf417a5e80a4acf93002f2ef"
+      "bytes": 70800,
+      "git_blob_sha": "a61564fe32bd300cd791f345c93385d15282467e"
     },
     {
       "id": "data-book",
@@ -51,8 +51,8 @@
       "document_date": "2026-11",
       "document_updated": "2026-12",
       "version": "2026",
-      "bytes": 59754,
-      "git_blob_sha": "50274f210c9895200e949a29e773056c58c10147"
+      "bytes": 59863,
+      "git_blob_sha": "9270a48bcdc1bbddc805dda85f4771812a603a98"
     },
     {
       "id": "investor-calendar-fr",
