@@ -7,7 +7,8 @@
      à la mini-raffinerie au champ, les produits partent ensuite vers les dépôts, puis vers la distribution) ;
   3. la page du projet Rig-Rig n'est pas rangée sous /petrochimie/ (raffinage), ou une page publiée renvoie encore
      vers son ancienne adresse /aval/rig-rig (communiqués exceptés : jamais réécrits, la redirection les sert) ;
-  4. Ingénierie & Services ne se présente plus « au service des quatre segments ».
+  4. Ingénierie & Services ne se présente plus « au service des quatre segments » ;
+  5. le bloc « Place dans la chaîne » manque sur un segment (FR, EN, AR) ou le schéma des flux sur Le Groupe.
 """
 import re
 import subprocess
@@ -48,6 +49,19 @@ for seg, (fr, en, kfr, ken) in HUBS.items():
             target = HREF[other][lang]
             if not ({target, target.rstrip('/')} & links):
                 gaps.append(f'{path} : aucun lien vers son voisin de chaîne {target}')
+
+# 5. Bloc « Place dans la chaîne » (texte validé par le DG le 17 déc. 2026) et schéma des flux sur Le Groupe.
+for seg, (fr, en, _, _) in HUBS.items():
+    for path in (fr, en):
+        html = read(path)
+        if 'id="chaine"' not in html or 'data-et-chaine' not in html:
+            gaps.append(f'{path} : bloc « Place dans la chaîne » absent')
+for path in ('ar-amont.html', 'ar-intermediaire.html', 'ar-aval.html'):
+    if 'data-et-chaine-ar' not in read(path):
+        gaps.append(f'{path} : tableau de la place dans la chaîne absent')
+for path in ('groupe.html', 'groupe-en.html'):
+    if 'data-et-flux' not in read(path):
+        gaps.append(f'{path} : schéma des flux entre segments absent')
 
 for path in ('petrochimie/rig-rig.html', 'petrochimie/rig-rig-en.html'):
     try:
