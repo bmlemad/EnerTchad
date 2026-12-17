@@ -1238,22 +1238,42 @@
     },
     {
       "source": "/tchadium-en",
-      "destination": "/stations-en",
+      "destination": "/aval/reseau-en",
       "permanent": true
     },
     {
       "source": "/tchadium-en.html",
-      "destination": "/stations-en",
+      "destination": "/aval/reseau-en",
       "permanent": true
     },
     {
       "source": "/tchadium",
-      "destination": "/stations",
+      "destination": "/aval/reseau",
       "permanent": true
     },
     {
       "source": "/tchadium.html",
-      "destination": "/stations",
+      "destination": "/aval/reseau",
+      "permanent": true
+    },
+    {
+      "source": "/stations-en",
+      "destination": "/aval/reseau-en",
+      "permanent": true
+    },
+    {
+      "source": "/stations-en.html",
+      "destination": "/aval/reseau-en",
+      "permanent": true
+    },
+    {
+      "source": "/stations",
+      "destination": "/aval/reseau",
+      "permanent": true
+    },
+    {
+      "source": "/stations.html",
+      "destination": "/aval/reseau",
       "permanent": true
     },
     {
