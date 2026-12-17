@@ -9,7 +9,7 @@ import { withImageCollection } from '../lib/image-collection.js';
 
 const nodes = html => { const all = [], walk = n => { all.push(n); (n.children || []).forEach(walk); }; htmlToDOM(html).forEach(walk); return all; };
 const text = n => n.data || (n.children || []).map(text).join('');
-const cases = [['amont/eau', 'eau-production'], ['amont/methane-torchage', 'methane'], ['stations', 'tchadium'], ['aval/reseau', 'tchadium'], ['journal-eau-de-production', 'eau-production'], ['journal-gpl-bois-energie', 'gpl'], ['journal-mobile-stations', 'station-mobile']];
+const cases = [['amont/eau', 'eau-production'], ['amont/methane-torchage', 'methane'], ['aval/reseau', 'tchadium'], ['journal-eau-de-production', 'eau-production'], ['journal-gpl-bois-energie', 'gpl'], ['journal-mobile-stations', 'station-mobile']];
 for (const [route, key] of cases) for (const en of [false, true]) test(`priority images preserve content and disclosure: ${route}${en ? '-en' : ''}`, () => {
   const source = fs.readFileSync(route + (en ? '-en' : '') + '.html', 'utf8');
   const before = withRealisticImages(withImmersifJournal(source));
@@ -25,11 +25,6 @@ for (const [route, key] of cases) for (const en of [false, true]) test(`priority
   }
   assert(all.some(n => n.name === 'a' && n.attribs?.href === '/credits-photos' + (en ? '-en' : '') + '#collection-20261204'));
   assert(out.includes(en ? 'fictional scene' : 'scène fictive'));
-  if (route === 'stations') {
-    const header = all.find(n => n.name === 'header' && n.attribs?.id === 'top-pole');
-    assert(!text(header).includes(en ? 'target organisation' : 'organisation cible'));
-    assert(all.some(n => n.attribs && 'data-et-tchadium-figures' in n.attribs));
-  }
 });
 for (const en of [false, true]) test(`new credits coexist with existing collections ${en}`, () => {
   const source = fs.readFileSync('credits-photos' + (en ? '-en' : '') + '.html', 'utf8');

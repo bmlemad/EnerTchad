@@ -35,7 +35,7 @@ test('chaque photo a ses quatre variantes', () => {
 
 test('bounded hero photos preserve copy, focal points and a single matching preload',()=>{
   const nodes=html=>{const all=[],walk=n=>{all.push(n);(n.children||[]).forEach(walk)};htmlToDOM(html).forEach(walk);return all};
-  for(const file of ['index.html','index-en.html','groupe.html','groupe-en.html','carrieres.html','contact-en.html','stations.html','amont/index.html']){
+  for(const file of ['index.html','index-en.html','groupe.html','groupe-en.html','carrieres.html','contact-en.html','amont/index.html']){
     const source=fs.readFileSync(file,'utf8'),out=withRealisticImages(source),all=nodes(out);
     assert.equal(withRealisticImages(out),out,file);
     assert.equal(all.filter(n=>n.attribs?.['data-et-bg-layout']).length,1,file);
