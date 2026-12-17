@@ -1435,6 +1435,26 @@
       "source": "/technologies/recits",
       "destination": "/technologies/#recits",
       "permanent": true
+    },
+    {
+      "source": "/aval/rig-rig",
+      "destination": "/petrochimie/rig-rig",
+      "permanent": true
+    },
+    {
+      "source": "/aval/rig-rig.html",
+      "destination": "/petrochimie/rig-rig",
+      "permanent": true
+    },
+    {
+      "source": "/aval/rig-rig-en",
+      "destination": "/petrochimie/rig-rig-en",
+      "permanent": true
+    },
+    {
+      "source": "/aval/rig-rig-en.html",
+      "destination": "/petrochimie/rig-rig-en",
+      "permanent": true
     }
   ],
   "headers": [
