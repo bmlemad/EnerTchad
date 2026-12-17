@@ -1,0 +1,63 @@
+name: Premium Glass — live production QA (read only)
+on:
+  push:
+    branches: [qa/live-premium-glass-20261217]
+    paths: ['.github/workflows/premium-glass-live-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: premium-glass-live-readonly
+  cancel-in-progress: false
+jobs:
+  responsive:
+    if: github.ref == 'refs/heads/qa/live-premium-glass-20261217'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SITE_URL: https://enertchad.com
+      EXPECTED_VERSION: 22461448ac6dc75712723196c2966ce9ee86e74e
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Verify the deployed revision
+        run: |
+          mkdir -p artifacts/live-premium-glass
+          curl --fail --silent --show-error --location --max-time 30 "$SITE_URL/deploy-version.txt" | tee artifacts/live-premium-glass/version-before.txt
+          test "$(tr -d '\r\n' < artifacts/live-premium-glass/version-before.txt)" = "$EXPECTED_VERSION"
+      - name: Install browser and accessibility test tools
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/glass-a11y --no-save axe-core
+      - name: Record 96 production desktop, tablet and mobile cases (FR/EN/AR)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path('scripts/qa/premium-glass.py').read_text()
+          # Do not issue writes, external network requests or any form submissions.
+          old = "r.request.url.startswith(args.base+'/') or r.request.url.startswith('data:')"
+          new = "(r.request.url.startswith(args.base+'/') and r.request.method in ('GET','HEAD')) or r.request.url.startswith('data:')"
+          assert source.count(old) == 2
+          Path('/tmp/live-premium-glass.py').write_text(source.replace(old, new))
+          PY
+          python /tmp/live-premium-glass.py --base "$SITE_URL" --jobs 1 --axe /tmp/glass-a11y/node_modules/axe-core/axe.min.js --axe-all-viewports --strict-a11y --output artifacts/live-premium-glass/responsive
+      - name: Verify the production revision remained unchanged
+        if: always()
+        run: |
+          mkdir -p artifacts/live-premium-glass
+          curl --fail --silent --show-error --location --max-time 30 "$SITE_URL/deploy-version.txt" | tee artifacts/live-premium-glass/version-after.txt
+          test "$(tr -d '\r\n' < artifacts/live-premium-glass/version-after.txt)" = "$EXPECTED_VERSION"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-premium-glass-responsive
+          path: artifacts/live-premium-glass/
+          retention-days: 14
