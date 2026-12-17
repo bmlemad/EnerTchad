@@ -4,8 +4,8 @@ PRODID:-//EnerTchad S.A.//Agenda investisseur//FR
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:EnerTchad — Agenda investisseur
-X-WR-CALDESC:Rendez-vous et jalons investisseurs d’EnerTchad S.A. (socié
- té en constitution) — dates indicatives.
+X-WR-CALDESC:Rendez-vous et jalons investisseurs d’EnerTchad S.A. (RCCM
+  TD-NDJ-01-2026-B14-00060) — dates indicatives.
 REFRESH-INTERVAL;VALUE=DURATION:P1W
 X-PUBLISHED-TTL:P1W
 BEGIN:VEVENT
@@ -17,7 +17,7 @@ DTEND;VALUE=DATE:20270101
 SUMMARY:Publication du mémorandum (visé T4 2026 — date à confirmer)
 DESCRIPTION:Mise à disposition du mémorandum d’investissement et de l
  ’étagère documentaire actualisée. Échéance indicative par trimestre
-  — société en constitution \; la date exacte sera publiée sur le site
+  — société nouvellement constituée \; la date exacte sera publiée sur le site
  .
 URL:https://enertchad.com/investisseurs#agenda
 STATUS:TENTATIVE
@@ -32,8 +32,8 @@ DTSTART;VALUE=DATE:20261001
 DTEND;VALUE=DATE:20270101
 SUMMARY:Webinaire investisseurs (visé T4 2026 — date à confirmer)
 DESCRIPTION:Présentation de la thèse et du modèle de capital\, questions
- -réponses avec la direction. Échéance indicative par trimestre — soci
- été en constitution \; la date exacte sera publiée sur le site.
+ -réponses avec la direction. Échéance indicative par trimestre — la
+  date exacte sera publiée sur le site.
 URL:https://enertchad.com/investisseurs#agenda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
@@ -49,7 +49,7 @@ SUMMARY:Data room & rencontres investisseurs (visé T1 2027 — date à con
  firmer)
 DESCRIPTION:Ouverture d’une data room aux investisseurs qualifiés et ren
  contres bilatérales\, avec GCIC. Échéance indicative par trimestre — 
- société en constitution \; la date exacte sera publiée sur le site.
+ société nouvellement constituée \; la date exacte sera publiée sur le site.
 URL:https://enertchad.com/investisseurs#agenda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
@@ -63,8 +63,8 @@ DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270401
 SUMMARY:Point d’étape annuel EnerTchad (T1 2027 — date à confirmer)
 DESCRIPTION:Revue des jalons franchis et actualisation des cibles — au ry
- thme de la constitution. Échéance indicative par trimestre — société
-  en constitution \; la date exacte sera publiée sur le site.
+ thme de la constitution. Échéance indicative par trimestre — la
+  date exacte sera publiée sur le site.
 URL:https://enertchad.com/investisseurs#agenda
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
