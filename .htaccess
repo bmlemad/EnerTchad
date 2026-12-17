@@ -16,6 +16,9 @@ RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,END]
 RewriteCond %{REQUEST_METHOD} =POST
 RewriteRule ^contact-received(?:-en|-ar)?(?:\.html)?/?$ contact-handler.php [END]
 
+# Investor data room (17 Dec 2026): PHP gate; private files live outside the web root.
+RewriteRule ^salle-de-donnees/?$ dataroom.php [END]
+
 # Host-specific routing and legacy redirects, in their existing order.
 # https://clients.enertchad.com/ https://enertchad.com/boutique/clients 301!
 RewriteCond %{HTTP_HOST} ^clients\.enertchad\.com(?::[0-9]+)?$ [NC]
