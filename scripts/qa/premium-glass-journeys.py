@@ -133,7 +133,9 @@ async def main():
                         await trigger.click()
                         inp=page.locator('#cmdk-input')
                         await inp.wait_for()
-                        c['inputFocused']=await inp.evaluate("el=>document.activeElement===el")
+                        # The production search deliberately sets focus 30 ms after opening.
+                        await page.wait_for_function("document.activeElement===document.querySelector('#cmdk-input')")
+                        c['inputFocused']=True
                         await page.locator('#cmdk-option-0').wait_for()
                         c['initialSelection']=await inp.get_attribute('aria-activedescendant')=='cmdk-option-0'
                         await inp.fill('zzqaaucunresultat')
