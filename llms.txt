@@ -1,6 +1,6 @@
 # EnerTchad S.A.
 
-> Groupe énergétique intégré en construction tchadienne en constitution (droit OHADA) — « de la roche-mère à la pompe ». Tous les chiffres publiés sont des objectifs datés, non des actifs en exploitation. Site en français (référence), anglais et arabe.
+> Groupe énergétique intégré en construction, société anonyme tchadienne immatriculée au RCCM de N’Djamena le 13 novembre 2026 (TD-NDJ-01-2026-B14-00060, droit OHADA) — « de la roche-mère à la pompe ». Tous les chiffres publiés sont des objectifs datés, non des actifs en exploitation. Site en français (référence), anglais et arabe.
 
 ## Pages clés
 
@@ -11,7 +11,7 @@
 - [Publications & documents](https://enertchad.com/publications) : brochures PDF (FR/EN), fiche arabe, fiches techniques
 - [Stratégie](https://enertchad.com/strategie) : doctrine de la société : souveraineté énergétique du Tchad, priorité au marché national, aucun export tant que le pays importe ses carburants ; ce que cela change par segment ; indicateurs visés, non mesurés
 - [Stations EnerTchad](https://enertchad.com/aval/reseau) : futur réseau de stations-service d’EnerTchad, porté par une filiale dédiée ; promesse de fiabilité, stations pilotes, modes d’exploitation étudiés ; aucune station ouverte à ce jour
-- [EnerTchad en bref](https://enertchad.com/en-bref) : la société en une page : forme, siège, capital fondateur, doctrine, quatre segments et Ingénierie & Services, dirigeants désignés, deux cibles de contenu local, documents
+- [EnerTchad en bref](https://enertchad.com/en-bref) : la société en une page : forme, siège, apports fondateurs, doctrine, quatre segments et Ingénierie & Services, dirigeants désignés, deux cibles de contenu local, documents
 - [Leadership](https://enertchad.com/leadership) : président du Conseil et directeur général désignés par les fondateurs (à confirmer par l’assemblée constitutive), organes de la SA OHADA, six fonctions de tête, quatre comités visés
 - [Rapports](https://enertchad.com/rapports) : documents publiés aujourd’hui et rapports à paraître (durabilité, paiements aux États, comptes), avec l’échéance de chacun ; aucun rapport annuel n’est encore publié
 - [Sources et méthode](https://enertchad.com/sources) : trois catégories de chiffres (secteur, cible, estimation à confirmer), pages de sources, fichiers de données, vérification visée
