@@ -1,0 +1,39 @@
+name: Premium Glass — local export QA (no deployment)
+on:
+  push:
+    branches: [design/premium-glass]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    if: github.ref == 'refs/heads/design/premium-glass'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npm run check:migration
+      - run: python scripts/test_glass_chrome.py
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/glass-a11y --no-save axe-core
+      - name: Record 96 responsive cases and mobile lab metrics
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory out >/tmp/glass-server.log 2>&1 &
+          python scripts/qa/premium-glass.py --axe /tmp/glass-a11y/node_modules/axe-core/axe.min.js --mobile-perf
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: premium-glass-qa
+          path: artifacts/premium-glass/

@@ -1,0 +1,41 @@
+# EnerTchad Premium Glass
+Branche de conception isolée, basée sur le dernier commit de la PR #704
+(`428a5fc20dc6d46f1f095e96d669c2673a471074`). Pas de déploiement.
+
+## Palette et matériaux
+- Pétrole `#102A2A` : chrome sombre, bandeaux, surfaces teintées.
+- Émeraude `#007F73` : actions sur fond clair. Liens de lecture : `#00665C` en clair, `#74DDC7` en sombre.
+- Or sahélien `#D4A64A` : accents et actions sur fond sombre (texte pétrole).
+- Sable `#F5F1E8`, blanc `#FFFFFF` et encre `#1E293B` : lecture claire.
+- Fond sombre profond `#081918` ; verre architectural teinté.
+
+La source unique de la matière demeure `assets/chrome/verre-2026.css` (couche
+`et-verre`, injectée avant les autres couches et avant le calcul CSP).
+Les composants éditoriaux continuent à utiliser `design-system.css`.
+Le chrome conserve son voile 95 % et son flou 12 px (10 px mobile), afin que
+le texte passant derrière reste illisible. Les cartes sont translucides
+(65 % clair, 70 % sombre) avec un reflet intérieur, sans flou coûteux.
+Les contrôles capsules empruntent au Liquid Glass, sans moteur de réfraction,
+sans canvas animé, sans JavaScript ou dépendance front supplémentaire.
+Les menus denses, les champs et les statuts gardent leurs surfaces sûres.
+La réduction de transparence et le mode contrastes forcés sont prévus.
+
+Les mécanismes de thème existants, les fontes FR/EN/AR, le logo, les données,
+les cartes et codes de catégories, les liens et les parcours commerciaux
+sont préservés. Atlas/Boutique/Clients restent bilingues comme dans les
+sources, avec accès à la version corporate arabe ; aucun nouveau portail
+transactionnel ou catalogue arabe n'est annoncé.
+
+## QA reproductible
+`npm ci && npm run build && npm run check:migration`
+puis `python scripts/test_glass_chrome.py`.
+Servir `out/` sur 127.0.0.1:8765 et lancer :
+```sh
+python scripts/qa/premium-glass.py --axe /path/to/axe.min.js --mobile-perf
+```
+Le script requiert Playwright Python et Chromium. Il enregistre les captures
+des 16 routes × 2 thèmes × 3 tailles, les contrôles de débordement et de thème,
+les erreurs JS et les constats axe (WCAG 2.1 AA automatisés) sur mobile.
+La mesure réseau locale bridée (150 ms, 1,6 Mbit/s, CPU ×4) est indicative :
+elle ne remplace pas les mesures réelles de production ou sur iPhone.
+Le workflow de QA ne possède aucun droit d'écriture ni étape de publication.

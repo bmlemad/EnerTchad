@@ -43,14 +43,14 @@
      et les surfaces opaques. */
 @layer et-verre;
 @layer et-verre{
-html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-menu:#ffffff;--et-verre-filet:rgba(16,26,44,.14)}
-html:not(.et-plight){--et-verre:rgba(12,22,38,.95);--et-verre-plein:rgba(12,22,38,.96);--et-verre-menu:#0c1626;--et-verre-filet:rgba(255,255,255,.14)}
-html{--et-verre-heros:rgba(12,22,38,.96)}
+html.et-plight{--et-verre:rgba(250,248,241,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-menu:#f5f1e8;--et-verre-filet:rgba(16,42,42,.18)}
+html:not(.et-plight){--et-verre:rgba(16,42,42,.95);--et-verre-plein:rgba(16,42,42,.96);--et-verre-menu:#102a2a;--et-verre-filet:rgba(212,166,74,.25)}
+html{--et-verre-heros:rgba(16,42,42,.96)}
 #nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)!important;border-bottom:1px solid var(--et-verre-filet)!important;box-shadow:none!important}
 #main-content.et-home .et-segments>*,#main-content.et-home .et-paths>*{background:var(--et-verre-plein)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 #nav.nx .pn-mega{background:var(--et-verre-menu);-webkit-backdrop-filter:none;backdrop-filter:none}
-.pp-figs{background:rgba(12,22,38,.96)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}
-@media (min-width:761px){.pp-figs{background:rgba(12,22,38,.88)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)!important}}
+.pp-figs{background:rgba(16,42,42,.96)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}
+@media (min-width:761px){.pp-figs{background:rgba(16,42,42,.88)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)!important}}
 @media (max-width:760px){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)!important}}
 @media (prefers-reduced-transparency:reduce){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important}}
@@ -61,8 +61,8 @@ html{--et-verre-heros:rgba(12,22,38,.96)}
    hérités des feuilles plus anciennes (grain, halos et points lumineux portés par html::before, body::before et
    body::after) ne sont plus dessinés : recensement sur les 326 pages construites, aucun ne porte d'image de contenu.
    Le tracé du Tchad (motif-tchad.svg) reste. Le Configurateur et la maquette Rig-Rig gardent leur propre fond. */
-html.et-plight{--vc-fond:#ffffff;--vc-haut:#ffffff;--vc-bas:#ffffff;--vc-verre:rgba(255,255,255,.92);--vc-reflet:rgba(255,255,255,.85);--vc-filet:rgba(16,26,44,.12);--vc-ombre:0 12px 32px -16px rgba(16,26,44,.22);--vc-bande:rgba(10,18,32,.9)}
-html:not(.et-plight){--vc-fond:#0a1220;--vc-haut:#101c31;--vc-bas:#070d18;--vc-verre:rgba(18,30,52,.92);--vc-reflet:rgba(255,255,255,.09);--vc-filet:rgba(255,255,255,.10);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.6);--vc-bande:rgba(6,12,22,.6)}
+html.et-plight{--vc-fond:#f5f1e8;--vc-haut:#fbf8f1;--vc-bas:#eaf3ed;--vc-verre:rgba(255,255,255,.65);--vc-reflet:rgba(255,255,255,.88);--vc-filet:rgba(16,42,42,.18);--vc-ombre:0 12px 32px -16px rgba(16,42,42,.24);--vc-bande:rgba(16,42,42,.9)}
+html:not(.et-plight){--vc-fond:#081918;--vc-haut:#0b1c1b;--vc-bas:#061412;--vc-verre:rgba(11,29,27,.70);--vc-reflet:rgba(255,255,255,.12);--vc-filet:rgba(212,166,74,.22);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.55);--vc-bande:rgba(16,42,42,.6)}
 html{background-color:var(--vc-fond)!important;background-image:linear-gradient(180deg,var(--vc-haut) 0,var(--vc-fond) 600px,var(--vc-fond) 60%,var(--vc-bas) 100%)!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
 html::before,body::before,body::after{content:none!important}
 body{background-color:transparent!important;background-image:none!important}
@@ -86,7 +86,7 @@ body{background-color:transparent!important;background-image:none!important}
 #main-content .atc-map{border-radius:18px!important}
 #main-content :is(.atlas-note,summary.atl-h){background-color:var(--vc-verre)!important;background-image:none;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 #main-content .atlas-note{border-width:1px!important;border-style:solid;border-radius:18px}
-@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#ffffff}html:not(.et-plight){--vc-verre:#121e34;--vc-fond:#0c1626}}
+@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#f5f1e8}html:not(.et-plight){--vc-verre:#102a2a;--vc-fond:#081918}}
 @media print{html{background:#fff!important}}
 @media (forced-colors:active){html{background-image:none!important}}
 /*
@@ -228,4 +228,106 @@ html.et-plight #uni544 .mt-ch{fill:#2A3648;opacity:.5}
    chaînes forcées des pages ; ses couleurs sombres sont dans le bloc de style des 8 pages qui le portent (12 décembre 2026). */
 body .et-readiness h2{font-size:clamp(1.5rem,2.4vw,1.85rem)!important;line-height:1.3!important;margin:0 0 10px!important}
 body .et-readiness p{max-width:72ch!important}
+
+/* Premium Glass — African Energy Premium. One material layer, no new JS or
+   per-card blur. Keep photograph overlays, category/map/status colours and
+   legacy geometry; a reflective capsule is reserved for small controls. */
+html {
+  --et-premium-petrol:#102a2a;
+  --et-premium-emerald:#007f73;
+  --et-premium-gold:#d4a64a;
+  --et-premium-sand:#f5f1e8;
+  --et-premium-ink:#1e293b;
+  --et-premium-link:#74ddc7;
+  --et-premium-control:rgba(16,42,42,.94);
+  --et-premium-control-text:#fff;
+}
+html.et-plight {
+  --et-premium-link:#00665c;
+  --et-premium-control:rgba(255,255,255,.88);
+  --et-premium-control-text:#102a2a;
+}
+#nav :is(.et-theme-hdr,.nav-search,.nav-tog,.nx-lang,.nx-langx),header.arh :is(.arh-theme,.arh-tog) {
+  border-radius:999px!important;
+  background-color:var(--et-premium-control)!important;
+  color:var(--et-premium-control-text)!important;
+  -webkit-text-fill-color:currentColor!important;
+  box-shadow:inset 0 1px 0 var(--vc-reflet),inset 0 0 0 1px var(--vc-filet)!important;
+}
+#nav :is(.nx-invest,.et-al-invest),header.arh .arh-cta {
+  background:var(--et-premium-petrol)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#main-content :is(.pp-hero .pp-btn-light,.et-primary,.ec-primary,.atlas-gold-panel>a,.gp-button:not(.gp-secondary)) {
+  background:var(--et-premium-gold)!important;
+  color:var(--et-premium-petrol)!important;-webkit-text-fill-color:var(--et-premium-petrol)!important;
+  border-color:var(--et-premium-gold)!important;
+}
+#main-content :is(.pp-hero .pp-btn-light,.et-primary,.ec-primary,.atlas-gold-panel>a,.gp-button):hover {
+  box-shadow:inset 0 0 0 2px var(--et-premium-petrol),0 0 0 1px var(--et-premium-gold)!important;
+}
+#main-content :is(.gp-panel,.gp-value,.gp-trust,.atlas-card,.ec-offer,.ec-status,.ec-page #industriels,.ec-page #flottes,.ec-page #operateurs,#order) {
+  background-color:var(--vc-verre)!important;
+  background-image:none!important;
+  border-color:var(--vc-filet)!important;
+  box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#main-content :is(.gp-feature,.gp-contact) {
+  background:var(--et-premium-petrol)!important;
+  color:#fff!important;
+}
+#main-content :is(.gp-feature,.gp-contact) :is(h2,h3,p) {color:#fff!important;-webkit-text-fill-color:#fff!important}
+#main-content .gp-modern {--gp-bg:var(--vc-verre);--gp-line:var(--vc-filet)}
+html.et-plight #main-content .gp-modern {--gp-ink:#102a2a;--gp-soft:#eaf3ed}
+html:not(.et-plight) #main-content .gp-modern {--gp-ink:#eef8f4;--gp-soft:#102a2a}
+#main-content :is(.pp-link,.ec-other a,.ec-contact):not(:is(.pp-hero,.vi-band,.im-scene,.hm-dark,.et-ed) *) {
+  color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor!important;
+}
+footer.pft {background-color:var(--vc-verre)!important;border-top:1px solid var(--vc-filet)!important}
+html:not(.et-plight) footer.pft {background-color:var(--et-premium-petrol)!important}
+html.et-plight footer.pft a:not(.lum-panel *) {color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor!important}
+@media(prefers-reduced-transparency:reduce) {
+  html {--et-verre-plein:#102a2a;--et-premium-control:#102a2a;--vc-verre:#102a2a}
+  html.et-plight {--et-verre-plein:#f5f1e8;--et-premium-control:#fff;--vc-verre:#fff}
+  #main-content .pp-figs,#nav,#nezBar,header.arh {-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(forced-colors:active) {
+  #nav :is(.et-theme-hdr,.nav-search,.nav-tog,.nx-lang,.nx-langx,.nx-invest,.et-al-invest),
+  header.arh :is(.arh-theme,.arh-tog,.arh-cta),
+  #main-content :is(.pp-hero .pp-btn-light,.et-primary,.ec-primary,.atlas-gold-panel>a,.gp-button) {
+    forced-color-adjust:auto;background:ButtonFace!important;color:ButtonText!important;-webkit-text-fill-color:ButtonText!important;border:1px solid ButtonText!important;
+  }
+}
+
+/* Explicit paired foregrounds: utility navigation, light editorial cards and
+   the secondary Galyam action previously inherited the photographic white. */
+html.et-plight #nav.nx .nx-util :is(a,button,span,b,strong):not(.nx-invest):not(.nx-invest *) {
+  color:var(--et-premium-petrol)!important;-webkit-text-fill-color:currentColor!important;
+}
+html.et-plight #nav.nx .nx-util :is(a,button):hover:not(.nx-invest) {color:#00665c!important}
+html.et-plight #main-content .mod-card a[href*="leadership"] {
+  color:#00665c!important;-webkit-text-fill-color:currentColor!important;
+}
+#main-content .gp-button.gp-secondary {
+  background:#eaf3ed!important;color:#102a2a!important;-webkit-text-fill-color:#102a2a!important;
+  border:1px solid #102a2a!important;
+}
+html.et-plight #main-content :is(.ec-primary,.gp-button:not(.gp-secondary)) {
+  background:#007f73!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border-color:#007f73!important;
+}
+
+/* Flat introductions are tinted as a whole; maps and photographs keep their
+   original colours and overlays. */
+#main-content .atlas-hero,#main-content .pp-hero.pp-hero-s {
+  background-color:var(--et-premium-petrol)!important;
+}
+html[data-et-space].et-plight #nav .et-al-links>a[aria-current=page] {
+  background:#007f73!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html[data-et-space]:not(.et-plight) #nav .et-al-links>a[aria-current=page] {
+  background:#d4a64a!important;color:#102a2a!important;-webkit-text-fill-color:#102a2a!important;
+}
+#main-content .ec-hero {background:var(--vc-verre)!important}
 }
