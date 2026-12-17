@@ -16,7 +16,7 @@
       "hse": {
         "title": "Santé, sécurité et environnement",
         "target": "Appliquer le droit d’arrêt, les permis de travail et l’analyse des risques dès le premier chantier. Publier les indicateurs HSE annoncés. Aucune cible chiffrée de taux n’est publiée.",
-        "result": "Aucune heure travaillée sur un site EnerTchad n’est déclarée dans le tableau public. Les taux ne sont donc pas calculables. L’accord de principe avec AfrikSafe documente une collaboration envisagée.",
+        "result": "Aucune heure travaillée sur un site EnerTchad n’est déclarée dans le tableau public. Les taux ne sont donc pas calculables. Le contrat signé avec AfrikSafe couvre l’ESG et la HSE.",
         "method": "Rapprocher les heures réellement travaillées et le registre d’incidents, salariés et sous-traitants compris. Rapporter les accidents enregistrables (TRIR) et les accidents avec arrêt (LTIF) à un million d’heures. Suivre les décès par 100 millions d’heures (FAR) et comptabiliser les événements de sécurité des procédés de niveaux 1 et 2 selon le cadre publié.",
         "period": "Dès le premier chantier, puis consolidation annuelle. Indiquer la période, le périmètre, les heures et les règles de classement.",
         "sources": [
@@ -128,7 +128,7 @@
       "hse": {
         "title": "Health, safety and environment",
         "target": "Apply stop-work authority, work permits and risk assessments from the first worksite. Publish the announced HSE indicators. No numerical rate target has been published.",
-        "result": "The public table reports no hours worked at an EnerTchad site, so rates cannot yet be calculated. The AfrikSafe agreement in principle documents a proposed collaboration.",
+        "result": "The public table reports no hours worked at an EnerTchad site, so rates cannot yet be calculated. The contract signed with AfrikSafe covers ESG and HSE.",
         "method": "Reconcile actual hours worked with the incident register, covering employees and contractors. Report recordable injuries (TRIR) and lost-time injuries (LTIF) per million hours, fatalities (FAR) per 100 million hours, and counts of Tier 1 and Tier 2 process safety events under the published framework.",
         "period": "From the first worksite, then consolidated annually. State the period, scope, hours and classification rules.",
         "sources": [
