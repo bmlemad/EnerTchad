@@ -1346,6 +1346,18 @@ RewriteRule ^technologies/innovations$ https://%{HTTP_HOST}/technologies/#innova
 # /technologies/recits /technologies/#recits 308!
 RewriteRule ^technologies/recits$ https://%{HTTP_HOST}/technologies/#recits [R=308,END,NE]
 
+# /aval/rig-rig /petrochimie/rig-rig 308!
+RewriteRule ^aval/rig\-rig$ https://%{HTTP_HOST}/petrochimie/rig-rig [R=308,END,NE]
+
+# /aval/rig-rig.html /petrochimie/rig-rig 308!
+RewriteRule ^aval/rig\-rig\.html$ https://%{HTTP_HOST}/petrochimie/rig-rig [R=308,END,NE]
+
+# /aval/rig-rig-en /petrochimie/rig-rig-en 308!
+RewriteRule ^aval/rig\-rig\-en$ https://%{HTTP_HOST}/petrochimie/rig-rig-en [R=308,END,NE]
+
+# /aval/rig-rig-en.html /petrochimie/rig-rig-en 308!
+RewriteRule ^aval/rig\-rig\-en\.html$ https://%{HTTP_HOST}/petrochimie/rig-rig-en [R=308,END,NE]
+
 # /boutique /aval/boutique.html 200
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
