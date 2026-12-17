@@ -93,7 +93,7 @@ for (const width of [390, 1440]) {
       await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
       await expect(page.locator('main')).toContainText('٢٬٠٠٠ برميل');
-      await expect(page.locator('main .pp-figs')).toContainText('قطاعات متكاملة');
+      await expect(page.locator('main .pp-figs')).toContainText('قطاعات صناعية');
       await expect(page.locator('main a[href="/aval/rig-rig"]')).toHaveAttribute('hreflang', 'fr');
       await expect(page.locator(topic)).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
