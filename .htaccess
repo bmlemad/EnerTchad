@@ -1226,17 +1226,29 @@ RewriteRule ^pole\-enerconseils\-en$ https://%{HTTP_HOST}/engineering-services-e
 # /pole-enerconseils-en.html /engineering-services-en 308!
 RewriteRule ^pole\-enerconseils\-en\.html$ https://%{HTTP_HOST}/engineering-services-en [R=308,END,NE]
 
-# /tchadium-en /stations-en 308!
-RewriteRule ^tchadium\-en$ https://%{HTTP_HOST}/stations-en [R=308,END,NE]
+# /tchadium-en /aval/reseau-en 308!
+RewriteRule ^tchadium\-en$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
 
-# /tchadium-en.html /stations-en 308!
-RewriteRule ^tchadium\-en\.html$ https://%{HTTP_HOST}/stations-en [R=308,END,NE]
+# /tchadium-en.html /aval/reseau-en 308!
+RewriteRule ^tchadium\-en\.html$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
 
-# /tchadium /stations 308!
-RewriteRule ^tchadium$ https://%{HTTP_HOST}/stations [R=308,END,NE]
+# /tchadium /aval/reseau 308!
+RewriteRule ^tchadium$ https://%{HTTP_HOST}/aval/reseau [R=308,END,NE]
 
-# /tchadium.html /stations 308!
-RewriteRule ^tchadium\.html$ https://%{HTTP_HOST}/stations [R=308,END,NE]
+# /tchadium.html /aval/reseau 308!
+RewriteRule ^tchadium\.html$ https://%{HTTP_HOST}/aval/reseau [R=308,END,NE]
+
+# /stations-en /aval/reseau-en 308!
+RewriteRule ^stations\-en$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
+
+# /stations-en.html /aval/reseau-en 308!
+RewriteRule ^stations\-en\.html$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
+
+# /stations /aval/reseau 308!
+RewriteRule ^stations$ https://%{HTTP_HOST}/aval/reseau [R=308,END,NE]
+
+# /stations.html /aval/reseau 308!
+RewriteRule ^stations\.html$ https://%{HTTP_HOST}/aval/reseau [R=308,END,NE]
 
 # /og-tchaditude.jpg /og-academie.jpg 308!
 RewriteRule ^og\-tchaditude\.jpg$ https://%{HTTP_HOST}/og-academie.jpg [R=308,END,NE]
