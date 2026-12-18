@@ -707,8 +707,8 @@ function renderGrid(){
  }).join('');
  }function bump(id,d){var el=document.getElementById('q'+id);var v=Math.max(1,(parseInt(el.value,10)||1)+d);el.value=v;}
 function add(id){var el=document.getElementById('q'+id);/* et-quantity-validation */if(!el)return;el.setCustomValidity('');var q=Number(el.value);if(!Number.isSafeInteger(q)||q<1){el.setCustomValidity('Saisissez un nombre entier supérieur à zéro.');}if(!el.reportValidity())return;var pk=document.getElementById('pk'+id);var lbl=pk?pk.value:((P[id][11]||[])[0]||P[id][5]);var variant=(P[id][11]||[]).indexOf(lbl);var key=id+':'+variant;if(cart[key]){if(!Number.isSafeInteger(cart[key].q+q)){el.setCustomValidity('La quantité totale est trop élevée.');el.reportValidity();return;}cart[key].q+=q;}else{cart[key]={id:id,q:q,pack:lbl};}renderCart();say(P[id][3]+' ajouté — '+Object.keys(cart).length+' article(s) dans la demande');
- if(window.matchMedia('(max-width:900px)').matches)revealQuote();}
-function revealQuote(){var o=document.getElementById('order');o.focus({preventScroll:true});o.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}
+ if(window.innerWidth<=900)revealQuote();}
+function revealQuote(){var o=document.getElementById('order');o.focus({preventScroll:true});o.scrollIntoView({block:'start',behavior:window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}
 function say(t){var l=document.getElementById('shopLive');if(l)l.textContent=t;}
 function rm(id){var n=P[cart[id].id][3];delete cart[id];renderCart();var nx=document.querySelector('#olist .oi-rm');(nx||document.getElementById('order')).focus();say(n+' retiré de la demande');}
 function renderCart(){
