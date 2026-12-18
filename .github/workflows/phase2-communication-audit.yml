@@ -1,0 +1,70 @@
+name: Phase 2 — communication and mail DNS audit (read only)
+on:
+  push:
+    branches: [qa/phase2-communication-audit-20261218]
+    paths: ['.github/workflows/phase2-communication-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/qa/phase2-communication-audit-20261218'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read public DNS and HTTPS / TLS (no mail sending, no DNS changes)
+        run: |
+          set -eu
+          mkdir -p artifacts/communication-audit
+          {
+            date -u '+UTC %Y-%m-%dT%H:%M:%SZ'
+            if ! command -v dig >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y dnsutils; fi
+            for type in NS SOA A AAAA MX TXT; do
+              echo "=== enertchad.com $type (runner resolver) ==="
+              dig +time=5 +tries=1 +noall +comments +answer enertchad.com "$type" || true
+            done
+            echo "=== DMARC policy ==="
+            dig +time=5 +tries=1 +noall +comments +answer _dmarc.enertchad.com TXT || true
+            echo "=== DKIM ==="
+            echo "Selector not supplied; no guessed selector is treated as proof of absence."
+            for ns in $(dig +time=5 +tries=1 +short enertchad.com NS | head -n 4); do
+              echo "=== Authoritative DNS $ns ==="
+              for name_type in 'enertchad.com MX' 'enertchad.com TXT' '_dmarc.enertchad.com TXT'; do
+                read -r name type <<< "$name_type"
+                dig @"$ns" +time=5 +tries=1 +norecurse +noall +comments +answer "$name" "$type" || true
+              done
+            done
+            for mx in $(dig +time=5 +tries=1 +short enertchad.com MX | awk '{print $2}' | sort -u); do
+              if [ "$mx" = "." ]; then echo "Null MX"; continue; fi
+              echo "=== MX host $mx ==="
+              dig +time=5 +tries=1 +noall +comments +answer "$mx" A || true
+              dig +time=5 +tries=1 +noall +comments +answer "$mx" AAAA || true
+            done
+            for host in enertchad.com www.enertchad.com; do
+              echo "=== HTTPS TLS $host ==="
+              timeout 20 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error -brief </dev/null 2>&1 || echo "TLS probe did not complete successfully"
+              timeout 20 openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates || true
+            done
+            for path in / /contact /contact-en /ar-contact /contact-received /contact-received-en /contact-received-ar /contact-handler.php /deploy-version.txt; do
+              echo "=== GET $path (no submissions) ==="
+              curl --silent --show-error --location --max-time 25 --output /dev/null --write-out 'HTTP %{http_code} final %{url_effective} redirects %{num_redirects} TLS %{ssl_verify_result}\n' "https://enertchad.com$path" || true
+            done
+          } | tee artifacts/communication-audit/dns-tls.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npm run check:migration
+      - name: Inventory forms and same-domain mail links from compiled export
+        run: python3 scripts/qa/communication-inventory.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: communication-audit
+          path: artifacts/communication-audit/
+          retention-days: 14
