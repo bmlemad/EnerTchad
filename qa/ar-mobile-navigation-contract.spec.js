@@ -54,6 +54,29 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
         const ctaBox = await cta.boundingBox();
         expect(ctaBox.height, path + ' investor button height').toBeGreaterThanOrEqual(44);
         expect(ctaBox.width, path + ' investor button width').toBeGreaterThanOrEqual(240);
+        // Le tiroir utilise une colonne centrée, et les actions occupent cette colonne.
+        const geometry = await page.evaluate(() => {
+          const box = sel => document.querySelector(sel).getBoundingClientRect();
+          const drawer=box('#arh-drawer'), nav=box('#arh-drawer .arh-nav'), tools=box('#arh-drawer .arh-tools'), cta=box('#arh-drawer .arh-cta');
+          return {drawer:drawer.width,nav:nav.width,tools:tools.width,cta:cta.width,
+            centered:Math.abs((nav.left+nav.right)-(drawer.left+drawer.right))/2,
+            mainInert:document.querySelector('main').inert,footerInert:document.querySelector('footer').inert};
+        });
+        expect(geometry.nav).toBeLessThanOrEqual(641);
+        expect(geometry.centered).toBeLessThanOrEqual(6);
+        expect(Math.abs(geometry.nav-geometry.tools)).toBeLessThanOrEqual(4);
+        expect(geometry.cta).toBeGreaterThanOrEqual(geometry.tools-4);
+        expect(geometry.mainInert).toBe(true);
+        expect(geometry.footerInert).toBe(true);
+        await toggle.focus();
+        await page.keyboard.press('Shift+Tab');
+        await expect(cta).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(toggle).toBeFocused();
+        await page.keyboard.press('Tab');
+        expect(await page.evaluate(() => !!document.activeElement.closest('#arh-drawer'))).toBe(true);
+        await page.keyboard.press('Shift+Tab');
+        await expect(toggle).toBeFocused();
         const report = await page.evaluate(() => ({
           bg: getComputedStyle(document.getElementById('arh-drawer')).backgroundColor,
           viewport: document.documentElement.clientWidth,
@@ -65,6 +88,8 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
         await page.keyboard.press('Escape');
         await expect(toggle, path).toHaveAttribute('aria-expanded', 'false');
         await expect(drawer, path).toBeHidden();
+        expect(await page.locator('main').evaluate(e => e.inert)).toBe(false);
+        expect(await page.locator('footer').evaluate(e => e.inert)).toBe(false);
         expect(await page.evaluate(() => document.activeElement && document.activeElement.id), path + ' focus after Escape').toBe('arh-tog');
       });
     }
@@ -121,10 +146,12 @@ test.describe('arabic mobile navigation — menu button and drawer', () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('html')).toHaveClass(/arh-locked/);
+    await expect(page.locator('main')).toHaveAttribute('inert', '');
     await page.setViewportSize({ width: 901, height: 1024 });
     await expect(toggle).toBeHidden();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('html')).not.toHaveClass(/arh-locked/);
+    await expect(page.locator('main')).not.toHaveAttribute('inert', '');
     await expect(page.locator('.arh-nav > a').first()).toBeVisible();
     await page.setViewportSize({ width: 900, height: 1024 });
     await expect(toggle).toBeVisible();

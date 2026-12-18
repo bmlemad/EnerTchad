@@ -38,12 +38,31 @@ jobs:
       - name: Lighthouse reports
         if: ${{ !cancelled() }}
         run: |
-          mkdir -p qa-results/lighthouse
+          set -euo pipefail
+          mkdir -p qa-results/lighthouse/attempts
+          status=0
           for mode in mobile desktop; do
             flags=()
             if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
-            npx --no-install lighthouse http://127.0.0.1:4173/ "${flags[@]}" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output=html --output-path="qa-results/lighthouse/home-$mode" --quiet
+            valid=0
+            for attempt in 1 2 3; do
+              target="qa-results/lighthouse/attempts/home-$mode-attempt$attempt"
+              echo "Lighthouse $mode attempt $attempt"
+              if CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse http://127.0.0.1:4173/ "${flags[@]}" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output=html --output-path="$target" --quiet >"$target.log" 2>&1 &&
+                node -e 'const d=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); const score=d.categories?.performance?.score; if(d.runtimeError || typeof score!=="number" || !Number.isFinite(score)) process.exit(1); console.log("Performance:",Math.round(score*100));' "$target.report.json" &&
+                test -s "$target.report.html"; then
+                cp "$target.report.json" "qa-results/lighthouse/home-$mode.report.json"
+                cp "$target.report.html" "qa-results/lighthouse/home-$mode.report.html"
+                valid=1
+                break
+              fi
+              cat "$target.log"
+              echo "::warning::Invalid Lighthouse $mode trace (attempt $attempt); retained."
+              sleep 2
+            done
+            if [ "$valid" != 1 ]; then echo "::error::No valid Lighthouse $mode report after three attempts"; status=1; fi
           done
+          exit "$status"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

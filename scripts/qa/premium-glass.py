@@ -73,7 +73,7 @@ async def main():
                     # Full WCAG rules at mobile size; axe cannot assess every photographic/transparent background.
                     if args.axe and (w==390 or args.axe_all_viewports):
                         await page.evaluate(pathlib.Path(args.axe).read_text())
-                        a=await page.evaluate("""async()=>{const a=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:a.incomplete.map(v=>({id:v.id,count:v.nodes.length}))}}""")
+                        a=await page.evaluate("""async()=>{const a=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return {violations:a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:a.incomplete.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary||'',checks:[...(n.any||[]),...(n.all||[]),...(n.none||[])].map(c=>({id:c.id,message:c.message}))}))}))}}""")
                         result['axe']=a
                     # Verify the real theme button and storage, without resetting on reload.
                     switch=page.locator('#arh-theme,.et-theme-hdr').first

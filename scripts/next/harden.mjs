@@ -52,10 +52,15 @@ const DYNAMIC_HANDLER = /\bon[a-z]+=\\?["']/i;
 
 // Inventaire des blocs <script> et <style> reels (pas les chaines dans le JS).
 export function inventory(html) {
-  const scripts = [], styles = [], handlers = new Set();
+  const scripts = [], styles = [], handlers = new Set(), socialGroups = [];
   let open = null;
   const parser = new Parser({
     onopentag(name, attribs) {
+      // Un div générique ne peut pas porter un nom accessible : les liens sociaux forment un groupe nommé.
+      if (name === 'div' && (attribs.class || '').split(/\s+/).includes('foot-social') &&
+          (attribs['aria-label'] || '').trim() && !('role' in attribs)) {
+        socialGroups.push(parser.startIndex + 4);
+      }
       for (const [key, value] of Object.entries(attribs)) if (/^on[a-z]+$/i.test(key)) handlers.add(value);
       if (name === 'script' || name === 'style') open = { name, attribs, start: parser.endIndex + 1 };
     },
@@ -68,7 +73,7 @@ export function inventory(html) {
     },
   }, { decodeEntities: true, lowerCaseTags: true, lowerCaseAttributeNames: true });
   parser.end(html);
-  return { scripts, styles, handlers: [...handlers] };
+  return { scripts, styles, handlers: [...handlers], socialGroups };
 }
 
 const sha = text => "'sha256-" + createHash('sha256').update(text, 'utf8').digest('base64') + "'";
@@ -84,10 +89,14 @@ export function pagePolicy(html) {
 
 export function hardenHtml(html) {
   if (html.includes(CSP_MARK)) return html;
-  // 1. <style> en ligne minifies (positions reelles, de la fin vers le debut).
-  const { styles } = inventory(html);
-  for (const style of styles.slice().reverse()) {
-    html = html.slice(0, style.start) + minifyCss(style.text) + html.slice(style.end);
+  // 1. Styles minifiés et sémantique des groupes sociaux, aux positions HTML réelles.
+  const { styles, socialGroups } = inventory(html);
+  const edits = [
+    ...styles.map(style => ({ start: style.start, end: style.end, text: minifyCss(style.text) })),
+    ...socialGroups.map(start => ({ start, end: start, text: ' role="group"' })),
+  ];
+  for (const edit of edits.sort((a, b) => b.start - a.start)) {
+    html = html.slice(0, edit.start) + edit.text + html.slice(edit.end);
   }
   // 2. Politique de page, calculee sur le HTML final.
   const policy = pagePolicy(html);
