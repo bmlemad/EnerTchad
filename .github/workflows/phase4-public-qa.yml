@@ -1,0 +1,48 @@
+name: Phase 4 — public exact-revision QA (no submissions)
+on:
+  push:
+    branches: [qa/phase4-public-42d4164]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      EXPECTED: 42d4164fe828e7cf01efb38bb6e0751c1e8d98b2
+      SITE: https://enertchad.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Wait for exact public revision (cache-busted)
+        run: |
+          mkdir -p artifacts/phase4-public
+          for i in $(seq 1 60); do
+            v=$(curl -fsS --max-time 15 "$SITE/deploy-version.txt?phase4=$GITHUB_RUN_ID-$i" | tr -d '[:space:]') || v=''
+            echo "Expected $EXPECTED; observed $v"
+            if [ "$v" = "$EXPECTED" ]; then printf '%s\n' "$v" > artifacts/phase4-public/revision-before.txt; exit 0; fi
+            sleep 10
+          done
+          echo "::error::Expected public revision did not appear"; exit 1
+      - name: Read-only public browser QA — 16 scenarios, no sending
+        run: python scripts/qa/phase4-public.py
+      - name: Verify identical public revision after tests
+        if: always()
+        run: |
+          mkdir -p artifacts/phase4-public
+          v=$(curl -fsS --max-time 20 "$SITE/deploy-version.txt?phase4=$GITHUB_RUN_ID-after" | tr -d '[:space:]')
+          printf '%s\n' "$v" > artifacts/phase4-public/revision-after.txt
+          test "$v" = "$EXPECTED"
+          test "$(cat artifacts/phase4-public/revision-before.txt)" = "$EXPECTED"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: phase4-public-42d4164
+          path: artifacts/phase4-public/
