@@ -78,3 +78,12 @@ html[data-et-space] #nav .et-al-tx.et-tag small{margin-top:0;font-size:12px;line
 :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #C9A24A;outline-offset:2px;box-shadow:0 0 0 4px var(--et-ink-900,#0A1A2F)}
 html:not(.sp-dark) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#ffffff);outline-color:var(--et-gold-700,#7A5A12)}
 /* et-lot29-focus:end */
+
+/* Phase 4 — reserve the real dedicated header height; keep the quote in normal flow on touch/short viewports. */
+html[data-et-space="boutique"] #order.order{position:static;top:auto;scroll-margin-top:162px;align-self:start}
+html[data-et-space="boutique"] #catalogue-filters{scroll-margin-top:162px}
+html[data-et-space="boutique"] #order .quote-return{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:.2em;font-size:.875rem}
+html[data-et-space="boutique"] #order:focus-visible,html[data-et-space="boutique"] #catalogue-filters:focus-visible{outline:2px solid #C9A24A;outline-offset:4px}
+@media(min-width:901px) and (min-height:700px){html[data-et-space="boutique"] #order.order{position:sticky;top:162px}}
+@media(max-width:900px){html[data-et-space="boutique"] #order.order,html[data-et-space="boutique"] #catalogue-filters{scroll-margin-top:16px}html[data-et-space="boutique"] .btop-r{flex-wrap:wrap}html[data-et-space="boutique"] .btop-r .bback{display:inline-flex;min-height:44px;align-items:center}}
+@media print{html[data-et-space="boutique"] #order.order{position:static}}
