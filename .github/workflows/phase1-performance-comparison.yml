@@ -13,7 +13,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       BASELINE: 4a8029047dbc0e516153fc4c64723dba4a91fc2d
-      CANDIDATE: 35f53f56fd8c8304ced8b6de2b0d7d5de8b7d529
+      CANDIDATE: bf7f80b89531397aad1dd0e15f1661cabf926c22
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v7
         with:
-          ref: 35f53f56fd8c8304ced8b6de2b0d7d5de8b7d529
+          ref: bf7f80b89531397aad1dd0e15f1661cabf926c22
           path: candidate
           persist-credentials: false
       - uses: actions/setup-node@v7
