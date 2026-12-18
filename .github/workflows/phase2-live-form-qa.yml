@@ -1,0 +1,70 @@
+name: Phase 2 — live form QA (read only; no real email)
+on:
+  push:
+    branches: [qa/live-phase2-communication-20261218]
+    paths: ['.github/workflows/phase2-live-form-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase2-live-readonly
+  cancel-in-progress: false
+jobs:
+  qa:
+    if: github.ref == 'refs/heads/qa/live-phase2-communication-20261218'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      SITE_URL: https://enertchad.com
+      EXPECTED_VERSION: 37eb5a2f80590a5079980b2cd742b24d26172901
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Wait for exact production revision
+        run: |
+          mkdir -p artifacts/live-phase2-form-qa
+          deadline=$((SECONDS + 1800))
+          while :; do
+            actual="$(curl --fail --silent --show-error --location --max-time 30 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-$SECONDS" | tr -d '\r\n' || true)"
+            printf '%s\n' "$actual" > artifacts/live-phase2-form-qa/version-before.txt
+            if [ "$actual" = "$EXPECTED_VERSION" ]; then break; fi
+            if [ "$SECONDS" -ge "$deadline" ]; then echo "Expected revision not served: $actual"; exit 1; fi
+            echo "Waiting for deployment; observed revision: $actual"
+            sleep 30
+          done
+      - name: Read-only public receipt and handler checks
+        run: |
+          set -eu
+          for page in contact-received contact-received-en contact-received-ar; do
+            curl --fail --silent --show-error --location --max-time 30 "$SITE_URL/$page" > "artifacts/live-phase2-form-qa/$page.html"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('artifacts/live-phase2-form-qa')
+          texts={'contact-received':'ne confirme ni la réception','contact-received-en':'confirms neither delivery','contact-received-ar':'لا تؤكد وصول الرسالة'}
+          for route,text in texts.items():
+              assert text in (root/(route+'.html')).read_text(),route
+          print('3/3 bilingual and Arabic receipt pages carry non-delivery disclaimers')
+          PY
+          status="$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' "$SITE_URL/contact-handler.php")"
+          test "$status" = 405
+          printf 'GET /contact-handler.php HTTP %s\n' "$status"
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Exercise five public forms at two sizes, intercepting every POST
+        run: python3 scripts/qa/phase2-live-form-delivery.py
+      - name: Verify the public revision did not change during QA
+        run: |
+          actual="$(curl --fail --silent --show-error --location --max-time 30 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-after" | tr -d '\r\n')"
+          printf '%s\n' "$actual" | tee artifacts/live-phase2-form-qa/version-after.txt
+          test "$actual" = "$EXPECTED_VERSION"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-phase2-form-qa
+          path: artifacts/live-phase2-form-qa/
