@@ -12,6 +12,10 @@ import { FINGERPRINTS, readChrome, fingerprintContents } from './fingerprint.mjs
 // committee, puis retiree du build. Seule etape restante : le registre des documents publics
 // (tailles, empreintes, date « generated » du jour), qui depend des fichiers et de la date.
 // Lot 26 (m16) : contenu d'origine retenu, restaure en fin de build (scripts/next/sources.mjs).
+// The bilingual static glossary must match its canonical term data before export.
+if (existsSync('scripts/gen_glossaire_statique.mjs')) {
+  execFileSync(process.execPath, ['scripts/gen_glossaire_statique.mjs', '--check'], { stdio: 'inherit' });
+}
 const pristine = await snapshotSources();
 if (existsSync('scripts/refresh_document_metadata.py')) {
   execFileSync('python3', ['scripts/refresh_document_metadata.py'], { stdio: 'inherit' });
