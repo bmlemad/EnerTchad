@@ -1,0 +1,43 @@
+name: Phase 4 — Boutique and customer space QA (no submissions)
+on:
+  pull_request:
+    paths:
+      - 'aval/boutique*.html'
+      - 'clients*.html'
+      - 'assets/chrome/subsites.css'
+      - 'scripts/qa/phase4-boutique-clients.py'
+      - '.github/workflows/phase4-boutique-clients.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: node --test scripts/test_catalogue_session.cjs scripts/test_catalogue_quantity.cjs
+      - run: python scripts/test_catalogue_session.py && python scripts/test_catalogue_quantity.py && python scripts/test_b2b_strategy.py
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:migration
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser QA on compiled export — 16 responsive cases, no external traffic
+        run: |
+          node scripts/bench/serve.mjs out 4173 >/tmp/phase4-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          python scripts/qa/phase4-boutique-clients.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: phase4-boutique-clients
+          path: artifacts/phase4-boutique-clients/
