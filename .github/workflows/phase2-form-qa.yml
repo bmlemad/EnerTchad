@@ -1,0 +1,58 @@
+name: Phase 2 — communication form contract (no real email)
+on:
+  pull_request:
+    paths:
+      - 'assets/chrome/contact-delivery.js'
+      - 'assets/chrome/fournisseur-form.js'
+      - 'scripts/ovh/contact.php'
+      - 'scripts/test_contact_acknowledgement.py'
+      - 'scripts/test_contact_delivery.mjs'
+      - 'scripts/test_supplier_delivery.mjs'
+      - 'scripts/qa/phase2-form-delivery.py'
+      - '.github/workflows/phase2-form-qa.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Query Microsoft 365 published DKIM selector hosts (read only)
+        run: |
+          mkdir -p artifacts/phase2-form-qa
+          if ! command -v dig >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y dnsutils; fi
+          {
+            date -u '+UTC %Y-%m-%dT%H:%M:%SZ'
+            for selector in selector1 selector2; do
+              for type in CNAME TXT; do
+                dig +time=5 +tries=1 +noall +comments +answer "$selector._domainkey.enertchad.com" "$type" || true
+              done
+            done
+            echo "The actual Microsoft CNAME targets and enabled signing status require the tenant's DKIM configuration."
+          } | tee artifacts/phase2-form-qa/dkim-dns.txt
+      - run: node --test scripts/test_contact_delivery.mjs scripts/test_contact_profiles.mjs scripts/test_supplier_delivery.mjs
+      - run: php -l scripts/ovh/contact.php
+      - run: php -m | grep -ix mbstring
+      - run: python3 scripts/test_contact_acknowledgement.py
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:migration
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Test all five forms at mobile and desktop with synthetic intercepted requests
+        run: |
+          node scripts/bench/serve.mjs out 4173 >/tmp/phase2-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          python3 scripts/qa/phase2-form-delivery.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: phase2-form-qa
+          path: artifacts/phase2-form-qa/

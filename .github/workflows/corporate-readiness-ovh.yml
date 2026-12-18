@@ -43,7 +43,7 @@ jobs:
       - name: Image d'en-tête en AVIF
         run: node --test scripts/test_hero_avif.mjs && node scripts/gen_hero_avif.mjs --check
       - name: Check contact request recovery
-        run: node --test scripts/test_contact_delivery.mjs
+        run: node --test scripts/test_contact_delivery.mjs scripts/test_supplier_delivery.mjs
       - name: Check contact language context
         run: node --test scripts/test_contact_profiles.mjs
       - name: Check search navigation regressions

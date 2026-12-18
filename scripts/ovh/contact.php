@@ -11,10 +11,24 @@ const FORMS = ['enertchad-contact-fr' => 'fr', 'enertchad-contact-en' => 'en', '
 
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
+header('Vary: Accept');
 
 function refuse(int $code): void {
     http_response_code($code);
     header('Content-Type: text/plain; charset=utf-8');
+    exit;
+}
+
+// Le client JS reçoit un accusé de prise en charge explicite, pas une preuve de livraison.
+// Le formulaire HTML sans JS conserve sa redirection vers la page d'information.
+function acknowledge(string $lang): void {
+    if (stripos((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json') !== false) {
+        http_response_code(202);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['status' => 'accepted', 'deliveryConfirmed' => false], JSON_THROW_ON_ERROR);
+        exit;
+    }
+    header('Location: ' . RECEIPTS[$lang], true, 303);
     exit;
 }
 
@@ -71,8 +85,7 @@ if ($lang === null) {
 }
 // Champ piège : rempli uniquement par les robots. On répond comme un envoi réussi.
 if ($field('website', 200) !== '') {
-    header('Location: ' . RECEIPTS[$lang], true, 303);
-    exit;
+    acknowledge($lang);
 }
 
 // Mêmes longueurs que les champs du formulaire (maxlength) : rien de ce qu'il accepte n'est tronqué ici.
@@ -118,4 +131,4 @@ $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 if (!function_exists('mail') || !mail(RECIPIENT, $encodedSubject, $body, implode("\r\n", $headers))) {
     refuse(502);
 }
-header('Location: ' . RECEIPTS[$lang], true, 303);
+acknowledge($lang);

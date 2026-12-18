@@ -14,13 +14,15 @@
   var sending = false, sent = false;
   var T = en ? {
     sending: 'Sending…',
-    ok: 'Your file has been received. EnerTchad procurement will review it and ask for the supporting documents by e-mail. This acknowledgement is not a listing decision.',
+    ok: 'The website accepted your file for transmission. Inbox delivery and a supplier listing decision are not yet confirmed.',
     ko: 'Receipt could not be confirmed. Please try again, or e-mail the same information to the address shown on the Contact page.',
+    rate: 'Too many attempts. Wait ten minutes or use another contact channel. Your information has been kept.',
     families: 'Please tick at least one purchasing family.'
   } : {
     sending: 'Envoi en cours…',
-    ok: 'Votre dossier a été reçu. Le service achats l’examinera et vous demandera les pièces justificatives par courriel. Cet accusé de réception ne vaut pas décision de référencement.',
+    ok: 'Le site a accepté la transmission de votre dossier. Sa réception en boîte mail et la décision de référencement ne sont pas encore confirmées.',
     ko: 'La réception n’a pas pu être confirmée. Réessayez, ou envoyez les mêmes informations par courriel à l’adresse indiquée sur la page Contact.',
+    rate: 'Trop de tentatives. Attendez dix minutes ou utilisez un autre canal de contact. Vos informations sont conservées.',
     families: 'Cochez au moins une famille d’achat.'
   };
   function say(t) { status.hidden = false; status.textContent = t; }
@@ -58,13 +60,18 @@
     body.set('message', lines.join('\n').trim().slice(0, 4900));
     sending = true; button.disabled = true; say(T.sending);
     var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 30000);
+    var timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; controller.abort(); }, 30000);
     try {
-      var r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), signal: controller.signal });
-      if (!r.ok) throw new Error('not accepted');
+      var r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: body.toString(), signal: controller.signal, redirect: 'error' });
+      if (r.status === 429) throw new Error('rate-limited');
+      if (timedOut || !r.ok || r.status !== 202 ||
+          !(r.headers.get('content-type') || '').toLowerCase().startsWith('application/json')) throw new Error('not accepted');
+      var acknowledgement = await r.json();
+      if (timedOut || !acknowledgement || acknowledgement.status !== 'accepted' || acknowledgement.deliveryConfirmed !== false) throw new Error('not accepted');
       sent = true; say(T.ok); form.reset();
     } catch (e) {
-      say(T.ko); button.disabled = false;
+      say(e && e.message === 'rate-limited' ? T.rate : T.ko); button.disabled = false;
     } finally {
       clearTimeout(timer); sending = false; status.focus();
     }
