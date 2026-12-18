@@ -45,7 +45,7 @@
       if(root.dataset.etMap==='pipeline')targets=[].slice.call(svg.querySelectorAll('text[font-weight="800"]')).filter(function(el){return !el.closest('[aria-hidden="true"]')});
       if(targets.length){
         var picker=root.querySelector('.et-map-picker'),select=picker.querySelector('select');picker.hidden=false;
-        targets.forEach(function(target,index){var label=target.dataset.mapLabel || (root.dataset.etMap === 'tools' ? svg.querySelectorAll('text')[index]?.textContent : '') || target.getAttribute('aria-label') || target.querySelector('title')?.textContent || target.textContent.trim();if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;if(root.dataset.etMap==='cadastre'&&target.dataset.i!==undefined)option.dataset.mapId=target.dataset.i;select.appendChild(option);});
+        targets.forEach(function(target,index){var label=target.dataset.mapLabel || (root.dataset.etMap === 'tools' ? svg.querySelectorAll('text')[index]?.textContent : '') || target.getAttribute('aria-label') || target.querySelector('title')?.textContent || target.textContent.trim();if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;if(root.dataset.etMap==='cadastre'&&target.dataset.i!==undefined)option.dataset.mapId=target.dataset.i;if(root.dataset.etMap==='basins'&&target.dataset.k)option.dataset.mapKey=target.dataset.k;select.appendChild(option);});
         select.addEventListener('change',function(){
           if(select.value==='')return;var target=targets[Number(select.value)];if(!target)return;
           if(root.dataset.etMap==='basins'){

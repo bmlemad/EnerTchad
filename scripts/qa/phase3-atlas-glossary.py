@@ -119,6 +119,9 @@ def atlas(page,lang):
     expect(first).to_have_attribute('aria-pressed','false')
     expect(cad.locator('.cdm-blk[data-i="'+key2+'"]')).to_have_class(re.compile(r'\bhl\b'))
     expect(cad).to_have_attribute('data-f','att')
+    second.scroll_into_view_if_needed()
+    theme=page.locator('html').evaluate("e=>e.classList.contains('et-plight')?'light':'dark'")
+    page.screenshot(path=str(OUT/f'{lang}-cadastre-{page.viewport_size["width"]}-{theme}.png'),animations='disabled')
     page.locator('.cdm-chip[data-f="lib"]').click()
     expect(second).to_have_attribute('aria-pressed','false')
     expect(picker).to_have_value('')
@@ -140,14 +143,19 @@ def atlas(page,lang):
     expect(bongor).to_have_attribute('aria-pressed','true')
     expect(doba).to_have_attribute('aria-pressed','false')
     expect(page.locator('#atc-pt')).to_contain_text('Bongor')
+    expect(basin.locator('option:checked')).to_have_attribute('data-map-key','bongor')
+    expect(bongor).to_have_class(re.compile(r'\bis-map-target\b'))
+    expect(doba).not_to_have_class(re.compile(r'\bis-map-target\b'))
+    expect(page.locator('#atc-panel')).to_have_css('position','sticky' if page.viewport_size['width']>=901 else 'static')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), 'horizontal overflow'
     return {'entries':72,'counts':[11,40,8,13],'directoryAndPicker':True,'keyboard':True}
 with sync_playwright() as pw:
     launch={'headless':True}
     if os.environ.get('CHROMIUM_PATH'):launch['executable_path']=os.environ['CHROMIUM_PATH']
     browser=pw.chromium.launch(**launch)
     for lang in ('fr','en'):
-        cases=[('glossary-nojs',False,390,844,'light',glossary_nojs)]
-        for width,height in ((390,844),(1440,936)):
+        cases=[('glossary-nojs',False,390,844,'default',glossary_nojs)]
+        for width,height in ((390,844),(768,1024),(1440,936)):
             for theme in ('light','dark'):
                 cases.extend([('glossary',True,width,height,theme,glossary_js),('atlas',True,width,height,theme,atlas),('atlas-search',True,width,height,theme,atlas_search)])
         for name,js,width,height,theme,test in cases:
