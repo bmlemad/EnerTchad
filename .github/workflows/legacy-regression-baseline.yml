@@ -1,0 +1,56 @@
+name: Phase 3 baseline — legacy PR regression review (read only)
+on:
+  push:
+    branches: [qa/phase3-legacy-regressions-20261218]
+    paths: ['.github/workflows/legacy-regression-baseline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/qa/phase3-legacy-regressions-20261218'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SITE_URL: https://enertchad.com
+      EXPECTED_VERSION: 37eb5a2f80590a5079980b2cd742b24d26172901
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Wait for the exact approved revision
+        run: |
+          mkdir -p artifacts/legacy-regression
+          deadline=$((SECONDS + 1800))
+          while :; do
+            actual="$(curl --fail --silent --show-error --location --max-time 30 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-$SECONDS" | tr -d '\r\n' || true)"
+            printf '%s\n' "$actual" > artifacts/legacy-regression/version-before.txt
+            if [ "$actual" = "$EXPECTED_VERSION" ]; then break; fi
+            if [ "$SECONDS" -ge "$deadline" ]; then echo "Expected revision not served: $actual"; exit 1; fi
+            sleep 30
+          done
+      - name: Install isolated Playwright runner
+        run: |
+          mkdir -p /tmp/legacy-qa
+          npm install --prefix /tmp/legacy-qa --no-audit --no-fund @playwright/test@1.56.1
+          cp qa/legacy-regression-baseline.spec.js /tmp/legacy-qa/
+          cd /tmp/legacy-qa
+          npx --no-install playwright install --with-deps chromium
+      - name: Run prior PR 686 assertions and PR 685 no-JS glossary baseline
+        run: |
+          cd /tmp/legacy-qa
+          PLAYWRIGHT_JSON_OUTPUT_FILE="$GITHUB_WORKSPACE/artifacts/legacy-regression/results.json" npx --no-install playwright test legacy-regression-baseline.spec.js --workers=2 --reporter=list,json --timeout=60000
+      - name: Verify exact revision after the baseline, even if regressions are found
+        if: always()
+        run: |
+          actual="$(curl --fail --silent --show-error --location --max-time 30 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-after" | tr -d '\r\n')"
+          printf '%s\n' "$actual" | tee artifacts/legacy-regression/version-after.txt
+          test "$actual" = "$EXPECTED_VERSION"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: legacy-regression-baseline
+          path: artifacts/legacy-regression/
