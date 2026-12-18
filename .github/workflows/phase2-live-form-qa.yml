@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: phase2-live-readonly
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   qa:
     if: github.ref == 'refs/heads/qa/live-phase2-communication-20261218'
@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 50
     env:
       SITE_URL: https://enertchad.com
-      EXPECTED_VERSION: 37eb5a2f80590a5079980b2cd742b24d26172901
+      EXPECTED_VERSION: 4d6db22a9821ab60c448fba189900033bf4a4c12
     steps:
       - uses: actions/checkout@v7
         with:
