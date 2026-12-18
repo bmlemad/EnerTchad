@@ -24,6 +24,7 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
       - run: npm run check:migration
       - run: python scripts/test_glass_chrome.py
+      - run: node --test scripts/next/social-groups.test.mjs
       - run: |
           pip install playwright numpy pillow
           python -m playwright install --with-deps chromium webkit
