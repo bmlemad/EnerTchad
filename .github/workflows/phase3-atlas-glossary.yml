@@ -8,6 +8,7 @@ on:
       - 'assets/chrome/c_abd9013c3955.js'
       - 'assets/chrome/c_df4f446df566.js'
       - 'scripts/gen_glossaire_statique.mjs'
+      - 'scripts/data/glossaire-terms.json'
       - 'scripts/next/prepare.mjs'
       - 'scripts/qa/phase3-atlas-glossary.py'
       - '.github/workflows/phase3-atlas-glossary.yml'

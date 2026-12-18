@@ -32,9 +32,11 @@ def glossary_nojs(page,lang):
     assert len(ids)==len(set(ids))==79
     expect(page.locator('#t-eor')).to_be_visible()
     expect(page.locator('#q')).to_be_hidden()
-    schema=json.loads(page.locator('script#gl-ld').text_content())
-    assert schema['@type']=='DefinedTermSet' and len(schema['hasDefinedTerm'])==79
-    return {'terms':len(ids),'structuredTerms':len(schema['hasDefinedTerm'])}
+    schema=page.locator('[data-glossary-schema][itemtype="https://schema.org/DefinedTermSet"]')
+    expect(schema).to_have_count(1)
+    expect(schema.locator('[itemprop=hasDefinedTerm][itemtype="https://schema.org/DefinedTerm"]')).to_have_count(79)
+    expect(schema.locator('[itemprop=description]')).to_have_count(79)
+    return {'terms':len(ids),'structuredTerms':79}
 def glossary_js(page,lang):
     route='/glossaire-petrolier'+('-en' if lang=='en' else '')
     visit(page,route)
@@ -56,7 +58,8 @@ def glossary_js(page,lang):
     expect(page.locator('#'+suffix)).to_be_visible()
     expect(page.locator('.cats button[data-c="all"]')).to_have_attribute('aria-pressed','true')
     assert len(set(unique_ids(page)))==79
-    expect(page.locator('#gl-ld')).to_have_count(1)
+    expect(page.locator('[data-glossary-schema]')).to_have_count(1)
+    expect(page.locator('[data-glossary-schema] [itemprop=hasDefinedTerm]')).to_have_count(79)
     return {'terms':79,'filterAndAnchor':True}
 def atlas_search(page,lang):
     path='/index-en' if lang=='en' else '/'
