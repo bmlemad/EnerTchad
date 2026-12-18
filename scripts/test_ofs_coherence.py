@@ -38,8 +38,10 @@ WRONG = [
 # 2. Listes des huit services
 LIST = re.compile(r'(?i)\b(?:huit|eight)(?: \w+){0,3} services[^:—.,]{0,30}(?::|—) ([^.—]+)')
 
+STRIP = re.compile(r', (portés par STIM SA, société de services pétroliers du groupe|carried by STIM SA, the Group’s oilfield services company)')
+
 for f in files:
-    t = text(f)
+    t = STRIP.sub('', text(f))
     for pat, msg in WRONG:
         if re.search(pat, t, re.I):
             errors.append(f'{f} : {msg}')
@@ -60,7 +62,33 @@ CARRIER = {
     'gouvernance-en.html': r'STIM SA[^.]{0,200}oilfield services',
     'groupe.html': r'services parapétroliers',
     'groupe-en.html': r'oilfield services',
+    # 18 décembre 2026 (textes validés par le DG) : pages qui vendent l'offre
+    'amont/parc.html': r'parc serait celui de STIM SA',
+    'amont/parc-en.html': r'fleet would be that of STIM SA',
+    'services-tiers.html': r'portés par STIM SA, société de services pétroliers du groupe',
+    'services-tiers-en.html': r'carried by STIM SA, the Group’s oilfield services company',
+    'brochure.html': r'portés par STIM SA, société de services pétroliers du groupe',
+    'brochure-en.html': r'carried by STIM SA, the Group’s oilfield services company',
+    'atlas/cadre-sectoriel.html': r'avec notre filiale STIM SA',
+    'atlas/cadre-sectoriel-en.html': r'with our subsidiary STIM SA',
+    'investisseurs.html': r'facturés par la filiale STIM SA',
+    'investisseurs-en.html': r'billed by the subsidiary STIM SA',
 }
+# NGSC : partenaire d'EnerTchad (décision du DG du 18 décembre 2026), pas de STIM SA
+NGSC = {
+    'amont/services-ep.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
+    'amont/services-ep-en.html': 'EnerTchad’s partner and artificial lift specialist',
+    'amont/index.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
+    'pole-amont-en.html': 'EnerTchad’s partner and artificial lift specialist',
+    'groupe.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
+    'groupe-en.html': 'EnerTchad’s partner and artificial lift specialist',
+}
+for f, phrase in NGSC.items():
+    t = text(f)
+    if phrase not in t:
+        errors.append(f'{f} : NGSC n’est pas présentée comme partenaire d’EnerTchad spécialiste du levage artificiel')
+    if re.search(r'NGSC[^.]{0,80}partenaire de STIM|NGSC[^.]{0,80}STIM SA’s partner', t):
+        errors.append(f'{f} : NGSC présentée comme partenaire de STIM SA')
 for f, pat in CARRIER.items():
     raw = (ROOT / f).read_text(encoding='utf-8')
     hay = raw if pat.startswith('data-') else text(f)
@@ -98,4 +126,4 @@ if errors:
     for e in errors:
         print('  - ' + e)
     sys.exit(1)
-print('Cohérence OFS : chiffres 8 / 12 / 4 alignés, STIM SA porteur nommée, Durabilité avec AfrikSafe, données structurées en place')
+print('Cohérence OFS : chiffres 8 / 12 / 4 alignés, STIM SA porteur nommée (dont parc, tiers, brochure, Atlas, investisseurs), NGSC partenaire d’EnerTchad, Durabilité avec AfrikSafe, données structurées en place')
