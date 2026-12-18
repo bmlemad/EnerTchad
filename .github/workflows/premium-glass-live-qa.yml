@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 75
     env:
       SITE_URL: https://enertchad.com
-      EXPECTED_VERSION: bde05b8adc4eec71d91d992a359c3f168fed9e85
+      EXPECTED_VERSION: 699c41e3101a7ce1d0f7916cbeac714b9ffb2130
     steps:
       - uses: actions/checkout@v7
         with:
