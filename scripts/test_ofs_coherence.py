@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Cohérence des services parapétroliers (OFS) — audit OFS du 18 décembre 2026 (R4).
+
+Vérifie dans les pages sources (communiqués exclus, jamais réécrits) :
+  1. les chiffres de l'offre : 8 services, 12 lignes d'intervention, 4 fonctions avancées ;
+  2. toute liste « huit services … : a, b, … » compte bien huit éléments ;
+  3. STIM SA est nommée comme porteur des OFS sur le hub E&P, la page OFS et les pages institutionnelles ;
+  4. la Durabilité n'est plus attribuée à STIM SA dans les sources imprimables (décision AfrikSafe du 17 décembre) ;
+  5. après construction (dossier out/ présent) : STIM SA déclarée en subOrganization, service OFS fourni par STIM SA.
+"""
+import html
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+errors = []
+
+
+def text(path):
+    s = (ROOT / path).read_text(encoding='utf-8')
+    s = re.sub(r'<(script|style)\b.*?</\1>', ' ', s, flags=re.S)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s)))
+
+
+files = [f for f in subprocess.run(['git', 'ls-files', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.split()
+         if not f.startswith('communique/') and not f.startswith('communiques') and not f.startswith('presse')]
+
+# 1. Chiffres contradictoires
+WRONG = [
+    (r'\bten (well )?intervention lines\b', '12 lignes d’intervention, pas 10'),
+    (r'\bdix lignes d.intervention\b', '12 lignes d’intervention, pas 10'),
+    (r'\btrois fonctions techniques avancées\b', '4 fonctions avancées, pas 3'),
+    (r'\bthree advanced capabilities\b', '4 advanced capabilities, not 3'),
+]
+# 2. Listes des huit services
+LIST = re.compile(r'(?i)\b(?:huit|eight)(?: \w+){0,3} services[^:—.,]{0,30}(?::|—) ([^.—]+)')
+
+for f in files:
+    t = text(f)
+    for pat, msg in WRONG:
+        if re.search(pat, t, re.I):
+            errors.append(f'{f} : {msg}')
+    for m in LIST.finditer(t):
+        items = [x.strip() for x in m.group(1).split(',') if x.strip()]
+        if len(items) >= 4 and len(items) != 8:
+            errors.append(f'{f} : liste de « huit services » à {len(items)} éléments — {m.group(1)[:120]}')
+
+# 3. STIM SA nommée comme porteur
+CARRIER = {
+    'amont/index.html': r'services parapétroliers[^.]{0,60}portés par STIM SA',
+    'pole-amont-en.html': r'oilfield services[^.]{0,60}carried by STIM SA',
+    'amont/services-ep.html': r'data-et-ofs-stim',
+    'amont/services-ep-en.html': r'data-et-ofs-stim',
+    'societe.html': r'STIM SA[^.]{0,160}services parapétroliers',
+    'societe-en.html': r'STIM SA[^.]{0,160}oilfield services',
+    'gouvernance.html': r'STIM SA[^.]{0,200}services parapétroliers',
+    'gouvernance-en.html': r'STIM SA[^.]{0,200}oilfield services',
+    'groupe.html': r'services parapétroliers',
+    'groupe-en.html': r'oilfield services',
+}
+for f, pat in CARRIER.items():
+    raw = (ROOT / f).read_text(encoding='utf-8')
+    hay = raw if pat.startswith('data-') else text(f)
+    if not re.search(pat, hay):
+        errors.append(f'{f} : STIM SA n’est pas nommée comme porteur des services parapétroliers')
+if 'STIM' not in (ROOT / 'ar-amont.html').read_text(encoding='utf-8'):
+    errors.append('ar-amont.html : STIM SA absente')
+
+# 4. Durabilité : plus de STIM SA dans les sources imprimables
+for f in (ROOT / 'docs-sources').glob('*.html'):
+    s = f.read_text(encoding='utf-8')
+    if re.search(r'(Durabilité|Sustainability) · STIM SA', s):
+        errors.append(f'docs-sources/{f.name} : Durabilité encore attribuée à STIM SA')
+
+# 5. Données structurées (après construction)
+OUT = ROOT / 'out'
+if (OUT / 'index.html').exists():
+    idx = (OUT / 'index.html').read_text(encoding='utf-8')
+    if '"subOrganization":{"@type":"Organization","@id":"https://enertchad.com/stim#organization"' not in idx:
+        errors.append('out/index.html : STIM SA absente de subOrganization')
+    for name in ('services-ep.html', 'services-ep-en.html'):
+        p = OUT / 'amont' / name
+        if not p.exists():
+            continue
+        m = re.search(r'<script type="application/ld\+json" data-et-ofs-service>(.*?)</script>', p.read_text(encoding='utf-8'))
+        if not m:
+            errors.append(f'out/amont/{name} : service OFS absent des données structurées')
+            continue
+        data = json.loads(m.group(1))
+        if data.get('provider', {}).get('@id') != 'https://enertchad.com/stim#organization':
+            errors.append(f'out/amont/{name} : le prestataire du service OFS n’est pas STIM SA')
+
+if errors:
+    print('Cohérence OFS : ' + str(len(errors)) + ' défaut(s)')
+    for e in errors:
+        print('  - ' + e)
+    sys.exit(1)
+print('Cohérence OFS : chiffres 8 / 12 / 4 alignés, STIM SA porteur nommée, Durabilité avec AfrikSafe, données structurées en place')

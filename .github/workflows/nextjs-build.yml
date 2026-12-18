@@ -41,11 +41,15 @@ jobs:
         run: python3 scripts/test_cinq_segments.py
       - name: Integrated chain of the four segments
         run: python3 scripts/test_chaine_segments.py
+      - name: Oilfield services coherence (OFS audit, 18 December 2026)
+        run: python3 scripts/test_ofs_coherence.py
       - name: Check the Inter fallback font and the declared header heights (14 December 2026)
         run: python3 scripts/test_inter_repli.py
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+      - name: Oilfield services structured data after build (OFS audit, 18 December 2026)
+        run: python3 scripts/test_ofs_coherence.py
       - name: Check audited bilingual journeys
         run: python3 scripts/test_site_audit.py
       - run: npm run check:migration
