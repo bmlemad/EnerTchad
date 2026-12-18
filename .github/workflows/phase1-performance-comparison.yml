@@ -1,0 +1,129 @@
+name: Premium Glass 2.1 — navigation layout experiment (read only)
+on:
+  push:
+    branches: [qa/phase1-nav-layout-20261218]
+    paths: ['.github/workflows/phase1-performance-comparison.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/qa/phase1-nav-layout-20261218'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      BASELINE: 12df6e4bd51354bf018434d8cd26710be0801a7b
+      CANDIDATE: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 12df6e4bd51354bf018434d8cd26710be0801a7b
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Build both exact revisions
+        run: |
+          test "$(git -C baseline rev-parse HEAD)" = "$BASELINE"
+          test "$(git -C candidate rev-parse HEAD)" = "$CANDIDATE"
+          (cd baseline && npm ci && npm run build && npm run check:migration)
+          (cd candidate && npm ci && npm run build && npm run check:migration)
+      - name: Install the same Lighthouse version
+        run: |
+          npm install --prefix /tmp/perf-tools --no-save lighthouse@12.8.2
+          command -v google-chrome
+          google-chrome --version
+      - name: Serve the two exports and run alternating lab measurements
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/paired
+          (cd baseline && node scripts/bench/serve.mjs out 4173 >/tmp/baseline-server.log 2>&1) &
+          (cd candidate && node scripts/bench/serve.mjs out 4174 >/tmp/candidate-server.log 2>&1) &
+          for port in 4173 4174; do
+            ready=0
+            for i in $(seq 1 30); do
+              if curl -fsS "http://127.0.0.1:$port/" >/dev/null; then ready=1; break; fi
+              sleep 1
+            done
+            test "$ready" = 1
+          done
+          run_lh() {
+            local variant="$1" mode="$2" sample="$3" port=4173 attempt
+            local flags=()
+            if [ "$variant" = candidate ]; then port=4174; fi
+            if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+            for attempt in 1 2; do
+              target="artifacts/paired/$variant-$mode-$sample-attempt$attempt"
+              if CHROME_PATH="$(command -v google-chrome)" /tmp/perf-tools/node_modules/.bin/lighthouse "http://127.0.0.1:$port/" "${flags[@]}" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output-path="$target.json" --quiet >"$target.log" 2>&1; then
+                if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if not d.get("runtimeError") and d["categories"]["performance"]["score"] is not None else 1)' "$target.json"; then return 0; fi
+              fi
+              echo "Invalid trace for $variant $mode $sample (attempt $attempt); retained."
+              sleep 2
+            done
+            return 1
+          }
+          status=0
+          for sample in 1 2 3; do
+            if [ "$sample" = 2 ]; then order="candidate baseline"; else order="baseline candidate"; fi
+            for variant in $order; do run_lh "$variant" mobile "$sample" || status=1; done
+          done
+          for variant in baseline candidate; do run_lh "$variant" desktop 1 || status=1; done
+          exit "$status"
+      - name: Summarize every measurement, including invalid traces
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob,json,re,statistics,os,pathlib
+          out=pathlib.Path('artifacts/paired')
+          out.mkdir(parents=True,exist_ok=True)
+          metrics=['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index']
+          rows=[]; valid={}
+          for f in sorted(out.glob('*-attempt*.json')):
+              m=re.fullmatch(r'(baseline|candidate)-(mobile|desktop)-(\d+)-attempt(\d+)\.json',f.name)
+              if not m: continue
+              v,mode,sample,attempt=m.groups()
+              try:
+                  d=json.loads(f.read_text())
+                  score=d.get('categories',{}).get('performance',{}).get('score')
+                  r={'variant':v,'mode':mode,'sample':int(sample),'attempt':int(attempt),'score':None if score is None else round(score*100),'runtimeError':d.get('runtimeError',{}).get('code'),'benchmarkIndex':d.get('environment',{}).get('benchmarkIndex')}
+                  r.update({k:d.get('audits',{}).get(k,{}).get('numericValue') for k in metrics})
+                  rows.append(r)
+                  if score is not None and not r['runtimeError']: valid.setdefault((v,mode,sample),r)
+              except Exception as e: rows.append({'file':f.name,'error':str(e)})
+          summary={}
+          for v in ['baseline','candidate']:
+              for mode in ['mobile','desktop']:
+                  a=[r for (vv,mm,s),r in valid.items() if vv==v and mm==mode]
+                  summary[v+'-'+mode]={'validSamples':len(a),'median':{k:statistics.median([r[k] for r in a if r.get(k) is not None]) if any(r.get(k) is not None for r in a) else None for k in ['score',*metrics]}}
+          report={'baseline':os.environ['BASELINE'],'candidate':os.environ['CANDIDATE'],'attempts':rows,'summary':summary}
+          (out/'summary.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report['summary'],indent=2))
+          PY
+      - name: Compare navigation geometry after viewport changes in Chromium and WebKit
+        if: always()
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium webkit
+          (cd baseline && node scripts/bench/serve.mjs out 4175 >/tmp/nav-baseline.log 2>&1) &
+          (cd candidate && node scripts/bench/serve.mjs out 4176 >/tmp/nav-candidate.log 2>&1) &
+          for port in 4175 4176; do
+            ready=0
+            for i in $(seq 1 30); do
+              if curl -fsS "http://127.0.0.1:$port/" >/dev/null; then ready=1; break; fi
+              sleep 1
+            done
+            test "$ready" = 1
+          done
+          python3 candidate/scripts/qa/phase1-nav-layout.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: paired-performance
+          path: artifacts/paired/
+          retention-days: 14

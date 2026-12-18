@@ -39,8 +39,26 @@ const tog=document.getElementById('navTog'),links=document.getElementById('navLi
   setTimeout(function(){if(pl&&!pl.classList.contains('done')){pl.classList.add('done');setTimeout(function(){if(pl)pl.remove();},800);}},6000);
 })();
 /* Ne pose la variable que si elle change : la feuille annonce deja la hauteur de barre, et une variable posee sur la racine fait recalculer les styles de toute la page. */
-function setNavH(){var re=document.documentElement,v=navEl.offsetHeight+'px',now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();if(now!==v)re.style.setProperty('--nav-h',v);}
-setNavH();window.addEventListener('resize',setNavH);window.addEventListener('load',function(){setNavH();setTimeout(setNavH,400);setTimeout(setNavH,3200);});
+function setNavH(height){var re=document.documentElement,v=(typeof height==='number'?Math.round(height):navEl.offsetHeight)+'px',now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();if(now!==v)re.style.setProperty('--nav-h',v);}
+/* Expérience QA accueil FR/EN : mesurer la boîte après la mise en page via ResizeObserver,
+   au lieu de forcer la lecture offsetHeight pendant l'initialisation et trois fois après load.
+   Conserver le comportement historique ailleurs ou lorsque ResizeObserver manque. */
+(function(){
+  var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+  if(home&&navEl&&window.ResizeObserver){
+    try{
+      var observer=new ResizeObserver(function(entries){
+        var box=entries[0].borderBoxSize;
+        var size=box&&(box[0]||box),height=size&&size.blockSize;
+        if(typeof height!=='number')height=navEl.offsetHeight;
+        if(height>0)setNavH(height);
+      });
+      observer.observe(navEl,{box:'border-box'});
+      return;
+    }catch(e){}
+  }
+  setNavH();window.addEventListener('resize',setNavH);window.addEventListener('load',function(){setNavH();setTimeout(setNavH,400);setTimeout(setNavH,3200);});
+})();
 /* Lot 28 (M1) : verrou de defilement partage (menu mobile, recherche). html porte overflow-x:clip, donc
    body{overflow:hidden} n'est pas propage au viewport : on fige la racine et on fixe body a sa position
    (iOS/Android), puis on restaure exactement la position a la liberation. */
