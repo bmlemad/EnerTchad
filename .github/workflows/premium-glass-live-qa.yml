@@ -1,0 +1,91 @@
+name: Premium Glass 2.1 — live production QA (read only)
+on:
+  push:
+    branches: [qa/live-phase1-premium-glass-20261218]
+    paths: ['.github/workflows/premium-glass-live-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: premium-glass-live-readonly
+  cancel-in-progress: false
+jobs:
+  responsive:
+    if: github.ref == 'refs/heads/qa/live-phase1-premium-glass-20261218'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      SITE_URL: https://enertchad.com
+      EXPECTED_VERSION: bde05b8adc4eec71d91d992a359c3f168fed9e85
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Verify the deployed revision
+        run: |
+          mkdir -p artifacts/live-premium-glass
+          # Wait for the authorized deployment; never audit the previous revision.
+          deadline=$((SECONDS + 1800))
+          while :; do
+            actual="$(curl --fail --silent --show-error --location --max-time 30 -H "Cache-Control: no-cache" "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-$SECONDS" | tr -d '\r\n' || true)"
+            printf '%s\n' "$actual" > artifacts/live-premium-glass/version-before.txt
+            if [ "$actual" = "$EXPECTED_VERSION" ]; then break; fi
+            if [ "$SECONDS" -ge "$deadline" ]; then echo "Expected revision not served: $actual"; exit 1; fi
+            echo "Waiting for deployment; observed revision: $actual"
+            sleep 30
+          done
+      - name: Install browser and accessibility test tools
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium webkit
+          npm install --prefix /tmp/glass-a11y --no-save axe-core
+      - name: Record 96 production desktop, tablet and mobile cases (FR/EN/AR)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path('scripts/qa/premium-glass.py').read_text()
+          # Do not issue writes, external network requests or any form submissions.
+          old = "r.request.url.startswith(args.base+'/') or r.request.url.startswith('data:')"
+          new = "(r.request.url.startswith(args.base+'/') and r.request.method in ('GET','HEAD')) or r.request.url.startswith('data:')"
+          assert source.count(old) == 2
+          Path('/tmp/live-premium-glass.py').write_text(source.replace(old, new))
+          PY
+          python /tmp/live-premium-glass.py --base "$SITE_URL" --jobs 1 --axe /tmp/glass-a11y/node_modules/axe-core/axe.min.js --axe-all-viewports --strict-a11y --mobile-perf --output artifacts/live-premium-glass/responsive
+      - name: Check focus, inert background and centered Arabic drawer in both engines (24 cases)
+        if: success()
+        run: |
+          status=0
+          python scripts/qa/premium-glass-tablet.py --base "$SITE_URL" --engine chromium || status=1
+          python scripts/qa/premium-glass-tablet.py --base "$SITE_URL" --engine webkit || status=1
+          mv artifacts/premium-glass/tablet artifacts/live-premium-glass/tablet
+          exit "$status"
+      - name: Verify social footer semantics in responsive axe reports
+        if: success()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows=json.loads(Path('artifacts/live-premium-glass/responsive/results.json').read_text())
+          assert len(rows)==96
+          bad=[(r['page'],r['width']) for r in rows for detail in r['axe']['incomplete'] if detail['id']=='aria-prohibited-attr' for n in detail['nodes'] if 'foot-social' in str(n['target'])]
+          print('Footer ARIA issues in 96 sampled cases:',len(bad))
+          assert not bad,bad
+          PY
+      - name: Verify the production revision remained unchanged
+        if: always()
+        run: |
+          mkdir -p artifacts/live-premium-glass
+          curl --fail --silent --show-error --location --max-time 30 -H "Cache-Control: no-cache" "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-after" | tee artifacts/live-premium-glass/version-after.txt
+          test "$(tr -d '\r\n' < artifacts/live-premium-glass/version-after.txt)" = "$EXPECTED_VERSION"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-premium-glass-responsive
+          path: artifacts/live-premium-glass/
+          retention-days: 14
