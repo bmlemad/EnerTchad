@@ -3,7 +3,7 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // Mobile (≤ 900 px): utility and space links sit in the header menu (details.et-al-tog); open it first.
 const openMenu = async page => { await page.waitForLoadState('domcontentloaded'); const s = page.locator('#nav details.et-al-tog:not([open]) > summary'); if (await s.isVisible()) await s.click(); };
 const routes = ['/boutique/', '/boutique/en/', '/boutique/clients', '/boutique/en/clients', '/atlas/', '/atlas/carte', '/atlas-en', '/atlas/carte-en'];
-for (const width of [1440, 390]) {
+for (const width of [1440, 768, 390]) {
   for (const route of routes) {
     test(`dedicated spaces — navigation, viewport and runtime: ${route} ${width}`, async ({ browser }) => {
       const page = await browser.newPage({viewport: {width, height: 900}});
@@ -20,7 +20,7 @@ for (const width of [1440, 390]) {
         expect(await page.evaluate(() => document.querySelector('main').getBoundingClientRect().top - document.querySelector('#nav').getBoundingClientRect().bottom)).toBeLessThan(40);
         await expect(page.locator('.atlas-languages,.atlas-nav')).toHaveCount(0);
       }
-      if (width === 390 && route.startsWith('/boutique') && !route.endsWith('/clients')) {
+      if (width <= 900 && route.startsWith('/boutique') && !route.endsWith('/clients')) {
         expect(await page.locator('#top-pole > .pp-wrap').evaluate(el => parseFloat(getComputedStyle(el).paddingTop))).toBeLessThanOrEqual(40);
       }
       if (width === 390 && route.endsWith('/clients')) {
@@ -61,7 +61,7 @@ for (const width of [1440, 390]) {
 
 // Spaces live under enertchad.com since the OVH migration (Clients under /boutique/, Atlas under /atlas/;
 // the former subdomains answer with permanent redirects): exercise the public journey on those paths.
-for (const width of [1440, 390]) {
+for (const width of [1440, 768, 390]) {
   for (const language of ['fr', 'en']) {
     test(`dedicated spaces — public journey connects Clients, catalogue, Atlas and group: ${language} ${width}`, async ({browser}) => {
       const page = await browser.newPage({viewport:{width,height:900}});
