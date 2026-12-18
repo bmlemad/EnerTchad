@@ -119,7 +119,7 @@ const io=new IntersectionObserver((es)=>{es.forEach(en=>{if(en.isIntersecting){
 document.querySelectorAll('.reveal,.reveal-up,.reveal-blur').forEach(el=>{const d=+(el.dataset.d||0);el.style.transitionDelay=(d*85)+'ms';io.observe(el);});
 /* filet de sécurité : révèle tout .reveal amené dans le viewport (couvre IO manqué, content-visibility, file://) */
 (function(){var sel='.reveal:not(.in),.reveal-up:not(.in),.reveal-blur:not(.in)';var tk;
- function flush(){var vh=innerHeight||800;var any=document.querySelectorAll(sel);for(var i=0;i<any.length;i++){var r=any[i].getBoundingClientRect();if(r.top<vh*0.96){any[i].classList.add('in');any[i].querySelectorAll('.ct').forEach&&any[i].querySelectorAll('.ct').forEach(function(c){try{countUp(c);}catch(e){}});}}}
+ function flush(){var vh=innerHeight||800;var any=document.querySelectorAll(sel),ready=[];for(var i=0;i<any.length;i++){if(any[i].getBoundingClientRect().top<vh*0.96)ready.push(any[i]);}ready.forEach(function(el){if(el.classList.contains('in'))return;io.unobserve(el);el.classList.add('in');el.querySelectorAll('.ct').forEach(function(c){try{countUp(c);}catch(e){}});});}
  addEventListener('scroll',function(){if(!tk){tk=requestAnimationFrame(function(){flush();tk=null;});}},{passive:true});
  /* Ch692 -- flush() lit getBoundingClientRect() de chaque .reveal non revele en boucle
     (mise en page forcee), cout mesure jusqu'a ~1,3s de temps de blocage principal sur
@@ -127,10 +127,10 @@ document.querySelectorAll('.reveal,.reveal-up,.reveal-blur').forEach(el=>{const 
     immediat ci-dessous forcait ce cout pendant le rendu critique, alors que le filet de
     securite (couvrir ce que l'IntersectionObserver principal, plus haut, pourrait rater)
     n'a pas besoin de s'executer avant la premiere peinture. Reporte au temps d'inactivite
-    du thread principal ; load/resize inchanges, ils interviennent deja apres l'essentiel
-    du rendu. */
- addEventListener('load',flush);addEventListener('resize',flush,{passive:true});
- if('requestIdleCallback' in window){requestIdleCallback(flush,{timeout:1000});}else{setTimeout(flush,400);}})();
+    du thread principal ; load et initialisation coalesces, lectures groupees avant les
+    ecritures ; scroll/resize restent immediats. */
+ var pending=false;function schedule(){if(pending)return;pending=true;var run=function(){pending=false;flush();};if('requestIdleCallback' in window){requestIdleCallback(run,{timeout:1200});}else{setTimeout(run,400);}}
+ addEventListener('load',schedule,{once:true});addEventListener('resize',flush,{passive:true});schedule();})();
 
 // ── Motion premium (respecte prefers-reduced-motion) ──
 const reduceMotion=window.matchMedia('(prefers-reduced-motion:reduce)').matches;

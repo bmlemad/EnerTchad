@@ -123,7 +123,10 @@ try{(function(){
   var re=document.documentElement,dernier=-1,tid=0;
   function pile(){
     var vh=window.innerHeight||800,vw=window.innerWidth||360,bas=0;
-    var n=document.querySelectorAll('header,nav,div,section,aside'),i,e,c,h,t,r,cv=null;
+    /* Sur les accueils FR/EN, #nav enveloppe la totalité des barres du haut ;
+       le parcours complet force inutilement le style des sections hors écran. */
+    var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname),known=home&&document.getElementById('nav');
+    var n=known?[known]:document.querySelectorAll('header,nav,div,section,aside'),i,e,c,h,t,r,cv=null;
     for(i=0;i<n.length;i++){
       e=n[i];
 

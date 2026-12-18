@@ -48,7 +48,7 @@ function lab(h){return ar?(h?'محتوى قابل للتمرير — مرّر أ
 function pose(){try{
   var n=document.querySelectorAll('body *'),c=[],w=[],i,e,cs,ox,oy,sx,sy;
   for(i=0;i<n.length;i++){e=n[i];
-    if(e.hasAttribute('tabindex'))continue;
+    if(e.hasAttribute('tabindex')||e.closest('[aria-hidden="true"]'))continue;
     cs=getComputedStyle(e);ox=cs.overflowX;oy=cs.overflowY;
     if(ox==='auto'||ox==='scroll'||oy==='auto'||oy==='scroll')c.push(e);
   }
