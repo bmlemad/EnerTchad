@@ -45,7 +45,7 @@
       if(root.dataset.etMap==='pipeline')targets=[].slice.call(svg.querySelectorAll('text[font-weight="800"]')).filter(function(el){return !el.closest('[aria-hidden="true"]')});
       if(targets.length){
         var picker=root.querySelector('.et-map-picker'),select=picker.querySelector('select');picker.hidden=false;
-        targets.forEach(function(target,index){var label=target.dataset.mapLabel || (root.dataset.etMap === 'tools' ? svg.querySelectorAll('text')[index]?.textContent : '') || target.getAttribute('aria-label') || target.querySelector('title')?.textContent || target.textContent.trim();if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;select.appendChild(option);});
+        targets.forEach(function(target,index){var label=target.dataset.mapLabel || (root.dataset.etMap === 'tools' ? svg.querySelectorAll('text')[index]?.textContent : '') || target.getAttribute('aria-label') || target.querySelector('title')?.textContent || target.textContent.trim();if(!label)return;var option=document.createElement('option');option.value=String(index);option.textContent=label;if(root.dataset.etMap==='cadastre'&&target.dataset.i!==undefined)option.dataset.mapId=target.dataset.i;if(root.dataset.etMap==='basins'&&target.dataset.k)option.dataset.mapKey=target.dataset.k;select.appendChild(option);});
         select.addEventListener('change',function(){
           if(select.value==='')return;var target=targets[Number(select.value)];if(!target)return;
           if(root.dataset.etMap==='basins'){
@@ -53,7 +53,7 @@
             if(map&&map.classList.contains('h'+layer)){var toggle=document.querySelector('.atc-btn[data-layer="'+layer+'"]');if(toggle)toggle.click();}
           }
           if(root.dataset.etMap==='cadastre'){
-            var frame=root.closest('.cdm-frame'),all=frame&&frame.querySelector('.cdm-chip[data-f="all"]');if(all)all.click();
+            var frame=root.closest('.cdm-frame'),all=frame&&frame.querySelector('.cdm-chip[data-f="all"]'),filter=svg.getAttribute('data-f');if(all&&filter&&!target.classList.contains('b-'+filter))all.click();
             svg.querySelectorAll('.cdm-blk.hl').forEach(function(el){el.classList.remove('hl')});target.classList.add('hl');
           }
           svg.querySelectorAll('.is-map-target').forEach(function(el){el.classList.remove('is-map-target')});target.classList.add('is-map-target');

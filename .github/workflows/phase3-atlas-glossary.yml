@@ -1,0 +1,48 @@
+name: Phase 3 — Atlas and static glossary QA
+on:
+  pull_request:
+    paths:
+      - 'atlas/carte*.html'
+      - 'glossaire-petrolier*.html'
+      - 'assets/chrome/map-system.js'
+      - 'assets/chrome/c_abd9013c3955.js'
+      - 'assets/chrome/c_df4f446df566.js'
+      - 'scripts/gen_glossaire_statique.mjs'
+      - 'scripts/data/glossaire-terms.json'
+      - 'scripts/next/prepare.mjs'
+      - 'scripts/qa/phase3-atlas-glossary.py'
+      - '.github/workflows/phase3-atlas-glossary.yml'
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: node scripts/gen_glossaire_statique.mjs --check
+      - run: node --check assets/chrome/map-system.js
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:migration
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Local browser QA (FR/EN, desktop/mobile, light/dark, no real submissions)
+        run: |
+          node scripts/bench/serve.mjs out 4173 >/tmp/phase3-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          python3 scripts/qa/phase3-atlas-glossary.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: phase3-atlas-glossary
+          path: artifacts/phase3-atlas-glossary/
