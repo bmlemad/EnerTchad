@@ -1,0 +1,25 @@
+# EnerTchad — feuille de route progressive en six phases
+**Décision de lancement : 18 décembre 2026.** Référence publique vérifiée : `4a8029047dbc0e516153fc4c64723dba4a91fc2d` (PR #712), QA `50224197088`, 111/111 cas, 152 captures. Les scores Lighthouse 94 mobile et 100 desktop sont des résultats de laboratoire sur l'export, pas des données terrain.
+
+## Gouvernance de chaque phase
+1. Inventaire du code et des décisions DG, périmètre en français, anglais et arabe selon les langues effectivement disponibles ; aucune promesse de prestation non ouverte.
+2. Branche dédiée depuis la dernière production validée, PR en brouillon, changements réversibles, tests existants et nouveaux contrats ciblés. Préserver les URL, le référencement, le sens RTL et les deux thèmes. Aucune donnée client, secret, mot de passe ou adresse privée dans le dépôt.
+3. Rapport de préproduction avec captures réelles, tests fonctionnels, sécurité, intégrité, performances sur appareils simulés et limites restantes. Demander la validation explicite du propriétaire pour la fusion ET la mise en production de ce lot ; les validations ne s'étendent pas aux lots suivants.
+4. Après accord : fusion du SHA testé, vérification OVH (export, inventaire et révision publique exacte), smoke tests publics et recette ciblée en lecture seule. Aucune nouvelle phase de livraison avant clôture du lot précédent.
+5. Si régression bloquante, suspendre la livraison et corriger sur branche ; si incident en production, préparer rollback par nouveau revert Git/dernier export validé selon `docs/operations-audit-20261210.md`, avec décision du propriétaire (jamais réécrire main). Re-tester et enregistrer les preuves.
+
+## Lots et critères de sortie
+| Phase | Contenu et livrable | Critères avant autorisation |
+|---|---|---|
+| 1 — Premium Glass 2.1 et accessibilité | Polissage tiroir AR tablette, focus clavier, contrastes/diagnostics axe, préférences de transparence/mouvement, WebKit et Chromium. Garder la palette et les composants existants. | Aucun échec fonctionnel, 96 scénarios responsive, vérification des parcours existants, tests clavier, zoom/rotation et WebKit ; examiner les constats incomplets axe et les contrastes réels. Safari/iOS physique et lecteur d'écran réel restent à documenter ; ne pas déclarer WCAG conforme sans revue suffisante. |
+| 2 — Communication et fiabilité | Inventaire des formulaires et destinations FR/EN/AR, erreurs/récupération, partage, contact et investissement ; audit DNS/MX/SPF/DKIM/DMARC, TLS et boîtes. | Tests sans soumission en préproduction, puis test livraison/réception autorisé vers boîte de test avec données fictives ; preuve de réception distincte de succès serveur. Confirmer fournisseur, accès OVH, sélecteurs DKIM et zone sauvegardée avant toute modification DNS ; pas de changement MX ou envoi réel sans accord spécifique. |
+| 3 — Atlas interactif | Améliorer carte/répertoire, filtres et fiches bassins/infrastructures, accessibilité clavier et version liste. | Sources, date, statut et limites visibles ; données et géométries vérifiées, interactions FR/EN, fallback AR explicite, référencement/URL préservés ; pas de données non vérifiées. |
+| 4 — Boutique et Espace Clients | Consolider l'espace clients/boutique : catalogue, brouillon de demande de devis, navigation B2B et parcours qualifiés. | Tests catalogue/quantités/états/FR-EN, mobilités, consentement et récupération ; pas de vente ni authentification fictive. Valider domaine et périmètre opérationnel, fournisseur et confidentialité avant backend/transactions. |
+| 5 — Galyam Surplus Management | Galyam Procurement pilote intégralement la déclaration, qualification, rapprochement et mutualisation des surplus. EnerTchad conserve son rôle sectoriel et sa propre gouvernance. | Valider périmètre/rôles, traitement des données, statut et accord Galyam ; prototype avec données synthétiques, habilitations, piste de contrôle, aucune transaction réelle sans capacité autorisée. |
+| 6 — Digital Control Center | Supervision interne de disponibilité, révision, performances, DNS/TLS/messagerie et QA ; rapports et alertes. | Lecture seule par défaut, sources et horodatage, seuils explicites, alertes testées, aucun secret public ; authentification adaptée et accès validé avant tout tableau de bord privé ; pas de service d'alerte payant sans décision. |
+
+## État de démarrage
+- Phase 1 : en cours, branche `design/premium-glass-2-1-20261218`; déploiement strictement interdit avant autorisation et QA.
+- Phases 2–6 : planifiées, dépendantes de la clôture du lot précédent. Les prérequis externes (messagerie/DNS, sources Atlas, capacités transactionnelles, habilitations Galyam) sont des décisions distinctes.
+- Le budget de performance et l'export OVH existants restent obligatoires. Pour la performance, viser au moins 90 mobile (mesures répétées comparables), LCP et TBT non dégradés, et signaler les variations de mesures simulées.
+- Référence accessibilité : WCAG 2.2 AA, notamment focus visible et non masqué, clavier et contraste. Les audits automatisés ne suffisent pas à établir la conformité complète : https://www.w3.org/WAI/WCAG22/quickref/

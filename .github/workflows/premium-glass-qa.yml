@@ -1,15 +1,15 @@
 name: Premium Glass — local export QA (no deployment)
 on:
   push:
-    branches: [design/premium-glass]
+    branches: [design/premium-glass, design/premium-glass-2-1-20261218]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   qa:
-    if: github.ref == 'refs/heads/design/premium-glass'
+    if: github.ref == 'refs/heads/design/premium-glass' || github.ref == 'refs/heads/design/premium-glass-2-1-20261218'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -39,6 +39,14 @@ jobs:
           status=0
           python scripts/qa/premium-glass-preferences.py --base http://127.0.0.1:8766 --engine chromium || status=1
           python scripts/qa/premium-glass-preferences.py --base http://127.0.0.1:8766 --engine webkit || status=1
+          exit "$status"
+      - name: Tablet drawer — Chromium and WebKit (24 cases, no external traffic)
+        if: always()
+        run: |
+          python -m http.server 8767 --bind 127.0.0.1 --directory out >/tmp/glass-tablet-server.log 2>&1 &
+          status=0
+          python scripts/qa/premium-glass-tablet.py --base http://127.0.0.1:8767 --engine chromium || status=1
+          python scripts/qa/premium-glass-tablet.py --base http://127.0.0.1:8767 --engine webkit || status=1
           exit "$status"
       - name: Local commercial, Atlas and search journeys (66 cases, no submissions)
         if: always()
