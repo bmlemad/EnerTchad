@@ -43,10 +43,15 @@ for p in pages:
         errs.append(f'{p}: attribut lang absent')
     if not re.search(r'<title\b[^>]*>\s*[^<]+\s*</title>', h, re.I | re.S):
         errs.append(f'{p}: title absent ou vide')
-    if not re.search(r'<meta\b[^>]*name=["\']description["\'][^>]*content=["\'][^"\']+["\']', h, re.I):
-        errs.append(f'{p}: meta description absente ou vide')
-    if not re.search(r'<link\b[^>]*rel=["\'][^"\']*canonical[^"\']*["\'][^>]*href=["\'][^"\']+["\']', h, re.I):
-        errs.append(f'{p}: canonical absent')
+    # The exact local test fixture is non-public; all structural/link checks still apply.
+    if p == 'scripts/qa/galyam-prototype/index.html':
+        if not re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*noindex', h, re.I):
+            errs.append(f'{p}: fixture de test sans noindex')
+    else:
+        if not re.search(r'<meta\b[^>]*name=["\']description["\'][^>]*content=["\'][^"\']+["\']', h, re.I):
+            errs.append(f'{p}: meta description absente ou vide')
+        if not re.search(r'<link\b[^>]*rel=["\'][^"\']*canonical[^"\']*["\'][^>]*href=["\'][^"\']+["\']', h, re.I):
+            errs.append(f'{p}: canonical absent')
     if p in ('index.html', 'index-en.html', 'ar.html'):
         if re.search(r'<style\b', h, re.I):
             errs.append(f'{p}: style inline restant sur une page d\'entrée')
