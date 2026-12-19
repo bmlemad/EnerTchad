@@ -1,0 +1,43 @@
+name: Phase 2 — public DKIM resolver cross-check (read only)
+on:
+  push:
+    branches: [qa/phase2-dkim-crosscheck-20261219]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query Google and Cloudflare DNS over HTTPS
+        run: |
+          mkdir -p artifacts/dkim-crosscheck
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          from pathlib import Path
+          endpoints={"Google":"https://dns.google/resolve","Cloudflare":"https://cloudflare-dns.com/dns-query"}
+          results=[]
+          def lookup(name,kind):
+              for provider,url in endpoints.items():
+                  query=urllib.parse.urlencode({"name":name,"type":kind})
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url+"?"+query,headers={"Accept":"application/dns-json"}),timeout=12) as response:
+                          d=json.load(response)
+                      ans=d.get("Answer",[])
+                      row={"provider":provider,"name":name,"type":kind,"rcode":d.get("Status"),"cnames":[a["data"] for a in ans if a["type"]==5],"txt_key_present":any(a["type"]==16 and "p=" in a["data"] and len(a["data"])>40 for a in ans)}
+                  except Exception as e:
+                      row={"provider":provider,"name":name,"type":kind,"error":str(e)}
+                  results.append(row)
+                  print(row,flush=True)
+          for label in ("selector1","selector2"):
+              name=f"{label}._domainkey.enertchad.com"
+              lookup(name,"CNAME")
+              targets={t.rstrip(".") for r in results if r["name"]==name for t in r.get("cnames",[])}
+              lookup(name,"TXT")
+              for target in sorted(targets): lookup(target,"TXT")
+          Path("artifacts/dkim-crosscheck/results.json").write_text(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dkim-crosscheck
+          path: artifacts/dkim-crosscheck/
