@@ -83,7 +83,9 @@ for (const en of [false, true]) {
     await expect(fold.locator('a[href^="https://wa.me/"]').first()).toBeVisible();
     await fold.locator('> summary').click();
     const top = await page.evaluate(() => Math.round(document.getElementById('ctForm').getBoundingClientRect().top + scrollY));
-    expect(top, 'form position before the fold work was 3610 px').toBeLessThan(3000);
+    // 19 décembre 2026 : le libellé validé « Gestion des flottes (GALYAM) » occupe sa propre ligne à 390 px (+56 px, formulaire à 3010 px) ;
+    // le seuil passe à 3100 px, le formulaire restant 600 px plus haut qu’avant le repli.
+    expect(top, 'form position before the fold work was 3610 px').toBeLessThan(3100);
     const hero = await page.locator('#top-pole').boundingBox();
     expect(hero.height).toBeLessThan(600);
     await expect(page.locator('#top-pole a[href="#ctForm"]')).toBeVisible();
