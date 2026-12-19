@@ -1,0 +1,108 @@
+name: Phase 2 — current DNS, TLS and form QA (no real email)
+on:
+  push:
+    branches: [qa/phase2-deliverability-04946d37-20261219]
+    paths: ['.github/workflows/phase2-live-form-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase2-deliverability-04946d37
+  cancel-in-progress: true
+jobs:
+  qa:
+    if: github.ref == 'refs/heads/qa/phase2-deliverability-04946d37-20261219'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      SITE_URL: https://enertchad.com
+      EXPECTED_VERSION: 04946d37061417c9cd0568211af8e61e78b94ac7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Wait for exact production revision
+        run: |
+          mkdir -p artifacts/live-phase2-form-qa
+          deadline=$((SECONDS + 300))
+          while :; do
+            actual="$(curl --fail --silent --show-error --location --max-time 30 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-$SECONDS" | tr -d '\r\n' || true)"
+            printf '%s\n' "$actual" > artifacts/live-phase2-form-qa/version-before.txt
+            if [ "$actual" = "$EXPECTED_VERSION" ]; then break; fi
+            if [ "$SECONDS" -ge "$deadline" ]; then echo "Expected revision not served: $actual"; exit 1; fi
+            echo "Waiting for deployment; observed revision: $actual"
+            sleep 30
+          done
+      - name: Public DNS and TLS evidence — read only, no SMTP
+        run: |
+          set -eu
+          mkdir -p artifacts/live-phase2-form-qa
+          if ! command -v dig >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y dnsutils; fi
+          {
+            date -u '+UTC %Y-%m-%dT%H:%M:%SZ'
+            for type in NS MX TXT; do
+              echo "=== enertchad.com $type (runner resolver) ==="
+              dig +time=5 +tries=1 +noall +comments +answer enertchad.com "$type" || true
+            done
+            echo "=== DMARC ==="
+            dig +time=5 +tries=1 +noall +comments +answer _dmarc.enertchad.com TXT || true
+            for selector in selector1 selector2; do
+              echo "=== DKIM $selector (Microsoft 365 published host) ==="
+              for type in CNAME TXT; do
+                dig +time=5 +tries=1 +noall +comments +answer "$selector._domainkey.enertchad.com" "$type" || true
+              done
+              target=$(dig +time=5 +tries=1 +short "$selector._domainkey.enertchad.com" CNAME | head -n 1)
+              if [ -n "$target" ]; then
+                echo "=== DKIM CNAME target TXT ==="
+                dig +time=5 +tries=1 +noall +comments +answer "$target" TXT || true
+              fi
+            done
+            for ns in $(dig +time=5 +tries=1 +short enertchad.com NS | head -n 4); do
+              echo "=== Authoritative server $ns ==="
+              for name_type in 'enertchad.com MX' 'enertchad.com TXT' '_dmarc.enertchad.com TXT' 'selector1._domainkey.enertchad.com CNAME' 'selector2._domainkey.enertchad.com CNAME'; do
+                read -r name type <<< "$name_type"
+                dig @"$ns" +time=5 +tries=1 +norecurse +noall +comments +answer "$name" "$type" || true
+              done
+            done
+            for host in enertchad.com www.enertchad.com; do
+              echo "=== Web TLS $host ==="
+              timeout 20 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error -brief </dev/null 2>&1 || echo "TLS probe did not complete successfully"
+              timeout 20 openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates || true
+            done
+            echo "DNS confirms publication, not tenant DKIM activation, mailbox access, transport or delivery. No SMTP connection or real submission."
+          } | tee artifacts/live-phase2-form-qa/dns-tls.txt
+      - name: Read-only public receipt and handler checks
+        run: |
+          set -eu
+          for page in contact-received contact-received-en contact-received-ar; do
+            curl --fail --silent --show-error --location --max-time 30 "$SITE_URL/$page" > "artifacts/live-phase2-form-qa/$page.html"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('artifacts/live-phase2-form-qa')
+          texts={'contact-received':'ne confirme ni la réception','contact-received-en':'confirms neither delivery','contact-received-ar':'لا تؤكد وصول الرسالة'}
+          for route,text in texts.items():
+              assert text in (root/(route+'.html')).read_text(),route
+          print('3/3 bilingual and Arabic receipt pages carry non-delivery disclaimers')
+          PY
+          status="$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' "$SITE_URL/contact-handler.php")"
+          test "$status" = 405
+          printf 'GET /contact-handler.php HTTP %s\n' "$status"
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Exercise five public forms at two sizes, intercepting every POST
+        run: python3 scripts/qa/phase2-live-form-delivery.py
+      - name: Verify the public revision did not change during QA
+        run: |
+          actual="$(curl --fail --silent --show-error --location --max-time 30 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-after" | tr -d '\r\n')"
+          printf '%s\n' "$actual" | tee artifacts/live-phase2-form-qa/version-after.txt
+          test "$actual" = "$EXPECTED_VERSION"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-phase2-form-qa
+          path: artifacts/live-phase2-form-qa/
