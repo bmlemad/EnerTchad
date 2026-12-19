@@ -1,0 +1,130 @@
+name: Post-roadmap — public quality baseline (read only)
+on:
+  push:
+    branches: [qa/post-roadmap-quality-04946d37-20261219]
+    paths: ['.github/workflows/post-roadmap-public-quality.yml']
+permissions:
+  contents: read
+concurrency:
+  group: post-roadmap-public-quality-04946d37
+  cancel-in-progress: true
+jobs:
+  quality:
+    if: github.ref == 'refs/heads/qa/post-roadmap-quality-04946d37-20261219'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      SITE_URL: https://enertchad.com
+      EXPECTED_VERSION: 04946d37061417c9cd0568211af8e61e78b94ac7
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verify exact live deployment
+        run: |
+          mkdir -p artifacts/post-roadmap
+          actual="$(curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-before" | tr -d '\r\n')"
+          printf '%s\n' "$actual" | tee artifacts/post-roadmap/version-before.txt
+          test "$actual" = "$EXPECTED_VERSION"
+      - name: Read-only HTTPS availability, TLS and headers
+        run: |
+          set -euo pipefail
+          {
+            date -u '+UTC %Y-%m-%dT%H:%M:%SZ'
+            for host in enertchad.com www.enertchad.com; do
+              echo "=== TLS $host ==="
+              timeout 20 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error -brief </dev/null 2>&1
+              timeout 20 openssl s_client -connect "$host:443" -servername "$host" </dev/null 2>/dev/null | openssl x509 -noout -dates -subject -issuer
+            done
+            for path in / /index-en /ar /atlas/carte /atlas/carte-en /aval/boutique /clients /achats /achats-en; do
+              echo "=== $path ==="
+              curl -fsSL --max-time 30 -o /dev/null -D - --write-out 'HTTP %{http_code}, transfer %{size_download} bytes, total %{time_total}s\n' "$SITE_URL$path" | sed -E '/^[Ss]et-[Cc]ookie:/d'
+            done
+          } | tee artifacts/post-roadmap/http-tls.txt
+      - name: Install isolated browser and audit tools
+        run: |
+          npm init -y >/dev/null
+          npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 lighthouse@12.8.2
+          npx playwright install --with-deps chromium
+      - name: Responsive and automated accessibility baseline
+        run: |
+          cat > public-quality.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import { createRequire } from 'node:module';
+          import fs from 'node:fs/promises';
+          const require = createRequire(import.meta.url);
+          const out = 'artifacts/post-roadmap';
+          const routes = [
+            ['home-fr','/','fr'], ['home-en','/index-en','en'], ['home-ar','/ar','ar'],
+            ['atlas-fr','/atlas/carte','fr'], ['atlas-en','/atlas/carte-en','en'],
+            ['boutique','/aval/boutique','fr'], ['clients','/clients','fr'],
+            ['galyam-fr','/achats','fr'], ['galyam-en','/achats-en','en']
+          ];
+          const browser=await chromium.launch({headless:true});
+          const results=[];
+          for (const [id,path,lang] of routes) {
+            for (const [width,height,theme] of [[390,844,'light'],[390,844,'dark'],[1440,900,'light']]) {
+              const ctx=await browser.newContext({viewport:{width,height},colorScheme:theme,serviceWorkers:'block',deviceScaleFactor:1});
+              const page=await ctx.newPage();
+              await page.route('**/*',route=>['GET','HEAD','OPTIONS'].includes(route.request().method())?route.continue():route.abort());
+              const rec={id,path,lang,width,height,theme,errors:[],httpErrors:[]};
+              page.on('pageerror', e=>rec.errors.push(String(e)));
+              page.on('response', r=>{if(r.url().startsWith(process.env.SITE_URL)&&r.status()>=400)rec.httpErrors.push({url:r.url(),status:r.status()});});
+              try {
+                const response=await page.goto(process.env.SITE_URL+path,{waitUntil:'domcontentloaded',timeout:45000});
+                rec.status=response.status();
+                await page.locator('body').waitFor({state:'visible',timeout:12000});
+                await page.evaluate(()=>document.fonts.ready);
+                await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                rec.dom=await page.evaluate(()=>({title:document.title,lang:document.documentElement.lang,dir:document.documentElement.dir,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,mainCount:document.querySelectorAll('main,[role="main"]').length,headingCount:document.querySelectorAll('h1').length,actualTheme:document.documentElement.getAttribute('data-theme')||null}));
+                const axe=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+                rec.violations=axe.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
+                rec.incomplete=axe.incomplete.map(v=>({id:v.id,count:v.nodes.length}));
+                rec.technicalPass=rec.status===200&&rec.dom.lang.toLowerCase().startsWith(lang)&&rec.dom.scrollWidth<=width+2&&rec.errors.length===0;
+                await page.screenshot({path:out+'/'+id+'-'+width+'-'+theme+'.png',animations:'disabled',timeout:20000});
+              } catch(e) {rec.error=String(e);rec.technicalPass=false;}
+              results.push(rec);console.log(JSON.stringify({id,width,theme,status:rec.status,technicalPass:rec.technicalPass,violations:rec.violations?.map(v=>v.id),error:rec.error}));
+              await ctx.close();
+            }
+          }
+          await browser.close();
+          await fs.writeFile(out+'/browser-qa.json',JSON.stringify(results,null,2));
+          console.log('Technical baseline: '+results.filter(x=>x.technicalPass).length+'/'+results.length);
+          if(results.some(x=>!x.technicalPass))process.exitCode=1;
+          JS
+          node public-quality.mjs
+      - name: Lighthouse live mobile and desktop (sequential)
+        if: always() && !cancelled()
+        run: |
+          set -uo pipefail
+          test "$(cat artifacts/post-roadmap/version-before.txt)" = "$EXPECTED_VERSION" || exit 1
+          mkdir -p artifacts/post-roadmap/lighthouse
+          result=0
+          for spec in "fr-mobile:/" "en-mobile:/index-en" "ar-mobile:/ar" "fr-desktop:/"; do
+            label="${spec%%:*}"; route="${spec#*:}"
+            flags=()
+            if [[ "$label" == *desktop ]]; then flags+=(--preset=desktop); fi
+            valid=0
+            for attempt in 1 2; do
+              target="artifacts/post-roadmap/lighthouse/$label-attempt$attempt.json"
+              if CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse "$SITE_URL$route" "${flags[@]}" --chrome-flags="--headless --no-sandbox --disable-background-networking --disable-quic" --output=json --output-path="$target" --quiet >"$target.log" 2>&1 && node -e 'const d=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); if(d.runtimeError||typeof d.categories?.performance?.score!=="number")process.exit(1); console.log(JSON.stringify({url:d.finalDisplayedUrl,performance:Math.round(100*d.categories.performance.score),accessibility:Math.round(100*d.categories.accessibility.score),LCP:d.audits["largest-contentful-paint"].numericValue,TBT:d.audits["total-blocking-time"].numericValue,CLS:d.audits["cumulative-layout-shift"].numericValue}));' "$target"; then
+                cp "$target" "artifacts/post-roadmap/lighthouse/$label.json"
+                valid=1; break
+              fi
+              echo "::warning::Invalid Lighthouse trace $label $attempt"
+            done
+            if [ "$valid" != 1 ]; then result=1; fi
+          done
+          exit "$result"
+      - name: Verify public revision remained identical
+        if: always() && !cancelled()
+        run: |
+          actual="$(curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-after" | tr -d '\r\n')"
+          printf '%s\n' "$actual" | tee artifacts/post-roadmap/version-after.txt
+          test "$actual" = "$EXPECTED_VERSION"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: post-roadmap-public-quality
+          path: artifacts/post-roadmap/
+          retention-days: 14
