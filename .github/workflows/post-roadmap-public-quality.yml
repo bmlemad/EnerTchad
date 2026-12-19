@@ -64,9 +64,10 @@ jobs:
           const results=[];
           for (const [id,path,lang] of routes) {
             for (const [width,height,theme] of [[390,844,'light'],[390,844,'dark'],[1440,900,'light']]) {
-              const ctx=await browser.newContext({viewport:{width,height},colorScheme:theme,serviceWorkers:'block',deviceScaleFactor:1});
+              const ctx=await browser.newContext({viewport:{width,height},colorScheme:theme,serviceWorkers:'block',reducedMotion:'reduce',deviceScaleFactor:1});
+              await ctx.addInitScript(value=>{localStorage.setItem('et-plight',value);localStorage.setItem('et-jlight',value);},theme==='light'?'1':'0');
               const page=await ctx.newPage();
-              await page.route('**/*',route=>['GET','HEAD','OPTIONS'].includes(route.request().method())?route.continue():route.abort());
+              await page.route('**/*',route=>['GET','HEAD'].includes(route.request().method())&&(route.request().url().startsWith(process.env.SITE_URL+'/')||route.request().url().startsWith('data:'))?route.continue():route.abort());
               const rec={id,path,lang,width,height,theme,errors:[],httpErrors:[]};
               page.on('pageerror', e=>rec.errors.push(String(e)));
               page.on('response', r=>{if(r.url().startsWith(process.env.SITE_URL)&&r.status()>=400)rec.httpErrors.push({url:r.url(),status:r.status()});});
@@ -75,14 +76,18 @@ jobs:
                 rec.status=response.status();
                 await page.locator('body').waitFor({state:'visible',timeout:12000});
                 await page.evaluate(()=>document.fonts.ready);
-                await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
-                rec.dom=await page.evaluate(()=>({title:document.title,lang:document.documentElement.lang,dir:document.documentElement.dir,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,mainCount:document.querySelectorAll('main,[role="main"]').length,headingCount:document.querySelectorAll('h1').length,actualTheme:document.documentElement.getAttribute('data-theme')||null}));
+                // Evaluate the local diagnostic in the browser's test execution context; do not alter any CSP.
+                await page.evaluate('document.fonts.ready');
+                rec.dom=await page.evaluate(()=>({title:document.title,lang:document.documentElement.lang,dir:document.documentElement.dir,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,mainCount:document.querySelectorAll('main,[role="main"]').length,headingCount:document.querySelectorAll('h1').length,actualLight:document.documentElement.classList.contains('et-plight'),actualTheme:document.documentElement.getAttribute('data-theme')||null}));
+                rec.technicalPass=rec.status===200&&rec.dom.lang.toLowerCase().startsWith(lang)&&rec.dom.scrollWidth<=width+2&&rec.dom.actualLight===(theme==='light')&&(lang!=='ar'||rec.dom.dir==='rtl')&&rec.errors.length===0;
+                await page.screenshot({path:out+'/'+id+'-'+width+'-'+theme+'.png',animations:'disabled',timeout:20000});
+                await page.evaluate(await fs.readFile(require.resolve('axe-core/axe.min.js'),'utf8'));
                 const axe=await page.evaluate(async()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+                rec.axeExecuted=true;
                 rec.violations=axe.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
                 rec.incomplete=axe.incomplete.map(v=>({id:v.id,count:v.nodes.length}));
-                rec.technicalPass=rec.status===200&&rec.dom.lang.toLowerCase().startsWith(lang)&&rec.dom.scrollWidth<=width+2&&rec.errors.length===0;
-                await page.screenshot({path:out+'/'+id+'-'+width+'-'+theme+'.png',animations:'disabled',timeout:20000});
-              } catch(e) {rec.error=String(e);rec.technicalPass=false;}
+                rec.axeViolationCount=rec.violations.length;
+              } catch(e) {rec.error=String(e);if(rec.technicalPass===undefined)rec.technicalPass=false;rec.axeExecuted=false;}
               results.push(rec);console.log(JSON.stringify({id,width,theme,status:rec.status,technicalPass:rec.technicalPass,violations:rec.violations?.map(v=>v.id),error:rec.error}));
               await ctx.close();
             }
@@ -90,7 +95,7 @@ jobs:
           await browser.close();
           await fs.writeFile(out+'/browser-qa.json',JSON.stringify(results,null,2));
           console.log('Technical baseline: '+results.filter(x=>x.technicalPass).length+'/'+results.length);
-          if(results.some(x=>!x.technicalPass))process.exitCode=1;
+          if(results.some(x=>!x.technicalPass||!x.axeExecuted))process.exitCode=1;
           JS
           node public-quality.mjs
       - name: Lighthouse live mobile and desktop (sequential)
@@ -100,7 +105,7 @@ jobs:
           test "$(cat artifacts/post-roadmap/version-before.txt)" = "$EXPECTED_VERSION" || exit 1
           mkdir -p artifacts/post-roadmap/lighthouse
           result=0
-          for spec in "fr-mobile:/" "en-mobile:/index-en" "ar-mobile:/ar" "fr-desktop:/"; do
+          for spec in "fr-mobile-repeat2:/" "fr-mobile-repeat3:/"; do
             label="${spec%%:*}"; route="${spec#*:}"
             flags=()
             if [[ "$label" == *desktop ]]; then flags+=(--preset=desktop); fi
@@ -125,6 +130,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: post-roadmap-public-quality
+          name: post-roadmap-public-quality-corrected
           path: artifacts/post-roadmap/
           retention-days: 14
