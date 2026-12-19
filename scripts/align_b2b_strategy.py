@@ -64,11 +64,11 @@ def block(identifier, title, intro, bullets, actions=()):
 def offers(en):
     return ([
         ('Professional fuel supply', 'Discuss the product, recurring volumes, delivery sites and purchasing schedule.', 'industriels'),
-        ('EnerPro · fleet management', 'Define vehicle controls, consumption reporting and the acceptance area to be confirmed.', 'flottes'),
+        ('EnerPro · fleet management', 'A service entrusted to our partner GALYAM PROCUREMENT, to control vehicle spending and track consumption; scope to be confirmed.', 'flottes'),
         ('Engineering & technical services', 'Scope a study, site installation or specialist oilfield assignment.', 'operateurs'),
     ] if en else [
         ('Approvisionnement professionnel', 'Préciser le produit, les volumes récurrents, les sites et le calendrier d’achat.', 'industriels'),
-        ('EnerPro · gestion des flottes', 'Définir les droits par véhicule, le suivi des consommations et le périmètre à confirmer.', 'flottes'),
+        ('EnerPro · gestion des flottes', 'Un service confié à notre partenaire GALYAM PROCUREMENT, pour encadrer les dépenses par véhicule et suivre les consommations ; périmètre à confirmer.', 'flottes'),
         ('Ingénierie & services techniques', 'Cadrer une étude, une installation sur site ou une mission pétrolière spécialisée.', 'operateurs'),
     ])
 
@@ -103,7 +103,7 @@ def customer_blocks(en):
                     'Supply sources, storage sites and delivery capacity remain subject to confirmation. Commercial operations have not opened.',
                 ], [(b2b, 'Discuss a supply requirement')]),
             'flottes': block('flottes', 'EnerPro · fleet management',
-                'A planned service to control vehicle spending and simplify consumption reporting. Its rollout will follow the effective supply and acceptance network.', [
+                'A service entrusted to our partner GALYAM PROCUREMENT, to control vehicle spending and track consumption; scope to be confirmed. Its rollout will follow the effective supply and acceptance network.', [
                     'Define vehicle permissions, spending limits, consumption records and invoice reconciliation.',
                     'Card acceptance locations, activation dates and reporting features must be confirmed before subscription.',
                     'Payment terms are assessed for each account; a card does not automatically provide credit.',
@@ -151,7 +151,7 @@ def customer_blocks(en):
                 'Origines, sites de stockage et capacité de livraison restent à confirmer. L’ouverture commerciale n’a pas encore eu lieu.',
             ], [(b2b, 'Présenter un besoin d’approvisionnement')]),
         'flottes': block('flottes', 'EnerPro · gestion des flottes',
-            'Un service prévu pour encadrer les dépenses par véhicule et simplifier le suivi des consommations. Son déploiement suivra le réseau d’approvisionnement et d’acceptation effectivement disponible.', [
+            'Un service confié à notre partenaire GALYAM PROCUREMENT, pour encadrer les dépenses par véhicule et suivre les consommations ; périmètre à confirmer. Son déploiement suivra le réseau d’approvisionnement et d’acceptation effectivement disponible.', [
                 'Définir les droits par véhicule, les plafonds, les relevés et le rapprochement avec les factures.',
                 'Points d’acceptation, dates d’activation des cartes et fonctions de reporting à confirmer avant souscription.',
                 'Les conditions de paiement sont étudiées par compte ; une carte ne donne pas automatiquement accès au crédit.',
