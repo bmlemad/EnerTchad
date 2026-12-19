@@ -1,0 +1,57 @@
+name: Phase 5 — public exact-revision QA (read only)
+on:
+  push:
+    branches: [qa/phase5-public-961c5005]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      EXPECTED: 961c500529fa63080f5a52aa1227de2a99b012ca
+      SITE: https://enertchad.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Wait for exact published revision
+        run: |
+          mkdir -p artifacts/phase5-public
+          for i in $(seq 1 12); do
+            v=$(curl -fsS --max-time 15 "$SITE/deploy-version.txt?phase5=$GITHUB_RUN_ID-$i" | tr -d '[:space:]') || v=''
+            echo "Expected $EXPECTED; observed $v"
+            if [ "$v" = "$EXPECTED" ]; then printf '%s\n' "$v" > artifacts/phase5-public/revision-before.txt; exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - name: No synthetic pilot exposed on public paths
+        run: |
+          for p in scripts/qa/galyam-prototype/index.html scripts/qa/galyam-prototype/demo.mjs scripts/qa/galyam-prototype/model.mjs; do
+            code=$(curl -sS --max-time 20 -o /tmp/pilot-check -w '%{http_code}' "$SITE/$p?qa=$GITHUB_RUN_ID")
+            case "$code" in
+              404|410) ;;
+              *) echo "::error::Unexpected status $code for excluded prototype path"; exit 1 ;;
+            esac
+            echo "$p $code" >> artifacts/phase5-public/pilot-exclusion.txt
+          done
+      - name: Read-only public browser QA — 18 scenarios
+        run: python scripts/qa/phase5-public.py
+      - name: Verify exact public revision after QA
+        if: always()
+        run: |
+          v=$(curl -fsS --max-time 20 "$SITE/deploy-version.txt?phase5=$GITHUB_RUN_ID-after" | tr -d '[:space:]')
+          printf '%s\n' "$v" > artifacts/phase5-public/revision-after.txt
+          test "$v" = "$EXPECTED"
+          test "$(cat artifacts/phase5-public/revision-before.txt)" = "$EXPECTED"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: phase5-public-961c5005
+          path: artifacts/phase5-public/
