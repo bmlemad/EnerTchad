@@ -1,0 +1,72 @@
+name: Phase 6 — public non-exposure and smoke QA (read only)
+on:
+  push:
+    branches: [qa/phase6-public-3eea8551]
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      EXPECTED: 3eea8551ec3d3f3e16a25a9b008fd6fc4205613c
+      SITE: https://enertchad.com
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Wait for exact public revision
+        run: |
+          mkdir -p artifacts/phase6-public
+          for i in $(seq 1 90); do
+            v=$(curl -fsS --max-time 15 "$SITE/deploy-version.txt?phase6=$GITHUB_RUN_ID-$i" | tr -d '[:space:]') || v=''
+            echo "Expected $EXPECTED; observed $v"
+            if [ "$v" = "$EXPECTED" ]; then printf '%s\n' "$v" > artifacts/phase6-public/revision-before.txt; exit 0; fi
+            sleep 10
+          done
+          echo "::error::Exact public revision not observed"
+          exit 1
+      - name: Check representative public pages and absence of internal assets
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root=Path("artifacts/phase6-public")
+          site=os.environ["SITE"]
+          run=os.environ["GITHUB_RUN_ID"]
+          expected=os.environ["EXPECTED"]
+          routes=("/", "/index-en", "/ar", "/achats", "/achats-en", "/ar-contact", "/clients", "/aval/boutique")
+          forbidden=("/scripts/qa/control-center/control_center.py", "/scripts/qa/control-center/sample.json", "/scripts/qa/control-center/browser_qa.py", "/scripts/qa/control-center/report.html", "/artifacts/control-center/report.html", "/artifacts/control-center/summary.json", "/scripts/qa/galyam-prototype/index.html", "/docs/digital-control-center-cadrage.md")
+          marker=b"Digital Control Center, d"
+          cases=[]
+          for path, kind in [(p,"public") for p in routes]+[(p,"internal") for p in forbidden]:
+              url=f"{site}{path}?qa-phase6={run}"
+              temp=root/"response.tmp"
+              cmd=["curl","-sS","--max-time","20","--location","--max-redirs","4","--proto","=https","-o",str(temp),"-w","%{http_code}|%{url_effective}",url]
+              result=subprocess.run(cmd,capture_output=True,text=True)
+              status, _, effective=result.stdout.partition("|")
+              from urllib.parse import urlsplit
+              host=urlsplit(effective).hostname
+              body=temp.read_bytes() if temp.exists() else b""
+              ok=result.returncode==0 and host in ("enertchad.com","www.enertchad.com") and (status=="200" and bool(body) and marker not in body if kind=="public" else status in ("404","410"))
+              row={"path":path,"kind":kind,"http_status":status,"passed":ok}
+              cases.append(row)
+              print(row,flush=True)
+              temp.unlink(missing_ok=True)
+          (root/"results.json").write_text(json.dumps({"expected_revision":expected,"cases":cases},indent=2),encoding="utf-8")
+          print(f"{sum(c['passed'] for c in cases)}/{len(cases)} cases passed")
+          raise SystemExit(not all(c["passed"] for c in cases))
+          PY
+      - name: Check exact revision remained unchanged
+        if: always()
+        run: |
+          mkdir -p artifacts/phase6-public
+          v=$(curl -fsS --max-time 20 "$SITE/deploy-version.txt?phase6=$GITHUB_RUN_ID-after" | tr -d '[:space:]')
+          printf '%s\n' "$v" > artifacts/phase6-public/revision-after.txt
+          test "$v" = "$EXPECTED"
+          test "$(cat artifacts/phase6-public/revision-before.txt)" = "$EXPECTED"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: phase6-public-3eea8551
+          path: artifacts/phase6-public/
