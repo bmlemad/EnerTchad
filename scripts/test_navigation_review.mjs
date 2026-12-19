@@ -15,7 +15,7 @@ function nodes(html) {
 const digest = value => createHash('sha256').update(value).digest('hex');
 const fragments = (html, tag) => nodes(html).filter(n => n.name === tag).map(n => digest(html.slice(n.startIndex, n.endIndex + 1)));
 const read = path => readFileSync(path, 'utf8');
-const pages = readdirSync('.', {recursive:true}).filter(p => p.endsWith('.html') && !/^(?:node_modules|out|public|\.next|\.generated|scripts|qa|docs-sources)\//.test(p));
+const pages = readdirSync('.', {recursive:true}).filter(p => p.endsWith('.html') && !/^(?:node_modules|out|public|artifacts|\.next|\.generated|scripts|qa|docs-sources)\//.test(p));
 
 test('shared review preserves main content, scripts, contact data and remains idempotent', () => {
   assert(pages.length > 220); // lot 78 : Investor Center fondu dans /investisseurs (229 pages)
