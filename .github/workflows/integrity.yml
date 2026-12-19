@@ -1,6 +1,12 @@
 name: Intégrité du site
 on:
   push: {branches: [main]}
+  pull_request:
+    paths:
+      - 'scripts/audit_i18n_pairs.py'
+      - 'scripts/qa/test_galyam_i18n_fixture.py'
+      - 'scripts/qa/galyam-prototype/**'
+      - '.github/workflows/integrity.yml'
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -19,6 +25,7 @@ jobs:
         run: python scripts/audit_redirects.py
       - name: Auditer les routes internes et pages orphelines
         run: python scripts/audit_routes.py
+      - run: python scripts/qa/test_galyam_i18n_fixture.py
       - name: Auditer les paires linguistiques et hreflang réciproques
         run: python scripts/audit_i18n_pairs.py
       - name: Générer la cartographie d’architecture

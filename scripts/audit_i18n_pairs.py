@@ -48,6 +48,13 @@ for path in ROOT.rglob("*.html"):
     if any(part in {".git", "node_modules", "public", "out", ".next", ".generated"} for part in path.parts):
         continue
     rel_path = path.relative_to(ROOT).as_posix()
+    # The exact synthetic fixture is excluded from the site export (scripts/next/prepare.mjs).
+    # It must remain non-indexable. Never invent a public canonical for this local-only fixture.
+    if rel_path == "scripts/qa/galyam-prototype/index.html":
+        text = path.read_text(encoding="utf-8")
+        if not re.search(r"""<meta\b[^>]*name=['"]robots['"][^>]*content=['"][^'"]*\bnoindex\b""", text, re.I):
+            raise SystemExit(f"{rel_path}: fixture requires noindex")
+        continue
     if path.name in EXCLUDE or any(rel_path.startswith(prefix) for prefix in EXCLUDE_PREFIXES):
         continue
     pages[route_for(path)] = read_page(path)
