@@ -528,3 +528,12 @@ html.et-plight body.hm #main-content .hm-inv :is(hr,dl,dl>div,tr){border-color:r
 .hm-brief div{position:relative}
 .hm-brief dt a{color:inherit}
 .hm-brief dt a::after{content:"";position:absolute;inset:0}
+/* 19 décembre 2026 (audit visuel, R4, « applique » du DG) : sur téléphone, les cinq cartes de « Quatre segments »
+   (3 480 px empilées) passent en rangée à faire glisser, une carte et le bord de la suivante visibles ; l'accueil
+   mobile perd ainsi environ trois écrans. Ordre de lecture, liens et contenu inchangés ; le défilement reste au doigt
+   et au clavier (Tab), sans script. */
+@media (max-width:820px){
+body.hm #chaine#chaine .et-segments.hm-groupe{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+body.hm #chaine#chaine .et-segments.hm-groupe>.hm-seg{scroll-snap-align:start;min-width:0}
+}
+@media (max-width:820px) and (prefers-reduced-motion:reduce){body.hm #chaine#chaine .et-segments.hm-groupe{scroll-behavior:auto}}
