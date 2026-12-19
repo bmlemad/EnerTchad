@@ -1,0 +1,49 @@
+name: Phase 6 — synthetic Digital Control Center QA
+on:
+  pull_request:
+    paths:
+      - 'scripts/qa/control-center/**'
+      - 'docs/digital-control-center-cadrage.md'
+      - '.github/workflows/phase6-control-center.yml'
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts/qa/control-center -p 'test_*.py' -v
+      - run: python scripts/qa/control-center/control_center.py scripts/qa/control-center/sample.json --out artifacts/control-center
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python scripts/qa/control-center/browser_qa.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:migration
+      - name: Verify the prototype is not included in the website export
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root=Path("out")
+          assert root.is_dir()
+          assert not (root/"scripts/qa/control-center").exists()
+          assert not (root/"artifacts/control-center").exists()
+          for p in root.rglob("*.html"):
+              assert b"ENERTCHAD" not in p.read_bytes() or b"Digital Control Center, d" not in p.read_bytes(), p
+          print("Local report not exported.")
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: digital-control-center-synthetic
+          path: artifacts/control-center/

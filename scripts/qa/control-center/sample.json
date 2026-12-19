@@ -1,0 +1,55 @@
+{
+  "mode": "synthetic",
+  "as_of": "2026-12-19T07:00:00Z",
+  "expected_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "observations": {
+    "revision": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "availability": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": {
+        "passed": 5,
+        "total": 6
+      },
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "build": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": "pass",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "integrity": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": "fail",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "security": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": "pass",
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "qa": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": {
+        "passed": 18,
+        "total": 18
+      },
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "performance": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": 87,
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "tls": {
+      "at": "2026-12-19T07:00:00Z",
+      "value": 21
+    },
+    "dns": {
+      "at": "2026-12-15T07:00:00Z",
+      "value": "pass"
+    }
+  }
+}
