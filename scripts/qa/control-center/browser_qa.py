@@ -29,6 +29,8 @@ with sync_playwright() as pw:
                 expect(p.locator("[data-metric=dns]")).to_contain_text("Preuve périmée")
                 expect(p.locator("[data-metric=qa]")).to_contain_text("À surveiller")
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                columns=p.locator(".summary").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(/\\s+/).length")
+                assert columns==({390:2,768:3,1440:5}[width]), columns
                 assert not traffic and not errors
                 p.screenshot(path=str(OUT/f"report-{width}-{theme}.png"),full_page=True,animations="disabled")
                 row["passed"]=True

@@ -43,7 +43,7 @@
      et les surfaces opaques. */
 @layer et-verre;
 @layer et-verre{
-html.et-plight{--et-verre:rgba(250,248,241,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-menu:#f5f1e8;--et-verre-filet:rgba(16,42,42,.18)}
+html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-menu:#ffffff;--et-verre-filet:rgba(16,42,42,.18)}
 html:not(.et-plight){--et-verre:rgba(16,42,42,.95);--et-verre-plein:rgba(16,42,42,.96);--et-verre-menu:#102a2a;--et-verre-filet:rgba(212,166,74,.25)}
 html{--et-verre-heros:rgba(16,42,42,.96)}
 #nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)!important;border-bottom:1px solid var(--et-verre-filet)!important;box-shadow:none!important}
@@ -61,7 +61,8 @@ html{--et-verre-heros:rgba(16,42,42,.96)}
    hérités des feuilles plus anciennes (grain, halos et points lumineux portés par html::before, body::before et
    body::after) ne sont plus dessinés : recensement sur les 326 pages construites, aucun ne porte d'image de contenu.
    Le tracé du Tchad (motif-tchad.svg) reste. Le Configurateur et la maquette Rig-Rig gardent leur propre fond. */
-html.et-plight{--vc-fond:#f5f1e8;--vc-haut:#fbf8f1;--vc-bas:#eaf3ed;--vc-verre:rgba(255,255,255,.65);--vc-reflet:rgba(255,255,255,.88);--vc-filet:rgba(16,42,42,.18);--vc-ombre:0 12px 32px -16px rgba(16,42,42,.24);--vc-bande:rgba(16,42,42,.9)}
+/* 19 décembre 2026 (audit visuel, R1, « applique » du DG) : retour au fond blanc institutionnel décidé le 14 décembre ; le sable reste un jeton d'accent (--et-premium-sand). */
+html.et-plight{--vc-fond:#ffffff;--vc-haut:#ffffff;--vc-bas:#ffffff;--vc-verre:rgba(255,255,255,.65);--vc-reflet:rgba(255,255,255,.88);--vc-filet:rgba(16,42,42,.18);--vc-ombre:0 12px 32px -16px rgba(16,42,42,.24);--vc-bande:rgba(16,42,42,.9)}
 html:not(.et-plight){--vc-fond:#081918;--vc-haut:#0b1c1b;--vc-bas:#061412;--vc-verre:rgba(11,29,27,.70);--vc-reflet:rgba(255,255,255,.12);--vc-filet:rgba(212,166,74,.22);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.55);--vc-bande:rgba(16,42,42,.6)}
 html{background-color:var(--vc-fond)!important;background-image:linear-gradient(180deg,var(--vc-haut) 0,var(--vc-fond) 600px,var(--vc-fond) 60%,var(--vc-bas) 100%)!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
 html::before,body::before,body::after{content:none!important}
@@ -86,7 +87,7 @@ body{background-color:transparent!important;background-image:none!important}
 #main-content .atc-map{border-radius:18px!important}
 #main-content :is(.atlas-note,summary.atl-h){background-color:var(--vc-verre)!important;background-image:none;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 #main-content .atlas-note{border-width:1px!important;border-style:solid;border-radius:18px}
-@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#f5f1e8}html:not(.et-plight){--vc-verre:#102a2a;--vc-fond:#081918}}
+@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#ffffff}html:not(.et-plight){--vc-verre:#102a2a;--vc-fond:#081918}}
 @media print{html{background:#fff!important}}
 @media (forced-colors:active){html{background-image:none!important}}
 /*
@@ -290,7 +291,7 @@ html.et-plight footer.pft a:not(.lum-panel *) {color:var(--et-premium-link)!impo
 @media(prefers-reduced-transparency:reduce) {
   /* Unlayered legacy tokens override normal layered declarations. */
   html:not(.et-plight) {--et-verre:#102a2a!important;--et-verre-plein:#102a2a!important;--et-premium-control:#102a2a!important;--vc-verre:#102a2a!important;--vc-bande:#102a2a!important}
-  html.et-plight {--et-verre:#f5f1e8!important;--et-verre-plein:#f5f1e8!important;--et-premium-control:#fff!important;--vc-verre:#fff!important;--vc-bande:#102a2a!important}
+  html.et-plight {--et-verre:#ffffff!important;--et-verre-plein:#ffffff!important;--et-premium-control:#fff!important;--vc-verre:#fff!important;--vc-bande:#102a2a!important}
   #main-content .pp-figs {background:#102a2a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html #nav:is(.nx,.et-space-header),html #nav.nx.scrolled,html #nav.nx .et-utility-bar,
   html #nezBar,html header.arh {background-color:var(--et-verre-plein)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
