@@ -253,7 +253,7 @@ try{(function(){
 })()}catch(e){}
 
 
-(function(){if(document.querySelector('script[src*="/assets/chrome/audience-consent.js?v=ee2d7f555ec9"]'))return;/* lot 104 : déjà mis en tête de page à l'export (earlyConsent) */var s=document.createElement("script");s.src="/assets/chrome/audience-consent.js?v=ee2d7f555ec9";s.defer=true;document.head.appendChild(s)})();
+(function(){if(document.querySelector('script[src*="/assets/chrome/audience-consent.js?v=31f63e39a74d"]'))return;/* lot 104 : déjà mis en tête de page à l'export (earlyConsent) */var s=document.createElement("script");s.src="/assets/chrome/audience-consent.js?v=31f63e39a74d";s.defer=true;document.head.appendChild(s)})();
 
 
 ;(function(){try{
