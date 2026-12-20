@@ -387,13 +387,6 @@ html:is(.et-plight,.et-jlight) {--et-ch-control-border:var(--et-ui-control-borde
 #main-content :is(#ctForm,#sfForm) :is(input:not([type]),input[type="text"],input[type="email"],input[type="tel"],input[type="url"],input[type="number"],select,textarea):not([name="website"],[aria-invalid="true"],:disabled,:user-invalid) {
   border-color:var(--et-ch-control-border)!important;
 }
-/* map-system.css déclare ses bordures importantes dans et-verre.et-map-ui :
-   la règle doit être dans la même sous-couche, et préserver le survol natif. */
-@layer et-map-ui {
-  #main-content .et-map :is(.et-map-controls button:not(:hover),.et-map-picker select):not(:disabled) {
-    border-color:var(--et-ch-control-border)!important;
-  }
-}
 #main-content .ec-status > a[href$="#parcours"] {
   color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor!important;
   text-decoration:underline!important;text-underline-offset:.16em;

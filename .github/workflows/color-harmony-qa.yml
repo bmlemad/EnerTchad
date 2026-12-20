@@ -5,6 +5,7 @@ on:
     paths:
       - 'assets/chrome/verre-2026.css'
       - 'assets/chrome/design-system.css'
+      - 'assets/chrome/map-system.css'
       - 'scripts/qa/color-harmony.py'
       - '.github/workflows/color-harmony-qa.yml'
 permissions:
