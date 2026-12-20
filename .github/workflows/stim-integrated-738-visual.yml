@@ -1,78 +1,85 @@
-name: STIM — QA publique sur OVH
+name: STIM — Lighthouse et accessibilité publique
 on:
   push:
     branches: [qa/stim-integrated-738]
 permissions:
   contents: read
-  actions: read
 jobs:
-  public-qa:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     env:
       EXPECTED_SHA: c6a1af31003351de4b7896e94be5a7ac4e9f64e3
-      SOURCE_RUN: '50593279873'
-      STIM_PUBLIC_BASE: https://enertchad.com
+      PUBLIC_ORIGIN: https://enertchad.com
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-node@v7
         with:
-          python-version: '3.12'
-      - name: Await exact corporate export and SFTP deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
+          node-version: 22
+      - name: Verify deployed revision
         run: |
           set -euo pipefail
-          gh run watch "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --exit-status
-          actual="$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')"
-          test "$actual" = "$EXPECTED_SHA success"
-          deploy=''
-          for i in $(seq 1 60); do
-            deploy="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ovh-sftp-deploy.yml/runs?head_sha=$EXPECTED_SHA&event=workflow_run" --jq '.workflow_runs[0].id // empty')"
-            [ -n "$deploy" ] && break
-            sleep 10
-          done
-          test -n "$deploy"
-          gh run watch "$deploy" --repo "$GITHUB_REPOSITORY" --exit-status
-          actual="$(gh run view "$deploy" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')"
-          test "$actual" = "$EXPECTED_SHA success"
-          mkdir -p artifacts/stim-integrated
-          live="$(curl -fsS --retry 2 --max-time 25 "$STIM_PUBLIC_BASE/deploy-version.txt?qa=$GITHUB_RUN_ID" | tr -d '[:space:]')"
+          mkdir -p artifacts/stim-deep-qa
+          live="$(curl -fsS --max-time 25 "$PUBLIC_ORIGIN/deploy-version.txt?qa=$GITHUB_RUN_ID-start" | tr -d '[:space:]')"
           test "$live" = "$EXPECTED_SHA"
-          printf '%s\n' "$live" > artifacts/stim-integrated/verified-revision.txt
-          printf 'SFTP run %s; live revision %s\n' "$deploy" "$live"
-      - name: Check DNS and validated TLS certificate (read only)
+          printf '%s\n' "$live" > artifacts/stim-deep-qa/verified-revision.txt
+      - name: Install pinned QA tools in isolated directory
         run: |
-          python - <<'PY'
-          import socket, ssl, json, pathlib
-          host='enertchad.com'
-          addresses=sorted({x[4][0] for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)})
-          assert addresses
-          with socket.create_connection((host,443),timeout=20) as raw:
-              with ssl.create_default_context().wrap_socket(raw,server_hostname=host) as tls:
-                  cert=tls.getpeercert()
-                  report={'host':host,'addresses':addresses,'TLS':tls.version(),'certificateNotAfter':cert.get('notAfter'),'hostnameAndChainVerified':True}
-          pathlib.Path('artifacts/stim-integrated/network.json').write_text(json.dumps(report,indent=2))
-          print(json.dumps(report))
-          PY
-      - name: Install Playwright and Chromium
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/stim-qa"
+          cp scripts/qa/stim-deep-public.mjs "$RUNNER_TEMP/stim-qa/"
+          cd "$RUNNER_TEMP/stim-qa"
+          npm init -y
+          npm install --save-exact --no-audit --no-fund playwright@1.56.1 lighthouse@12.8.2 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+          cp package-lock.json "$GITHUB_WORKSPACE/artifacts/stim-deep-qa/qa-package-lock.json"
+          node --version
+          google-chrome --version
+      - name: Run axe and keyboard observations on live pages (read only)
         run: |
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
-      - name: Read-only public QA, 60 cases
-        run: python scripts/qa/stim-integrated-738.py
-      - name: Confirm production revision did not change during QA
+          cd "$RUNNER_TEMP/stim-qa"
+          node stim-deep-public.mjs "$GITHUB_WORKSPACE/artifacts/stim-deep-qa"
+      - name: Lighthouse public page lab runs (repeat STIM FR mobile three times)
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/stim-qa"
+          out="$GITHUB_WORKSPACE/artifacts/stim-deep-qa/lighthouse"
+          mkdir -p "$out"
+          status=0
+          for spec in 'stim-fr-mobile-1|/stim/|mobile' 'stim-fr-mobile-2|/stim/|mobile' 'stim-fr-mobile-3|/stim/|mobile' 'stim-fr-desktop|/stim/|desktop' 'stim-en-mobile|/stim-en|mobile' 'eor-fr-mobile|/amont/eor|mobile'; do
+            IFS='|' read -r tag path mode <<<"$spec"
+            flags=()
+            if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+            valid=0
+            for attempt in 1 2; do
+              target="$out/$tag-attempt$attempt"
+              if CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse "$PUBLIC_ORIGIN$path" "${flags[@]}" --chrome-flags="--headless --no-sandbox --disable-background-networking --disable-quic" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path="$target" --quiet >"$target.log" 2>&1 &&
+                node -e 'const d=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if(d.runtimeError || !Number.isFinite(d.categories?.performance?.score)) process.exit(1); console.log(JSON.stringify({score:Math.round(d.categories.performance.score*100),LCP:d.audits["largest-contentful-paint"]?.numericValue,TBT:d.audits["total-blocking-time"]?.numericValue,CLS:d.audits["cumulative-layout-shift"]?.numericValue}));' "$target.report.json" &&
+                test -s "$target.report.html"; then
+                cp "$target.report.json" "$out/$tag.report.json"
+                cp "$target.report.html" "$out/$tag.report.html"
+                valid=1
+                break
+              fi
+              echo "::warning::Invalid trace $tag attempt $attempt"
+              sleep 2
+            done
+            if [ "$valid" != 1 ]; then status=1; fi
+          done
+          exit "$status"
+      - name: Verify live revision unchanged
         if: always()
         run: |
-          live="$(curl -fsS --max-time 25 "$STIM_PUBLIC_BASE/deploy-version.txt?qa=$GITHUB_RUN_ID-final" | tr -d '[:space:]')"
+          live="$(curl -fsS --max-time 25 "$PUBLIC_ORIGIN/deploy-version.txt?qa=$GITHUB_RUN_ID-final" | tr -d '[:space:]')"
           test "$live" = "$EXPECTED_SHA"
-      - name: Archive public screenshots and JSON
+      - name: Archive observed evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: stim-738-public-qa
-          path: artifacts/stim-integrated/
+          name: stim-public-lighthouse-accessibility
+          path: artifacts/stim-deep-qa/
           retention-days: 14
           if-no-files-found: warn
