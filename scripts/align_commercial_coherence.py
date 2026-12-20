@@ -228,11 +228,11 @@ def context_note(path, en):
         body = ('EnerTchad is a newly incorporated company. The proposed launch prioritises qualified recurring professional demand in serviceable areas. Sourcing, stock, transport, approvals and financing must be confirmed. Hubs, mobile units and wider coverage depend on demonstrated demand and delivery economics.' if en else
                 'EnerTchad est une société nouvellement constituée. Le lancement envisagé privilégie les besoins professionnels récurrents qualifiés dans les zones desservables. Sourcing, stock, transport, autorisations et financement sont à confirmer. Hubs, unités mobiles et extension de couverture dépendent de la demande et de l’économie de desserte démontrées.')
     links = [(f'/boutique{"/en" if en else ""}/clients#industriels', 'Professional supply' if en else 'Approvisionnement'),
-             (f'/boutique{"/en" if en else ""}/clients#flottes', 'Fleet management' if en else 'Gestion des flottes'),
-             (f'/boutique{"/en" if en else ""}/clients#operateurs', 'Engineering' if en else 'Ingénierie')]
+             (f'/boutique{"/en" if en else ""}/clients#flottes', 'Fuel card' if en else 'Carte carburant'),
+             (f'/boutique{"/en" if en else ""}/clients#operateurs', 'Engineering (STIM SA)' if en else 'Ingénierie (STIM SA)')]
     inner_style = ' style="max-width:70ch;margin:24px auto;padding:20px;border:1px solid currentColor;border-radius:12px"' if journal else ''
     return ('<section class="pp-compact pp-mist" id="commercial-scope" aria-labelledby="commercial-scope-title">'
-            f'<div class="pp-wrap"><div class="pp-prose pp-prose-w"{inner_style}><h2 id="commercial-scope-title">{title}</h2><p>{body}</p><div class="pp-actions">'
+            f'<div class="pp-wrap"><div class="pp-prose pp-prose-w"{inner_style}><p class="pp-k" id="commercial-scope-title">{title}</p><p>{body}</p><div class="pp-actions">'
             + ''.join(f'<a class="pp-link" style="display:inline-block;min-height:44px;margin-right:14px" href="{escape(href, quote=True)}">{label}</a>' for href, label in links) + '</div></div></div></section>')
 
 

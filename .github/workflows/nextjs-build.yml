@@ -45,6 +45,8 @@ jobs:
         run: python3 scripts/test_ofs_coherence.py
       - name: Maps coherence (maps audit, 19 December 2026)
         run: python3 scripts/test_cartes_coherence.py
+      - name: Distribution model (distribution audit, 20 December 2026)
+        run: python3 scripts/test_distribution_modele.py
       - name: Check the Inter fallback font and the declared header heights (14 December 2026)
         run: python3 scripts/test_inter_repli.py
       - run: npm run build

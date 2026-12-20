@@ -34,7 +34,11 @@ class SiteAuditTests(unittest.TestCase):
             source = (ROOT / path).read_text()
             self.assertNotIn('Commercialisation couvre le raffinage', source, path)
             self.assertNotIn('Marketing segment covers refining', source, path)
-            self.assertIn('filiale' if not path.endswith('-en.html') else 'subsidiary', source)
+            # 20 décembre 2026 (audit de la distribution, « Valider » du DG) : les stations relèvent d'EnerTchad,
+            # trois formules d'exploitation sous une seule norme, plus de filiale dédiée.
+            self.assertIn('Trois formules, une seule norme', source)
+            self.assertIn('Three formulas, one standard', source)
+            self.assertNotIn('filiale dédiée', source)
 
     def test_tool_presets_and_existing_disclosures_survive(self):
         source = '<a href="/configurateur-service-integre#p=operateur&amp;d=geo" aria-label="Configure"><strong>Configure</strong></a><a href="/amont/calculateur-baril-additionnel">Calculator (in French)</a><script>const x="/atlas/";</script>'
