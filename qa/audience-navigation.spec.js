@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { audiences } = require('../assets/data/navigation.json');
+const { audiences, header: headerNav } = require('../assets/data/navigation.json');
 
 const base = process.env.SITE_URL || 'https://enertchad.com';
 const languages = {
@@ -29,7 +29,13 @@ for (const [lang, language] of Object.entries(languages)) {
         }
       }
 
-      for (const [label, href] of audiences[lang].links) {
+      // 20 décembre 2026 (revue de design, accord du DG) : sur ordinateur, la bande d'outils française et anglaise garde
+      // Investisseurs et Presse, Fournisseurs passe au pied de page et au tiroir mobile, Espace clients rejoint la bande.
+      const desktopBand = !mobile && !ar;
+      const entries = desktopBand
+        ? [...audiences[lang].links.filter(([, href]) => !/^\/achats(?:-en)?$/.test(href)), headerNav[lang].client]
+        : audiences[lang].links;
+      for (const [label, href] of entries) {
         await open();
         const links = audience.getByRole('link');
         await expect(links).toHaveCount(3);
@@ -44,7 +50,7 @@ for (const [lang, language] of Object.entries(languages)) {
         await expect(page).toHaveURL(new URL(href, base).href);
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
         if (href.includes('#')) await expect(page.locator(href.slice(href.indexOf('#')))).toBeInViewport();
-        else await expect(audience.getByRole('link', { name: label, exact: true, includeHidden: true })).toHaveAttribute('aria-current', 'page');
+        else if (!desktopBand || href !== headerNav[lang].client[1]) await expect(audience.getByRole('link', { name: label, exact: true, includeHidden: true })).toHaveAttribute('aria-current', 'page');
       }
 
       await open();

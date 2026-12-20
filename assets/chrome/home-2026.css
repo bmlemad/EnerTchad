@@ -537,3 +537,14 @@ body.hm #chaine#chaine .et-segments.hm-groupe{display:grid;grid-template-columns
 body.hm #chaine#chaine .et-segments.hm-groupe>.hm-seg{scroll-snap-align:start;min-width:0}
 }
 @media (max-width:820px) and (prefers-reduced-motion:reduce){body.hm #chaine#chaine .et-segments.hm-groupe{scroll-behavior:auto}}
+
+/* 20 décembre 2026 (revue de design, accord du DG) : l'accueil rejoint l'échelle typographique du site (premium-chrome.css,
+   lot 2 du 30 novembre) — étiquette 12 · note 14,08 · compact 15,04 · texte des cartes 16 · chapeau 18,4 px, plus la
+   signature à 22,4 px. Mesure avant : 13 tailles de paragraphe (12 à 22,4 px), dont 12,5 · 12,8 · 13 · 14 · 15 · 15,2 · 17 px hors échelle. */
+/* Dans @layer et-verre (première couche déclarée) : ses !important l'emportent sur ceux des couches suivantes (visual-coherence, etc.). */
+@layer et-verre.et-home-scale{
+body.hm main :is(.hm-seg-k,.hm-maquette-tag):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:12px!important}
+body.hm main .hm-flag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:.88rem!important}
+body.hm main :is(.hm-cible,.hm-seg-description):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:.94rem!important}
+body.hm .et-lead:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:1.15rem!important}
+}
