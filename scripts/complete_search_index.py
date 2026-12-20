@@ -19,7 +19,7 @@ NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}loc'
 IDX = {'fr': ROOT / 'assets/data/recherche-fr.json', 'en': ROOT / 'assets/data/recherche-en.json'}
 SECTIONS = (
     ('/communique/', ('Communiqués', 'Press releases')), ('/atlas/', ('Atlas', 'Atlas')), ('/amont/', ('Exploration & Production', 'Exploration & Production')),
-    ('/intermediaire/', ('Transport & Logistique', 'Transport & Logistics')), ('/aval/raffinage', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/petrochimie/rig-rig', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')),
+    ('/intermediaire/', ('Transport & Logistique', 'Transport & Logistics')), ('/petrochimie/raffinage', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/petrochimie/rig-rig', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')),
     ('/aval/', ('Distribution & Commercialisation', 'Distribution & Marketing')),
     ('/petrochimie/', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/transition-energetique/', ('Durabilité', 'Sustainability')),
     ('/technologies/', ('Technologies', 'Technology')), ('/ingenierie-services', ('Ingénierie & Services', 'Engineering & Services')),

@@ -14,7 +14,7 @@ const pages = [
   ['/amont/methane-torchage', 'fr'],
   ['/amont/titulaire-droits-petroliers', 'fr'],
   ['/amont/parc', 'fr'],
-  ['/aval/raffinage', 'fr'],
+  ['/petrochimie/raffinage', 'fr'],
   ['/aval/distribution', 'fr'],
   ['/aval/commercialisation', 'fr'],
   ['/aval/reseau', 'fr'],

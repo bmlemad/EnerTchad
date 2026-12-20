@@ -127,8 +127,8 @@ https://enertchad.netlify.app/* https://enertchad.com/:splat 301!
 /distribution-en.html /aval/distribution-en 308!
 /produits-en /aval/produits-en 308!
 /produits-en.html /aval/produits-en 308!
-/raffinage-en /aval/raffinage-en 308!
-/raffinage-en.html /aval/raffinage-en 308!
+/raffinage-en /petrochimie/raffinage-en 308!
+/raffinage-en.html /petrochimie/raffinage-en 308!
 /reseau-en /aval/reseau-en 308!
 /reseau-en.html /aval/reseau-en 308!
 /hseq-en /energy-transition-en#hseq 308!
@@ -160,8 +160,8 @@ https://enertchad.netlify.app/* https://enertchad.com/:splat 301!
 /pole-aval-distribution.html /aval/distribution 308!
 /pole-aval-produits /aval/produits 308!
 /pole-aval-produits.html /aval/produits 308!
-/pole-aval-raffinage /aval/raffinage 308!
-/pole-aval-raffinage.html /aval/raffinage 308!
+/pole-aval-raffinage /petrochimie/raffinage 308!
+/pole-aval-raffinage.html /petrochimie/raffinage 308!
 /pole-aval-reseau /aval/reseau 308!
 /pole-aval-reseau.html /aval/reseau 308!
 /pole-petrochimie /petrochimie/ 308!
@@ -374,6 +374,10 @@ https://enertchad.netlify.app/* https://enertchad.com/:splat 301!
 /technologies/rd /technologies/#rd 308!
 /technologies/innovations /technologies/#innovations 308!
 /technologies/recits /technologies/#recits 308!
+/aval/raffinage /petrochimie/raffinage 308!
+/aval/raffinage.html /petrochimie/raffinage 308!
+/aval/raffinage-en /petrochimie/raffinage-en 308!
+/aval/raffinage-en.html /petrochimie/raffinage-en 308!
 /aval/rig-rig /petrochimie/rig-rig 308!
 /aval/rig-rig.html /petrochimie/rig-rig 308!
 /aval/rig-rig-en /petrochimie/rig-rig-en 308!

@@ -18,7 +18,7 @@ PAIRS = [
     ('aval/commercialisation.html', 'aval/commercialisation-en.html'),
     ('aval/reseau.html', 'aval/reseau-en.html'),
     ('aval/produits.html', 'aval/produits-en.html'),
-    ('aval/raffinage.html', 'aval/raffinage-en.html'),
+    ('petrochimie/raffinage.html', 'petrochimie/raffinage-en.html'),
     ('aval/boutique.html', 'aval/boutique-en.html'),
     ('intermediaire/index.html', 'pole-intermediaire-en.html'),
     ('intermediaire/logistique.html', 'intermediaire/logistique-en.html'),
