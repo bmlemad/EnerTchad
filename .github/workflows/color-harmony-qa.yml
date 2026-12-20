@@ -1,0 +1,75 @@
+name: Color Harmony — comparative visual QA (no deployment)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/chrome/verre-2026.css'
+      - 'assets/chrome/design-system.css'
+      - 'scripts/qa/color-harmony.py'
+      - '.github/workflows/color-harmony-qa.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: color-harmony-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  color-harmony:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Recover immutable baseline export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts/color-harmony
+          gh run download 50621123143 --repo "$GITHUB_REPOSITORY" -n enertchad-netlify-export -D /tmp/color-baseline
+          test "$(tr -d '\r\n' </tmp/color-baseline/deploy-version.txt)" = f9c62d3a20d59ec5dc928bd7e75ca0503d8a6033
+          cp /tmp/color-baseline/deploy-version.txt artifacts/color-harmony/baseline-revision.txt
+      - run: npm ci
+      - name: Build exact candidate, validate contract
+        run: |
+          npm run build
+          npm run check:migration
+          python scripts/test_verre_clair_contrast.py
+          test "$(tr -d '\r\n' <out/deploy-version.txt)" = "$(git rev-parse HEAD)"
+          cp out/deploy-version.txt artifacts/color-harmony/candidate-revision.txt
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Install browser and diagnostic tools
+        run: |
+          python -m pip install playwright==1.56.0 pillow numpy
+          python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/color-harmony-axe --no-save --package-lock=false axe-core@4.10.3
+      - name: Serve baseline and candidate locally
+        run: |
+          nohup node scripts/bench/serve.mjs /tmp/color-baseline 4174 > /tmp/color-baseline.log 2>&1 &
+          nohup node scripts/bench/serve.mjs out 4173 > /tmp/color-candidate.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4174/deploy-version.txt && curl -fsS http://127.0.0.1:4173/deploy-version.txt && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Comparative contrast, theme, viewport and control QA
+        env:
+          BASE_URL: http://127.0.0.1:4174
+          CANDIDATE_URL: http://127.0.0.1:4173
+          AXE_JS: /tmp/color-harmony-axe/node_modules/axe-core/axe.min.js
+        run: python scripts/qa/color-harmony.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: color-harmony-comparative
+          path: artifacts/color-harmony/
+          retention-days: 14

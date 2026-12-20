@@ -29,7 +29,16 @@
     --et-ui-muted:#4b5870;
     --et-ui-surface:#fff;
     --et-ui-line:#dfe3e9;
-    --et-ui-action:#007f73;
+    /* Color Harmony : rôles fonctionnels distincts des filets décoratifs. */
+    --et-ui-action-light:#006f64;
+    --et-ui-link-light:#155fa8;
+    --et-ui-link-dark:#5aa7f0;
+    --et-ui-link-strong-light:#0e4e8a;
+    --et-ui-control-border-light:#788a94;
+    --et-ui-control-border-dark:#678e88;
+    --et-ui-link:var(--et-ui-link-light);
+    --et-ui-control-border:var(--et-ui-control-border-light);
+    --et-ui-action:var(--et-ui-action-light);
     --et-ui-action-text:#fff;
     --et-ui-focus:#80611e;
     --et-ui-card-radius:18px;
@@ -56,6 +65,8 @@
     --et-ui-muted:#b5c0d0;
     --et-ui-surface:#102a2a;
     --et-ui-line:#355451;
+    --et-ui-link:var(--et-ui-link-dark);
+    --et-ui-control-border:var(--et-ui-control-border-dark);
     --et-ui-action:#d4a64a;
     --et-ui-action-text:#102a2a;
     --et-ui-focus:#e0bd70;
@@ -147,6 +158,6 @@
     :is(.hm-card,.ec-offer,.pp-btn,.ec-primary,.et-actions>a) {transition:none!important;transform:none!important}
   }
   @media(forced-colors:active) {
-    :root,html:not(.et-plight,.et-jlight) {--et-ui-ink:CanvasText;--et-ui-muted:CanvasText;--et-ui-surface:Canvas;--et-ui-line:CanvasText;--et-ui-action:ButtonFace;--et-ui-action-text:ButtonText;--et-ui-focus:Highlight}
+    :root,html:not(.et-plight,.et-jlight) {--et-ui-ink:CanvasText;--et-ui-muted:CanvasText;--et-ui-surface:Canvas;--et-ui-line:CanvasText;--et-ui-control-border:ButtonText;--et-ui-link:LinkText;--et-ui-action:ButtonFace;--et-ui-action-text:ButtonText;--et-ui-focus:Highlight}
   }
 }

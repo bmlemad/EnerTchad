@@ -10,7 +10,7 @@ historiques. Les sous-sites héritent du même contrat lors de leur génération
 | Élément | Règle | Usage |
 | --- | --- | --- |
 | Texte clair | Encre #0a1a2f, secondaire #4b5870 | Cartes et formulaires sur fond blanc |
-| Texte sombre | Encre #f1f3f6, secondaire #b5c0d0 | Cartes sur fond #172536 |
+| Texte sombre | Encre #f1f3f6, secondaire #b5c0d0 | Cartes sur pétrole #102A2A, fond #081918 |
 | Accent | Or #80611e en clair, #e0bd70 en sombre | Focus et repères ; pas de texte doré pâle sur blanc |
 | Titres de pages | 34 à 58 px, graisse 600, interligne 1,12 | Activités et espace clients |
 | Titre d’accueil | 40 à 80 px, interligne 1,05 | Introduction institutionnelle |
@@ -19,7 +19,7 @@ historiques. Les sous-sites héritent du même contrat lors de leur génération
 | Lecture | Interligne 1,7 | Texte courant des introductions et blocs éditoriaux |
 | Conteneur | 1 240 px au maximum | Alignements éditoriaux ; cartes et applications gardent leur propre espace |
 | Sections | 48 à 80 px ; 40 px sur mobile | Sections compactes et offres clients |
-| Cartes | Arrondi 16 px, ombre légère, sans flou | Offres, fiches, informations utiles |
+| Cartes | Arrondi 18 px, ombre légère, sans flou | Offres, fiches, informations utiles |
 | Cartes sur photo | Verre de contenu : teinte 58 %, flou 18 px, filet 1 px ; sous 760 px, teinte 88 % sans flou ; opaque 96 % si transparence réduite | Seulement dans une scène à photo de fond (`.im-scene .im-glass`, lot 112) |
 | Contrôles | Arêtes vives (rayon 0) ; hauteur d’action 48 px | Boutons et champs de contact (direction éditoriale, 11 novembre 2026) |
 | Groupes d’actions | Écart 12 px, retour à la ligne | Éviter les boutons coupés sur mobile |
@@ -536,3 +536,40 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 | `--et-c-brume` | #f5f7fa | #f5f7fa |
 | `--et-c-ciel` | #eaf0f8 | #eaf0f8 |
 | `--et-c-creme` | #faf7f1 | #faf7f1 |
+
+## Color Harmony — 20 décembre 2026
+
+Suite à l'audit de la révision `f9c62d3` (recette publique 50621910571,
+36 scénarios et 36 mesures H1 réussis ; deux défauts confirmés du lien de
+consentement sur mobile clair), la palette fonctionnelle reste distincte des
+couleurs décoratives. Les valeurs historiques ci-dessus décrivent les lots
+antérieurs. Le contrat `design-system.css` porte les jetons sémantiques ;
+`verre-2026.css`, première couche du chrome, les consomme avec un repli.
+
+| Rôle | Clair | Sombre |
+| --- | --- | --- |
+| Fond éditorial | #FFFFFF | #081918 |
+| Chrome | Blanc à 95 % | #102A2A à 95 % |
+| Scènes institutionnelles | Bleu nuit #0A1422, photo avec voile | Bleu nuit #0A1422, photo avec voile |
+| Lien de texte | #155FA8 | #5AA7F0 |
+| Lien cookies clair | #0E4E8A (souligné, fond mobile blanc à 95 %) | Or clair sur fond sombre, inchangé |
+| Action sur surface claire | #006F64 / blanc | #D4A64A / #102A2A |
+| Action sur scène sombre | #D4A64A / #102A2A | #D4A64A / #102A2A |
+| Bordure fonctionnelle (champs contact/fournisseur, commandes Atlas) | #788A94 | #678E88 |
+| Filets décoratifs | Inchangés | Inchangés |
+| Focus | #80611e | #e0bd70 |
+
+L'or clair est réservé au fond d'action ou aux repères décoratifs ; pour le
+petit texte doré sur fond clair, utiliser le bronze #6B500F ou #7A5A12.
+Les statuts conservent leurs libellés et codes du logo ; couleur seule
+insuffisante. Les liens relatifs au contexte de `logo-colors.css`, les
+catégories cartographiques, les images, les overlays et les cartes à 18 px
+sont conservés. Les frontières fonctionnelles ne s'appliquent pas aux
+champs invalides, inactifs, cachés ou aux cases natives.
+
+Calculs sur aplats : lien renforcé #0E4E8A sur #CFD4D4 5,66:1 ;
+blanc sur #006F64 6,07:1 ; encre #102A2A sur or #D4A64A 6,74:1.
+Le bandeau clair passe au blanc opaque si la transparence est réduite.
+Le contraste des arrière-plans réels, des états de focus et des éléments
+indéterminés par axe doit être vérifié en navigateur. Ce lot n'est pas une
+certification WCAG ni une migration exhaustive des anciennes feuilles.
