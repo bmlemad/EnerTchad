@@ -605,11 +605,11 @@ RewriteRule ^produits\-en$ https://%{HTTP_HOST}/aval/produits-en [R=308,END,NE]
 # /produits-en.html /aval/produits-en 308!
 RewriteRule ^produits\-en\.html$ https://%{HTTP_HOST}/aval/produits-en [R=308,END,NE]
 
-# /raffinage-en /aval/raffinage-en 308!
-RewriteRule ^raffinage\-en$ https://%{HTTP_HOST}/aval/raffinage-en [R=308,END,NE]
+# /raffinage-en /petrochimie/raffinage-en 308!
+RewriteRule ^raffinage\-en$ https://%{HTTP_HOST}/petrochimie/raffinage-en [R=308,END,NE]
 
-# /raffinage-en.html /aval/raffinage-en 308!
-RewriteRule ^raffinage\-en\.html$ https://%{HTTP_HOST}/aval/raffinage-en [R=308,END,NE]
+# /raffinage-en.html /petrochimie/raffinage-en 308!
+RewriteRule ^raffinage\-en\.html$ https://%{HTTP_HOST}/petrochimie/raffinage-en [R=308,END,NE]
 
 # /reseau-en /aval/reseau-en 308!
 RewriteRule ^reseau\-en$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
@@ -704,11 +704,11 @@ RewriteRule ^pole\-aval\-produits$ https://%{HTTP_HOST}/aval/produits [R=308,END
 # /pole-aval-produits.html /aval/produits 308!
 RewriteRule ^pole\-aval\-produits\.html$ https://%{HTTP_HOST}/aval/produits [R=308,END,NE]
 
-# /pole-aval-raffinage /aval/raffinage 308!
-RewriteRule ^pole\-aval\-raffinage$ https://%{HTTP_HOST}/aval/raffinage [R=308,END,NE]
+# /pole-aval-raffinage /petrochimie/raffinage 308!
+RewriteRule ^pole\-aval\-raffinage$ https://%{HTTP_HOST}/petrochimie/raffinage [R=308,END,NE]
 
-# /pole-aval-raffinage.html /aval/raffinage 308!
-RewriteRule ^pole\-aval\-raffinage\.html$ https://%{HTTP_HOST}/aval/raffinage [R=308,END,NE]
+# /pole-aval-raffinage.html /petrochimie/raffinage 308!
+RewriteRule ^pole\-aval\-raffinage\.html$ https://%{HTTP_HOST}/petrochimie/raffinage [R=308,END,NE]
 
 # /pole-aval-reseau /aval/reseau 308!
 RewriteRule ^pole\-aval\-reseau$ https://%{HTTP_HOST}/aval/reseau [R=308,END,NE]
@@ -1345,6 +1345,18 @@ RewriteRule ^technologies/innovations$ https://%{HTTP_HOST}/technologies/#innova
 
 # /technologies/recits /technologies/#recits 308!
 RewriteRule ^technologies/recits$ https://%{HTTP_HOST}/technologies/#recits [R=308,END,NE]
+
+# /aval/raffinage /petrochimie/raffinage 308!
+RewriteRule ^aval/raffinage$ https://%{HTTP_HOST}/petrochimie/raffinage [R=308,END,NE]
+
+# /aval/raffinage.html /petrochimie/raffinage 308!
+RewriteRule ^aval/raffinage\.html$ https://%{HTTP_HOST}/petrochimie/raffinage [R=308,END,NE]
+
+# /aval/raffinage-en /petrochimie/raffinage-en 308!
+RewriteRule ^aval/raffinage\-en$ https://%{HTTP_HOST}/petrochimie/raffinage-en [R=308,END,NE]
+
+# /aval/raffinage-en.html /petrochimie/raffinage-en 308!
+RewriteRule ^aval/raffinage\-en\.html$ https://%{HTTP_HOST}/petrochimie/raffinage-en [R=308,END,NE]
 
 # /aval/rig-rig /petrochimie/rig-rig 308!
 RewriteRule ^aval/rig\-rig$ https://%{HTTP_HOST}/petrochimie/rig-rig [R=308,END,NE]
