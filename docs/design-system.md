@@ -503,3 +503,36 @@ Décision du Directeur Général : le thème clair est blanc. Le papier crème (
 ## 15 décembre 2026 — règle d'arrivée sur ancre retirée
 
 `html:has(:target) main *{content-visibility:visible!important}` (lot 119) est retirée de `premium-chrome.css`. Sans rendu différé sur le site depuis le 22 novembre, elle n'avait plus d'effet ; accrochée à la racine, elle obligeait le navigateur à recalculer le style de toute la page à chaque changement. Mesure sur la page Réseau (2 600 éléments, processeur ralenti ×4, construction locale) : 14 à 15 recalculs de toute la page au chargement avec la règle, 6 sans. Ne pas réintroduire de `:has()` accroché à `html` ou `body` avec un sélecteur descendant large.
+
+
+## Palette du contrat (20 décembre 2026, audit du design system)
+
+Dix-neuf tokens `--et-c-*`, définis dans `design-system.css`, nomment les vingt couleurs les plus employées en dur
+(48 % des 2 059 emplois mesurés dans les feuilles). Une feuille les appelle par `var(--et-c-nom,#valeur)` : la valeur de
+secours est identique au token, donc rien ne change à l'écran, même sur une page sans le contrat. Premier lot :
+`bundle_core_a1.css` (223 emplois) et les 29 jeux de CSS critique qui en reprennent des règles (empreinte relevée).
+Les définitions de propriétés personnalisées, les `url()` et les chaînes ne sont pas touchées
+(`tools/palette_tokens.py` hors dépôt). Vérifié : 0 différence de style calculé sur 35 066 éléments (12 pages,
+clair et sombre, 1280 et 390 px), contrôle négatif propre.
+
+| Token | Valeur | Remplace |
+| --- | --- | --- |
+| `--et-c-blanc` | #fff | #fff, #ffffff |
+| `--et-c-noir` | #000 | #000, #000000 |
+| `--et-c-encre` | #0b1422 | #0b1422 |
+| `--et-c-encre-nuit` | #0a1a2f | #0a1a2f |
+| `--et-c-encre-profonde` | #10161f | #10161f |
+| `--et-c-ardoise` | #2a3648 | #2a3648 |
+| `--et-c-gris-bleu` | #4a5668 | #4a5668 |
+| `--et-c-or` | #e8c36a | #e8c36a |
+| `--et-c-or-clair` | #f0ce82 | #f0ce82 |
+| `--et-c-or-sable` | #d9b567 | #d9b567 |
+| `--et-c-or-pale` | #ead9a8 | #ead9a8 |
+| `--et-c-or-fonce` | #6b500f | #6b500f |
+| `--et-c-bronze` | #7a5a12 | #7a5a12 |
+| `--et-c-bronze-fonce` | #4c380b | #4c380b |
+| `--et-c-bleu` | #155fa8 | #155fa8 |
+| `--et-c-bleu-clair` | #5aa7f0 | #5aa7f0 |
+| `--et-c-brume` | #f5f7fa | #f5f7fa |
+| `--et-c-ciel` | #eaf0f8 | #eaf0f8 |
+| `--et-c-creme` | #faf7f1 | #faf7f1 |
