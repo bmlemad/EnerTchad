@@ -90,7 +90,7 @@ async def control(page,selector,key,theme):
         ret.update(pixelMeasured=True,borderPixels=actual.tolist(),outside=outside.tolist(),inside=inside.tolist(),
                    borderVsOutside=round(ratio(bc,outside),3),borderVsInside=round(ratio(bc,inside),3),
                    fillVsOutside=round(ratio(inside,outside),3))
-    # Keyboard focus via Tab (not a click); focus screenshot captures actual outline.
+    # Programmatic focus (no click or submission); record actual :focus-visible and outline.
     await c.focus()
     focus=await c.evaluate("""e=>{const s=getComputedStyle(e);return {focused:document.activeElement===e,focusVisible:e.matches(':focus-visible'),outline:s.outlineStyle,outlineColor:s.outlineColor,outlineWidth:s.outlineWidth}}""")
     ret["focus"]=focus
@@ -199,3 +199,4 @@ async def run():
     print(json.dumps(summary,indent=2))
     if bad or basebad or confirmed or summary["cookieViolationCases"]:raise SystemExit(1)
 asyncio.run(run())
+

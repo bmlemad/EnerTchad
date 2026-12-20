@@ -15,6 +15,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   color-harmony:
+    # One-shot comparative audit against the immutable Dec 20 export. Future
+    # design PRs must not depend on a historical, eventually expiring artifact.
+    if: github.head_ref == 'design/color-harmony-20261220'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -73,3 +76,4 @@ jobs:
           name: color-harmony-comparative
           path: artifacts/color-harmony/
           retention-days: 14
+
