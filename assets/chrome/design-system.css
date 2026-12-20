@@ -4,6 +4,27 @@
    Chrome keeps its existing dedicated glass layer; content cards use solid fills. */
 @layer et-design-system {
   :root {
+    /* Palette du contrat (20 decembre 2026) : les 19 couleurs les plus employees en dur. Les feuilles
+       les appellent par var(--et-c-*,#valeur) ; la valeur de secours est identique au token. */
+    --et-c-blanc:#fff;
+    --et-c-noir:#000;
+    --et-c-encre:#0b1422;
+    --et-c-encre-nuit:#0a1a2f;
+    --et-c-encre-profonde:#10161f;
+    --et-c-ardoise:#2a3648;
+    --et-c-gris-bleu:#4a5668;
+    --et-c-or:#e8c36a;
+    --et-c-or-clair:#f0ce82;
+    --et-c-or-sable:#d9b567;
+    --et-c-or-pale:#ead9a8;
+    --et-c-or-fonce:#6b500f;
+    --et-c-bronze:#7a5a12;
+    --et-c-bronze-fonce:#4c380b;
+    --et-c-bleu:#155fa8;
+    --et-c-bleu-clair:#5aa7f0;
+    --et-c-brume:#f5f7fa;
+    --et-c-ciel:#eaf0f8;
+    --et-c-creme:#faf7f1;
     --et-ui-ink:#1e293b;
     --et-ui-muted:#4b5870;
     --et-ui-surface:#fff;
