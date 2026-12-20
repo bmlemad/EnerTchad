@@ -70,7 +70,7 @@
     --et-ui-h2:clamp(1.625rem,2.8vw,2.25rem);
   }
   /* Heading component. Every h1 and h2 of the shared .ppl template, not only those inside .pp-hero and .pp-head. */
-  :is(.pp-hero,.ec-hero) h1,html:not([lang^="ar"]) main.ppl h1 {
+  :is(.pp-hero,.ec-hero,.atlas-hero) h1,html:not([lang^="ar"]) main.ppl h1 {
     font-family:var(--et-ui-display)!important;
     font-size:var(--et-ui-h1)!important;
     font-weight:var(--et-ui-heading-weight)!important;
