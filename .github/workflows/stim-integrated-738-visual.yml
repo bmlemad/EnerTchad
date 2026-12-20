@@ -1,0 +1,45 @@
+name: STIM Integrated Services — visual QA
+on:
+  push:
+    branches: [qa/stim-integrated-738]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPECTED_SHA: 11f8092b291eac0baf5d90c2ca6063ba47ac3405
+      SOURCE_RUN: '50591126426'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Retrieve the exact validated export from PR 738
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          actual="$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')"
+          test "$actual" = "$EXPECTED_SHA success"
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name enertchad-netlify-export --dir out
+          test -f out/stim/index.html
+          test -f out/stim-en.html
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test 80 STIM, OFS, EOR and group cases in FR EN AR
+        run: python scripts/qa/stim-integrated-738.py
+      - name: Archive screenshots and JSON
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: stim-integrated-738-visual
+          path: artifacts/stim-integrated/
+          retention-days: 14
+          if-no-files-found: warn
