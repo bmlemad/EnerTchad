@@ -8,8 +8,8 @@ async function loadPage(page, path) {
 }
 
 const localizations = [
-  { suffix: '', distribution: '/aval/', station: '12 stations fixes', mobile: 'Les unités mobiles font l’objet d’un volet distinct', supply: 'approvisionnement en brut, autorisations et financement à confirmer', firstTrain: 'une hypothèse de 2 000 barils par jour pour le premier train', extension: 'une hypothèse d’extension soumise à faisabilité', approval: 'Tarif sous réserve d’homologation', oldApproval: 'Prix ARSAT homologué' },
-  { suffix: '-en', distribution: '/pole-aval-en', station: '12 fixed stations', mobile: 'Mobile units form a separate part', supply: 'crude supply, approvals and funding remain to be confirmed', firstTrain: 'assumes 2,000 barrels per day for the first train', extension: 'an expansion scenario subject to feasibility', approval: 'Tariff subject to approval', oldApproval: 'Approved ARSAT price' }
+  { suffix: '', distribution: '/aval/', station: '12 stations fixes', mobile: 'Les unités mobiles font l’objet d’un volet distinct', supply: 'approvisionnement en brut, autorisations et financement à confirmer', firstTrain: 'une hypothèse de 2 000 barils par jour pour le premier train', extension: 'une hypothèse d’extension soumise à faisabilité', approval: 'Prix officiel', oldApproval: 'Prix ARSAT' },
+  { suffix: '-en', distribution: '/pole-aval-en', station: '12 fixed stations', mobile: 'Mobile units form a separate part', supply: 'crude supply, approvals and funding remain to be confirmed', firstTrain: 'assumes 2,000 barrels per day for the first train', extension: 'an expansion scenario subject to feasibility', approval: 'Official price', oldApproval: 'ARSAT price' }
 ];
 
 for (const width of [390, 1440]) {
