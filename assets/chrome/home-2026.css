@@ -556,3 +556,18 @@ body.hm main section a.et-secondary:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5)
 body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):is(:hover,:focus-visible):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6),
 body.hm main section a.et-secondary:is(:hover,:focus-visible):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){border-color:currentColor!important;text-decoration:underline!important;text-underline-offset:4px}
 }
+
+/* 20 décembre 2026 (revue de design, accord du DG) : sur téléphone, la liste des cinq repères de la section Tchad montre
+   le premier et replie les quatre suivants sous « En savoir plus » (fermé au chargement sous 761 px par un script en ligne ;
+   ouvert sans script, sur ordinateur et à l'impression). Sur ordinateur, le libellé du repli est masqué : la liste reste entière. */
+@layer et-verre.et-home-scale{
+body.hm #tchad .tc-suite{margin-top:12px!important}
+body.hm #tchad .tc-suite>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font:500 .92rem/1.3 Inter,InterRepli,system-ui,sans-serif;color:inherit}
+body.hm #tchad .tc-suite>summary::-webkit-details-marker{display:none}
+body.hm #tchad .tc-suite>summary::after{content:"+";font-size:1.1rem;line-height:1;color:inherit}
+body.hm #tchad .tc-suite[open]>summary::after{content:"−"}
+body.hm #tchad .tc-suite>summary .pp-bfold-c,body.hm #tchad .tc-suite[open]>summary .pp-bfold-o{display:none}
+body.hm #tchad .tc-suite[open]>summary .pp-bfold-c{display:inline}
+body.hm #tchad .tc-suite[open]>summary{margin-bottom:12px!important}
+@media (min-width:761px){body.hm #tchad .tc-suite>summary{display:none!important}}
+}
