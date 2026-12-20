@@ -121,6 +121,30 @@ if (OUT / 'index.html').exists():
         if data.get('provider', {}).get('@id') != 'https://enertchad.com/stim#organization':
             errors.append(f'out/amont/{name} : le prestataire du service OFS n’est pas STIM SA')
 
+# 6. Positionnement intégré STIM et répartition EOR (20 décembre 2026).
+for f, phrase in {
+    'stim/index.html': 'Six pôles de services intégrés.',
+    'stim-en.html': 'Six integrated service areas.',
+    'groupe.html': 'filiale de services pétroliers intégrés',
+    'groupe-en.html': 'integrated oilfield services subsidiary',
+    'ar-societe.html': 'شركة الخدمات النفطية المتكاملة التابعة للمجموعة',
+    'ar-amont.html': 'التنفيذ الفني المستهدف للاستخلاص المعزز للنفط',
+}.items():
+    if phrase not in text(f):
+        errors.append(f'{f} : positionnement STIM intégré absent')
+for f in ('stim/index.html', 'stim-en.html'):
+    raw = (ROOT / f).read_text(encoding='utf-8')
+    for anchor in ('activites', 'groupe', 'mobilisation', 'identite', 'contact'):
+        if raw.count(f'id="{anchor}"') != 1:
+            errors.append(f'{f} : ancre STIM {anchor} absente ou dupliquée')
+    if not all(x in text(f) for x in ('Galyam Procurement', 'NGSC', 'AfrikSafe', 'EOR')):
+        errors.append(f'{f} : interfaces partenaires/EOR incomplètes')
+for f in ('amont/eor.html', 'amont/eor-en.html'):
+    raw = (ROOT / f).read_text(encoding='utf-8')
+    if raw.count('id="eor-stim"') != 1 or 'STIM SA' not in text(f):
+        errors.append(f'{f} : répartition EOR STIM absente ou dupliquée')
+
+
 if errors:
     print('Cohérence OFS : ' + str(len(errors)) + ' défaut(s)')
     for e in errors:
