@@ -3,7 +3,7 @@ const base=process.env.SITE_URL||'https://enertchad.com/';
 // 2 décembre 2026 (#395) : Réseau de stations rejoint ce groupe.
 // 30 novembre 2026 (#349) : sur Carrières, EnerTech et Communautés, le héros reprend l'illustration ; la figure ne la double plus
 // (lib/editorial-images.js, HERO_REPLACES_EDITORIAL). Contrôlé par le dernier test de ce fichier.
-const pairs=[['/aval/raffinage','/aval/raffinage-en','projet-modulaire'],['/cadre-hse','/cadre-hse-en','inspection-hse']];
+const pairs=[['/petrochimie/raffinage','/petrochimie/raffinage-en','projet-modulaire'],['/cadre-hse','/cadre-hse-en','inspection-hse']];
 const heroPairs=[['/aval/reseau','/aval/reseau-en','tchadium'],['/carrieres','/carrieres-en','formation-talents'],['/technologies/','/technologies-en','supervision-numerique'],['/communautes','/communautes-en','communautes-eau']];
 for(const width of [320,1440]) for(const en of [false,true]) test(`mobile navigation — complementary editorial images ${width} ${en?'en':'fr'}`,async({browser})=>{
   test.setTimeout(180000);

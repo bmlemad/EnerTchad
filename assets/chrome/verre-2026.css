@@ -196,7 +196,7 @@ html.et-plight footer.pft :is(.foot-legal,.foot-col,.pft-grid,h3,.pft-acc-panel)
       avant/après sur 16 pages × 2 thèmes × 2 largeurs × 3 défilements : aucun autre pixel ne change.
    b. Sous-navigation de page (nav.pp-sub) : les liens rétrécissaient (flex-shrink) sous 760 px et leurs libellés se
       chevauchaient ; jusqu'à 1 240 px ils gardent leur largeur et la rangée défile (overflow-x:auto déjà en place).
-      Au-delà, rien ne change : la rangée la plus longue (/aval/raffinage) tient sans défiler. */
+      Au-delà, rien ne change : la rangée la plus longue (/petrochimie/raffinage) tient sans défiler. */
 body{isolation:auto!important}
 @media (max-width:1240px){nav.pp-sub .pp-wrap>a{flex:none}}
 #uni544.et-motif{position:fixed;top:0;right:0;width:min(60vw,860px);height:100vh;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent 92%);mask-image:linear-gradient(to left,#000 35%,transparent 92%)}

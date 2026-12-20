@@ -3,8 +3,8 @@ const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const poles = ['produire', 'transporter', 'raffiner', 'distribuer', 'developper'];
 const pages = [
-  ['/', ['/amont/', '/intermediaire/', '/aval/raffinage', '/aval/', '/ingenierie-services'], /Illustration de synthèse/, /Aucune installation réelle/],
-  ['/index-en', ['/pole-amont-en', '/pole-intermediaire-en', '/aval/raffinage-en', '/pole-aval-en', '/engineering-services-en'], /Conceptual illustration/, /No actual EnerTchad facility/],
+  ['/', ['/amont/', '/intermediaire/', '/petrochimie/raffinage', '/aval/', '/ingenierie-services'], /Illustration de synthèse/, /Aucune installation réelle/],
+  ['/index-en', ['/pole-amont-en', '/pole-intermediaire-en', '/petrochimie/raffinage-en', '/pole-aval-en', '/engineering-services-en'], /Conceptual illustration/, /No actual EnerTchad facility/],
   ['/ar', ['/ar-amont', '/ar-intermediaire', null, '/ar-aval', null], /صورة توضيحية/, /لا تمثّل أي منشأة فعلية/]
 ];
 

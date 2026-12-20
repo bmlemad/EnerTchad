@@ -7,6 +7,9 @@
      à la mini-raffinerie au champ, les produits partent ensuite vers les dépôts, puis vers la distribution) ;
   3. la page du projet Rig-Rig n'est pas rangée sous /petrochimie/ (raffinage), ou une page publiée renvoie encore
      vers son ancienne adresse /aval/rig-rig (communiqués exceptés : jamais réécrits, la redirection les sert) ;
+  3 bis. la page Mini-raffinerie modulaire n'est pas rangée sous /petrochimie/raffinage (audit de la distribution du
+     20 décembre 2026), ou une page courante renvoie encore vers /aval/raffinage (communiqués, carnets datés et
+     sources des PDF exceptés : la redirection permanente les sert) ;
   4. Ingénierie & Services ne se présente plus « au service des quatre segments » ;
   5. le bloc « Place dans la chaîne » manque sur un segment (FR, EN, AR) ou le schéma des flux sur Le Groupe.
 """
@@ -84,6 +87,29 @@ for f in files:
     except (UnicodeDecodeError, FileNotFoundError):
         pass
 
+for path in ('petrochimie/raffinage.html', 'petrochimie/raffinage-en.html'):
+    try:
+        html = read(path)
+    except FileNotFoundError:
+        gaps.append(f'{path} absent : la mini-raffinerie doit être rangée sous /petrochimie/')
+        continue
+    if '/petrochimie/raffinage' not in html.split('</head>')[0]:
+        gaps.append(f'{path} : adresse canonique hors de /petrochimie/')
+EXEMPT_DATES = re.compile(r'^(journal-|docs-sources/|docs/)')
+for f in files:
+    if EXEMPT.search(f) or EXEMPT_DATES.search(f) or f in ('redirects.json', 'scripts/test_chaine_segments.py'):
+        continue
+    try:
+        if '/aval/raffinage' in read(f):
+            gaps.append(f'{f} : lien vers l’ancienne adresse /aval/raffinage')
+    except (UnicodeDecodeError, FileNotFoundError):
+        pass
+for path in ('aval/distribution.html', 'aval/commercialisation.html', 'aval/produits.html', 'aval/reseau.html'):
+    html = read(path)
+    i = html.find('aria-label="Continuer dans la Distribution"')
+    if i >= 0 and '/petrochimie/' in html[i:html.find('</nav>', i)]:
+        gaps.append(f'{path} : « Continuer dans la Distribution » propose une page du segment Raffinage & Pétrochimie')
+
 for path, words in (('enerconseils/index.html', 'Au service des quatre segments'),
                     ('engineering-services-en.html', 'Serving the Group’s four segments')):
     if words not in read(path):
@@ -94,4 +120,4 @@ if gaps:
     for g in gaps:
         print(' -', g)
     sys.exit(1)
-print('Chaîne des segments : 4 segments numérotés, voisins liés, Rig-Rig sous /petrochimie/, I&S au service des quatre')
+print('Chaîne des segments : 4 segments numérotés, voisins liés, Rig-Rig et mini-raffinerie sous /petrochimie/, I&S au service des quatre')

@@ -9,7 +9,7 @@ const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const picks = [
   ['/aval/distribution', 'dist-force', 'camion-route'], ['/aval/produits', 'mini-raffinerie-prod', 'raffinerie-jour'],
-  ['/aval/raffinage', 'mini-raffinerie-modele', 'complexe-industriel'], ['/aval/reseau', 'reseau-services', 'dunes-sahara'],
+  ['/petrochimie/raffinage', 'mini-raffinerie-modele', 'complexe-industriel'], ['/aval/reseau', 'reseau-services', 'dunes-sahara'],
   ['/petrochimie/chimie-eor', 'chimie-eor', 'complexe-industriel'], ['/petrochimie/complexe', 'phasage', 'raffinerie-jour'],
   ['/petrochimie/marches', 'substitution', 'camion-route'], ['/petrochimie/produits', 'petrochimie', 'flamme-gaz'],
   // 7 décembre 2026 : /intermediaire/collecte n'a plus de scène — sa section « engagements » a été retirée le 4 décembre (ec1033c13).

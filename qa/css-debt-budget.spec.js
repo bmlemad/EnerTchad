@@ -42,14 +42,14 @@ const budgets = [
   // - panneau Activités (#670) : +832 octets ; ses styles passent dans nav_a.css dans ce lot (-766 octets écrits par page) ;
   // - couche verre : -365 octets ; pied de page, jetons, carte : +11 à +132 octets.
   // Comme le 13 décembre (choix du DG), plafonds reposés à la mesure, sans marge, sur ces seules cases (mesure − allocation
-  // du contrat partagé) : / octets 142658→144890 ; /index-en 142862→145094 ; /aval/raffinage 223993→227735 ;
+  // du contrat partagé) : / octets 142658→144890 ; /index-en 142862→145094 ; /petrochimie/raffinage 223993→227735 ;
   // /carrieres 233819→237572 ; /atlas/ 195499→197232 ; /boutique/ 144369→145314 ; /ar-societe 102771→103059 ;
   // /contact !important 2910→3242.
   // 13 décembre 2026 (choix du DG : « reposer ces deux plafonds à la mesure »). Une fois les !important ramenés sous leur plafond,
-  // deux dépassements jusque-là masqués restaient : octets de CSS écrits dans la page (accueils FR et EN, /aval/raffinage, /carrieres)
+  // deux dépassements jusque-là masqués restaient : octets de CSS écrits dans la page (accueils FR et EN, /petrochimie/raffinage, /carrieres)
   // et sélecteurs :not(#…) (/atlas/, /boutique/, /ar-societe). Ils viennent de lots livrés depuis la dernière pose (carte et maquette
   // de l'accueil, photos de segment, fond Tchad) ; ces lots ne sont pas retouchés. Plafonds reposés à la mesure du site en ligne,
-  // sans marge, sur ces seules cases : / octets 131894→142658 ; /index-en octets 132098→142862 ; /aval/raffinage octets 221863→223993 ; /carrieres octets 232742→233819 ; /atlas/ :not 19487→19578 ; /atlas/ octets 190700→195499 ; /boutique/ :not 18741→18832 ; /boutique/ octets 139591→144369 ; /ar-societe :not 21912→21958 ; /ar-societe octets 96618→102771.
+  // sans marge, sur ces seules cases : / octets 131894→142658 ; /index-en octets 132098→142862 ; /petrochimie/raffinage octets 221863→223993 ; /carrieres octets 232742→233819 ; /atlas/ :not 19487→19578 ; /atlas/ octets 190700→195499 ; /boutique/ :not 18741→18832 ; /boutique/ octets 139591→144369 ; /ar-societe :not 21912→21958 ; /ar-societe octets 96618→102771.
   // 13 décembre 2026 (choix du DG : nettoyer plutôt que relever les plafonds). premium-chrome.css, chargée par toutes les pages :
   // chaque !important a été retiré dans le navigateur, avec ses copies du CSS critique, puis remis s'il changeait la valeur calculée
   // de sa propriété sur un élément correspondant, là où ses conditions @media s'appliquent : 309 pages à 320, 390 et 1 440 px,
@@ -108,7 +108,7 @@ const budgets = [
   // écrit 154 octets dans la page (bloc #et-latest-css) ; l'accueil n'avait plus que 53 octets de marge : plafond relevé de 101 octets, FR et EN.
   // Panneau « Activités » (21 novembre 2026, décision du DG, comparaison avec les majors) : bloc #et-sub-css écrit dans l'en-tête des
   // pages du site principal (lib/main-nav.js), 2 541 octets, sans !important ni chaîne :not(#…). Les sept pages du site principal
-  // concernées (accueils, /amont/, /aval/raffinage, /carrieres, /contact, /essentiel) étaient exactement à leur plafond : relevé de 2 541 octets. Les pages du Centre de Connaissances n'ont pas de panneau.
+  // concernées (accueils, /amont/, /petrochimie/raffinage, /carrieres, /contact, /essentiel) étaient exactement à leur plafond : relevé de 2 541 octets. Les pages du Centre de Connaissances n'ont pas de panneau.
   // Accueils (21 novembre 2026, correctif) : l'accueil anglais ne chargeait pas modern-home-2026.js et ses six sections restaient
   // invisibles ; sans JavaScript, les deux accueils restaient vides sous le héros. Bloc <noscript><style id="et-reveal-noscript">,
   // 90 octets, lu par ce budget dans le source mais appliqué seulement sans JavaScript : plafonds des deux accueils relevés de 90 octets.
@@ -122,7 +122,7 @@ const budgets = [
   // main ff1d625 (!important, :not(#…) et octets en ligne ; les :not(#…) baissés de 12 là où le menu allégé les a retirés). Causes :
   // toutes : bloc #corporate-architecture-css écrit dans la page (lot 124, PR #162, PR #164, remarques du 17 novembre), +1 316 octets
   // et +2 !important, en partie compensé par #et-main-nav (−526 octets, −5 !important) ;
-  // /aval/raffinage, /carrieres : scène #et-immersif-amont (lots 130 et 133), +2 774 octets, +15 !important ;
+  // /petrochimie/raffinage, /carrieres : scène #et-immersif-amont (lots 130 et 133), +2 774 octets, +15 !important ;
   // /journal-criblage-eor : scène #et-immersif-journal (lot 138), +2 435 octets, +10 !important ;
   // /amont/ : #pp-dfold-css (lot 136), +990 octets, et repli mobile (PR #159, lot 132), +559 octets ;
   // /contact : repli « Contact rapide » (lot 132), +598 octets, +3 !important ;
@@ -134,7 +134,7 @@ const budgets = [
   // toutes les pages, journal compris : +3 !important venus de lots postérieurs au 17 novembre (écart mesuré, cause non recherchée) ;
   // /amont/ : +33 octets de CSS écrits dans la page (écart mesuré, cause non recherchée).
   // 23 novembre 2026 (lot 254, PR #256, CLS du bouton « Mouvement ») : règle html:not([data-et-css]) #lum-ctl écrite dans la
-  // page par scripts/next/critical.mjs ; plafonds d'octets relevés de l'écart mesuré en ligne : /amont/ +51, /aval/raffinage +15,
+  // page par scripts/next/critical.mjs ; plafonds d'octets relevés de l'écart mesuré en ligne : /amont/ +51, /petrochimie/raffinage +15,
   // /carrieres +15, /carnets +19, /journal-criblage-eor +3, /boutique/ +19, /essentiel +19 ; !important et :not(#…) inchangés.
   // 23 novembre 2026 (refonte des segments, décision du DG) : /amont/ : bande éditoriale de la scène conviction écrite dans la page
   // (bloc et-immersif-poles, 8 pages segments), +1 031 octets, 0 !important (couleurs par variables, surtitres dans un span).
@@ -149,7 +149,7 @@ const budgets = [
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
   // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
   ['/amont/', 3304, 21327, 162239, 40],
-  ['/aval/raffinage', 3531, 22614, 227735, 40],
+  ['/petrochimie/raffinage', 3531, 22614, 227735, 40],
   ['/carrieres', 3544, 22680, 237572, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
   ['/contact', 3242, 22047, 205939, 40],

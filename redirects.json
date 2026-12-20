@@ -203,12 +203,12 @@
     },
     {
       "source": "/raffinage-en",
-      "destination": "/aval/raffinage-en",
+      "destination": "/petrochimie/raffinage-en",
       "permanent": true
     },
     {
       "source": "/raffinage-en.html",
-      "destination": "/aval/raffinage-en",
+      "destination": "/petrochimie/raffinage-en",
       "permanent": true
     },
     {
@@ -368,12 +368,12 @@
     },
     {
       "source": "/pole-aval-raffinage",
-      "destination": "/aval/raffinage",
+      "destination": "/petrochimie/raffinage",
       "permanent": true
     },
     {
       "source": "/pole-aval-raffinage.html",
-      "destination": "/aval/raffinage",
+      "destination": "/petrochimie/raffinage",
       "permanent": true
     },
     {
@@ -1434,6 +1434,26 @@
     {
       "source": "/technologies/recits",
       "destination": "/technologies/#recits",
+      "permanent": true
+    },
+    {
+      "source": "/aval/raffinage",
+      "destination": "/petrochimie/raffinage",
+      "permanent": true
+    },
+    {
+      "source": "/aval/raffinage.html",
+      "destination": "/petrochimie/raffinage",
+      "permanent": true
+    },
+    {
+      "source": "/aval/raffinage-en",
+      "destination": "/petrochimie/raffinage-en",
+      "permanent": true
+    },
+    {
+      "source": "/aval/raffinage-en.html",
+      "destination": "/petrochimie/raffinage-en",
       "permanent": true
     },
     {

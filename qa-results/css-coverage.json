@@ -1,0 +1,5291 @@
+[
+  {
+    "route": "/",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 9032,
+        "used": 6389
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 7191,
+        "used": 5450
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4883,
+        "used": 4226
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 25893,
+        "used": 18802
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 10898,
+        "used": 10840
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 18214,
+        "used": 15363
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 1076,
+        "used": 862
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 383,
+        "used": 383
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 9496,
+        "used": 8851
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3149,
+        "used": 2529
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3988,
+        "used": 254
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3952,
+        "used": 1740
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 14527,
+        "used": 10754
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4081,
+        "used": 1384
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 154,
+        "used": 154
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 1073,
+        "used": 1011
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 6490,
+        "used": 2114
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_cd256286824c.css?v=67ab8f711df3",
+        "total": 48306,
+        "used": 15962
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-2026.css?v=d1ec9921746c",
+        "total": 52903,
+        "used": 36800
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 10912
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/immersif-2026.css?v=b9f89c939edb",
+        "total": 34534,
+        "used": 18834
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 11541
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 29447
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 55683
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_917896c622c8.css?v=61a647961c8a",
+        "total": 18690,
+        "used": 2215
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 7866
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 18214,
+        "used": 15047
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 7191,
+        "used": 5450
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4883,
+        "used": 4226
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 25893,
+        "used": 18369
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 1076,
+        "used": 862
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3952,
+        "used": 1740
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 383,
+        "used": 383
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 9032,
+        "used": 6233
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 9496,
+        "used": 8851
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3149,
+        "used": 2529
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 10898,
+        "used": 10840
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3988,
+        "used": 354
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 14527,
+        "used": 10429
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 154,
+        "used": 154
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4081,
+        "used": 1384
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 6490,
+        "used": 2114
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 1073,
+        "used": 1011
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_cd256286824c.css?v=67ab8f711df3",
+        "total": 48306,
+        "used": 15962
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 11541
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/immersif-2026.css?v=b9f89c939edb",
+        "total": 34534,
+        "used": 18834
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-2026.css?v=d1ec9921746c",
+        "total": 52903,
+        "used": 36800
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 10757
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 7866
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 29447
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 55683
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_917896c622c8.css?v=61a647961c8a",
+        "total": 18690,
+        "used": 2215
+      }
+    ]
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 383,
+        "used": 383
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 1076,
+        "used": 862
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 18214,
+        "used": 15660
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4883,
+        "used": 4371
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 10898,
+        "used": 10840
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 7191,
+        "used": 5508
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 25893,
+        "used": 18335
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 9032,
+        "used": 5714
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3952,
+        "used": 1740
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 14527,
+        "used": 10917
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3149,
+        "used": 2601
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 9496,
+        "used": 8851
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 3988,
+        "used": 864
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 961,
+        "used": 937
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 1073,
+        "used": 1011
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 4081,
+        "used": 1803
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 6490,
+        "used": 4171
+      },
+      {
+        "url": "http://127.0.0.1:4173/",
+        "total": 154,
+        "used": 154
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_917896c622c8.css?v=61a647961c8a",
+        "total": 18690,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-2026.css?v=d1ec9921746c",
+        "total": 52903,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/immersif-2026.css?v=b9f89c939edb",
+        "total": 34534,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-2026.css?v=d1ec9921746c",
+        "total": 52903,
+        "used": 36883
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 56100
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_917896c622c8.css?v=61a647961c8a",
+        "total": 18690,
+        "used": 2215
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 10266
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 12220
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_cd256286824c.css?v=67ab8f711df3",
+        "total": 48306,
+        "used": 15612
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/immersif-2026.css?v=b9f89c939edb",
+        "total": 34534,
+        "used": 18978
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 30233
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 7923
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 2973,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 7117,
+        "used": 4853
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 1076,
+        "used": 534
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 819,
+        "used": 812
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 9095,
+        "used": 5587
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 20146,
+        "used": 13722
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 3149,
+        "used": 2582
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 1834,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 4684,
+        "used": 3087
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 6638
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 41617
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-inline-ar-premium.css?v=510a965ed12a",
+        "total": 55460,
+        "used": 20255
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/ar-nav.css?v=b039c38a215a",
+        "total": 5938,
+        "used": 3251
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 2973,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 7117,
+        "used": 4853
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 1076,
+        "used": 534
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 819,
+        "used": 812
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 9095,
+        "used": 5587
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 20146,
+        "used": 13722
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 3149,
+        "used": 2582
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 1834,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 4684,
+        "used": 3254
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/ar-nav.css?v=b039c38a215a",
+        "total": 5938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-inline-ar-premium.css?v=510a965ed12a",
+        "total": 55460,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/ar-nav.css?v=b039c38a215a",
+        "total": 5938,
+        "used": 3518
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-inline-ar-premium.css?v=510a965ed12a",
+        "total": 55460,
+        "used": 20255
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 40638
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 6779
+      }
+    ]
+  },
+  {
+    "route": "/ar",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 2973,
+        "used": 1131
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 7117,
+        "used": 4911
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 1076,
+        "used": 534
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 819,
+        "used": 812
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 9095,
+        "used": 5587
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 20146,
+        "used": 17036
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 3149,
+        "used": 2654
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 1834,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 4684,
+        "used": 2198
+      },
+      {
+        "url": "http://127.0.0.1:4173/ar",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clarity-20261005.css?v=833f6d6f3667",
+        "total": 15564,
+        "used": 6814
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/ar-nav.css?v=b039c38a215a",
+        "total": 5938,
+        "used": 2521
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/home-inline-ar-premium.css?v=510a965ed12a",
+        "total": 55460,
+        "used": 23569
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 40653
+      }
+    ]
+  },
+  {
+    "route": "/boutique/",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 20952,
+        "used": 18574
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 655,
+        "used": 33
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 10478,
+        "used": 6499
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 4087,
+        "used": 3002
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 1600,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 11925,
+        "used": 10907
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 15396,
+        "used": 11559
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 96,
+        "used": 96
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 11092,
+        "used": 7725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3988,
+        "used": 897
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3952,
+        "used": 1630
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 27612,
+        "used": 3725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 230,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 613,
+        "used": 613
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 274,
+        "used": 274
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 2884,
+        "used": 1393
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 1850,
+        "used": 849
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3493,
+        "used": 2052
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 41635
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 8925
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 52451
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4836
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23747
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      }
+    ]
+  },
+  {
+    "route": "/boutique/",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 20952,
+        "used": 18574
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3952,
+        "used": 1630
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 655,
+        "used": 33
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 4087,
+        "used": 3002
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3988,
+        "used": 997
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 15396,
+        "used": 12173
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 96,
+        "used": 96
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 27612,
+        "used": 3725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 230,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 11925,
+        "used": 10907
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 11092,
+        "used": 7690
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 613,
+        "used": 613
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 274,
+        "used": 274
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 1600,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 2884,
+        "used": 1393
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 10478,
+        "used": 6499
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 1850,
+        "used": 762
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3493,
+        "used": 2052
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 53062
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23747
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 8925
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4836
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 41635
+      }
+    ]
+  },
+  {
+    "route": "/boutique/",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 20952,
+        "used": 18574
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3952,
+        "used": 1630
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 655,
+        "used": 33
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 6633,
+        "used": 5578
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 4087,
+        "used": 3002
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 11092,
+        "used": 7833
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 10478,
+        "used": 6499
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 15396,
+        "used": 12173
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 96,
+        "used": 96
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3988,
+        "used": 1507
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 27612,
+        "used": 3725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 230,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 11925,
+        "used": 11050
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 613,
+        "used": 613
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 1600,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 274,
+        "used": 274
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 2884,
+        "used": 1393
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 1850,
+        "used": 762
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/",
+        "total": 3493,
+        "used": 2163
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9550
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 53947
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 5027
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24385
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5559
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 41635
+      }
+    ]
+  },
+  {
+    "route": "/boutique/en/",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 11092,
+        "used": 7725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 2884,
+        "used": 1393
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 613,
+        "used": 613
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 274,
+        "used": 274
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3988,
+        "used": 897
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 11925,
+        "used": 10907
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 20952,
+        "used": 18574
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 27612,
+        "used": 3725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 15396,
+        "used": 11559
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 10478,
+        "used": 6499
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 1600,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 655,
+        "used": 33
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 96,
+        "used": 96
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3952,
+        "used": 1630
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 230,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 4087,
+        "used": 3002
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3493,
+        "used": 2052
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 1850,
+        "used": 849
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 8925
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 52346
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 41635
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4836
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23747
+      }
+    ]
+  },
+  {
+    "route": "/boutique/en/",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 10478,
+        "used": 6499
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 2884,
+        "used": 1393
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3952,
+        "used": 1630
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 20952,
+        "used": 18574
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 274,
+        "used": 274
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 11092,
+        "used": 7690
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 27612,
+        "used": 3725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 15396,
+        "used": 12173
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 613,
+        "used": 613
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 1600,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 11925,
+        "used": 10907
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 655,
+        "used": 33
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 96,
+        "used": 96
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3988,
+        "used": 997
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 230,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 4087,
+        "used": 3002
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 1850,
+        "used": 762
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3493,
+        "used": 2052
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 41635
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23747
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 8925
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 52957
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4836
+      }
+    ]
+  },
+  {
+    "route": "/boutique/en/",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 10478,
+        "used": 6499
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 27612,
+        "used": 3725
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3952,
+        "used": 1630
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 96,
+        "used": 96
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 6633,
+        "used": 5578
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 2884,
+        "used": 1393
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 11092,
+        "used": 7833
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 4087,
+        "used": 3002
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 613,
+        "used": 613
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 274,
+        "used": 274
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 20952,
+        "used": 18574
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 230,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 15396,
+        "used": 12173
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 1600,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 11925,
+        "used": 11050
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 655,
+        "used": 33
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3988,
+        "used": 1507
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 1850,
+        "used": 762
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/",
+        "total": 3493,
+        "used": 2163
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 53842
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 41635
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5559
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 5027
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9550
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24385
+      }
+    ]
+  },
+  {
+    "route": "/atlas/",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 11478,
+        "used": 7925
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3988,
+        "used": 897
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 214,
+        "used": 206
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 349,
+        "used": 27
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 393,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 437,
+        "used": 137
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3952,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 358,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2875,
+        "used": 2184
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 35844,
+        "used": 23711
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 141,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 6592,
+        "used": 5938
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3789,
+        "used": 350
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 15074,
+        "used": 10784
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 14890,
+        "used": 13034
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 7217,
+        "used": 2175
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2619,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4546,
+        "used": 3361
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 21158,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 70,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 8011,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 5434,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 456,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 965,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 8608,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4978,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2832,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 880,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 5314,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5918
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 7790,
+        "used": 1319
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23525
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4627
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 189,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9387
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 304
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 2324
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 49458
+      }
+    ]
+  },
+  {
+    "route": "/atlas/",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 11478,
+        "used": 7890
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3988,
+        "used": 997
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 214,
+        "used": 206
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 349,
+        "used": 27
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 393,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 437,
+        "used": 137
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3952,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 358,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2875,
+        "used": 2184
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 35844,
+        "used": 23711
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 141,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 6592,
+        "used": 5938
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3789,
+        "used": 350
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 15074,
+        "used": 10784
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 14890,
+        "used": 13034
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 7217,
+        "used": 2175
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2619,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4546,
+        "used": 3361
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 21158,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 965,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 8608,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 70,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 880,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 5434,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2832,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 456,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4978,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 8011,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 5314,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4627
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 49458
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 7790,
+        "used": 1232
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 304
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5918
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 189,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 2324
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9546
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23706
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      }
+    ]
+  },
+  {
+    "route": "/atlas/",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 11478,
+        "used": 8033
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3988,
+        "used": 1507
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 214,
+        "used": 206
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 349,
+        "used": 27
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 393,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 437,
+        "used": 137
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3952,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 358,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2875,
+        "used": 2184
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 35844,
+        "used": 23711
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 141,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 6592,
+        "used": 5545
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 3789,
+        "used": 350
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 15074,
+        "used": 10784
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 14890,
+        "used": 13177
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 7217,
+        "used": 2175
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2619,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4546,
+        "used": 3361
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 21158,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 456,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 880,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 4978,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 8608,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 8011,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 70,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 965,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 5434,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 2832,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 5314,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4627
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5527
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 49826
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9687
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23847
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 189,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 2324
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 304
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas/",
+        "total": 7790,
+        "used": 1232
+      }
+    ]
+  },
+  {
+    "route": "/atlas-en",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 14890,
+        "used": 13034
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2619,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 437,
+        "used": 137
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 393,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 358,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 7217,
+        "used": 2175
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 35844,
+        "used": 23711
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3952,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3789,
+        "used": 350
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 6592,
+        "used": 5938
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 214,
+        "used": 206
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 11478,
+        "used": 7925
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2875,
+        "used": 2375
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 349,
+        "used": 27
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3988,
+        "used": 897
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 15074,
+        "used": 10784
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4546,
+        "used": 3361
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 141,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 21158,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 456,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 8608,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 5434,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2832,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4978,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 70,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 965,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 8013,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 880,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 5320,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 7790,
+        "used": 1319
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 304
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23525
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 2515
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9387
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4627
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 189,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5918
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 49458
+      }
+    ]
+  },
+  {
+    "route": "/atlas-en",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 14890,
+        "used": 13034
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2619,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 437,
+        "used": 137
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 393,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 358,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 7217,
+        "used": 2175
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 35844,
+        "used": 23711
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3952,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3789,
+        "used": 350
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 6592,
+        "used": 5938
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 214,
+        "used": 206
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 11478,
+        "used": 7890
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2875,
+        "used": 2375
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 349,
+        "used": 27
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3988,
+        "used": 997
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 15074,
+        "used": 10784
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4546,
+        "used": 3361
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 141,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 21158,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 880,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 5434,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2832,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 8608,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 456,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 8013,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 965,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4978,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 70,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 5320,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23706
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9546
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4627
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5918
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 189,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 304
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 49458
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 2515
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 7790,
+        "used": 1232
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      }
+    ]
+  },
+  {
+    "route": "/atlas-en",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 14890,
+        "used": 13177
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2619,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 437,
+        "used": 137
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 393,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 358,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 7217,
+        "used": 2175
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 35844,
+        "used": 23711
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3952,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 961,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3789,
+        "used": 350
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 6592,
+        "used": 5545
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 214,
+        "used": 206
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 11478,
+        "used": 8033
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2875,
+        "used": 2375
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 349,
+        "used": 27
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 3988,
+        "used": 1507
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 15074,
+        "used": 10784
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4546,
+        "used": 3361
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 141,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 21158,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 70,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 8013,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_00bf8a1c8438.css?v=4e9dba431c19",
+        "total": 1630,
+        "used": 297
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 5434,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 456,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 965,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 8608,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 4978,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 2832,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 880,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 5320,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 49826
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/x_fd494c68ff2b.css?v=07d51042f3bf",
+        "total": 2794,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9687
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4627
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_2588bdebd508.css?v=510acf111db7",
+        "total": 4624,
+        "used": 304
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/u2_9911ff40ea28.css?v=7c06f97f5bf4",
+        "total": 5274,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 189,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5527
+      },
+      {
+        "url": "http://127.0.0.1:4173/atlas-en",
+        "total": 7790,
+        "used": 1232
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 23847
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 2515
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      }
+    ]
+  },
+  {
+    "route": "/boutique/clients",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 607,
+        "used": 345
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2878,
+        "used": 2033
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4812,
+        "used": 4805
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3988,
+        "used": 897
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 11155,
+        "used": 7588
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 14537,
+        "used": 11337
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 14409,
+        "used": 2516
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3432,
+        "used": 3059
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 434,
+        "used": 434
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 22194,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 961,
+        "used": 937
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4578,
+        "used": 3301
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 9054,
+        "used": 298
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 940,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 15555,
+        "used": 12399
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3214,
+        "used": 1183
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 281,
+        "used": 170
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 12356,
+        "used": 11257
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3791,
+        "used": 422
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2099,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 5425,
+        "used": 194
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 8511,
+        "used": 2514
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3122,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4718
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 3651
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 39524
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24493
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/business-journeys.css?v=3c30e9a30c50",
+        "total": 924,
+        "used": 414
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9050
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 51866
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clients-modern.css?v=9d3c04823a31",
+        "total": 9718,
+        "used": 9704
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      }
+    ]
+  },
+  {
+    "route": "/boutique/clients",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3214,
+        "used": 1183
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 607,
+        "used": 345
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2878,
+        "used": 2033
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3988,
+        "used": 997
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 14537,
+        "used": 11337
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 961,
+        "used": 937
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3432,
+        "used": 3193
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 434,
+        "used": 434
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 22194,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 5425,
+        "used": 194
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4578,
+        "used": 3301
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 14409,
+        "used": 2516
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4812,
+        "used": 4805
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 940,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 9054,
+        "used": 298
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 11155,
+        "used": 7553
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 15555,
+        "used": 12399
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 281,
+        "used": 170
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3791,
+        "used": 422
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2099,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 12356,
+        "used": 11257
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3122,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 8511,
+        "used": 2427
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clients-modern.css?v=9d3c04823a31",
+        "total": 9718,
+        "used": 9704
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4718
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/business-journeys.css?v=3c30e9a30c50",
+        "total": 924,
+        "used": 414
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 3855
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9209
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 39210
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24674
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 51866
+      }
+    ]
+  },
+  {
+    "route": "/boutique/clients",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3214,
+        "used": 1183
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 607,
+        "used": 345
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2878,
+        "used": 2033
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3988,
+        "used": 1507
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 14537,
+        "used": 11337
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 961,
+        "used": 937
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3432,
+        "used": 3193
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 434,
+        "used": 434
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 22194,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 5425,
+        "used": 194
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4578,
+        "used": 3385
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 14409,
+        "used": 2583
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4812,
+        "used": 4805
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 940,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 9054,
+        "used": 404
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 11155,
+        "used": 7696
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 15555,
+        "used": 12399
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 281,
+        "used": 170
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 6633,
+        "used": 5578
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3791,
+        "used": 422
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 2099,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 12356,
+        "used": 11400
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 3122,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/clients",
+        "total": 8511,
+        "used": 2427
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clients-modern.css?v=9d3c04823a31",
+        "total": 9718,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/business-journeys.css?v=3c30e9a30c50",
+        "total": 924,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5559
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clients-modern.css?v=9d3c04823a31",
+        "total": 9718,
+        "used": 9704
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 39210
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 52234
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9350
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 5025
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/business-journeys.css?v=3c30e9a30c50",
+        "total": 924,
+        "used": 414
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 3855
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24815
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      }
+    ]
+  },
+  {
+    "route": "/boutique/en/clients",
+    "width": 390,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 9054,
+        "used": 298
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3214,
+        "used": 1183
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2099,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 281,
+        "used": 170
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 15555,
+        "used": 12399
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2878,
+        "used": 2033
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 14537,
+        "used": 10904
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 11155,
+        "used": 7463
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 434,
+        "used": 434
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 607,
+        "used": 345
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 12356,
+        "used": 11022
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 940,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3791,
+        "used": 422
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4578,
+        "used": 3301
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3432,
+        "used": 3250
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4812,
+        "used": 4805
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 22194,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 961,
+        "used": 937
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3988,
+        "used": 897
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 19834,
+        "used": 2970
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3122,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 8511,
+        "used": 2514
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 51244
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/business-journeys.css?v=3c30e9a30c50",
+        "total": 924,
+        "used": 414
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 39524
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 3842
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clients-modern.css?v=9d3c04823a31",
+        "total": 9718,
+        "used": 9704
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24258
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 8925
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4718
+      }
+    ]
+  },
+  {
+    "route": "/boutique/en/clients",
+    "width": 768,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 961,
+        "used": 937
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 9054,
+        "used": 298
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 281,
+        "used": 170
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3214,
+        "used": 1183
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2099,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 15555,
+        "used": 12399
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2878,
+        "used": 2033
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4812,
+        "used": 4805
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 14537,
+        "used": 11337
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 6633,
+        "used": 5971
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 12356,
+        "used": 11338
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 607,
+        "used": 345
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 434,
+        "used": 434
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 940,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3791,
+        "used": 422
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4578,
+        "used": 3301
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3432,
+        "used": 3384
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 22194,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 11155,
+        "used": 7753
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3988,
+        "used": 997
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 19834,
+        "used": 2970
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 8511,
+        "used": 2427
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3122,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5950
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 4046
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/business-journeys.css?v=3c30e9a30c50",
+        "total": 924,
+        "used": 414
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 51761
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9409
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24755
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 4718
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 39210
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clients-modern.css?v=9d3c04823a31",
+        "total": 9718,
+        "used": 9704
+      }
+    ]
+  },
+  {
+    "route": "/boutique/en/clients",
+    "width": 1440,
+    "styles": [
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 961,
+        "used": 937
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 9054,
+        "used": 404
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 281,
+        "used": 170
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3214,
+        "used": 1183
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2099,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2095,
+        "used": 2088
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 15555,
+        "used": 12399
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 910,
+        "used": 202
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 2878,
+        "used": 2033
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4812,
+        "used": 4805
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 20985,
+        "used": 20955
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 14537,
+        "used": 11337
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 6633,
+        "used": 5578
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 12356,
+        "used": 11481
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 607,
+        "used": 345
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 434,
+        "used": 434
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 47,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3952,
+        "used": 1248
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 940,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 281,
+        "used": 281
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3791,
+        "used": 422
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4578,
+        "used": 3385
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3432,
+        "used": 3384
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 22194,
+        "used": 1307
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 4757,
+        "used": 4750
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 11155,
+        "used": 7896
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3988,
+        "used": 1507
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 19834,
+        "used": 3037
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3735,
+        "used": 3728
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 151,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 8511,
+        "used": 2427
+      },
+      {
+        "url": "http://127.0.0.1:4173/boutique/en/clients",
+        "total": 3122,
+        "used": 0
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/business-journeys.css?v=3c30e9a30c50",
+        "total": 924,
+        "used": 414
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_head_b2.css?v=658a61c743fd",
+        "total": 78102,
+        "used": 9550
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/premium-chrome.css?v=8e642b50c923",
+        "total": 118000,
+        "used": 52129
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/pole-premium.css?v=583c8d17b9b4",
+        "total": 165938,
+        "used": 39210
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/bundle_core_a1.css?v=e36f0d65d088",
+        "total": 109310,
+        "used": 24896
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/modern-inner-2026.css?v=d2519a83c1c2",
+        "total": 32563,
+        "used": 4046
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/coherence-20261013.css?v=0f305225d2f3",
+        "total": 7412,
+        "used": 336
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/subsites.css?v=6f5fd320b34a",
+        "total": 8816,
+        "used": 5559
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/clients-modern.css?v=9d3c04823a31",
+        "total": 9718,
+        "used": 9704
+      },
+      {
+        "url": "http://127.0.0.1:4173/assets/chrome/nav_a.css?v=c696bbf9eb92",
+        "total": 77462,
+        "used": 5025
+      }
+    ]
+  }
+]
