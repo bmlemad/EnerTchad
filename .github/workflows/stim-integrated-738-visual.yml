@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      EXPECTED_SHA: 11f8092b291eac0baf5d90c2ca6063ba47ac3405
-      SOURCE_RUN: '50591126426'
+      EXPECTED_SHA: aa3546b175def77dfe31f1ac973698b2b91ed3ba
+      SOURCE_RUN: '50592600172'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -24,6 +24,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          gh run watch "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --exit-status
           actual="$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')"
           test "$actual" = "$EXPECTED_SHA success"
           gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name enertchad-netlify-export --dir out
