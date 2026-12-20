@@ -139,7 +139,7 @@ html.et-plight figure.vcx svg text[fill="#F2B45A"]{fill:#8a4b08}
 html.et-plight figure.vcx svg text[fill="#D889BE"]{fill:#8e2f6f}
 html.et-plight #et-consent{background:rgba(255,255,255,.8)!important;background-image:none;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border-top:1px solid rgba(16,26,44,.14)!important;box-shadow:0 -12px 32px -16px rgba(16,26,44,.22)!important}
 html.et-plight #et-consent :is(p,span,strong,em){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
-html.et-plight #et-consent a{color:#155fa8!important;-webkit-text-fill-color:#155fa8}
+html.et-plight #et-consent a{color:#124b80!important;-webkit-text-fill-color:#124b80}
 html.et-plight #et-consent button{border:1px solid rgba(16,26,44,.28)!important}
 /*
    Lot B (7 décembre 2026, même audit) : en thème clair, la deuxième recette de verre, héritée des gabarits « et-glass »
