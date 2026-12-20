@@ -23,7 +23,8 @@ for (const [lang, path, engineering, client, governance, model, poles, journal] 
     await expect(home.locator('.hm-home-status')).toHaveAttribute('href', governance);
     await expect(home.locator('.et-hero .et-primary')).toHaveAttribute('href', engineering);
     await expect(home.locator('.et-hero .et-secondary')).toHaveAttribute('href', model);
-    await expect(home.locator('#hm-reperes article')).toHaveCount(3);
+    // 20 décembre 2026 (revue de design, validé par le DG) : « Repères clés », « Carnets » et « Équipes » quittent l'accueil.
+    await expect(home.locator('#hm-reperes, #hm-carnets, #equipes-accueil')).toHaveCount(0);
     const segments = home.locator('#chaine .et-segments article');
     await expect(segments).toHaveCount(5);
     for (const [index, href] of poles.entries()) {
@@ -34,13 +35,12 @@ for (const [lang, path, engineering, client, governance, model, poles, journal] 
     await expect(segments.last().locator('.hm-seg-journal')).toHaveAttribute('href', journal);
     await segments.last().locator('a').first().click({trial:true});
     await segments.last().locator('.hm-seg-journal').click({trial:true});
-    await expect(home.locator('#hm-carnets article')).toHaveCount(3);
     await expect(home.locator('#hm-framework article')).toHaveCount(3);
     await expect(home.locator('#contact-accueil .hm-maquette-routing article')).toHaveCount(8);
     await expect(home.locator(`#contact-accueil a[href="${client}"]`)).toHaveCount(1);
     if (lang === 'ar') await expect(page.locator('html')).toHaveAttribute('dir','rtl');
 
-    const links = await home.locator(':is(#hm-reperes,#chaine,#hm-carnets,#hm-framework,.hm-maquette-routing,.et-hero) a[href]').evaluateAll(items =>
+    const links = await home.locator(':is(#chaine,#hm-framework,.hm-maquette-routing,.et-hero) a[href]').evaluateAll(items =>
       items.map(a => [a.getAttribute('href'), a.getAttribute('hreflang')]));
     const paths = new Set();
     for (const [href, targetLang] of links) {
