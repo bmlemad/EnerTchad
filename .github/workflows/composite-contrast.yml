@@ -1,0 +1,64 @@
+name: QA — composite contrast diagnostic (pinned Color Harmony, no deployment)
+on:
+  push:
+    branches: [qa/color-composite-4dc5b77-20261220]
+permissions:
+  contents: read
+jobs:
+  composite:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: 4dc5b777b78c8354daa682797666632969433c7e
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Build pinned candidate
+        working-directory: candidate
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci
+          npm run build
+          npm run check:migration
+          test "$(git rev-parse HEAD)" = 4dc5b777b78c8354daa682797666632969433c7e
+          test "$(tr -d '\r\n' <out/deploy-version.txt)" = "$(git rev-parse HEAD)"
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.56.0 pillow numpy
+          python -m playwright install --with-deps chromium
+      - name: Serve pinned export locally
+        working-directory: candidate
+        run: |
+          nohup node scripts/bench/serve.mjs out 4173 > /tmp/composite-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4173/deploy-version.txt && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Diagnostic — actual contrast pixels
+        run: |
+          mkdir -p artifacts/composite-contrast
+          cp candidate/out/deploy-version.txt artifacts/composite-contrast/revision.txt
+          python harness/scripts/qa/composite-contrast.py
+        env:
+          COMPOSITE_OUTPUT: artifacts/composite-contrast
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: composite-contrast-4dc5b77
+          path: artifacts/composite-contrast/
+          retention-days: 14
