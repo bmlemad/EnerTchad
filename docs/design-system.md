@@ -552,6 +552,7 @@ antérieurs. Le contrat `design-system.css` porte les jetons sémantiques ;
 | Chrome | Blanc à 95 % | #102A2A à 95 % |
 | Scènes institutionnelles | Bleu nuit #0A1422, photo avec voile | Bleu nuit #0A1422, photo avec voile |
 | Lien de texte | #155FA8 | #5AA7F0 |
+| Lien éditorial sur motif, accueil AR (contenu local) | #0E4E8A | #79BDFB |
 | Lien cookies clair | #0E4E8A (souligné, fond mobile blanc à 95 %) | Or clair sur fond sombre, inchangé |
 | Action sur surface claire | #006F64 / blanc | #D4A64A / #102A2A |
 | Action sur scène sombre | #D4A64A / #102A2A | #D4A64A / #102A2A |
@@ -573,3 +574,5 @@ Le bandeau clair passe au blanc opaque si la transparence est réduite.
 Le contraste des arrière-plans réels, des états de focus et des éléments
 indéterminés par axe doit être vérifié en navigateur. Ce lot n'est pas une
 certification WCAG ni une migration exhaustive des anciennes feuilles.
+
+Le diagnostic composite sur `4dc5b77` (recette 50625087855) a mesuré 241 échantillons, dont 239 au seuil et deux minima sur le lien « Contenu local » de l'accueil AR à 1440 px. Le motif décoratif rendait 1 pixel sur 554 à 4,488:1 en clair et 2 sur 599 à 4,232–4,363:1 en sombre. Le jeton accent bleu renforcé est limité à ce lien : #0E4E8A (ratio calculé 5,86:1 sur #C6D9EA) et #79BDFB (5,40:1 sur #314042). Le motif demeure intact ; la recette Color Harmony exige la mesure du lien aux cinq largeurs, deux thèmes. Ces rapports ne sont pas une certification WCAG exhaustive.

@@ -149,6 +149,11 @@ async def one(browser,base,kind,label,path,lang,width,theme,sem):
         if label in ORIGINAL and width in (390,1440,768):
             rec["h1"]=await sample_text(page.locator("h1").first,key+"-h1")
             assert rec["h1"].get("passed"),rec["h1"]
+        if label=="home-ar":
+            editorial=page.locator('#main-content.et-home .pp-link[href$="#contenu-local"]').first
+            rec["arabicEditorial"]=await sample_text(editorial,key+"-arabic-editorial")
+            assert rec["arabicEditorial"].get("passed"),rec["arabicEditorial"]
+            assert rec["arabicEditorial"]["rgba"]==([14,78,138,255] if theme=="light" else [121,189,251,255]),rec["arabicEditorial"]
         if label in CONTROL and width in (390,1440):
             rec["control"]=await control(page,CONTROL[label],key,theme)
             assert rec["control"]["expectedBorder"],rec["control"]
@@ -194,7 +199,7 @@ async def run():
     basebad=[x for x in baseline if "error" in x or not x.get("bannerVisible")]
     confirmed=[x for x in candidate if x.get("colorAxe",{}).get("violations")]
     incompletes=sum(len(v["nodes"]) for x in candidate for v in x.get("colorAxe",{}).get("incomplete",[]))
-    summary={"baselineCases":len(baseline),"baselineFailed":len(basebad),"candidateCases":len(candidate),"technicalPass":len(candidate)-len(bad),"cookieScans":sum("cookieAxe" in x for x in candidate),"cookieViolationCases":sum(bool(x.get("cookieAxe",{}).get("violations")) for x in candidate),"contentViolationCases":len(confirmed),"incompleteOccurrences":incompletes,"titleMeasured":sum(x.get("h1",{}).get("status")=="measured" for x in candidate),"titlePassed":sum(bool(x.get("h1",{}).get("passed")) for x in candidate),"functionalControlsMeasured":sum("control" in x for x in candidate)}
+    summary={"baselineCases":len(baseline),"baselineFailed":len(basebad),"candidateCases":len(candidate),"technicalPass":len(candidate)-len(bad),"cookieScans":sum("cookieAxe" in x for x in candidate),"cookieViolationCases":sum(bool(x.get("cookieAxe",{}).get("violations")) for x in candidate),"contentViolationCases":len(confirmed),"incompleteOccurrences":incompletes,"titleMeasured":sum(x.get("h1",{}).get("status")=="measured" for x in candidate),"titlePassed":sum(bool(x.get("h1",{}).get("passed")) for x in candidate),"functionalControlsMeasured":sum("control" in x for x in candidate),"arabicEditorialMeasured":sum(x.get("arabicEditorial",{}).get("status")=="measured" for x in candidate),"arabicEditorialPassed":sum(bool(x.get("arabicEditorial",{}).get("passed")) for x in candidate)}
     (ROOT/"summary.json").write_text(json.dumps(summary,indent=2))
     print(json.dumps(summary,indent=2))
     if bad or basebad or confirmed or summary["cookieViolationCases"]:raise SystemExit(1)

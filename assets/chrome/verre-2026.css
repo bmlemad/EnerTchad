@@ -391,11 +391,19 @@ html:is(.et-plight,.et-jlight) {--et-ch-control-border:var(--et-ui-control-borde
   color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor!important;
   text-decoration:underline!important;text-underline-offset:.16em;
 }
+/* Lien éditorial RTL sur motif cartographique : éviter les rares creux de
+   contraste derrière les glyphes, sans retirer le motif ni changer les autres liens. */
+html[lang^="ar"] #main-content.et-home .pp-link[href$="#contenu-local"] {
+  color:var(--et-ui-link-strong-dark,#79bdfb)!important;-webkit-text-fill-color:currentColor!important;
+}
+html[lang^="ar"]:is(.et-plight,.et-jlight) #main-content.et-home .pp-link[href$="#contenu-local"] {
+  color:var(--et-ui-link-strong-light,#0e4e8a)!important;-webkit-text-fill-color:currentColor!important;
+}
 @media(forced-colors:active) {
   html {--et-ch-control-border:ButtonText!important}
   html:root #et-consent {background:Canvas!important;color:CanvasText!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html:root #et-consent :is(p,span,strong,em) {color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}
-  html:root #et-consent a,#main-content .ec-status > a[href$="#parcours"] {color:LinkText!important;-webkit-text-fill-color:LinkText!important}
+  html:root #et-consent a,#main-content .ec-status > a[href$="#parcours"],html[lang^="ar"]:root #main-content.et-home .pp-link[href$="#contenu-local"] {color:LinkText!important;-webkit-text-fill-color:LinkText!important}
   html:root #et-consent button {background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}
   html:root #et-consent :is(a,button):focus-visible,html:root #et-consent-settings:focus-visible {outline-color:Highlight!important}
 }
