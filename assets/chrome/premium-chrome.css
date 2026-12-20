@@ -1049,6 +1049,19 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   }
 }
 
+/* Fiche de document : la coquille porte le cadre, le lien et le bouton d'aperçu sont dedans.
+   La remise à nu du lien est posée dans les deux couches qui habillent .mod-card (et-glass, et-verre). */
+@layer et-glass{
+  #main-content .mod-doc-shell{box-sizing:border-box!important;padding:24px!important;border:1px solid var(--vc-filet,var(--et-glass-line))!important;border-radius:18px!important;background-color:var(--vc-verre,var(--et-glass-dense))!important;box-shadow:inset 0 1px 0 var(--vc-reflet,transparent),var(--vc-ombre,0 0 #0000)!important}
+  #main-content .mod-doc-shell>.mod-card:not(#_){flex:1 1 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  #main-content .mod-doc-shell>.mod-card:not(#_)::before{content:none!important}
+  #main-content .mod-doc-shell>.mod-preview{align-self:flex-start!important;min-height:44px!important}
+  @media(max-width:700px){#main-content .mod-doc-shell{padding:20px!important}}
+}
+@layer et-verre{
+  #main-content .mod-doc-shell>.mod-card:not(#_){flex:1 1 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  #main-content .mod-doc-shell>.mod-card:not(#_)::before{content:none!important}
+}
 /* et-modern:end */
 /* et-visual:start */
 @layer et-glass {
