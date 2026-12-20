@@ -37,9 +37,9 @@
  {
   "u": "/amont/eor",
   "t": "Récupération assistée · Exploration & Production",
-  "d": "Récupérer les barils que les champs matures laissent : récupération assistée à intrants locaux (ASP natron/neem, CSS) et reprise des blocs marginaux.",
+  "d": "Récupération assistée (EOR) : stratégie pilotée par EnerTchad et prestations techniques visées par STIM SA ; essais pilotes et moyens soumis à validation.",
   "s": "Exploration & Production",
-  "k": "Chaque point de récupération, c’est du brut en plus. Récupérer 2 à 3× plus de chaque réservoir. Le sous-sol tchadien recèle ce que l’industrie importe. Pourquoi le pétrole reste piégé — et comment on va le chercher. Le b"
+  "k": "Chaque point de récupération, c’est du brut en plus. Récupérer 2 à 3× plus de chaque réservoir. Le sous-sol tchadien recèle ce que l’industrie importe. Pourquoi le pétrole reste piégé — et comment on va le chercher. Le b STIM SA"
  },
  {
   "u": "/amont",
@@ -58,9 +58,9 @@
  {
   "u": "/amont/services-ep",
   "t": "Services parapétroliers · Exploration & Production",
-  "d": "Études et services amont envisagés : géosciences, forage, complétion, installations de surface, intégrité et maintenance. Périmètre et conditions à confirmer pour chaque mission.",
+  "d": "Catalogue OFS amont envisagé de STIM SA : géosciences, forage, complétion, installations, intégrité et maintenance, sous réserve de qualification.",
   "s": "Exploration & Production",
-  "k": "ingénierie services techniques études conception assistance technique projet pilote E&P OFS NGSC Next Gen Solutions Company artificial lift activation des puits"
+  "k": "ingénierie services techniques études conception assistance technique projet pilote E&P OFS NGSC Next Gen Solutions Company artificial lift activation des puits STIM SA integrated oilfield services"
  },
  {
   "u": "/aval/distribution",
@@ -1251,5 +1251,12 @@
   "d": "Programme en structuration, intégralement piloté par Galyam pour mutualiser et optimiser les ressources pétrolières au Tchad.",
   "s": "Site",
   "k": "déclaration qualification mise en relation valorisation suivi stocks équipements"
+ },
+ {
+  "u": "/stim/",
+  "t": "STIM SA — Services pétroliers intégrés",
+  "d": "Filiale d’EnerTchad : six pôles cibles de géosciences, services aux puits, optimisation et EOR, ingénierie, maintenance et technologies.",
+  "s": "Le Groupe",
+  "k": "STIM SA filiale Société des Technologies Industrielles et de Maintenance OFS services parapétroliers pétrole intégrés forage réservoir stimulation EOR maintenance O&M"
  }
 ]
