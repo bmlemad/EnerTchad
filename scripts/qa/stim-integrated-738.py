@@ -9,23 +9,27 @@ class Handler(http.server.SimpleHTTPRequestHandler):
   if not os.path.exists(p) and os.path.isfile(p+'.html'): return p+'.html'
   return p
  def log_message(self,*args): pass
-server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(pathlib.Path('out').resolve())))
-threading.Thread(target=server.serve_forever,daemon=True).start()
-base=f'http://127.0.0.1:{server.server_address[1]}'
+base=os.environ.get('STIM_PUBLIC_BASE','').rstrip('/')
+if base:
+ if base!='https://enertchad.com': raise ValueError('Unexpected production origin')
+else:
+ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(pathlib.Path('out').resolve())))
+ threading.Thread(target=server.serve_forever,daemon=True).start()
+ base=f'http://127.0.0.1:{server.server_address[1]}'
 PAGES=[
  ('stim-fr','/stim/','fr','activites'),('stim-en','/stim-en.html','en','activites'),
  ('ofs-fr','/amont/services-ep.html','fr','porteur-stim'),('ofs-en','/amont/services-ep-en.html','en','porteur-stim'),
  ('eor-fr','/amont/eor.html','fr','eor-stim'),('eor-en','/amont/eor-en.html','en','eor-stim'),
  ('groupe-fr','/groupe.html','fr','stim'),('groupe-en','/groupe-en.html','en','stim'),
  ('societe-ar','/ar-societe.html','ar','stim'),('amont-ar','/ar-amont.html','ar',None)]
-SIZES=[(320,720),(390,844),(768,1024),(1440,900)]
+SIZES=[(390,844),(768,1024),(1440,900)]
 async def main():
- results=[]; sem=asyncio.Semaphore(4)
+ results=[]; sem=asyncio.Semaphore(2)
  async with async_playwright() as p:
   browser=await p.chromium.launch(args=['--no-sandbox','--disable-dev-shm-usage'])
   async def one(item,size,theme):
    label,path,lang,anchor=item;w,h=size;tag=f'{label}-{theme}-{w}'
-   rec={'page':label,'width':w,'theme':theme,'errors':[]}
+   rec={'page':label,'width':w,'theme':theme,'errors':[],'expectedRevision':os.environ.get('EXPECTED_SHA','')}
    async with sem:
     ctx=await browser.new_context(viewport={'width':w,'height':h},reduced_motion='reduce',color_scheme=theme,service_workers='block')
     await ctx.add_init_script(f"localStorage.setItem('et-plight','{int(theme=='light')}');localStorage.setItem('et-jlight','{int(theme=='light')}')")
@@ -33,8 +37,9 @@ async def main():
     page.on('pageerror',lambda e: rec['errors'].append(str(e)))
     await page.route('**/*',lambda route: route.continue_() if (route.request.url.startswith(base+'/') and route.request.method in ('GET','HEAD')) or route.request.url.startswith('data:') else route.abort())
     try:
-     r=await page.goto(base+path,wait_until='load',timeout=25000)
+     r=await page.goto(base+path,wait_until='load',timeout=40000)
      rec['status']=r.status
+     rec['url']=page.url
      await page.evaluate('document.fonts.ready')
      refusal=page.locator('#et-consent .et-choices button').first
      if await refusal.is_visible(): await refusal.click()

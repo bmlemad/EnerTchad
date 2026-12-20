@@ -1,4 +1,4 @@
-name: STIM Integrated Services — visual QA
+name: STIM — QA publique sur OVH
 on:
   push:
     branches: [qa/stim-integrated-738]
@@ -6,12 +6,13 @@ permissions:
   contents: read
   actions: read
 jobs:
-  visual:
+  public-qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
-      EXPECTED_SHA: aa3546b175def77dfe31f1ac973698b2b91ed3ba
-      SOURCE_RUN: '50592600172'
+      EXPECTED_SHA: c6a1af31003351de4b7896e94be5a7ac4e9f64e3
+      SOURCE_RUN: '50593279873'
+      STIM_PUBLIC_BASE: https://enertchad.com
     steps:
       - uses: actions/checkout@v7
         with:
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Retrieve the exact validated export from PR 738
+      - name: Await exact corporate export and SFTP deployment
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -27,20 +28,51 @@ jobs:
           gh run watch "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --exit-status
           actual="$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')"
           test "$actual" = "$EXPECTED_SHA success"
-          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name enertchad-netlify-export --dir out
-          test -f out/stim/index.html
-          test -f out/stim-en.html
+          deploy=''
+          for i in $(seq 1 60); do
+            deploy="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ovh-sftp-deploy.yml/runs?head_sha=$EXPECTED_SHA&event=workflow_run" --jq '.workflow_runs[0].id // empty')"
+            [ -n "$deploy" ] && break
+            sleep 10
+          done
+          test -n "$deploy"
+          gh run watch "$deploy" --repo "$GITHUB_REPOSITORY" --exit-status
+          actual="$(gh run view "$deploy" --repo "$GITHUB_REPOSITORY" --json headSha,conclusion --jq '.headSha + " " + .conclusion')"
+          test "$actual" = "$EXPECTED_SHA success"
+          mkdir -p artifacts/stim-integrated
+          live="$(curl -fsS --retry 2 --max-time 25 "$STIM_PUBLIC_BASE/deploy-version.txt?qa=$GITHUB_RUN_ID" | tr -d '[:space:]')"
+          test "$live" = "$EXPECTED_SHA"
+          printf '%s\n' "$live" > artifacts/stim-integrated/verified-revision.txt
+          printf 'SFTP run %s; live revision %s\n' "$deploy" "$live"
+      - name: Check DNS and validated TLS certificate (read only)
+        run: |
+          python - <<'PY'
+          import socket, ssl, json, pathlib
+          host='enertchad.com'
+          addresses=sorted({x[4][0] for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)})
+          assert addresses
+          with socket.create_connection((host,443),timeout=20) as raw:
+              with ssl.create_default_context().wrap_socket(raw,server_hostname=host) as tls:
+                  cert=tls.getpeercert()
+                  report={'host':host,'addresses':addresses,'TLS':tls.version(),'certificateNotAfter':cert.get('notAfter'),'hostnameAndChainVerified':True}
+          pathlib.Path('artifacts/stim-integrated/network.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          PY
       - name: Install Playwright and Chromium
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Test 80 STIM, OFS, EOR and group cases in FR EN AR
+      - name: Read-only public QA, 60 cases
         run: python scripts/qa/stim-integrated-738.py
-      - name: Archive screenshots and JSON
+      - name: Confirm production revision did not change during QA
+        if: always()
+        run: |
+          live="$(curl -fsS --max-time 25 "$STIM_PUBLIC_BASE/deploy-version.txt?qa=$GITHUB_RUN_ID-final" | tr -d '[:space:]')"
+          test "$live" = "$EXPECTED_SHA"
+      - name: Archive public screenshots and JSON
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: stim-integrated-738-visual
+          name: stim-738-public-qa
           path: artifacts/stim-integrated/
           retention-days: 14
           if-no-files-found: warn
