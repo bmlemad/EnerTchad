@@ -23,9 +23,9 @@
  {
   "u": "/amont/eor-en",
   "t": "Enhanced oil recovery · Exploration & Production",
-  "d": "EnerTchad’s EOR programme: three method families, a five-criterion screening grid, sovereign chemistry from Chadian inputs — targeting +8–17% of OOIP.",
+  "d": "Enhanced oil recovery (EOR): strategy led by EnerTchad and technical services targeted by STIM SA; pilots and resources subject to approval.",
   "s": "Exploration & Production",
-  "k": "Every point of recovery is more crude. Recover 2 to 3× more from every reservoir. Chad’s subsoil holds what the industry imports. Why oil stays trapped — and how we go and get it. The right EOR is chosen in the data, not"
+  "k": "Every point of recovery is more crude. Recover 2 to 3× more from every reservoir. Chad’s subsoil holds what the industry imports. Why oil stays trapped — and how we go and get it. The right EOR is chosen in the data, not STIM SA"
  },
  {
   "u": "/amont/parc-en",
@@ -37,9 +37,9 @@
  {
   "u": "/amont/services-ep-en",
   "t": "Oilfield services (OFS) · Exploration & Production",
-  "d": "Proposed upstream studies and services: geosciences, drilling, completion, surface facilities, integrity and maintenance. Scope and terms are confirmed for each assignment.",
+  "d": "STIM SA’s proposed upstream OFS catalogue: geosciences, drilling, completion, facilities, integrity and maintenance, subject to qualification.",
   "s": "Exploration & Production",
-  "k": "engineering technical services studies design technical assistance project pilot E&P OFS NGSC Next Gen Solutions Company artificial lift well activation"
+  "k": "engineering technical services studies design technical assistance project pilot E&P OFS NGSC Next Gen Solutions Company artificial lift well activation STIM SA integrated oilfield services"
  },
  {
   "u": "/aval/distribution-en",
@@ -1237,5 +1237,12 @@
   "d": "Programme under development, fully operated by Galyam to pool and optimise oil and gas resources in Chad.",
   "s": "Site",
   "k": "declaration qualification matching recovery reporting inventory equipment"
+ },
+ {
+  "u": "/stim-en",
+  "t": "STIM SA — Integrated oilfield services",
+  "d": "EnerTchad subsidiary: six target service areas in geosciences, wells, optimisation and EOR, engineering, maintenance and technology.",
+  "s": "The Group",
+  "k": "STIM SA subsidiary Société des Technologies Industrielles et de Maintenance OFS oilfield services reservoir drilling completion well stimulation enhanced oil recovery EOR maintenance O&M"
  }
 ]
