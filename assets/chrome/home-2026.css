@@ -547,4 +547,12 @@ body.hm main :is(.hm-seg-k,.hm-maquette-tag):not(#a1):not(#a2):not(#a3):not(#a4)
 body.hm main .hm-flag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:.88rem!important}
 body.hm main :is(.hm-cible,.hm-seg-description):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:.94rem!important}
 body.hm .et-lead:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:1.15rem!important}
+/* 20 décembre 2026 (revue de design, cohérence) : les liens d'action en bas de section (Vision, Énergie et développement du
+   Tchad, Carnets, Impact, Équipes, Gouvernance) prennent tous le style du bouton secondaire du héros — filet d'1 px, sans
+   soulignement, sans fond ni ombre, 48 px de haut. Avant : boîtes blanches à ombre (Vision), liens soulignés ailleurs,
+   « Tous les Carnets » sans filet. Couleurs inchangées (chaque section garde la sienne). */
+body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6),
+body.hm main section a.et-secondary:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){display:inline-flex!important;align-items:center;min-height:48px!important;padding:10px 18px!important;border:1px solid color-mix(in srgb,currentColor 40%,transparent)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-decoration:none!important;font-weight:600!important}
+body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):is(:hover,:focus-visible):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6),
+body.hm main section a.et-secondary:is(:hover,:focus-visible):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){border-color:currentColor!important;text-decoration:underline!important;text-underline-offset:4px}
 }
