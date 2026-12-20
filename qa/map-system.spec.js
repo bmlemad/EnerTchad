@@ -22,6 +22,17 @@ for (const width of [320, 1440]) {
         await expect(map).toHaveAttribute('data-map-ready', 'true');
         await expect(map.locator('.et-map-legend')).toHaveCount(1);
         expect(await map.locator('.et-map-legend').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(14);
+        // 20 décembre 2026 (revue de design, accord du DG) : sur téléphone, la carte énergétique est une image fixe du pays
+        // entier — ni boutons de zoom, ni liste de repères, ni consigne de zoom ; le pays tient entier dans le cadre.
+        if (width <= 760 && (await map.getAttribute('data-et-map')) === 'energy') {
+          await expect(map.locator('.et-map-controls')).toBeHidden();
+          await expect(map.locator('.et-map-picker')).toBeHidden();
+          await expect(map.locator('.et-map-hint[id$="-hint"]')).toBeHidden();
+          const fit = await map.evaluate(el => { const v = el.querySelector('.et-map-viewport').getBoundingClientRect(), s = el.querySelector('.et-map-viewport > svg').getBoundingClientRect(); return { vw: v.width, vh: v.height, sw: s.width, sh: s.height }; });
+          expect(fit.sw).toBeLessThanOrEqual(fit.vw + 1); expect(fit.sh).toBeLessThanOrEqual(fit.vh + 1); expect(fit.vh).toBeGreaterThan(300);
+          expect(await map.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(2);
+          continue;
+        }
         const svg = map.locator('.et-map-viewport > svg');
         const initial = await svg.getAttribute('viewBox');
         await map.locator('[data-map-action="in"]').click();
