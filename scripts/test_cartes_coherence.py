@@ -89,6 +89,12 @@ for path in ('atlas/carte.html', 'atlas/carte-en.html'):
     if 'data-k="f_Rig-Rig"' not in s or '"f_Rig-Rig"' not in s:
         errors.append(f'{path} : Rig-Rig doit figurer comme champ')
 
+# 8. Repère « Projets régionaux » de l'accueil : les cinq dépôts (20 décembre 2026).
+for path, phrase in (('index.html', 'N’Djamena, Moundou et Abéché, relais de Sarh et Faya-Largeau'),
+                     ('index-en.html', 'N’Djamena, Moundou and Abéché, relay depots in Sarh and Faya-Largeau')):
+    if phrase not in read(path):
+        errors.append(f'{path} : le repère « Projets régionaux » doit citer les trois hubs et les deux relais')
+
 if errors:
     print('Cohérence des cartes : ÉCHEC')
     for e in errors:
