@@ -1,0 +1,143 @@
+name: Audit couleurs — public, lecture seule
+on:
+  push:
+    branches: [qa/color-audit-f9c62d3-20261220]
+    paths: ['.github/workflows/color-audit-public.yml']
+permissions:
+  contents: read
+concurrency:
+  group: color-audit-f9c62d3
+  cancel-in-progress: true
+jobs:
+  colors:
+    if: github.ref == 'refs/heads/qa/color-audit-f9c62d3-20261220'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SITE_URL: https://enertchad.com
+      EXPECTED_VERSION: f9c62d3a20d59ec5dc928bd7e75ca0503d8a6033
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verify exact public revision
+        run: |
+          mkdir -p artifacts/color-audit
+          actual="$(curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-before" | tr -d '\r\n')"
+          printf '%s\n' "$actual" | tee artifacts/color-audit/version-before.txt
+          test "$actual" = "$EXPECTED_VERSION"
+      - name: Test static contrast guardrails
+        run: |
+          set -o pipefail
+          python scripts/test_verre_clair_contrast.py | tee artifacts/color-audit/static-contrast.txt
+      - name: Install isolated color QA tools
+        run: |
+          python -m pip install playwright==1.56.0 pillow numpy
+          python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/color-axe --no-save --package-lock=false axe-core@4.10.3
+      - name: Audit actual rendered colors and capture evidence
+        run: |
+          cat > /tmp/color_audit.py <<'PY'
+          import asyncio, json, io, os, re, collections
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image
+          from playwright.async_api import async_playwright
+          out=Path('artifacts/color-audit'); out.mkdir(exist_ok=True,parents=True)
+          base=os.environ['SITE_URL']
+          axe_source=Path('/tmp/color-axe/node_modules/axe-core/axe.min.js').read_text()
+          pages=[('home-fr','/','fr'),('home-en','/index-en','en'),('home-ar','/ar','ar'),
+                 ('atlas','/atlas/carte','fr'),('boutique','/aval/boutique','fr'),('clients','/clients','fr'),
+                 ('galyam','/achats','fr'),('stim','/stim/','fr')]
+          results=[]
+          def lum(a):
+              x=np.asarray(a)/255.
+              return np.sum(np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4)*[.2126,.7152,.0722],axis=-1)
+          async def audit(page):
+              a=await page.evaluate("""async()=>{const a=await axe.run(document,{runOnly:{type:'rule',values:['color-contrast','link-in-text-block']}});const pack=v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary||'',checks:[...(n.any||[]),...(n.all||[]),...(n.none||[])].map(c=>({id:c.id,message:c.message,data:c.data}))}))});return {violations:a.violations.map(pack),incomplete:a.incomplete.map(pack),passRules:a.passes.map(v=>v.id)}}""")
+              return a
+          async def title_sample(page,key):
+              h=page.locator('h1').first
+              if not await h.count():return {'status':'not-measured','reason':'no h1'}
+              try:
+                  await h.scroll_into_view_if_needed()
+                  await page.wait_for_timeout(200)
+                  p=await h.evaluate("""e=>{let s=getComputedStyle(e),c=document.createElement('canvas');c.width=c.height=1;let x=c.getContext('2d');x.fillStyle=s.webkitTextFillColor||s.color;x.fillRect(0,0,1,1);return {text:e.innerText.slice(0,220),color:s.webkitTextFillColor||s.color,rgba:[...x.getImageData(0,0,1,1).data],size:parseFloat(s.fontSize),weight:parseInt(s.fontWeight),clip:s.backgroundClip,mixed:[...e.querySelectorAll('span,em,strong,a')].some(n=>getComputedStyle(n).webkitTextFillColor!==s.webkitTextFillColor)}}""")
+                  if p['rgba'][3]!=255 or p['clip']=='text' or p['mixed']:return {'status':'not-measured','reason':'mixed/translucent/gradient foreground',**p}
+                  orig=await h.screenshot(animations='disabled',timeout=15000)
+                  old=await h.evaluate("""e=>{const old=e.getAttribute('style');e.style.setProperty('color','transparent','important');e.style.setProperty('-webkit-text-fill-color','transparent','important');e.style.setProperty('text-shadow','none','important');return old}""")
+                  try: hidden=await h.screenshot(animations='disabled',timeout=15000)
+                  finally: await h.evaluate("(e,old)=>old===null?e.removeAttribute('style'):e.setAttribute('style',old)",old)
+                  a=np.asarray(Image.open(io.BytesIO(orig)).convert('RGB'),dtype=float)
+                  b=np.asarray(Image.open(io.BytesIO(hidden)).convert('RGB'),dtype=float)
+                  if a.shape!=b.shape:return {'status':'not-measured','reason':'screenshot size changed',**p}
+                  fg=np.array(p['rgba'][:3]);mask=(np.linalg.norm(a-b,axis=-1)>12)&(np.linalg.norm(a-fg,axis=-1)<55)
+                  if int(mask.sum())<100:return {'status':'not-measured','reason':'insufficient glyph sample',**p}
+                  l=lum(b[mask]);f=lum(fg);ratio=(np.maximum(f,l)+.05)/(np.minimum(f,l)+.05)
+                  threshold=3 if p['size']>=24 or (p['size']>=18.67 and p['weight']>=700) else 4.5
+                  (out/(key+'-h1.png')).write_bytes(orig);(out/(key+'-h1-bg.png')).write_bytes(hidden)
+                  return {'status':'measured',**p,'pixels':int(mask.sum()),'min':round(float(ratio.min()),3),'p05':round(float(np.percentile(ratio,5)),3),'threshold':threshold,'pass':bool(ratio.min()>=threshold)}
+              except Exception as e:return {'status':'not-measured','reason':str(e)[:400]}
+          async def main():
+            async with async_playwright() as pw:
+              browser=await pw.chromium.launch()
+              for label,path,lang in pages:
+                sizes=[390,1440]+([768] if label in ('home-fr','home-ar') else [])
+                for w in sizes:
+                  for theme in ('light','dark'):
+                    key=f'{label}-{w}-{theme}';r={'page':label,'path':path,'expectedLang':lang,'width':w,'theme':theme,'errors':[]}
+                    ctx=await browser.new_context(viewport={'width':w,'height':900},color_scheme=theme,reduced_motion='reduce',service_workers='block',device_scale_factor=1)
+                    await ctx.add_init_script("localStorage.setItem('et-plight','"+('1' if theme=='light' else '0')+"');localStorage.setItem('et-jlight','"+('1' if theme=='light' else '0')+"')")
+                    page=await ctx.new_page()
+                    page.on('pageerror',lambda e:r['errors'].append(str(e)))
+                    await page.route('**/*',lambda x:x.continue_() if x.request.method in ('GET','HEAD') and (x.request.url.startswith(base+'/') or x.request.url.startswith('data:')) else x.abort())
+                    try:
+                      resp=await page.goto(base+path,wait_until='load',timeout=45000)
+                      r['status']=resp.status;r['finalURL']=page.url
+                      assert resp.status==200,resp.status
+                      await page.evaluate('document.fonts.ready')
+                      await page.evaluate(axe_source)
+                      refusal=page.locator('#et-consent .et-choices button').first
+                      r['cookieVisible']=await refusal.is_visible()
+                      if r['cookieVisible'] and w==390 and label in ('home-fr','home-en','home-ar','boutique'):
+                        r['cookieContrast']=await audit(page)
+                        await page.screenshot(path=str(out/(key+'-consent.png')),animations='disabled')
+                      if r['cookieVisible']:await refusal.click()
+                      await page.evaluate('window.scrollTo(0,0)')
+                      r['dom']=await page.evaluate("""()=>{const root=document.documentElement,rs=getComputedStyle(root);const tokens=['--et-ink','--et-ink-2','--et-surface','--et-surface-alt','--et-gold','--et-gold-ink','--et-ui-ink','--et-ui-muted','--et-ui-surface','--et-ui-action','--et-ui-action-text','--et-ui-focus','--vc-fond','--vc-verre'];const selectors={'body':'body','nav':'header,.nav','heading':'h1','paragraph':'main p','link':'main p a','action':'main .pp-btn,main .ec-primary,main .btn,main button','card':'main .hm-card,main .ec-offer,main .pp-box','footer':'footer','status':'main .im-status'};const visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'};const samples={};for(const [name,sel] of Object.entries(selectors)){const e=[...document.querySelectorAll(sel)].find(visible);if(e){let s=getComputedStyle(e);samples[name]={text:e.innerText?.trim().slice(0,80)||'',color:s.color,background:s.backgroundColor,backgroundImage:s.backgroundImage.slice(0,220),border:s.borderColor,filter:s.backdropFilter,fontSize:s.fontSize}}}return {lang:root.lang,dir:root.dir,light:root.classList.contains('et-plight'),journalLight:root.classList.contains('et-jlight'),viewport:innerWidth,scrollWidth:root.scrollWidth,tokens:Object.fromEntries(tokens.map(k=>[k,rs.getPropertyValue(k).trim()])),samples}}""")
+                      r['technicalPass']=r['dom']['lang'].startswith(lang) and (r['dom']['light'] or r['dom']['journalLight'])==(theme=='light') and (lang!='ar' or r['dom']['dir']=='rtl') and r['dom']['scrollWidth']<=w+2
+                      r['contrast']=await audit(page)
+                      await page.screenshot(path=str(out/(key+'.png')),animations='disabled',timeout=15000)
+                      await page.evaluate("window.scrollTo(0,Math.min(innerHeight,document.documentElement.scrollHeight-innerHeight))")
+                      await page.wait_for_timeout(150)
+                      await page.screenshot(path=str(out/(key+'-content.png')),animations='disabled',timeout=15000)
+                      r['title']=await title_sample(page,key)
+                    except Exception as e:r.update(error=str(e)[:700],technicalPass=False)
+                    finally:
+                      await ctx.close();results.append(r)
+                      (out/'results.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+                      print(key,r.get('status'),r.get('technicalPass'),[v['id'] for v in r.get('contrast',{}).get('violations',[])],r.get('title',{}).get('min'),r.get('error',''),flush=True)
+              await browser.close()
+            print(f'{len(results)} cases, {sum(bool(r.get("technicalPass")) for r in results)} technical passes; {sum("contrast" in r for r in results)} contrast scans')
+            if any(not r.get('technicalPass') or 'contrast' not in r for r in results):raise SystemExit(1)
+          asyncio.run(main())
+          PY
+          python /tmp/color_audit.py
+      - name: Verify production revision unchanged
+        if: always()
+        run: |
+          actual="$(curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "$SITE_URL/deploy-version.txt?qa=$GITHUB_RUN_ID-after" | tr -d '\r\n')"
+          printf '%s\n' "$actual" | tee artifacts/color-audit/version-after.txt
+          test "$actual" = "$EXPECTED_VERSION"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: enertchad-color-audit
+          path: artifacts/color-audit/
+          retention-days: 14
