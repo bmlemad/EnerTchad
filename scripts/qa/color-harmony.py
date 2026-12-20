@@ -153,7 +153,7 @@ async def one(browser,base,kind,label,path,lang,width,theme,sem):
             editorial=page.locator('#main-content.et-home .pp-link[href$="#contenu-local"]').first
             rec["arabicEditorial"]=await sample_text(editorial,key+"-arabic-editorial")
             assert rec["arabicEditorial"].get("passed"),rec["arabicEditorial"]
-            assert rec["arabicEditorial"]["rgba"]==([14,78,138,255] if theme=="light" else [121,189,251,255]),rec["arabicEditorial"]
+            assert rec["arabicEditorial"]["rgba"]==([14,78,138,255] if theme=="light" else [145,206,255,255]),rec["arabicEditorial"]
         if label in CONTROL and width in (390,1440):
             rec["control"]=await control(page,CONTROL[label],key,theme)
             assert rec["control"]["expectedBorder"],rec["control"]

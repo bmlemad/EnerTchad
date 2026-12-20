@@ -394,7 +394,7 @@ html:is(.et-plight,.et-jlight) {--et-ch-control-border:var(--et-ui-control-borde
 /* Lien éditorial RTL sur motif cartographique : éviter les rares creux de
    contraste derrière les glyphes, sans retirer le motif ni changer les autres liens. */
 html[lang^="ar"] #main-content.et-home .pp-link[href$="#contenu-local"] {
-  color:var(--et-ui-link-strong-dark,#79bdfb)!important;-webkit-text-fill-color:currentColor!important;
+  color:var(--et-ui-link-strong-dark,#91ceff)!important;-webkit-text-fill-color:currentColor!important;
 }
 html[lang^="ar"]:is(.et-plight,.et-jlight) #main-content.et-home .pp-link[href$="#contenu-local"] {
   color:var(--et-ui-link-strong-light,#0e4e8a)!important;-webkit-text-fill-color:currentColor!important;
