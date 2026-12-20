@@ -248,14 +248,17 @@ html.et-plight {
   --et-premium-control:rgba(255,255,255,.88);
   --et-premium-control-text:#102a2a;
 }
+/* 20 décembre 2026 (QA du design, choix du DG sur aperçus) : angles droits de 2 px pour tous les boutons de l'en-tête,
+   comme le référentiel (docs/design-system.md) ; les capsules de 999 px sont retirées. */
 #nav :is(.et-theme-hdr,.nav-search,.nav-tog,.nx-lang,.nx-langx),header.arh :is(.arh-theme,.arh-tog) {
-  border-radius:999px!important;
+  border-radius:2px!important;
   background-color:var(--et-premium-control)!important;
   color:var(--et-premium-control-text)!important;
   -webkit-text-fill-color:currentColor!important;
   box-shadow:inset 0 1px 0 var(--vc-reflet),inset 0 0 0 1px var(--vc-filet)!important;
 }
 #nav :is(.nx-invest,.et-al-invest),header.arh .arh-cta {
+  border-radius:2px!important;
   background:var(--et-premium-petrol)!important;
   color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
@@ -327,9 +330,13 @@ html.et-plight #main-content :is(.ec-primary,.gp-button:not(.gp-secondary)) {
 
 /* Flat introductions are tinted as a whole; maps and photographs keep their
    original colours and overlays. */
+/* 20 décembre 2026 (QA du design, choix du DG sur aperçus) : une seule teinte sombre pour les bandeaux de tête,
+   le bleu nuit de l'accueil (--et-c-encre-nuit) au lieu du vert pétrole. */
 #main-content .atlas-hero,#main-content .pp-hero.pp-hero-s {
-  background-color:var(--et-premium-petrol)!important;
+  background-color:var(--et-c-encre-nuit,#0a1a2f)!important;
 }
+/* Onglets des sous-sites (Atlas, Espace clients) : mêmes angles droits que l'en-tête. */
+html[data-et-space] #nav :is(.et-al-links,.et-al-links>a,.et-al-pill) {border-radius:2px!important}
 html[data-et-space].et-plight #nav .et-al-links>a[aria-current=page] {
   background:#007f73!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
 }

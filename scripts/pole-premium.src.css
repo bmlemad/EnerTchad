@@ -47,11 +47,11 @@
 @M a:focus-visible,@M summary:focus-visible{outline:2px solid var(--pp-gold);outline-offset:4px}
 
 /* Heros */
-@M .pp-hero{position:relative;min-height:clamp(640px,88svh,880px);display:grid;align-items:end;padding:0;margin:0;background:var(--et-abyss,#07111F);color:var(--et-white,#fff);overflow:hidden;border:0;border-radius:0;box-shadow:none}
+@M .pp-hero{position:relative;min-height:clamp(640px,88svh,880px);display:grid;align-items:end;padding:0;margin:0;background:var(--et-c-encre-nuit,#0a1a2f);color:var(--et-white,#fff);overflow:hidden;border:0;border-radius:0;box-shadow:none}
 @M .pp-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 @M .pp-hero::before{content:"";position:absolute;inset:0;z-index:1;background:
-  linear-gradient(90deg,rgba(7,17,31,.86) 0%,rgba(7,17,31,.5) 48%,rgba(7,17,31,.08) 78%),
-  linear-gradient(180deg,rgba(7,17,31,.5) 0%,rgba(7,17,31,0) 30%,rgba(7,17,31,.25) 62%,rgba(7,17,31,.95) 100%)}
+  linear-gradient(90deg,rgba(10,26,47,.86) 0%,rgba(10,26,47,.5) 48%,rgba(10,26,47,.08) 78%),
+  linear-gradient(180deg,rgba(10,26,47,.5) 0%,rgba(10,26,47,0) 30%,rgba(10,26,47,.25) 62%,rgba(10,26,47,.95) 100%)}
 @M .pp-hero .pp-wrap{position:relative;z-index:2;width:100%;display:grid;gap:20px;padding-top:190px;padding-bottom:0}
 @M .pp-crumb{background:none;border:0;box-shadow:none;padding:0;margin:0;position:static;width:auto;height:auto;min-height:0;display:flex;flex-wrap:wrap;gap:8px 10px;font-size:.84rem;color:rgba(255,255,255,.78)}
 @M .pp-crumb a{color:rgba(255,255,255,.9);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
@@ -395,8 +395,8 @@
 @M #boutique .pc-pack option{color:var(--pp-ink);background:var(--pp-paper)}
 
 /* Heros sobre (pages de reference et d information legale) : bandeau nuit sans photo */
-@M .pp-hero-plain{min-height:0;background:var(--et-abyss,#07111F);border-bottom:1px solid rgba(217,181,103,.45)}
-@M .pp-hero-plain::before{background:radial-gradient(120% 140% at 85% 0%,rgba(217,181,103,.10) 0%,rgba(7,17,31,0) 55%)}
+@M .pp-hero-plain{min-height:0;background:var(--et-c-encre-nuit,#0a1a2f);border-bottom:1px solid rgba(217,181,103,.45)}
+@M .pp-hero-plain::before{background:radial-gradient(120% 140% at 85% 0%,rgba(217,181,103,.10) 0%,rgba(10,26,47,0) 55%)}
 @M .pp-hero-plain .pp-wrap{padding-top:clamp(132px,14vw,168px);padding-bottom:clamp(40px,5vw,64px)}
 @M .pp-hero-plain h1{font-size:clamp(2.4rem,5vw,4.4rem);max-width:20ch}
 
