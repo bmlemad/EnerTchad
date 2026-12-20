@@ -41,6 +41,9 @@ for (const width of [390, 1440]) {
       if (kind === 'cadastre') {
         await expect(picker.locator('option', { hasText: /Moussoro/i })).toHaveCount(1);
         await expect(note).toContainText(en ? /petroleum block/i : /bloc pétrolier/i);
+      } else if (kind === 'energy' && width <= 760) {
+        // 20 décembre 2026 : carte fixe sur téléphone (pas de liste de repères) ; le repère Rig-Rig reste dessiné.
+        await expect(map.locator('.et-map-viewport svg text', { hasText: 'Rig-Rig' })).toHaveCount(1);
       } else {
         const option = picker.locator('option', { hasText: en ? /Rig-Rig.*First proposed/i : /Rig-Rig.*Premier site envisagé/i });
         await picker.selectOption(await option.getAttribute('value'));

@@ -32,7 +32,9 @@ test('all shared headers keep unique controls, one current section and contact d
   assert(links.filter(n=>n.attribs['aria-current']).length<=1,file+' current section');
   for (const placement of ['mobile','desktop']) {
    const audience=all.find(n=>n.attribs?.class===`et-audience-links et-audience-${placement}`);
-   assert.deepEqual(audience?.children.filter(n=>n.name==='a').map(n=>n.attribs.href),nav.audiences[lang].links.map(l=>l[1]),file);
+   // 20 décembre 2026 (revue de design, accord du DG) : sur ordinateur, Fournisseurs quitte la bande et Espace clients la rejoint.
+   const expected=placement==='desktop'?[...nav.audiences[lang].links.map(l=>l[1]).filter(h=>!/^\/achats(?:-en)?$/.test(h)),nav.header[lang].client[1]]:nav.audiences[lang].links.map(l=>l[1]);
+   assert.deepEqual(audience?.children.filter(n=>n.name==='a').map(n=>n.attribs.href),expected,file);
   }
   const toggles=all.filter(n=>n.attribs?.class==='et-sub-tog');assert.equal(toggles.length,3,file);
   for(const t of toggles)assert.equal(all.filter(n=>n.attribs?.id===t.attribs['aria-controls']).length,1,file+' panel');
