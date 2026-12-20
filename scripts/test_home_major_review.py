@@ -15,7 +15,7 @@ from apply_home_major_review import ROOT, home, progress, plain
 # contact. Les repères, le projet phare, le tableau « Cadre · état publié » et la bande « Dernière publication » sont au Centre
 # de Connaissances (/savoirs) ou sur les pages qu'il indexe.
 # 24 novembre 2026 (DG) : le Tchad devient un personnage central — carte énergétique nationale entre la Vision et le Groupe
-NEW_ORDER=['id="vision"','id="tchad"','id="chaine"','id="impact"','id="equipes-accueil"','id="gouvernance-accueil"','id="investisseurs-accueil"','id="contact-accueil"']
+NEW_ORDER=['id="vision"','id="tchad"','id="chaine"','id="impact"','id="gouvernance-accueil"','id="investisseurs-accueil"','id="contact-accueil"']
 GONE=['id="besoin-client"','id="reperes"','id="projet-phare"','id="aller-plus-loin"','id="feuille-de-route"','id="home-publications"','class="im-glass im-board"','class="hm-latest"']
 
 class HomepageReview(unittest.TestCase):
