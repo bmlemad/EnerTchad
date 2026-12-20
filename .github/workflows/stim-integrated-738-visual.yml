@@ -1,4 +1,4 @@
-name: STIM — Lighthouse et accessibilité publique
+name: STIM — Lighthouse et accessibilité publique (CSP intacte)
 on:
   push:
     branches: [qa/stim-integrated-738]
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      EXPECTED_SHA: c6a1af31003351de4b7896e94be5a7ac4e9f64e3
+      EXPECTED_SHA: 522042f62b28fd7a6db1ab727936ed15e678b1fa
       PUBLIC_ORIGIN: https://enertchad.com
     steps:
       - uses: actions/checkout@v7
