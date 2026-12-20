@@ -536,3 +536,15 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 | `--et-c-brume` | #f5f7fa | #f5f7fa |
 | `--et-c-ciel` | #eaf0f8 | #eaf0f8 |
 | `--et-c-creme` | #faf7f1 | #faf7f1 |
+
+## Une teinte de bandeau, des angles droits (20 décembre 2026, QA du design, choix du DG sur aperçus)
+
+- **Bandeaux de tête** : une seule teinte sombre, le bleu nuit de l'accueil `--et-c-encre-nuit` (#0a1a2f). Avant : vert pétrole
+  #102a2a sur les pages institutionnelles et l'Atlas, presque noir #07111f sur les pages de segments. Modifié :
+  `verre-2026.css` (`.atlas-hero`, `.pp-hero.pp-hero-s`), `pole-premium.css` et `scripts/pole-premium.src.css` (`.pp-hero`,
+  son voile `::before` teinté en bleu nuit à la même opacité, `.pp-hero-plain`, bandeau mobile `header[data-et-bg-layout]`),
+  avec les copies des 29 jeux de CSS critique et leur empreinte. Les photos et leur cadrage ne changent pas.
+  Non modifiés : le bandeau de l'accueil en thème sombre (`--hm-band`, presque noir, propre à l'accueil) et l'accueil arabe (#101a2c).
+- **Boutons de l'en-tête** : angles droits de 2 px, comme les actions du contrat (arêtes vives) : langues, thème, recherche,
+  menu mobile, « Présenter un besoin », raccourcis Investisseurs / Presse / Espace clients, onglets des sous-sites Atlas et
+  Espace clients. Les capsules de 999 px de `verre-2026.css` sont retirées.
