@@ -537,6 +537,8 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 | `--et-c-ciel` | #eaf0f8 | #eaf0f8 |
 | `--et-c-creme` | #faf7f1 | #faf7f1 |
 
+- **21 décembre 2026** : même conversion pour `x_cd256286824c.css` (accueils FR et EN, 99 emplois) et `bundle_head_b2.css` (237 pages, 29 emplois, avec ses 27 copies de CSS critique et leur empreinte). Les couleurs déjà écrites en `var(--…,#hex)` ne sont pas reconverties ; `@property` n'est pas touché. Rendu identique au pixel sur les accueils FR/EN, Groupe et Contact (clair/sombre, 1440/390).
+
 ## Une teinte de bandeau, des angles droits (20 décembre 2026, QA du design, choix du DG sur aperçus)
 
 - **Bandeaux de tête** : une seule teinte sombre, le bleu nuit de l'accueil `--et-c-encre-nuit` (#0a1a2f). Avant : vert pétrole
