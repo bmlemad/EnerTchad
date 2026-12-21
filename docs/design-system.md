@@ -689,3 +689,27 @@ la liste repliée « Le Tchad » à 390 px apparaît aussi d'un chargement à l'
 déplacées (365, 395, 470, 690, 764, 830, 870, 910, 990, 1 030, 1 090, 1 190, 1 330, 1 390, 1 455 px), aucun débordement
 horizontal nouveau sur 15 pages.
 
+## CSS écrit dans les pages : pilote d'extraction mesuré, non retenu (21 décembre 2026, choix du DG)
+
+Mesure sur 360 pages construites : 207 Ko de CSS écrit dans chaque page (médiane), dont 101 Ko de CSS critique posé
+exprès pour le premier affichage (jeux de `scripts/critical`). Le reste pourrait sortir en feuilles partagées : 10 à
+16 Ko compressés de HTML en moins par page vue (Atlas 6 Ko, verre 4 Ko, blocs « fusion » 3 Ko, blocs de l'en-tête 3 Ko),
+contre une à quatre requêtes de plus à la première visite.
+
+Pilote (non fusionné) : bloc `atlas-space-style` (35 Ko, identique sur les 16 pages sources de l'Atlas) et blocs de
+l'en-tête (`et-main-nav`, `et-sub-css`, `corporate-architecture-css`) remplacés par des feuilles partagées, bloquantes à
+la même place, hors des jeux critiques. Rendu identique à main (1 440 et 390 px, deux thèmes). Vitesse mesurée sur un
+serveur aux en-têtes de production (gzip, cache d'un an des feuilles versionnées), mobile 390 px, 150 ms d'aller-retour,
+1,6 Mb/s, processeur ralenti ×4, médiane de 9 à 15 chargements :
+
+| Page | Première visite, LCP | Visite suivante, LCP |
+|---|---|---|
+| Le Groupe | 964 → 1 068 ms | 596 → 592 ms |
+| Accueil | — | 364 → 416 ms |
+| Atlas, cadre sectoriel | 608 → 800 ms | 376 → 412 ms |
+
+Le premier affichage (FCP) arrive 100 à 290 ms plus tôt sur Le Groupe et l'accueil, mais le contenu principal (LCP) non ;
+sur l'Atlas tout est plus lent (un aller-retour de plus avant l'affichage). Le CSS écrit dans la page se compresse bien et
+ne coûte aucune requête : il reste dans les pages. Action 3 de l'audit close comme « mesurée, non rentable ». À refaire
+seulement si les blocs dépassent nettement ces tailles ou si la page passe en HTTP/3 avec préchargement.
+
