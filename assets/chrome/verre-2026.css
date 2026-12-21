@@ -421,5 +421,17 @@ html[lang^="ar"] #main-content#main-content#main-content .et-segments>article {b
 #main-content#main-content#main-content :is(.im-glass .pp-cell,.vi-band .pp-cell,.hm-impact>li,.hm-seg-body) {
   border:1px solid rgba(255,255,255,.16)!important;border-radius:18px!important;box-shadow:none!important;
 }
+/* États du bouton et de la carte cliquable (21 décembre 2026, fiches composants de la page Charte) :
+   appui = le bouton s'enfonce d'un pixel et fonce légèrement ; désactivé = 45 % d'opacité, curseur interdit ;
+   carte cliquable = filet or au survol et au focus (le soulèvement des grilles reste celui des feuilles). */
+#main-content#main-content#main-content :is(.pp-btn,.et-primary,.et-secondary,.ec-primary,.mod-button,#ctSend,.isv-cta,.fl-cta):active {
+  transform:translateY(1px)!important;box-shadow:none!important;filter:brightness(.92)!important;
+}
+#main-content#main-content#main-content :is(.pp-btn,.et-primary,.et-secondary,.ec-primary,.mod-button,#ctSend,.isv-cta,.fl-cta):is(:disabled,[aria-disabled="true"]) {
+  opacity:.45!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important;filter:none!important;
+}
+#main-content#main-content#main-content :is(a.pp-cell,a.atlas-card,a.ec-offer):is(:hover,:focus-visible) {
+  border-color:#D4A64A!important;
+}
 
 }
