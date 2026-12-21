@@ -460,4 +460,10 @@ html.et-plight:not(#z1):not(#z2):not(#z3):not(#z4) :is(.et-hero .hm-verre,#impac
    restent en pilule. */
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.prt560>a,.prt560>button,.ct-fold>div>a,.pc-add,.cart-btn,#p-go.pgo467,.sec-next>a,.atc-ctrls>.atc-btn) {border-radius:0!important}
 
+/* Or unique sur les boutons d'action de la Boutique, menu plat du configurateur (21 décembre 2026, aperçu validé par le DG) :
+   « Ajouter », « Ma demande de devis » et « Demander mon devis » prennent l'or du bouton unifié (#D4A64A, texte #102A2A) ;
+   le configurateur, qui charge une ancienne série de feuilles, garde les liens d'en-tête plats des autres pages. */
+:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-add,#oCta,.cart-btn) {background:#D4A64A!important;background-image:none!important;color:#102A2A!important;-webkit-text-fill-color:#102A2A!important;border-color:#D4A64A!important}
+html:has(link[href*="/ios_hb1.css"]):not(#z1):not(#z2):not(#z3):not(#z4) #nav a.nav-trigger {background:none!important;border-color:transparent!important;border-radius:0!important;font-family:Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:500!important}
+
 }
