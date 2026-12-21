@@ -15,7 +15,7 @@ main :is(.pp-chips, .pp-syn) a {
   text-decoration-color: currentColor !important;
 }
 /* Variante claire des liens d'action (posée par le gabarit sur les scènes sombres) : toujours le bleu clair. */
-main a.pp-link.pp-link-l { color: #5AA7F0 !important; }
+main a.pp-link.pp-link-l { color: var(--et-c-bleu-clair,#5AA7F0) !important; }
 main a.pp-link > span,
 main :is(.pp-chips, .pp-syn) a > span { color: inherit !important; }
 .im-status.im-status-fait {

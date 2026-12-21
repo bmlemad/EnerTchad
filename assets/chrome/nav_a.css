@@ -614,12 +614,12 @@ html.et-plight:not([lang="ar"]) .plmap-li-raffinerie::before, html.et-jlight:not
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .pole-subnav:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plmap-svg:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) footer:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){
-    background-color:#FAF7F1 !important;
+    background-color:var(--et-c-creme,#FAF7F1) !important;
   }
   html:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) #ckn:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) #nezBar:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .nav-links:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){
-    background-color:#0B1422 !important;
+    background-color:var(--et-c-encre,#0B1422) !important;
   }
   html:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .rootland:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .subland:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
@@ -639,7 +639,7 @@ html.et-plight:not([lang="ar"]) .plmap-li-raffinerie::before, html.et-jlight:not
   html.et-jlight:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .subland:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html.et-plight:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .diapo:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html.et-jlight:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .diapo:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){
-    background-color:#FAF7F1 !important;
+    background-color:var(--et-c-creme,#FAF7F1) !important;
   }
 }
 .plc-card[data-plc] .plc-arr{transform:none !important}
@@ -748,7 +748,7 @@ html:is(.et-plight,.et-jlight) body.hm #cta-band .cb-in{
   html:not(.et-plight):not(.et-jlight) body.hm #cta-band .cb-in{ background-color:#0D1626;
     -webkit-backdrop-filter:none; backdrop-filter:none }
   html:is(.et-plight,.et-jlight) body.hm #coeurs .t550-p,
-  html:is(.et-plight,.et-jlight) body.hm #cta-band .cb-in{ background-color:#FAF7F1;
+  html:is(.et-plight,.et-jlight) body.hm #cta-band .cb-in{ background-color:var(--et-c-creme,#FAF7F1);
     -webkit-backdrop-filter:none; backdrop-filter:none }
 }
 html:is(.et-plight,.et-jlight) body.hm:not(#_):not(#__):not(#___) main:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){
@@ -873,8 +873,8 @@ html.et-plight:not([lang="ar"]) .plmap-land, html.et-jlight:not([lang="ar"]) .pl
 html.et-plight:not([lang="ar"]) .plmap-lake, html.et-jlight:not([lang="ar"]) .plmap-lake{fill:rgba(16,64,111,.20)}
 html.et-plight:not([lang="ar"]) .plmap-cty, html.et-jlight:not([lang="ar"]) .plmap-cty{fill:rgba(11,20,34,.42)}
 @media (min-width:1241px) and (max-width:1379px){.nav-links>.nav-item>.nav-trigger>.nxdot{display:none}}
-html:is(.et-plight,.et-jlight) nav.corp-nav a{color:#2A3648}
-html:is(.et-plight,.et-jlight) nav.corp-nav a:is(.on,:hover){color:#10161F}
+html:is(.et-plight,.et-jlight) nav.corp-nav a{color:var(--et-c-ardoise,#2A3648)}
+html:is(.et-plight,.et-jlight) nav.corp-nav a:is(.on,:hover){color:var(--et-c-encre-profonde,#10161F)}
 @media (max-width:1240px){.nav-links>.nav-item>.nav-trigger{justify-content:flex-start;text-align:start}.nav-links>.nav-item>.nav-trigger>svg{margin-inline-start:auto}}
 @font-face{font-family:InterRepli;src:local("Roboto"),local("Roboto Regular"),local("Roboto-Regular");font-weight:400 500;size-adjust:107.4%;ascent-override:90.2%;descent-override:22.46%;line-gap-override:0%}@font-face{font-family:InterRepli;src:local("Roboto Bold"),local("Roboto-Bold");font-weight:600 700;size-adjust:108.4%;ascent-override:89.37%;descent-override:22.25%;line-gap-override:0%}@font-face{font-family:'Inter';src:url('/assets/fonts/Inter-latin.woff2') format('woff2');font-weight:400 700;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Inter';src:url('/assets/fonts/Inter-latin-ext.woff2') format('woff2');font-weight:400 700;font-display:optional;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}

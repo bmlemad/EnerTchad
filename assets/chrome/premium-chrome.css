@@ -31,7 +31,7 @@
   footer.pft .et-footer-pending a {display:inline-flex!important;align-items:center;min-height:44px;font-size:.88rem}
   footer.pft [data-social="youtube"] {padding:6px 12px!important;margin:8px auto!important;font-size:12px!important}
   footer.pft [data-social="youtube"] svg {width:21px!important;height:15px!important}
-  footer.pft #et-consent-settings {background:#172638!important;color:#f5f7fa!important;border-color:#718095!important;font-size:13px!important;margin:8px auto!important;min-height:44px}
+  footer.pft #et-consent-settings {background:#172638!important;color:var(--et-c-brume,#f5f7fa)!important;border-color:#718095!important;font-size:13px!important;margin:8px auto!important;min-height:44px}
 }
 /* header-footer-review:end */
 
@@ -827,7 +827,7 @@ html .et-dr-filters button{font-size:.75rem}
 html .dash-stations>div>div[style*="font-size:.66rem"]{font-size:.72rem}
 html main :is(th,.pp-cell) small{font-size:inherit}
 
-html footer .brand-tx .s{background-image:linear-gradient(110deg,#5AA7F0,var(--et-gold-brand,#E8C36A));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html footer .brand-tx .s{background-image:linear-gradient(110deg,var(--et-c-bleu-clair,#5AA7F0),var(--et-gold-brand,#E8C36A));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 /* Lot 28 (M3) : meme seuil que l affichage de #nezBar (premium : <= 900 px, sauf paysage bas) */
 @media (max-width:900px) and (orientation:portrait),(max-width:900px) and (min-height:451px){html:not(#rv0):not(#rv1):not(#rv2):not(#rv3):not(#rv4):not(#rv5):not(#rv6):not(#rv7):not(#rv8):not(#rv9):not(#rv10):not(#rv11):not(#rv12):not(#rv13):not(#rv14):not(#rv15):not(#rv16):not(#rv17):not(#rv18):not(#rv19):not(#rv20):not(#rv21):not(#rv22):not(#rv23):not(#rv24):not(#rv25):not(#rv26):not(#rv27):not(#rv28):not(#rv29):not(#rv30):not(#rv31):not(#rv32):not(#rv33):not(#rv34):not(#rv35):not(#rv36):not(#rv37):not(#rv38):not(#rv39) footer.pft{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}}
 
@@ -1170,7 +1170,7 @@ html:not(.et-plight,.et-jlight){--field-bg:rgba(8,14,26,.55);--field-fg:#F5F7FA;
 /* et-lot33-champs:end */
 
 /* Lot 50 : focus lisible sur le fond marine des héros (contraste ≥ 3:1). */
-@layer et-glass{html :is(.pp-hero,.pole-hero,header.hero) :is(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #E8C36A!important;outline-offset:3px!important}}
+@layer et-glass{html :is(.pp-hero,.pole-hero,header.hero) :is(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--et-c-or,#E8C36A)!important;outline-offset:3px!important}}
 
 /* Surcharges ecrites dans @layer et-verre. Mesure : sur le site construit (npm run build, branche ovh-static), le
    CSS en ligne declare et-verre en premier sur 275 pages sur 278 ; pour les !important, la premiere couche declaree
@@ -1179,7 +1179,7 @@ html:not(.et-plight,.et-jlight){--field-bg:rgba(8,14,26,.55);--field-fg:#F5F7FA;
 /* Direction editoriale (DG, 10 novembre 2026) — pied de page : devise en grand serif, colonnes a plat sur filets,
    plus de carte arrondie ; lettre d'information entre deux filets, champ et bouton a aretes vives. Meme couche que la barre de navigation ci-dessus. Le pied reste sombre dans les deux themes. */
 @layer et-verre{
-footer.pft:not(.pft-ar) .pft-motto{font-family:'Instrument Serif',"Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D",Georgia,'Times New Roman',serif!important;font-weight:400;font-size:clamp(2.5rem,6vw,5.5rem)!important;line-height:1!important;letter-spacing:-.01em!important;color:#fff;margin:0 0 clamp(40px,6vw,72px)!important;max-width:none}
+footer.pft:not(.pft-ar) .pft-motto{font-family:'Instrument Serif',"Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D",Georgia,'Times New Roman',serif!important;font-weight:400;font-size:clamp(2.5rem,6vw,5.5rem)!important;line-height:1!important;letter-spacing:-.01em!important;color:var(--et-c-blanc,#fff);margin:0 0 clamp(40px,6vw,72px)!important;max-width:none}
 footer.pft :is(.foot-news,.foot-col,.foot-brand){background:transparent;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none}
 footer.pft .foot-news{border:0!important;border-top:1px solid rgba(255,255,255,.34)!important;border-bottom:1px solid rgba(255,255,255,.16)!important;padding:28px 0!important}
 footer.pft .foot-col{border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;padding:20px 0 0!important}
@@ -1211,9 +1211,9 @@ html body #nezBar.nez-cache{transform:translateY(calc(100% + 2px))!important;poi
 /* 30 nov. 2026 (revue design, constat 1) : courbe de trajectoire d’Investisseurs (FR/EN). Ses styles avaient disparu le 1er oct. 2026
    (refonte premium) : libellés en liens noirs soulignés, illisibles en thème sombre. Rendu statique, deux thèmes, libellés ≥ 12 px à l’écran. */
 .tj-svg:not(#_):not(#__) .tj-trait{stroke:#E3BC62;stroke-width:2.6;stroke-linecap:round;fill:none}
-.tj-svg:not(#_):not(#__) .tj-dot{fill:#E3BC62;stroke:#0B1422;stroke-width:2}
+.tj-svg:not(#_):not(#__) .tj-dot{fill:#E3BC62;stroke:var(--et-c-encre,#0B1422);stroke-width:2}
 .tj-svg:not(#_):not(#__) .tj-l1{font-family:var(--fm,ui-monospace,monospace);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;fill:rgba(233,238,245,.72)}
-.tj-svg:not(#_):not(#__) .tj-l2{font-family:var(--fb,Inter,InterRepli,system-ui,sans-serif);font-size:15.5px;font-weight:700;fill:#fff}
+.tj-svg:not(#_):not(#__) .tj-l2{font-family:var(--fb,Inter,InterRepli,system-ui,sans-serif);font-size:15.5px;font-weight:700;fill:var(--et-c-blanc,#fff)}
 .tj-svg:not(#_):not(#__) a.tj-a,.tj-svg:not(#_):not(#__) a.tj-a text{text-decoration:none}
 .tj-svg:not(#_):not(#__) a.tj-a:focus-visible{outline:2px solid #E3BC62;outline-offset:3px}
 html.et-plight .tj-svg:not(#_):not(#__) .tj-trait{stroke:#A8822C}
@@ -1258,10 +1258,10 @@ html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):
 /* ==== 30 nov. 2026 · Images réalistes (décision du DG) et revue des images de fond, lot A ====
    Une image de fond n'occupe plus que la hauteur d'un écran : au-delà, elle s'efface en fondu dans le fond de la section.
    Elle était étirée sur toute la hauteur des sections longues (jusqu'à 6 fois sur ordinateur, 41 fois sur mobile). */
-html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body :is(img.im-bg,img.vi-band-img){max-height:max(100vh,640px);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body :is(img.im-bg,img.vi-band-img){max-height:max(100vh,640px);-webkit-mask-image:linear-gradient(var(--et-c-noir,#000) 70%,transparent);mask-image:linear-gradient(var(--et-c-noir,#000) 70%,transparent)}
 /* Héros en photo : l'image s'efface sous le texte (moitié gauche) pour garder le titre et le chapeau lisibles,
    la photo restant entière à droite. */
-@media (min-width:700px){html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body header#top-pole :is(picture[data-et-realiste],picture[data-et-collection])>img.pp-hero-img{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,#000 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,#000 72%)}}
+@media (min-width:700px){html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body header#top-pole :is(picture[data-et-realiste],picture[data-et-collection])>img.pp-hero-img{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,var(--et-c-noir,#000) 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,var(--et-c-noir,#000) 72%)}}
 /* 1er decembre 2026 (revue mobile) : sur telephone, l’en-tete des pages secondaires (.pp-hero-s) ne reserve plus 92 % de l’ecran ;
    le titre suit le fil d’Ariane au lieu d’etre pousse sous la photo (Communiques, Cibles 2030, Carrieres, Reseau, Gouvernance, Projets...). */
 @media (max-width:760px){html:not(#hs0):not(#hs1):not(#hs2):not(#hs3):not(#hs4):not(#hs5):not(#hs6):not(#hs7):not(#hs8):not(#hs9):not(#hs10):not(#hs11):not(#hs12):not(#hs13):not(#hs14):not(#hs15):not(#hs16):not(#hs17):not(#hs18):not(#hs19):not(#hs20):not(#hs21):not(#hs22):not(#hs23):not(#hs24):not(#hs25):not(#hs26):not(#hs27):not(#hs28):not(#hs29) body main.ppl header.pp-hero-s{min-height:0}}
@@ -1285,7 +1285,7 @@ html body main .topic-chip{display:inline-flex;align-items:center;min-height:44p
 #main-content.atlas-space .atlas-figs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 #main-content.atlas-space .atlas-prof{grid-template-columns:repeat(4,minmax(0,1fr))}
 #main-content.atlas-space .atlas-fig h3{font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.15;margin:0 0 10px;color:#B8862E}
-html:not(.et-plight) #main-content.atlas-space .atlas-fig h3{color:#E8C36A}
+html:not(.et-plight) #main-content.atlas-space .atlas-fig h3{color:var(--et-c-or,#E8C36A)}
 #main-content.atlas-space .atlas-fig p{font-size:.9rem;margin:0}
 #main-content.atlas-space .atlas-prof h3{font-size:1.05rem;line-height:1.3;margin:0 0 8px}
 #main-content.atlas-space .atlas-prof p{font-size:.92rem;margin:0}

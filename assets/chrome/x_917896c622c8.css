@@ -6,7 +6,7 @@ body::before,body::after{display:none}
 .subland,.grain,#preloader,#nav,.nav,.nav.nx,#nezBar,#secrail,#ckn,#cmdk,#homeFab,.lum-ctl,.scrollcue,.diapo,.pgh-art,.cart-btn,.nx-mega,.pole-subnav,.ttg i,.cta-band,#cta-band,.flip-hint{display:none!important}
 main:not(#_),section:not(#_),article:not(#_),footer:not(#_),header:not(#_){background:var(--et-white,#fff)!important;box-shadow:none!important;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none!important;border-color:#ccc!important;text-shadow:none}
 .reveal{opacity:1!important;transform:none!important;transition:none}
-h1:not(#_),h2:not(#_),h3:not(#_),h4:not(#_),h5:not(#_),b:not(#_),strong:not(#_),dt:not(#_){color:#000!important;text-shadow:none!important;-webkit-text-fill-color:#000!important;background:none!important}
+h1:not(#_),h2:not(#_),h3:not(#_),h4:not(#_),h5:not(#_),b:not(#_),strong:not(#_),dt:not(#_){color:var(--et-c-noir,#000)!important;text-shadow:none!important;-webkit-text-fill-color:var(--et-c-noir,#000)!important;background:none!important}
 p:not(#_),li:not(#_),span:not(#_),td:not(#_),th:not(#_),i:not(#_),em:not(#_),small:not(#_),dd:not(#_),figcaption:not(#_),blockquote:not(#_),caption:not(#_),label:not(#_),div:not(#_){color:#222!important;text-shadow:none!important}
 h1 em:not(#_),h2 em:not(#_),h3 em:not(#_){color:#7a5c14!important}
 a:not(#_){color:#1B4E8C!important;text-decoration:underline}
@@ -32,7 +32,7 @@ img{max-width:100%!important}
    reellement peint sous un degrade ou une image). */
 
 /* 1. Rail de sommaire : .axl est un <b>, donc capture par la regle generale
-   « html.et-jlight b{color:#10161F} » — encre quasi noire sur la pastille bleu nuit
+   « html.et-jlight b{color:var(--et-c-encre-profonde,#10161F)} » — encre quasi noire sur la pastille bleu nuit
    du rail, 1,02:1, sur toutes les pages de carnet. Le rail garde son encre claire. */
 html.et-jlight #secrail b,html.et-jlight #secrail .axl,
 html.et-plight #secrail b,html.et-plight #secrail .axl{color:rgba(245,247,250,.92)}
@@ -40,19 +40,19 @@ html.et-plight #secrail b,html.et-plight #secrail .axl{color:rgba(245,247,250,.9
 /* 2. Bandeau precedent/suivant (nav.pgr) : les regles claires posees jadis visaient
    .pgr-t et .pgr-dir, deux classes qui n'existent pas dans ce balisage — les vraies
    sont .ttl et .dir. Le titre restait blanc sur carte claire (1,15:1). */
-html.et-plight .pgr .ttl,html.et-jlight .pgr .ttl{color:#10161F}
+html.et-plight .pgr .ttl,html.et-jlight .pgr .ttl{color:var(--et-c-encre-profonde,#10161F)}
 html.et-plight .pgr .dir,html.et-jlight .pgr .dir{color:var(--et-gold-800,#6B500F)}
 
 /* 3. Filtres de la boutique : seule la puce active (fond dore) avait une encre claire ;
    les puces inactives gardaient l'encre du theme sombre sur fond creme (1,24:1). */
-html.et-plight .chip:not(.on){color:#2A3648;border-color:rgba(26,35,48,.28)}
-html.et-plight .chip:not(.on):hover{color:#10161F;border-color:rgba(26,35,48,.5)}
+html.et-plight .chip:not(.on){color:var(--et-c-ardoise,#2A3648);border-color:rgba(26,35,48,.28)}
+html.et-plight .chip:not(.on):hover{color:var(--et-c-encre-profonde,#10161F);border-color:rgba(26,35,48,.5)}
 
 /* 4. Boutique : la barre de segments (.seg) souffrait du meme mal que les puces de
    categorie — seule l'option active avait une encre claire, les autres restaient en
    encre de theme sombre sur creme (1,3:1). */
-html.et-plight .seg button:not(.on){color:#2A3648;border-color:rgba(26,35,48,.28)}
-html.et-plight .seg button:not(.on):hover{color:#10161F;border-color:rgba(26,35,48,.5)}
+html.et-plight .seg button:not(.on){color:var(--et-c-ardoise,#2A3648);border-color:rgba(26,35,48,.28)}
+html.et-plight .seg button:not(.on):hover{color:var(--et-c-encre-profonde,#10161F);border-color:rgba(26,35,48,.5)}
 
 /* ===== Ch235 : voile de lisibilite du heros de page (header.pghero) =================
    Le voile vertical existant part de rgba(14,22,38,.24) en haut. Sur les photos a ciel
@@ -187,7 +187,7 @@ html:is(.et-plight,.et-jlight) .pgh-main .pgl b{
 /* 239.7 — Deux encres bleues trop sombres pour le fond nuit qui les porte :
    le numero des cartes ESG (#1B4E8C sur #0D1423) et le sur-titre de section de
    societe.html (#5AA7F0 sur une photo de sable). */
-html:not(.et-plight):not(.et-jlight) .esg-card .v{color:#5AA7F0}
+html:not(.et-plight):not(.et-jlight) .esg-card .v{color:var(--et-c-bleu-clair,#5AA7F0)}
 html:not(.et-plight):not(.et-jlight) .sk{color:#9CC7F6;text-shadow:0 1px 2px rgba(4,8,16,.9),0 0 10px rgba(4,8,16,.7)}
 
 /* 239.8 — correction de ma propre erreur, posee quelques minutes plus tot dans ce meme

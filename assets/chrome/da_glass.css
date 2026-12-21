@@ -12,7 +12,7 @@ html:not(.et-plight):not(.et-jlight) .c7d:not(#_){color:#93A1B8!important}
 /* Ch544 - le sourd #7C8AA2 du chrome commun tombait a 4,2:1 sur le composite petrole : eclairci en sombre au niveau du token. */
 html:not(.et-plight):not(.et-jlight){--muted:#93A1B8}
 /* Ch544 - pages a chrome reduit : le logo de la barre n avait pas de couleur propre (bleu UA revele par le fond solide du verre). Filet de securite a faible specificite. */
-.nav .brand{color:#F5F7FA;text-decoration:none}
+.nav .brand{color:var(--et-c-brume,#F5F7FA);text-decoration:none}
 html.et-plight .nav .brand,html.et-jlight .nav .brand{color:#13202F}
 .nav .brand-tx small{color:#A8B4C7}
 html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:#39424F}
@@ -64,7 +64,7 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:#3
   html.et-plight .sc-card,html.et-plight .hx-stat,html.et-plight .hubdrawer,html.et-plight .flip-face,
   html.et-plight .hpcard-kpis,html.et-plight .hx-slide .rt,html.et-plight .hx-aside,
   html.et-plight [class*="router"],html.et-plight .nx-mega,html.et-plight .mega,html.et-plight .nx-panel{
-    background:#FAF7F1!important;
+    background:var(--et-c-creme,#FAF7F1)!important;
     box-shadow:0 12px 30px rgba(24,45,67,.10)!important;
   }
 }
@@ -82,7 +82,7 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:#3
   html.et-plight .nav,html.et-jlight .nav,
   html.et-plight .hpcard,html.et-jlight .hpcard,
   html.et-plight .hxi-card,html.et-jlight .hxi-card{
-    background:#FAF7F1!important;
+    background:var(--et-c-creme,#FAF7F1)!important;
   }
 }
 @media(forced-colors:active){
