@@ -12,7 +12,7 @@ html[data-et-space] #nav.et-al a:focus-visible,html[data-et-space] #nav.et-al bu
 html[data-et-space] #nav .et-al-util{height:37px;border-bottom:1px solid var(--al-line);box-sizing:border-box}
 html[data-et-space] #nav .et-al-utin{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1240px;height:36px;margin:0 auto;padding:0 52px 0 32px;box-sizing:border-box}
 html[data-et-space] #nav .et-al-pill{display:inline-flex;align-items:center;gap:20px;height:36px;padding:2px 2px 2px 14px;border-radius:999px;background:var(--al-pill);box-sizing:border-box}
-html[data-et-space] #nav .et-al-util a{height:32px;font-size:12.8px;letter-spacing:.01em}
+html[data-et-space] #nav .et-al-util a{height:32px;font-size:13px;letter-spacing:.01em}
 html[data-et-space] #nav.et-al .et-al-util a:not(:hover):not(.et-al-invest){color:var(--al-muted)!important}
 html[data-et-space] #nav .et-al-lang b{color:var(--al-ink);margin:0 .1em}
 html[data-et-space] #nav .et-al-ar{font-size:14px;min-width:24px;justify-content:center}

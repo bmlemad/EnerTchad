@@ -1,21 +1,21 @@
 @media(min-width:1400px){#navSearch{width:40px!important;padding:0!important;border-radius:999px!important}}
-@media(max-width:1500px){.nav-cta .btn-p{padding:10px 16px;font-size:.84rem}.nav-links{gap:0}}
+@media(max-width:1500px){.nav-cta .btn-p{padding:10px 16px;font-size:var(--et-fs-13,.8125rem)}.nav-links{gap:0}}
 
-.nav-item-mini .nav-trigger{padding:8px 7px;gap:3px;font-size:.84rem}@media(max-width:1460px){.brand-tx{max-width:175px}.brand-tx small{font-size:0.6875rem}}
+.nav-item-mini .nav-trigger{padding:8px 7px;gap:3px;font-size:var(--et-fs-13,.8125rem)}@media(max-width:1460px){.brand-tx{max-width:175px}.brand-tx small{font-size:0.6875rem}}
 
 /* ultra méga-menus harmonisés */
 .nav-item-mini{position:relative}@media(max-width:1240px) and (min-width:1001px){/* fusionné dans le mode burger ≤1240 */}
 
 
 
-@media(max-width:480px){.brand-mk{width:46px!important;height:46px!important;padding:5px;border-radius:12px}.brand{gap:9px}.brand-tx{font-size:.92rem;max-width:150px}#navSearch{width:36px!important;height:36px!important}.nav-in{padding-left:14px;padding-right:14px}}
+@media(max-width:480px){.brand-mk{width:46px!important;height:46px!important;padding:5px;border-radius:12px}.brand{gap:9px}.brand-tx{font-size:var(--et-fs-15,.9375rem);max-width:150px}#navSearch{width:36px!important;height:36px!important}.nav-in{padding-left:14px;padding-right:14px}}
 .brand,.brand-mk{flex:none}.brand-tx{max-width:210px}
 
 @media(max-width:760px){#toTop{bottom:calc(64px + env(safe-area-inset-bottom));right:14px}}
 
 @media(max-width:560px){#oilticker{display:none}.brand small{display:none}}
 /* ponts de sortie harmonisés */
-.sec-next{display:flex;justify-content:flex-end;margin-top:34px;padding-top:18px;border-top:1px solid var(--hair)}.sec-next a{font-family:var(--fm);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#A9B6CC;display:inline-flex;align-items:center;gap:8px;transition:color .2s;text-decoration:none}.sec-next a:hover{color:var(--gold-l)}.sec-next a::after{content:"→";color:var(--gold-l);transition:transform .2s}.sec-next a:hover::after{transform:translateX(4px)}
+.sec-next{display:flex;justify-content:flex-end;margin-top:34px;padding-top:18px;border-top:1px solid var(--hair)}.sec-next a{font-family:var(--fm);font-size:var(--et-fs-12,.75rem);letter-spacing:.1em;text-transform:uppercase;color:#A9B6CC;display:inline-flex;align-items:center;gap:8px;transition:color .2s;text-decoration:none}.sec-next a:hover{color:var(--gold-l)}.sec-next a::after{content:"→";color:var(--gold-l);transition:transform .2s}.sec-next a:hover::after{transform:translateX(4px)}
 
 section[id]{scroll-margin-top:96px}
 #nezBar a.nz-on{color:var(--gold-l);background:rgba(217,168,79,.12)}#nezBar a.nz-on svg{stroke:var(--gold-l)}
@@ -54,7 +54,7 @@ html{scrollbar-gutter:stable}
 .jlang{padding:10px 12px;margin:-10px -12px -10px 0;border-radius:10px}
 
 /* Mode lecture claire des carnets */
-#jlightBtn{margin-left:10px;background:none;border:1px solid var(--hair);border-radius:999px;color:inherit;width:34px;height:34px;cursor:pointer;font-size:.95rem;line-height:1;flex:none}
+#jlightBtn{margin-left:10px;background:none;border:1px solid var(--hair);border-radius:999px;color:inherit;width:34px;height:34px;cursor:pointer;font-size:var(--et-fs-15,.9375rem);line-height:1;flex:none}
 #jlightBtn:hover{border-color:var(--gold-l)}
 html.et-jlight{--bg:#FAF7F1;--bg2:var(--et-white,#FFFFFF);--ink:#1A2330;--mut:rgba(26,35,48,.64);--hair:var(--et-hair-ink,rgba(26,35,48,.16));--gold:#8A6A1E;--gold-l:#7A5C14;--blue-l:#155FA8}
 html.et-jlight body{background:var(--bg)!important;color:var(--ink)!important}
@@ -73,7 +73,7 @@ html.et-jlight .jtop a b{color:var(--et-gold-brand,#E8C36A)}
 html.et-jlight #secrail a{background:rgba(11,20,34,.85)!important;color:rgba(245,247,250,.85);border-color:var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)))}
 
 /* Mode clair des pages editoriales : contenu principal seulement, chrome et heros restent sombres */
-#plightBtn{position:fixed;left:14px;bottom:14px;z-index:70;width:38px;height:38px;border-radius:999px;border:1px solid rgba(245,247,250,.28);background:rgba(11,20,34,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--et-c-brume,#F5F7FA);cursor:pointer;font-size:1rem;line-height:1}
+#plightBtn{position:fixed;left:14px;bottom:14px;z-index:70;width:38px;height:38px;border-radius:999px;border:1px solid rgba(245,247,250,.28);background:rgba(11,20,34,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--et-c-brume,#F5F7FA);cursor:pointer;font-size:var(--et-fs-16,1rem);line-height:1}
 #plightBtn:hover{border-color:var(--et-gold-brand,#E8C36A)}
 @media(max-width:720px){#plightBtn{bottom:74px}}
 html.et-plight main:not(#_){background:var(--et-c-creme,#FAF7F1)!important;color:#1A2330!important}
@@ -632,7 +632,7 @@ a.back{
 .cats button{
   min-height:44px;
   padding:10px 15px;
-  font-size:.78rem}
+  font-size:var(--et-fs-12,.75rem)}
 
 /* --- carte du reseau aval : cercles de captage des hubs -----------------
    propriete geometrique SVG (r) pilotee en CSS ; ignoree sans dommage par
@@ -743,7 +743,7 @@ ul.bx292 li,
 ul.bx36 li,
 ul.bx49 li,
 ul.bx531 li,
-ul.ce-li li{font-size:14.8px;line-height:1.6}
+ul.ce-li li{font-size:15px;line-height:1.6}
 a.fid-card span,
 a.ttg-t span,
 button.dist-step p,
@@ -778,7 +778,7 @@ div.sfam-i span,
 div.tech-future-grid p,
 span.fx2-b p,
 span.fx2-f p,
-span.pmore-body span{font-size:14.2px;line-height:1.6}
+span.pmore-body span{font-size:14px;line-height:1.6}
 a.adx:not(#_):not(#__) p,
 a.pubc:not(#_):not(#__) p,
 div.bx389:not(#_):not(#__) p,
@@ -794,10 +794,10 @@ div.pj:not(#_):not(#__) p,
 div.term:not(#_):not(#__) dd,
 div.tri-biz:not(#_):not(#__) p,
 div.tri-c:not(#_):not(#__) p,
-table.esg-t:not(#_):not(#__) td{font-size:15.2px!important;line-height:1.6!important}
-div.hp p{font-size:14.8px;line-height:1.7}
-div.acq-card p{font-size:15.2px;line-height:1.64}
-div.expand-grid p{font-size:15.2px;line-height:1.65}
+table.esg-t:not(#_):not(#__) td{font-size:15px!important;line-height:1.6!important}
+div.hp p{font-size:15px;line-height:1.7}
+div.acq-card p{font-size:15px;line-height:1.64}
+div.expand-grid p{font-size:15px;line-height:1.65}
 }
 /* ============================================================
    TUILES UNIFIEES (2026-08)

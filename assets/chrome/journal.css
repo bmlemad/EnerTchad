@@ -40,7 +40,7 @@
  letter-spacing:.13em;text-transform:uppercase;color:var(--gold-l,var(--et-gold-brand,#E8C36A));margin:0 0 9px}
 .jn-lead h2{font-family:var(--fj);font-weight:400;line-height:1.0;letter-spacing:-.008em;
  font-size:clamp(1.9rem,4.4vw,3.15rem);margin:0 0 14px;text-wrap:balance}
-.jn-lead p{margin:0 0 12px;font-size:1.02rem;line-height:1.58;color:var(--muted);max-width:56ch}
+.jn-lead p{margin:0 0 12px;font-size:var(--et-fs-16,1rem);line-height:1.58;color:var(--muted);max-width:56ch}
 .jn-date{font-family:var(--fm,ui-monospace,monospace);font-size:.7rem;letter-spacing:.06em;color:var(--muted);
  font-variant-numeric:tabular-nums;opacity:.85}
 .jn-lead:hover h2,.jn-art:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -55,15 +55,15 @@
 .jn-fil a:hover b{text-decoration:underline;text-underline-offset:3px}
 .jn-fil time{display:block;font-family:var(--fm,ui-monospace,monospace);font-size:.64rem;letter-spacing:.08em;
  color:var(--muted);opacity:.8;margin:0 0 4px;font-variant-numeric:tabular-nums}
-.jn-fil b{font-family:var(--fj);font-weight:400;font-size:1.06rem;line-height:1.18;display:block}
-.jn-fil .jn-all{display:inline-block;margin:4px 0 0;font-family:var(--fm,ui-monospace,monospace);font-size:.75rem;
+.jn-fil b{font-family:var(--fj);font-weight:400;font-size:var(--et-fs-17,1.0625rem);line-height:1.18;display:block}
+.jn-fil .jn-all{display:inline-block;margin:4px 0 0;font-family:var(--fm,ui-monospace,monospace);font-size:var(--et-fs-12,.75rem);
  color:var(--gold-l,var(--et-gold-brand,#E8C36A));text-decoration:none}
 .jn-fil .jn-all:hover{text-decoration:underline}
 
 /* ——— les rubriques ——— */
 .jn-dep{margin:40px 0 0}
 .jn-dep-h{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--hair,rgba(255,255,255,.26));padding:0 0 8px;margin:0 0 20px}
-.jn-dep-h h2{font-family:var(--fm,ui-monospace,monospace);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+.jn-dep-h h2{font-family:var(--fm,ui-monospace,monospace);font-size:var(--et-fs-12,.75rem);letter-spacing:.16em;text-transform:uppercase;
  margin:0;font-weight:700;color:var(--gold-l,var(--et-gold-brand,#E8C36A))}
 .jn-dep-h span{font-family:var(--fm,ui-monospace,monospace);font-size:.66rem;color:var(--muted);opacity:.75;margin-left:auto}
 .jn-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:0 30px}
@@ -72,10 +72,10 @@
 @media(min-width:761px){.jn-cols>:nth-child(-n+3){border-top:0;padding-top:0}}
 .jn-art{display:block;text-decoration:none;color:inherit}
 .jn-art h3{font-family:var(--fj);font-weight:400;line-height:1.1;font-size:1.3rem;margin:0 0 8px;text-wrap:balance}
-.jn-art p{margin:0 0 9px;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.jn-art p{margin:0 0 9px;font-size:var(--et-fs-14,.875rem);line-height:1.55;color:var(--muted)}
 .jn-art .jn-date{display:block}
 .jn-dep.jn-dep-lead .jn-cols>:first-child h3{font-size:1.85rem}
-.jn-dep.jn-dep-lead .jn-cols>:first-child p{font-size:.95rem}
+.jn-dep.jn-dep-lead .jn-cols>:first-child p{font-size:var(--et-fs-15,.9375rem)}
 
 /* ——— la riviere : tout le reste, en dense ——— */
 .jn-river{margin:34px 0 0;border-top:1px solid var(--hair,rgba(255,255,255,.26));padding:18px 0 0}
@@ -86,7 +86,7 @@
 .jn-river a{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;text-decoration:none;color:inherit;align-items:baseline}
 .jn-river time{font-family:var(--fm,ui-monospace,monospace);font-size:.63rem;letter-spacing:.05em;color:var(--muted);
  opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
-.jn-river b{font-family:var(--fj);font-weight:400;font-size:1.02rem;line-height:1.2}
+.jn-river b{font-family:var(--fj);font-weight:400;font-size:var(--et-fs-16,1rem);line-height:1.2}
 .jn-river a:hover b{text-decoration:underline;text-underline-offset:3px}
 .jn-river i{font-style:normal;font-family:var(--fm,ui-monospace,monospace);font-size:.6rem;letter-spacing:.1em;
  text-transform:uppercase;color:var(--gold-l,var(--et-gold-brand,#E8C36A));opacity:.75;display:block;margin:3px 0 0}
@@ -102,9 +102,9 @@
 /* ——— le renvoi depuis les poles ——— */
 .jn-renvoi{border-top:1px solid var(--hair,rgba(255,255,255,.22));padding:20px 0 0;margin:8px 0 0;
  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 26px;align-items:end}
-.jn-renvoi h3{font-family:var(--fj);font-weight:400;font-size:1.5rem;line-height:1.12;margin:0 0 6px}
-.jn-renvoi p{margin:0;font-size:.9rem;line-height:1.55;color:var(--muted);max-width:58ch}
-.jn-renvoi a.jn-go{font-family:var(--fm,ui-monospace,monospace);font-size:.76rem;letter-spacing:.06em;
+.jn-renvoi h3{font-family:var(--fj);font-weight:400;font-size:var(--et-fs-24,1.5rem);line-height:1.12;margin:0 0 6px}
+.jn-renvoi p{margin:0;font-size:var(--et-fs-14,.875rem);line-height:1.55;color:var(--muted);max-width:58ch}
+.jn-renvoi a.jn-go{font-family:var(--fm,ui-monospace,monospace);font-size:var(--et-fs-12,.75rem);letter-spacing:.06em;
  color:var(--gold-l,var(--et-gold-brand,#E8C36A));text-decoration:none;white-space:nowrap}
 .jn-renvoi a.jn-go:hover{text-decoration:underline}
 @media(max-width:680px){.jn-renvoi{grid-template-columns:1fr}}
@@ -224,8 +224,8 @@ html body.jn-page main:not(#g0):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not
 .jn-rep .jn-rl:last-of-type{border-bottom:0}
 .jn-rep .jn-rv{display:block;font-family:var(--fj);font-weight:400;font-size:1.46rem;line-height:1.04;
  letter-spacing:-.005em;font-variant-numeric:tabular-nums}
-.jn-rep .jn-rd{display:block;font-size:.76rem;line-height:1.4;color:var(--muted);margin:4px 0 0}
-.jn-rep .jn-jal{font-size:.8rem;line-height:1.45}
+.jn-rep .jn-rd{display:block;font-size:var(--et-fs-12,.75rem);line-height:1.4;color:var(--muted);margin:4px 0 0}
+.jn-rep .jn-jal{font-size:var(--et-fs-13,.8125rem);line-height:1.45}
 .jn-rep .jn-jal em{font-style:normal;color:var(--gold-l,var(--et-gold-brand,#E8C36A))}
 
 /* ——— 3. le bandeau d article ——— */
@@ -247,8 +247,8 @@ html:is(.et-plight,.et-jlight)[data-pl="corridor"] .jn-fig .jn-band{background-i
 html:is(.et-plight,.et-jlight)[data-pl="colonne"] .jn-fig .jn-band{background-image:url(/assets/img/bande-colonne-clair.webp)}
 
 /* ——— densite : les deux quotidiens sont plus serres que nous ——— */
-.jn-lead p{font-size:.98rem;line-height:1.5}
-.jn-art p{font-size:.86rem;line-height:1.48}
+.jn-lead p{font-size:var(--et-fs-16,1rem);line-height:1.5}
+.jn-art p{font-size:var(--et-fs-14,.875rem);line-height:1.48}
 .jn-dep{margin-top:34px}
 .jn-fil li{padding-bottom:11px;margin-bottom:11px}
 
@@ -262,7 +262,7 @@ html:is(.et-plight,.et-jlight) .jn-fig .jn-band{border-color:rgba(26,35,48,.18)}
 .jn-sous{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:22px 0 0;
  border-top:1px solid var(--hair,rgba(255,255,255,.16));padding:18px 0 0}
 .jn-sous .jn-art h3{font-size:1.16rem}
-.jn-sous .jn-art p{font-size:.84rem;line-height:1.46}
+.jn-sous .jn-art p{font-size:var(--et-fs-13,.8125rem);line-height:1.46}
 .jn-sous>*+*{border-left:1px solid var(--hair,rgba(255,255,255,.10));padding-left:26px}
 @media(max-width:640px){.jn-sous{grid-template-columns:1fr;gap:16px}
  .jn-sous>*+*{border-left:0;padding-left:0;border-top:1px solid var(--hair,rgba(255,255,255,.10));padding-top:16px}}
@@ -308,7 +308,7 @@ html.et-plight:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):no
    Meme correctif exact que le 568 : rembourrage vertical centre par inline-flex,
    hauteur minimale 24px, aucune valeur inventee. */
 .jn-renvoi a.jn-go,.jn-all{display:inline-flex!important;align-items:center;min-height:24px}
-.jn-sujets .topic-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--hair,rgba(120,170,220,.22));font-size:.82rem;font-weight:550;line-height:1.25}
+.jn-sujets .topic-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid var(--hair,rgba(120,170,220,.22));font-size:var(--et-fs-13,.8125rem);font-weight:550;line-height:1.25}
 .jn-sujets .topic-chip b:not(#_){width:8px;height:8px;border-radius:50%;background:var(--tc,var(--et-gold-brand,#E8C36A))!important;flex:none}
 .jn-sujets .topic-chip i{font-style:normal;color:var(--tc,var(--et-gold-brand,#E8C36A))}
 /* Hauteur de la barre de navigation connue des le premier affichage : le script ne fait plus que confirmer la valeur.
@@ -316,8 +316,8 @@ html.et-plight:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):no
    anciennes (77, 93, 144) dataient d'avant la barre a 64 px et faisaient remonter l'en-tete d'article de 13 a 29 px. */
 :root{--nav-h:64px}@media(min-width:1241px){:root{--nav-h:146px}}
 /* Petits textes (8 octobre 2026, maquette validee) : etiquettes, dates et rubriques de 9,3 a 10,9 px portees a 11,5 px (0,72 rem) minimum, toutes largeurs. */
-html .lie560-c i,html .prt560 .pk,html .jn-river time,html .jn-fil time,html .jn-river i,html .jn-lead .jn-kick,html .jn-art .jn-kick,html .jn-dep-h span,html .jn-mast-top{font-size:.75rem}
-html .jn-dep-h h2,html .jn-fil h2,html .jn-rep h2{font-size:.76rem!important}
+html .lie560-c i,html .prt560 .pk,html .jn-river time,html .jn-fil time,html .jn-river i,html .jn-lead .jn-kick,html .jn-art .jn-kick,html .jn-dep-h span,html .jn-mast-top{font-size:var(--et-fs-12,.75rem)}
+html .jn-dep-h h2,html .jn-fil h2,html .jn-rep h2{font-size:var(--et-fs-12,.75rem)!important}
 
 /* Lot 824 — planches du journal sur mobile : variante 1600 px (la bande rend
    a 142 % de ~334 px, soit ~1420 px en DPR 3) ; le 2400 px reste pour l ecran large. */
