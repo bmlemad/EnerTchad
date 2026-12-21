@@ -790,3 +790,7 @@ Inventaire sur les 360 pages en thème clair : huit boutons ou liens d'action ga
 ### Or unique dans la Boutique, menu plat du configurateur (21 décembre 2026, aperçu validé par le DG)
 
 Les boutons « Ajouter », « Ma demande de devis » et « Demander mon devis » de la Boutique portaient encore un or dégradé ou un brun : ils prennent l'or du bouton unifié (#D4A64A, texte #102A2A) dans les deux thèmes. Le configurateur de service intégré charge une ancienne série de feuilles qui dessinait le menu d'en-tête en pilules : ses liens deviennent plats, en Inter, comme sur les autres pages.
+
+## Accessibilité mobile, WCAG 2.2 (21 décembre 2026, mesure puis choix du DG)
+
+Mesure sur 26 pages, deux thèmes, 390 et 320 px : pas de défilement horizontal à 320 px (1.4.10) ; aucune cible tactile sous 24 px hors exceptions (2.5.8) ; un contour de focus sur chaque élément atteint au clavier (2.4.7) ; aucun élément focalisé entièrement masqué (2.4.11) ; cartes manipulables sans glisser grâce aux boutons de déplacement (2.5.7). Contraste (1.4.3) : 10 816 textes sur fond uni conformes ; sur 1 071 textes posés sur une image ou un dégradé, un seul défaut, corrigé : en thème clair, les liens de la bande sombre des pages Amont, Aval et Intermédiaire prennent la teinte du thème sombre (#74DDC7). Restent sous la règle maison des 12 px deux libellés de dessins SVG (carte de l'accueil, chaîne de la page Activités), sans défaut WCAG.
