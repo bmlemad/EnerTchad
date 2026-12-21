@@ -782,3 +782,7 @@ Images et cases de quantité restent hors règle.
 Un panneau posé sur un fond sombre garde, en thème clair, l'ombre du thème sombre (même logique que les sur-titres de ces contextes). Restent hors niveaux : filets intérieurs des contrôles de l'en-tête, soulignement du menu actif, contours de focus, halos de la carte et de la chaîne de valeur.
 
 Vérification : diff des styles calculés contre la version en ligne, avec témoin négatif (version en ligne contre elle-même) ; seuls le rayon et l'ombre changent, le reste relève du bruit déjà présent dans le témoin.
+
+### Derniers boutons en pilule (21 décembre 2026, aperçu validé par le DG)
+
+Inventaire sur les 360 pages en thème clair : huit boutons ou liens d'action gardaient une forme de pilule malgré la règle des angles vifs du bouton unifié. Ils passent à 0 : partage des articles du Journal (78 articles), liens WhatsApp, appel et courriel de Contact, « Ajouter » et « Ma demande de devis » de la Boutique, lien vers le portail du segment (Activités), « Continuer » (Technologies, outils), boutons des couches de la carte Atlas. Restent en pilule les filtres et pastilles (Boutique, Glossaire, Cibles 2030, Atlas, Projets, sujets du Journal), les statuts, le compteur du panier et les cases de quantité. Les pages autonomes (maquette 3D de Rig-Rig, configurateur) gardent leur propre interface.
