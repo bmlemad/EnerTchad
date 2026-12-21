@@ -149,7 +149,9 @@ try{(function(){
   }
   function pose(){
     var v=pile();if(v<=0||v===dernier)return;dernier=v;
-    re.style.setProperty('--et-anc',(v+18)+'px');   /* 18 px d'air sous la barre */
+    var val=(v+18)+'px',now=re.style.getPropertyValue('--et-anc')||getComputedStyle(re).getPropertyValue('--et-anc').trim();   /* 18 px d'air sous la barre */
+    /* Rien si la valeur de depart (CSS) est deja la bonne : ecrire sur la racine fait recalculer toute la page. */
+    if(now!==val)re.style.setProperty('--et-anc',val);
   }
   function differe(){clearTimeout(tid);tid=setTimeout(pose,120);}
   differe();
