@@ -966,14 +966,14 @@
   "k": "Crédits des illustrations Illustrations du site Territoires Métiers et installations"
  },
  {
-  "u": "/amont/traitement",
+  "u": "/stim/traitement",
   "t": "Traitement primaire · Exploration & Production",
   "d": "Du puits au brut expédiable : séparation, déshydratation, dessalage, stabilisation, gaz associé et eau de production — les bruts lourds et acides de Doba.",
   "s": "Exploration & Production",
   "k": "Traitement primaire Ce que le puits livre, et ce que le tube exige Les six opérations, dans l’ordre du flux Au Tchad : un brut lourd, acide, qui se traite avec méthode Ce que nous mettons en œuvre Repères Lire ensuite"
  },
  {
-  "u": "/amont/forage",
+  "u": "/stim/forage",
   "t": "Forage & complétion · Exploration & Production",
   "d": "Du wellpad à la mise en production : appareils de forage, forage directionnel, tubage et cimentation, complétion, interventions sur puits.",
   "s": "Exploration & Production",
@@ -1008,7 +1008,7 @@
   "k": "Développement de champ Du modèle à la décision Les étapes, dans l’ordre L’économie pétrolière, ou pourquoi tout se chiffre Ce que nous mettons en œuvre Repères Lire ensuite"
  },
  {
-  "u": "/amont/eau",
+  "u": "/stim/eau",
   "t": "Eau de production · Exploration & Production",
   "d": "Sur un champ mature, il sort plus d’eau que d’huile. Traiter, réinjecter, valoriser l’eau de production : le second gisement de l’Exploration & Production.",
   "s": "Exploration & Production",

@@ -4,13 +4,13 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 
 const pages = [
   ['/amont/activites', 'fr'],
-  ['/amont/forage', 'fr'],
-  ['/amont/traitement', 'fr'],
+  ['/stim/forage', 'fr'],
+  ['/stim/traitement', 'fr'],
   ['/amont/developpement', 'fr'],
   ['/amont/eor', 'fr'],
   ['/stim/services', 'fr'],
   ['/amont/reserves', 'fr'],
-  ['/amont/eau', 'fr'],
+  ['/stim/eau', 'fr'],
   ['/amont/methane-torchage', 'fr'],
   ['/amont/titulaire-droits-petroliers', 'fr'],
   ['/stim/parc', 'fr'],
