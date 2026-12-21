@@ -21,7 +21,7 @@ historiques. Les sous-sites héritent du même contrat lors de leur génération
 | Sections | 48 à 80 px ; 40 px sur mobile | Sections compactes et offres clients |
 | Cartes | Arrondi 16 px, ombre légère, sans flou | Offres, fiches, informations utiles |
 | Cartes sur photo | Verre de contenu : teinte 58 %, flou 18 px, filet 1 px ; sous 760 px, teinte 88 % sans flou ; opaque 96 % si transparence réduite | Seulement dans une scène à photo de fond (`.im-scene .im-glass`, lot 112) |
-| Contrôles | Arêtes vives (rayon 0) ; hauteur d’action 48 px | Boutons et champs de contact (direction éditoriale, 11 novembre 2026) |
+| Contrôles | Arêtes vives (rayon 0) ; trois tailles de bouton : grand 56 px / 16 px, moyen 44 px / 14 px, compact 32 px / 13 px (en-tête, rayon 2 px) | Boutons et champs de contact (direction éditoriale, 11 novembre 2026) |
 | Groupes d’actions | Écart 12 px, retour à la ligne | Éviter les boutons coupés sur mobile |
 | Focus | Contour visible 3 px, écart 4 px | Liens, boutons, champs, résumés, curseurs |
 
@@ -34,7 +34,7 @@ navigation et du pied de page sur le reste du site.
 | --- | --- | --- |
 | Accueil | Bandes pleines alternées : papier #FAF8F3, le crème des pages intérieures depuis le 21 novembre 2026 (papier nuit #101B2E en thème sombre) et encre #0A1220 ; plus de photo de fond ni de carte en verre dans « Quatre maillons » et « Direction et gouvernance » ; filets 1 px | `immersif-2026.css`, bloc « direction éditoriale » |
 | Titres | Instrument Serif, graisse 400 : `h1` et `h2` du gabarit `.ppl` (hors `.pp-k`), titres de l’accueil ; pages arabes : Noto Sans Arabic, graisse 600, échelle antérieure | `design-system.css` (`--et-ui-display`, `--et-ui-h1`, `--et-ui-h2`, `--et-ui-heading-weight`) ; accueil : `immersif-2026.css` |
-| Actions | Arêtes vives ; action principale des héros en or #E3BC62 sur encre #0A1220 | `design-system.css` (`--et-ui-control-radius`, `--et-ui-accent`, `--et-ui-accent-text`) |
+| Actions | Arêtes vives ; un seul or pour toute action principale, #D4A64A (`--et-ui-action`), texte #102A2A | `design-system.css` (`--et-ui-control-radius`, `--et-ui-accent`, `--et-ui-accent-text`) |
 | Barre de navigation | Rubriques à plat, sans pilule, à partir de 1241 px ; rubrique survolée ou ouverte soulignée, rubrique courante soulignée d’un filet or ; halo de focus clavier d’origine conservé ; tiroir mobile inchangé | `premium-chrome.css`, règles d’origine de `@layer verre` réécrites sur place (plus de surcharge) |
 | Pied de page | Devise en grand serif (hors pages arabes), colonnes à plat sur filets | `premium-chrome.css` |
 
@@ -373,7 +373,7 @@ hauteur, au plus trois niveaux, des libellés de 2 à 5 mots. Relevé EnerTchad 
 hors Boutique et Atlas en sous-sites) : 48 styles de boutons d'action, arrondis 0, 8, 10 px, pilule ; hauteurs 40 à 56 px ;
 deux ors (#E3BC62, #D9B567), deux encres (#0A1A2F, #172638), un bleu, un or #C9A227 ; flèches sans règle.
 
-Règle : angles vifs, 56 px, Inter 16 px / 600 ; or plein #E3BC62 (action principale), encre pleine #0A1A2F (secondaire),
+Règle : angles vifs, 56 px, Inter 16 px / 600 ; or plein #E3BC62 (action principale ; #D4A64A depuis le 21 décembre 2026), encre pleine #0A1A2F (secondaire),
 texte (lien). Flèche seulement vers l'extérieur (↗) ou pour un téléchargement (↓). Libellés : « Nous contacter » /
 « Contact us », « Discuter de ce projet » / « Discuss this project ».
 
@@ -552,3 +552,21 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 - **Boutons de l'en-tête** : angles droits de 2 px, comme les actions du contrat (arêtes vives) : langues, thème, recherche,
   menu mobile, « Présenter un besoin », raccourcis Investisseurs / Presse / Espace clients, onglets des sous-sites Atlas et
   Espace clients. Les capsules de 999 px de `verre-2026.css` sont retirées.
+
+## Bouton unifié (21 décembre 2026, choix du DG)
+
+Inventaire mesuré avant correction (26 pages, 1 440 px, thèmes clair et sombre) : 555 boutons, 95 signatures visuelles,
+dont la plupart sont des pastilles de filtre et des tuiles de liens, qui restent hors du composant. Quatre écarts corrigés :
+
+- **Un seul or** : #D4A64A, le jeton « action » du contrat (`--et-ui-action`), texte #102A2A (contraste 6,7:1). Les boutons
+  posés à l'export par `lib/button-coherence.js` (héros de l'accueil, `.pp-btn-gold`, envois des formulaires Contact et
+  Achats, `.fl-cta` du Réseau) passent de #E3BC62 à #D4A64A, comme les boutons des bandeaux.
+- **Pied de page** : « Présenter un besoin » passe de la pilule (999 px) au contour à angles vifs (`corporate-architecture.css`).
+- **Accueil** : les liens d'action en bas de section passent de 48 px / 16 px à la taille moyenne, 44 px / 14 px
+  (`home-2026.css`, couche `et-verre.et-home-scale`) ; les boutons du héros gardent la grande taille.
+- **Cartes** : les commandes de zoom (+, −, Vue d'ensemble) passent de 8 px d'arrondi aux angles vifs (`map-system.css`).
+
+Référentiel : grand (56 px, 16 px) pour l'action de section, moyen (44 px, 14 px) pour le pied de page, les carnets et les
+cartes, compact (32 px, 13 px, rayon 2 px) dans l'en-tête seulement. Variantes : primaire or, encre (fond clair seulement),
+contour. Après correction, sur les mêmes 26 pages : 92 signatures, aucun bouton en #E3BC62, aucun bouton arrondi hors pastilles et tuiles. Empreinte de
+`home-2026.css` mise à jour dans les jeux critiques `home-fr` et `home-en`.
