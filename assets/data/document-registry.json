@@ -116,13 +116,13 @@
       "id": "upstream-data-en",
       "path": "/assets/data/upstream-figures.csv",
       "format": "CSV",
-      "bytes": 5304,
+      "bytes": 5294,
       "language": "en",
       "category": "operations",
       "status": "published",
       "role_fr": "Chiffres Amont — version anglaise",
       "role_en": "Upstream figures — national context and targets",
-      "git_blob_sha": "785ce77a2015f9ab10ed891b04e8b5671ccc9344"
+      "git_blob_sha": "05876eb77a9ced8f883b4ba1b16a7ec502056575"
     },
     {
       "id": "technical-upstream",

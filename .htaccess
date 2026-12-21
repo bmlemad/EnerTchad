@@ -617,26 +617,56 @@ RewriteRule ^reseau\-en$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
 # /reseau-en.html /aval/reseau-en 308!
 RewriteRule ^reseau\-en\.html$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
 
-# /hseq-en /energy-transition-en#hseq 308!
-RewriteRule ^hseq\-en$ https://%{HTTP_HOST}/energy-transition-en#hseq [R=308,END,NE]
+# /hseq-en /transition-energetique-en#hseq 308!
+RewriteRule ^hseq\-en$ https://%{HTTP_HOST}/transition-energetique-en#hseq [R=308,END,NE]
 
-# /hseq-en.html /energy-transition-en#hseq 308!
-RewriteRule ^hseq\-en\.html$ https://%{HTTP_HOST}/energy-transition-en#hseq [R=308,END,NE]
+# /hseq-en.html /transition-energetique-en#hseq 308!
+RewriteRule ^hseq\-en\.html$ https://%{HTTP_HOST}/transition-energetique-en#hseq [R=308,END,NE]
 
-# /patrimoine-en /energy-transition-en#patrimoine 308!
-RewriteRule ^patrimoine\-en$ https://%{HTTP_HOST}/energy-transition-en#patrimoine [R=308,END,NE]
+# /patrimoine-en /transition-energetique-en#patrimoine 308!
+RewriteRule ^patrimoine\-en$ https://%{HTTP_HOST}/transition-energetique-en#patrimoine [R=308,END,NE]
 
-# /patrimoine-en.html /energy-transition-en#patrimoine 308!
-RewriteRule ^patrimoine\-en\.html$ https://%{HTTP_HOST}/energy-transition-en#patrimoine [R=308,END,NE]
+# /patrimoine-en.html /transition-energetique-en#patrimoine 308!
+RewriteRule ^patrimoine\-en\.html$ https://%{HTTP_HOST}/transition-energetique-en#patrimoine [R=308,END,NE]
 
-# /transition-en /energy-transition-en#transition 308!
-RewriteRule ^transition\-en$ https://%{HTTP_HOST}/energy-transition-en#transition [R=308,END,NE]
+# /transition-en /transition-energetique-en#transition 308!
+RewriteRule ^transition\-en$ https://%{HTTP_HOST}/transition-energetique-en#transition [R=308,END,NE]
 
-# /transition-en.html /energy-transition-en#transition 308!
-RewriteRule ^transition\-en\.html$ https://%{HTTP_HOST}/energy-transition-en#transition [R=308,END,NE]
+# /transition-en.html /transition-energetique-en#transition 308!
+RewriteRule ^transition\-en\.html$ https://%{HTTP_HOST}/transition-energetique-en#transition [R=308,END,NE]
 
 # /Configurateur_Service_Integre /configurateur-service-integre 308!
 RewriteRule ^Configurateur_Service_Integre$ https://%{HTTP_HOST}/configurateur-service-integre [R=308,END,NE]
+
+# /pole-amont-en /amont-en 308!
+RewriteRule ^pole\-amont\-en$ https://%{HTTP_HOST}/amont-en [R=308,END,NE]
+
+# /pole-amont-en.html /amont-en 308!
+RewriteRule ^pole\-amont\-en\.html$ https://%{HTTP_HOST}/amont-en [R=308,END,NE]
+
+# /pole-intermediaire-en /intermediaire-en 308!
+RewriteRule ^pole\-intermediaire\-en$ https://%{HTTP_HOST}/intermediaire-en [R=308,END,NE]
+
+# /pole-intermediaire-en.html /intermediaire-en 308!
+RewriteRule ^pole\-intermediaire\-en\.html$ https://%{HTTP_HOST}/intermediaire-en [R=308,END,NE]
+
+# /pole-enerchimie-en /petrochimie-en 308!
+RewriteRule ^pole\-enerchimie\-en$ https://%{HTTP_HOST}/petrochimie-en [R=308,END,NE]
+
+# /pole-enerchimie-en.html /petrochimie-en 308!
+RewriteRule ^pole\-enerchimie\-en\.html$ https://%{HTTP_HOST}/petrochimie-en [R=308,END,NE]
+
+# /pole-aval-en /aval-en 308!
+RewriteRule ^pole\-aval\-en$ https://%{HTTP_HOST}/aval-en [R=308,END,NE]
+
+# /pole-aval-en.html /aval-en 308!
+RewriteRule ^pole\-aval\-en\.html$ https://%{HTTP_HOST}/aval-en [R=308,END,NE]
+
+# /energy-transition-en /transition-energetique-en 308!
+RewriteRule ^energy\-transition\-en$ https://%{HTTP_HOST}/transition-energetique-en [R=308,END,NE]
+
+# /energy-transition-en.html /transition-energetique-en 308!
+RewriteRule ^energy\-transition\-en\.html$ https://%{HTTP_HOST}/transition-energetique-en [R=308,END,NE]
 
 # /pole-amont /amont/ 308!
 RewriteRule ^pole\-amont$ https://%{HTTP_HOST}/amont/ [R=308,END,NE]
@@ -983,17 +1013,17 @@ RewriteRule ^enerconseils/audits\-en$ https://%{HTTP_HOST}/engineering-services-
 # /enerconseils/esg-en /engineering-services-en#esg 308!
 RewriteRule ^enerconseils/esg\-en$ https://%{HTTP_HOST}/engineering-services-en#esg [R=308,END,NE]
 
-# /greentech/hseq-en /energy-transition-en#hseq 308!
-RewriteRule ^greentech/hseq\-en$ https://%{HTTP_HOST}/energy-transition-en#hseq [R=308,END,NE]
+# /greentech/hseq-en /transition-energetique-en#hseq 308!
+RewriteRule ^greentech/hseq\-en$ https://%{HTTP_HOST}/transition-energetique-en#hseq [R=308,END,NE]
 
-# /greentech/impact-en /energy-transition-en#impact 308!
-RewriteRule ^greentech/impact\-en$ https://%{HTTP_HOST}/energy-transition-en#impact [R=308,END,NE]
+# /greentech/impact-en /transition-energetique-en#impact 308!
+RewriteRule ^greentech/impact\-en$ https://%{HTTP_HOST}/transition-energetique-en#impact [R=308,END,NE]
 
-# /greentech/transition-en /energy-transition-en#transition 308!
-RewriteRule ^greentech/transition\-en$ https://%{HTTP_HOST}/energy-transition-en#transition [R=308,END,NE]
+# /greentech/transition-en /transition-energetique-en#transition 308!
+RewriteRule ^greentech/transition\-en$ https://%{HTTP_HOST}/transition-energetique-en#transition [R=308,END,NE]
 
-# /greentech/patrimoine-en /energy-transition-en#patrimoine 308!
-RewriteRule ^greentech/patrimoine\-en$ https://%{HTTP_HOST}/energy-transition-en#patrimoine [R=308,END,NE]
+# /greentech/patrimoine-en /transition-energetique-en#patrimoine 308!
+RewriteRule ^greentech/patrimoine\-en$ https://%{HTTP_HOST}/transition-energetique-en#patrimoine [R=308,END,NE]
 
 # /greentech/hseq /transition-energetique/#hseq 308!
 RewriteRule ^greentech/hseq$ https://%{HTTP_HOST}/transition-energetique/#hseq [R=308,END,NE]
@@ -1214,11 +1244,11 @@ RewriteRule ^pole\-enertech\-en$ https://%{HTTP_HOST}/technologies-en [R=308,END
 # /pole-enertech-en.html /technologies-en 308!
 RewriteRule ^pole\-enertech\-en\.html$ https://%{HTTP_HOST}/technologies-en [R=308,END,NE]
 
-# /pole-greentech-en /energy-transition-en 308!
-RewriteRule ^pole\-greentech\-en$ https://%{HTTP_HOST}/energy-transition-en [R=308,END,NE]
+# /pole-greentech-en /transition-energetique-en 308!
+RewriteRule ^pole\-greentech\-en$ https://%{HTTP_HOST}/transition-energetique-en [R=308,END,NE]
 
-# /pole-greentech-en.html /energy-transition-en 308!
-RewriteRule ^pole\-greentech\-en\.html$ https://%{HTTP_HOST}/energy-transition-en [R=308,END,NE]
+# /pole-greentech-en.html /transition-energetique-en 308!
+RewriteRule ^pole\-greentech\-en\.html$ https://%{HTTP_HOST}/transition-energetique-en [R=308,END,NE]
 
 # /pole-enerconseils-en /engineering-services-en 308!
 RewriteRule ^pole\-enerconseils\-en$ https://%{HTTP_HOST}/engineering-services-en [R=308,END,NE]
@@ -1274,17 +1304,17 @@ RewriteRule ^og\-enerconseils\.jpg$ https://%{HTTP_HOST}/og-ingenierie-services.
 # /og-enerconseils-en.jpg /og-ingenierie-services-en.jpg 308!
 RewriteRule ^og\-enerconseils\-en\.jpg$ https://%{HTTP_HOST}/og-ingenierie-services-en.jpg [R=308,END,NE]
 
-# /transition-energetique/hseq-en /energy-transition-en#hseq 308!
-RewriteRule ^transition\-energetique/hseq\-en$ https://%{HTTP_HOST}/energy-transition-en#hseq [R=308,END,NE]
+# /transition-energetique/hseq-en /transition-energetique-en#hseq 308!
+RewriteRule ^transition\-energetique/hseq\-en$ https://%{HTTP_HOST}/transition-energetique-en#hseq [R=308,END,NE]
 
-# /transition-energetique/impact-en /energy-transition-en#impact 308!
-RewriteRule ^transition\-energetique/impact\-en$ https://%{HTTP_HOST}/energy-transition-en#impact [R=308,END,NE]
+# /transition-energetique/impact-en /transition-energetique-en#impact 308!
+RewriteRule ^transition\-energetique/impact\-en$ https://%{HTTP_HOST}/transition-energetique-en#impact [R=308,END,NE]
 
-# /transition-energetique/transition-en /energy-transition-en#transition 308!
-RewriteRule ^transition\-energetique/transition\-en$ https://%{HTTP_HOST}/energy-transition-en#transition [R=308,END,NE]
+# /transition-energetique/transition-en /transition-energetique-en#transition 308!
+RewriteRule ^transition\-energetique/transition\-en$ https://%{HTTP_HOST}/transition-energetique-en#transition [R=308,END,NE]
 
-# /transition-energetique/patrimoine-en /energy-transition-en#patrimoine 308!
-RewriteRule ^transition\-energetique/patrimoine\-en$ https://%{HTTP_HOST}/energy-transition-en#patrimoine [R=308,END,NE]
+# /transition-energetique/patrimoine-en /transition-energetique-en#patrimoine 308!
+RewriteRule ^transition\-energetique/patrimoine\-en$ https://%{HTTP_HOST}/transition-energetique-en#patrimoine [R=308,END,NE]
 
 # /transition-energetique/hseq /transition-energetique/#hseq 308!
 RewriteRule ^transition\-energetique/hseq$ https://%{HTTP_HOST}/transition-energetique/#hseq [R=308,END,NE]

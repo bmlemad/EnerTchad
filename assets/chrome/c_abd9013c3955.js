@@ -11,7 +11,7 @@
     if(it.url){
       it.url=it.url.replace(/^\/solutions-en(?=$|#)/,'/nos-activites-en#besoins').replace(/^\/solutions(?=$|#)/,'/nos-activites#besoins').replace(/^\/(amont|aval|intermediaire|petrochimie|enerconseils)\/index(?=$|#)/,'/$1/');
       const route=it.url.replace(/\/$/,'');
-      const labels={'/aval':'Distribution & Commercialisation','/pole-aval-en':'Distribution & Marketing','/intermediaire':'Transport & Logistique','/pole-intermediaire-en':'Transport & Logistics','/petrochimie':'Raffinage & Pétrochimie','/pole-enerchimie-en':'Refining & Petrochemicals','/ingenierie-services':'Ingénierie & Services','/engineering-services-en':'Engineering & Services'};
+      const labels={'/aval':'Distribution & Commercialisation','/aval-en':'Distribution & Marketing','/intermediaire':'Transport & Logistique','/intermediaire-en':'Transport & Logistics','/petrochimie':'Raffinage & Pétrochimie','/petrochimie-en':'Refining & Petrochemicals','/ingenierie-services':'Ingénierie & Services','/engineering-services-en':'Engineering & Services'};
       if(labels[route])it.t=labels[route];
       if(indexed.has(route)){idx.splice(i,1);continue;}indexed.add(route);
     }i++;

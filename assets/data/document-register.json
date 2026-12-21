@@ -137,8 +137,8 @@
       ],
       "status": "published",
       "evidence_status": "published",
-      "bytes": 5304,
-      "git_blob_sha": "785ce77a2015f9ab10ed891b04e8b5671ccc9344"
+      "bytes": 5294,
+      "git_blob_sha": "05876eb77a9ced8f883b4ba1b16a7ec502056575"
     },
     {
       "id": "technical-upstream",
