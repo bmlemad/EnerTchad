@@ -51,23 +51,23 @@ html.et-jlight a:not(#_):not(.jback):not(.jlang){color:#0E4172}
 html.et-plight main .kick,
 html.et-plight main [class*="kick"],
 html.et-plight main h1 em,
-html.et-plight main h2 em{color:#4C380B}
+html.et-plight main h2 em{color:var(--et-c-bronze-fonce,#4C380B)}
 html.et-jlight h1 em,
 html.et-jlight h2 em,
 html.et-jlight .jkick,
 html.et-jlight .sc-lb,
-html.et-jlight .cb-k{color:#4C380B}
+html.et-jlight .cb-k{color:var(--et-c-bronze-fonce,#4C380B)}
 html.et-plight body>section [class*="kick"],
 html.et-plight body>section h2 em,
 html.et-plight body>section [class*="-no"],
-html.et-plight body>section [class*="-k"]{color:#4C380B}
-html.et-jlight .more-k{color:#4C380B}
-html.et-plight .pgr-dir{color:#4C380B}
+html.et-plight body>section [class*="-k"]{color:var(--et-c-bronze-fonce,#4C380B)}
+html.et-jlight .more-k{color:var(--et-c-bronze-fonce,#4C380B)}
+html.et-plight .pgr-dir{color:var(--et-c-bronze-fonce,#4C380B)}
 html.et-plight main section.hero h1 em{
-  background:none!important;-webkit-text-fill-color:#4C380B;color:#4C380B}
+  background:none!important;-webkit-text-fill-color:var(--et-c-bronze-fonce,#4C380B);color:var(--et-c-bronze-fonce,#4C380B)}
 html.et-plight main code,
 html.et-plight body>section code{
-  color:#4C380B;background:rgba(76,56,11,.09)!important}
+  color:var(--et-c-bronze-fonce,#4C380B);background:rgba(76,56,11,.09)!important}
 
 /* ==== ILOTS SOMBRES : rendre l'encre claire, garder la surface sombre ==== */
 
@@ -80,7 +80,7 @@ html.et-plight body>section code{
 html.et-plight main .pghero :is(i,em,strong,b,small,dt,dd,td,th,label,figcaption,blockquote,summary):not(#_),
 html.et-plight main header[class*="hero"] :is(i,em,strong,b,small,dt,dd,td,th,label,figcaption,blockquote,summary):not(#_),
 html.et-plight main .diapo :is(i,em,strong,b,small,dt,dd,td,th,label,figcaption,blockquote,summary):not(#_){
-  color:#EAF0F8!important;-webkit-text-fill-color:#EAF0F8!important;
+  color:var(--et-c-ciel,#EAF0F8)!important;-webkit-text-fill-color:var(--et-c-ciel,#EAF0F8)!important;
   background-image:none!important;
   -webkit-background-clip:border-box!important;background-clip:border-box!important;
 }
@@ -96,12 +96,12 @@ html.et-plight .pole-subnav {
 }
 html.et-plight .pole-subnav .psn-home,
 html.et-plight .pole-subnav a{
-  color:#EAD9A8;-webkit-text-fill-color:#EAD9A8;
+  color:var(--et-c-or-pale,#EAD9A8);-webkit-text-fill-color:var(--et-c-or-pale,#EAD9A8);
 }
 
 /* ---- I4 : cartes .fp-card a voile (32 echecs) ---- */
 html.et-plight .fp-card {
-  color:#F5F7FA;-webkit-text-fill-color:#F5F7FA;
+  color:var(--et-c-brume,#F5F7FA);-webkit-text-fill-color:var(--et-c-brume,#F5F7FA);
 }
 html.et-plight .fp-card .fp-badge{
   color:var(--et-white,#FFFFFF);-webkit-text-fill-color:var(--et-white,#FFFFFF);
@@ -110,7 +110,7 @@ html.et-plight .fp-card .fp-badge{
 /* ---- I5 : cartes .adx code couleur par pole (17 echecs) ---- */
 html.et-plight .adx,
 html.et-plight .adx {
-  color:#F5F7FA;-webkit-text-fill-color:#F5F7FA;
+  color:var(--et-c-brume,#F5F7FA);-webkit-text-fill-color:var(--et-c-brume,#F5F7FA);
 }
 html.et-plight .adx .eyebrow{
   color:var(--ac,#EAD9A8);-webkit-text-fill-color:var(--ac,#EAD9A8);
@@ -120,7 +120,7 @@ html.et-plight .adx .eyebrow{
    Doit battre html.et-plight main .cp-ct a:not(#_) b = (1,3,4). */
 html.et-plight main .cp-ct a,
 html.et-plight main .cp-ct a span{
-  color:#EAF0F8;-webkit-text-fill-color:#EAF0F8;
+  color:var(--et-c-ciel,#EAF0F8);-webkit-text-fill-color:var(--et-c-ciel,#EAF0F8);
 }
 html.et-plight main .cp-ct a b{
   color:var(--et-white,#FFFFFF);-webkit-text-fill-color:var(--et-white,#FFFFFF);
@@ -136,22 +136,22 @@ html.et-plight .fl-cta {
    Doit battre html.et-plight [class^="fcta"]:not(#_):not(#__):not(#___). */
 html.et-plight .fcta-s,
 html.et-plight .fcta-s {
-  color:#F5F7FA;-webkit-text-fill-color:#F5F7FA;
+  color:var(--et-c-brume,#F5F7FA);-webkit-text-fill-color:var(--et-c-brume,#F5F7FA);
 }
 
 /* ---- I9 : badge .dchg-badge (tchaditude) ---- */
 html.et-plight .dchg-badge{
-  color:#EAF0F8;-webkit-text-fill-color:#EAF0F8;
+  color:var(--et-c-ciel,#EAF0F8);-webkit-text-fill-color:var(--et-c-ciel,#EAF0F8);
 }
 
 /* ---- I10 : pastilles .dkpi (aval/distribution) ---- */
 html.et-plight .dkpi span{
-  color:#EAF0F8;-webkit-text-fill-color:#EAF0F8;
+  color:var(--et-c-ciel,#EAF0F8);-webkit-text-fill-color:var(--et-c-ciel,#EAF0F8);
 }
 
 /* ---- I11 : legend de formulaire, blanc sur creme ---- */
 html.et-plight main legend{
-  color:#2A3648;-webkit-text-fill-color:#2A3648;
+  color:var(--et-c-ardoise,#2A3648);-webkit-text-fill-color:var(--et-c-ardoise,#2A3648);
 }
 
 /* ---- I12 : marque du pied de page des carnets (36 echecs, lecon 48) ----
@@ -182,7 +182,7 @@ html.et-plight .pof-col .pof-cta a{
    Deux div en style inline poses sur un voile marine ; l'encre globale les
    fait basculer sombre. On les rend claires. */
 html.et-plight [style*="position:absolute"][style*="bottom:0"]:not(#_) > div:not(#_){
-  color:#EAF0F8!important;-webkit-text-fill-color:#EAF0F8!important;
+  color:var(--et-c-ciel,#EAF0F8)!important;-webkit-text-fill-color:var(--et-c-ciel,#EAF0F8)!important;
 }
 html.et-plight [style*="position:absolute"][style*="bottom:0"]:not(#_) > div[style*="var(--blue-l)"]:not(#_){
   color:#8EC5FF!important;-webkit-text-fill-color:#8EC5FF!important;
@@ -190,13 +190,13 @@ html.et-plight [style*="position:absolute"][style*="bottom:0"]:not(#_) > div[sty
 
 /* ---- I15 : pastilles .dlnk (aval/distribution) ---- */
 html.et-plight .dlnk a{
-  color:#F5F7FA;-webkit-text-fill-color:#F5F7FA;
+  color:var(--et-c-brume,#F5F7FA);-webkit-text-fill-color:var(--et-c-brume,#F5F7FA);
 }
 
 /* ---- I16 : chips de synthese .ppj-syn (pages de pole) ---- */
 html.et-plight .ppj-syn,
 html.et-plight .ppj-syn {
-  color:#EAF0F8;-webkit-text-fill-color:#EAF0F8;
+  color:var(--et-c-ciel,#EAF0F8);-webkit-text-fill-color:var(--et-c-ciel,#EAF0F8);
 }
 
 /* ---- I17 : chaine de poles du hero de brochure.html ----
@@ -213,7 +213,7 @@ html.et-plight .hchain a {
 html.et-plight main [style*="text-fill-color:transparent"]:not(#_){
   background-image:none!important;
   -webkit-background-clip:border-box!important;background-clip:border-box!important;
-  color:#4C380B!important;-webkit-text-fill-color:#4C380B!important;
+  color:var(--et-c-bronze-fonce,#4C380B)!important;-webkit-text-fill-color:var(--et-c-bronze-fonce,#4C380B)!important;
 }
 /* ———— ex-bloc: etDarkFix ———— */
 /* Reparation contraste theme sombre - tache #92.
