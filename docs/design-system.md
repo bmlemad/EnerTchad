@@ -79,6 +79,53 @@ Contrôler les modèles de référence en français, anglais et arabe, en clair 
 sombre, sur petit écran et ordinateur : hiérarchie, contraste, débordements, focus,
 navigation et formulaires sans envoi. Les captures de validation accompagnent la PR.
 
+## Fiches composants (21 décembre 2026)
+
+Une fiche par composant : usage, variantes, forme, états, accessibilité. Elles sont rendues avec les classes du site sur
+la page Charte (`/charte#composants`, `/charte-en#composants`) ; les règles vivent dans `verre-2026.css` (couche
+`et-verre`) et dans les feuilles citées. La suite de ce document est le journal daté des décisions, en annexe.
+
+### Bouton
+
+- **Usage** : un bouton plein par écran au plus, pour l'action de la section ; les autres actions sont des liens d'action.
+- **Variantes** : primaire or #D4A64A, texte #102A2A (`.pp-btn-gold`, `.et-primary`, `.ec-primary`, envois de formulaire) ;
+  encre #0A1A2F, texte blanc (`.pp-btn-ink`), sur fond clair ; contour, filet de 1 px de la couleur du texte (`.et-secondary`,
+  liens d'action de l'accueil, « Présenter un besoin » du pied de page), sur fond sombre et en pied de page.
+- **Tailles** : grand 56 px / 16 px (action de section) ; moyen 44 px / 14 px (pied de page, carnets, cartes) ; compact
+  32 px / 13 px (en-tête seulement, rayon 2 px).
+- **États** : survol = ombre portée ; appui = enfoncé d'un pixel et `brightness(.92)` ; focus clavier = contour de 3 px
+  écarté de 4 px ; désactivé (`:disabled`, `aria-disabled="true"`) = opacité 45 %, curseur interdit.
+- **Accessibilité** : 6,7:1 sur l'or, 17:1 sur l'encre ; cible de 44 px au moins ; libellés canoniques
+  (`lib/button-coherence.js`) ; flèche seulement ↗ (externe) et ↓ (téléchargement).
+
+### Carte
+
+- **Usage** : éléments comparables, trois ou quatre par rangée : sur-titre, titre court, deux lignes, au plus un lien.
+- **Variantes** : claire (verre du site : `--vc-verre`, `--vc-filet`, `--vc-reflet`, `--vc-ombre`, qui suivent le thème) ;
+  sombre sur bandeau bleu nuit (filet blanc 1 px à 16 %, sans ombre) ; accent (carte claire, filet gauche de 3 px à la
+  couleur du statut : or visé, bleu en cours, vert fait).
+- **Forme** : rayon 18 px, retrait 24 px.
+- **États** : carte cliquable (`a.pp-cell`, `a.atlas-card`, `a.ec-offer`) = filet or #D4A64A au survol et au focus ;
+  les cartes des grilles se soulèvent de 3 à 5 px au survol ; focus clavier = contour de 3 px.
+- **Accessibilité** : une carte cliquable est un seul lien nommé par son titre ; texte à 4,5:1 au moins dans les deux thèmes.
+
+### Sur-titre
+
+- **Usage** : situe la section au-dessus de son titre (rubrique, numéro, lieu), deux à cinq mots, jamais une phrase.
+- **Style** : Inter 12 px / 600, capitales par la feuille, interlettrage 0,2 em ; la police mono reste aux chiffres.
+- **Teintes** : bronze #7A5A12 sur fond clair ; or sable #D9B567 sur fond sombre.
+- **Accessibilité** : 6,4:1 sur blanc, 9:1 sur bleu nuit ; texte saisi en casse normale ; 12 px au moins.
+
+### Autres composants de la page Charte
+
+Compteurs (chiffre et libellé lus d'une traite, toujours qualifiés), note (carte claire sans titre, phrase d'ouverture en
+gras), pastilles (non cliquables), libellé et valeur, étapes (flèches décoratives masquées aux lecteurs d'écran), cartes
+de navigation (un lien par carte), question repliable (`details` natif, clavier Entrée ou Espace ; vocabulaire des replis :
+« Replis de texte : un seul vocabulaire » ci-dessous), tableau (légende, en-têtes, zone défilante focalisable), statut
+(`im-status`, cinq états aux couleurs du logo, décision du 1er décembre 2026).
+
+# Journal des décisions (annexe)
+
 ## Accueil en six blocs (12 novembre 2026)
 
 Décision du DG : sous le héros, l’accueil FR/EN ne garde que six blocs — vision, activités, impact, leadership,
