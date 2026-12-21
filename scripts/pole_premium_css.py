@@ -35,7 +35,27 @@ def main():
             return m.group(0)
         return sel + '{' + imp(body) + '}'
     out = re.sub(r'([^{}]+)\{([^{}]*)\}', rule, src)
-    open('assets/chrome/pole-premium.css', 'w', encoding='utf-8').write(out)
+    # 21 decembre 2026 (QA du design) : la feuille publiee n est plus la sortie de ce script. Elle a ete retouchee
+    # directement depuis (polices de secours, regles ajoutees en fin de fichier, corrections par lot) : relancer ce
+    # script effacait ces corrections en ligne (542 lignes d ecart mesurees sur main). Il refuse donc d ecraser une
+    # feuille differente de sa sortie, sauf avec --force ; avec --diff, il ecrit sa sortie a cote pour comparaison.
+    # Pour changer la feuille publiee : la modifier elle-meme (et ses copies des jeux de CSS critique), puis reporter
+    # le changement ici si la meme regle existe dans la source.
+    import sys
+    dest = 'assets/chrome/pole-premium.css'
+    try:
+        cur = open(dest, encoding='utf-8').read()
+    except FileNotFoundError:
+        cur = None
+    if '--diff' in sys.argv:
+        open('/tmp/pole-premium.generated.css', 'w', encoding='utf-8').write(out)
+        print('sortie ecrite dans /tmp/pole-premium.generated.css ; feuille publiee inchangee')
+        return
+    if cur is not None and cur != out and '--force' not in sys.argv:
+        print('REFUS : ' + dest + ' differe de la sortie de ce script (retouches directes depuis).\n'
+              'Rien n est ecrit. Modifier la feuille publiee elle-meme, ou --diff pour comparer, ou --force.')
+        sys.exit(1)
+    open(dest, 'w', encoding='utf-8').write(out)
     print(len(out), 'octets')
 
 
