@@ -104,25 +104,25 @@
       "id": "upstream-data-fr",
       "path": "/assets/data/amont-chiffres.csv",
       "format": "CSV",
-      "bytes": 5606,
+      "bytes": 5602,
       "language": "fr",
       "category": "operations",
       "status": "published",
       "role_fr": "Chiffres Amont — jeu de données (contexte national et cibles)",
       "role_en": "Upstream figures — French dataset",
-      "git_blob_sha": "6ff8c43f609e1638af2b2ba8c22a1bd0abd9e8e5"
+      "git_blob_sha": "05573c99e194231fe04536bca9f700e593628183"
     },
     {
       "id": "upstream-data-en",
       "path": "/assets/data/upstream-figures.csv",
       "format": "CSV",
-      "bytes": 5309,
+      "bytes": 5305,
       "language": "en",
       "category": "operations",
       "status": "published",
       "role_fr": "Chiffres Amont — version anglaise",
       "role_en": "Upstream figures — national context and targets",
-      "git_blob_sha": "fb097be8fb45ebdac2f67dfd4f511780a8155e2a"
+      "git_blob_sha": "9a50eed82e39c628a16252e977aff17c81c89681"
     },
     {
       "id": "technical-upstream",

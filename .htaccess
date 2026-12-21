@@ -581,17 +581,17 @@ RewriteRule ^eor\-en$ https://%{HTTP_HOST}/amont/eor-en [R=308,END,NE]
 # /eor-en.html /amont/eor-en 308!
 RewriteRule ^eor\-en\.html$ https://%{HTTP_HOST}/amont/eor-en [R=308,END,NE]
 
-# /parc-en /amont/parc-en 308!
-RewriteRule ^parc\-en$ https://%{HTTP_HOST}/amont/parc-en [R=308,END,NE]
+# /parc-en /stim/parc-en 308!
+RewriteRule ^parc\-en$ https://%{HTTP_HOST}/stim/parc-en [R=308,END,NE]
 
-# /parc-en.html /amont/parc-en 308!
-RewriteRule ^parc\-en\.html$ https://%{HTTP_HOST}/amont/parc-en [R=308,END,NE]
+# /parc-en.html /stim/parc-en 308!
+RewriteRule ^parc\-en\.html$ https://%{HTTP_HOST}/stim/parc-en [R=308,END,NE]
 
-# /services-ep-en /amont/services-ep-en 308!
-RewriteRule ^services\-ep\-en$ https://%{HTTP_HOST}/amont/services-ep-en [R=308,END,NE]
+# /services-ep-en /stim/services-en 308!
+RewriteRule ^services\-ep\-en$ https://%{HTTP_HOST}/stim/services-en [R=308,END,NE]
 
-# /services-ep-en.html /amont/services-ep-en 308!
-RewriteRule ^services\-ep\-en\.html$ https://%{HTTP_HOST}/amont/services-ep-en [R=308,END,NE]
+# /services-ep-en.html /stim/services-en 308!
+RewriteRule ^services\-ep\-en\.html$ https://%{HTTP_HOST}/stim/services-en [R=308,END,NE]
 
 # /distribution-en /aval/distribution-en 308!
 RewriteRule ^distribution\-en$ https://%{HTTP_HOST}/aval/distribution-en [R=308,END,NE]
@@ -656,11 +656,11 @@ RewriteRule ^pole\-amont\-eor$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 # /pole-amont-eor.html /amont/eor 308!
 RewriteRule ^pole\-amont\-eor\.html$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 
-# /pole-amont-services-ep /amont/services-ep 308!
-RewriteRule ^pole\-amont\-services\-ep$ https://%{HTTP_HOST}/amont/services-ep [R=308,END,NE]
+# /pole-amont-services-ep /stim/services 308!
+RewriteRule ^pole\-amont\-services\-ep$ https://%{HTTP_HOST}/stim/services [R=308,END,NE]
 
-# /pole-amont-services-ep.html /amont/services-ep 308!
-RewriteRule ^pole\-amont\-services\-ep\.html$ https://%{HTTP_HOST}/amont/services-ep [R=308,END,NE]
+# /pole-amont-services-ep.html /stim/services 308!
+RewriteRule ^pole\-amont\-services\-ep\.html$ https://%{HTTP_HOST}/stim/services [R=308,END,NE]
 
 # /pole-intermediaire /intermediaire/ 308!
 RewriteRule ^pole\-intermediaire$ https://%{HTTP_HOST}/intermediaire/ [R=308,END,NE]
@@ -1357,6 +1357,30 @@ RewriteRule ^aval/raffinage\-en$ https://%{HTTP_HOST}/petrochimie/raffinage-en [
 
 # /aval/raffinage-en.html /petrochimie/raffinage-en 308!
 RewriteRule ^aval/raffinage\-en\.html$ https://%{HTTP_HOST}/petrochimie/raffinage-en [R=308,END,NE]
+
+# /amont/services-ep /stim/services 308!
+RewriteRule ^amont/services\-ep$ https://%{HTTP_HOST}/stim/services [R=308,END,NE]
+
+# /amont/services-ep.html /stim/services 308!
+RewriteRule ^amont/services\-ep\.html$ https://%{HTTP_HOST}/stim/services [R=308,END,NE]
+
+# /amont/services-ep-en /stim/services-en 308!
+RewriteRule ^amont/services\-ep\-en$ https://%{HTTP_HOST}/stim/services-en [R=308,END,NE]
+
+# /amont/services-ep-en.html /stim/services-en 308!
+RewriteRule ^amont/services\-ep\-en\.html$ https://%{HTTP_HOST}/stim/services-en [R=308,END,NE]
+
+# /amont/parc /stim/parc 308!
+RewriteRule ^amont/parc$ https://%{HTTP_HOST}/stim/parc [R=308,END,NE]
+
+# /amont/parc.html /stim/parc 308!
+RewriteRule ^amont/parc\.html$ https://%{HTTP_HOST}/stim/parc [R=308,END,NE]
+
+# /amont/parc-en /stim/parc-en 308!
+RewriteRule ^amont/parc\-en$ https://%{HTTP_HOST}/stim/parc-en [R=308,END,NE]
+
+# /amont/parc-en.html /stim/parc-en 308!
+RewriteRule ^amont/parc\-en\.html$ https://%{HTTP_HOST}/stim/parc-en [R=308,END,NE]
 
 # /aval/rig-rig /petrochimie/rig-rig 308!
 RewriteRule ^aval/rig\-rig$ https://%{HTTP_HOST}/petrochimie/rig-rig [R=308,END,NE]

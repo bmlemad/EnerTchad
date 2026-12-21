@@ -100,9 +100,9 @@
        "/aval/"
       ],
       [
-       "Ingénierie & Services",
-       "Au service des quatre",
-       "/ingenierie-services"
+       "STIM SA",
+       "Filiale · services pétroliers intégrés",
+       "/stim/"
       ]
      ],
      "id": "activites",
@@ -264,9 +264,9 @@
        "/pole-aval-en"
       ],
       [
-       "Engineering & Services",
-       "Serving all four",
-       "/engineering-services-en"
+       "STIM SA",
+       "Subsidiary · integrated oilfield services",
+       "/stim-en"
       ]
      ],
      "id": "activites",
@@ -514,7 +514,7 @@
   {
    "id": "b",
    "label": "Activités",
-   "description": "Quatre segments, Ingénierie & Services, une académie, deux marques partenaires, des solutions par besoin.",
+   "description": "Quatre segments, la filiale STIM SA (services pétroliers intégrés), une académie, deux marques partenaires, des solutions par besoin.",
    "overview": [
     "Vue d’ensemble",
     "Nos activités",
@@ -545,9 +545,9 @@
        "/aval/"
       ],
       [
-       "Ingénierie & Services",
-       "Développer",
-       "/ingenierie-services"
+       "STIM SA",
+       "Filiale · services pétroliers intégrés",
+       "/stim/"
       ]
      ]
     },
@@ -969,7 +969,7 @@
   {
    "id": "b",
    "label": "Activities",
-   "description": "Four segments, Engineering & Services, one academy, two partner brands, solutions by need.",
+   "description": "Four segments, the STIM SA subsidiary (integrated oilfield services), one academy, two partner brands, solutions by need.",
    "overview": [
     "Overview",
     "What we do",
@@ -1000,9 +1000,9 @@
        "/pole-aval-en"
       ],
       [
-       "Engineering & Services",
-       "Develop",
-       "/engineering-services-en"
+       "STIM SA",
+       "Subsidiary · integrated oilfield services",
+       "/stim-en"
       ]
      ]
     },
