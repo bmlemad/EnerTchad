@@ -653,3 +653,39 @@ Après correction, sur 28 pages et deux thèmes : sur-titres en 2 teintes (bronz
 après sur 16 pages et deux thèmes : aucun changement hors des cartes et des sur-titres (contrôle négatif : le bouton
 « Partager » change d'état d'un chargement à l'autre).
 
+## Points de rupture regroupés (21 décembre 2026, choix du DG : « regroupement doux »)
+
+Mesure des feuilles partagées (`assets/chrome`) : 456 requêtes `@media`, 46 bornes distinctes (une borne = `max-width: X`
+ou `min-width: X+1`). Passer à quatre bornes (560, 760, 900, 1240) aurait déplacé 220 requêtes, dont 185 de plus de
+24 px, et changé la mise en page sur tablette et petit portable ; le DG a choisi le regroupement doux : chaque borne
+rejoint la borne voisine la plus employée à 24 px au plus.
+
+| Avant | Après |
+|---|---|
+| 359, 374 | 360 |
+| 400 | 390 |
+| 460, 470 (min 471) | 480 |
+| 519 | 520 |
+| 700 (min 700) | 680 |
+| 767, 768 (min 768, 769) ; min 760 | 760 (min 761) |
+| 840 ; min 820 | 820 (min 821) |
+| 880 | 860 |
+| 899, 920 (min 921) | 900 (min 901) |
+| 980 | 1000 |
+| 1040 | 1024 |
+| 1079, 1080 (min 1080, 1100) | 1100 (min 1101) |
+| 1200 | 1180 |
+| 1319 | 1339 |
+| 1379 | 1399 |
+| 1450 | 1460 |
+
+Résultat : 24 bornes au lieu de 46 (360, 390, 420, 480, 520, 560, 600, 640, 680, 720, 760, 820, 860, 900, 1000, 1024,
+1100, 1180, 1240, 1339, 1399, 1420, 1460, 1500), 84 requêtes déplacées dans les feuilles et 438 dans les copies de CSS
+critique (27 empreintes mises à jour dans les 33 jeux). Hors périmètre : le CSS écrit dans les pages, les pages figées
+(communiqués, carnets) et le CSS produit par les scripts (`lib/`), qui garde par exemple 767, 840 et 1200.
+
+Contrôle : styles calculés identiques avant / après à 1 440 et 390 px sur 8 pages, deux thèmes (un écart de couleur sur
+la liste repliée « Le Tchad » à 390 px apparaît aussi d'un chargement à l'autre, sans changement) ; aux largeurs des bandes
+déplacées (365, 395, 470, 690, 764, 830, 870, 910, 990, 1 030, 1 090, 1 190, 1 330, 1 390, 1 455 px), aucun débordement
+horizontal nouveau sur 15 pages.
+
