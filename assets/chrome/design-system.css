@@ -4,6 +4,9 @@
    Chrome keeps its existing dedicated glass layer; content cards use solid fills. */
 @layer et-design-system {
   :root {
+    /* Échelle typographique (21 décembre 2026, choix du DG : regroupement de 0,5 px au plus) : un pas par pixel
+       de 12 à 18 px, puis 20, 22, 24, 28, 32, 36, 40, 48. Les feuilles appellent var(--et-fs-N,valeur). */
+    --et-fs-12:.75rem;--et-fs-13:.8125rem;--et-fs-14:.875rem;--et-fs-15:.9375rem;--et-fs-16:1rem;--et-fs-17:1.0625rem;--et-fs-18:1.125rem;--et-fs-20:1.25rem;--et-fs-22:1.375rem;--et-fs-24:1.5rem;--et-fs-28:1.75rem;--et-fs-32:2rem;--et-fs-36:2.25rem;--et-fs-40:2.5rem;--et-fs-48:3rem;
     /* Palette du contrat (20 decembre 2026) : les 19 couleurs les plus employees en dur. Les feuilles
        les appellent par var(--et-c-*,#valeur) ; la valeur de secours est identique au token. */
     --et-c-blanc:#fff;

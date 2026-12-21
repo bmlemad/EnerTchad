@@ -12,7 +12,7 @@
 /* Calmer les décors (sobriété) */
 .field{opacity:.6}
 /* Lisibilité corps */
-body{font-size:16.5px}
+body{font-size:16px}
 @media (prefers-reduced-motion:reduce){.divc:hover,.site:hover,.card-m:hover{transform:none!important}}
 
 
@@ -43,7 +43,7 @@ html{text-rendering:optimizeLegibility}
 }
 @media(max-width:560px){
   .hero{padding:78px 0 26px}
-  .hx-sub{font-size:.92rem;line-height:1.55;margin:11px 0 16px}
+  .hx-sub{font-size:var(--et-fs-15,.9375rem);line-height:1.55;margin:11px 0 16px}
   .hx-strip{margin-top:16px;padding-top:14px;gap:8px}
   .hx-stat{padding:10px 12px 10px 15px}
 }
