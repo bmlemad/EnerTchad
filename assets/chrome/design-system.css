@@ -79,6 +79,11 @@
     text-wrap:balance;
   }
   .hm #ph-h1 {font-size:clamp(2.5rem,5.8vw,5rem)!important;line-height:1.05!important;letter-spacing:-.045em!important}
+  /* 21 décembre 2026 : largeur des titres en em et non en ch. Le « ch » se mesure sur le chiffre 0 de la police affichée ;
+     la police de repli a un 0 plus étroit (0,416 em contre 0,46 em), donc 24ch donnaient un titre 10 % plus étroit avant
+     l'arrivée d'Instrument Serif, une ligne de plus, puis un saut de mise en page. 24 × 0,46 = 11,04em : même largeur une fois
+     la police chargée. Les pages arabes gardent leur réglage. */
+  html[data-et-modern]:not([lang^="ar"]) :is(.pp-hero,.ec-hero,.atlas-hero) h1,html[data-et-modern]:not([lang^="ar"]) main.ppl h1 {max-width:11.04em!important}
   :is(.pp-head,.ec-heading) h2,.hm main h2:not(.hm-eyebrow),html:not([lang^="ar"]) main.ppl h2:not(.pp-k) {
     font-family:var(--et-ui-display)!important;
     font-size:var(--et-ui-h2)!important;
