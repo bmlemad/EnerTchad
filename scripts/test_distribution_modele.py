@@ -45,7 +45,7 @@ for path, title in OFFER.items():
         gaps.append(f'{path} : titre « {title} » absent')
 
 FR = ['aval/index.html', 'aval/distribution.html', 'aval/commercialisation.html', 'aval/reseau.html', 'aval/produits.html', 'aval/boutique.html', 'clients.html']
-EN = ['pole-aval-en.html', 'aval/distribution-en.html', 'aval/commercialisation-en.html', 'aval/reseau-en.html', 'aval/produits-en.html', 'aval/boutique-en.html', 'clients-en.html']
+EN = ['aval-en.html', 'aval/distribution-en.html', 'aval/commercialisation-en.html', 'aval/reseau-en.html', 'aval/produits-en.html', 'aval/boutique-en.html', 'clients-en.html']
 OLD_FR = re.compile(r'(?i)trois offres B2B|prix ARSAT|tarif ARSAT|juste prix|prix justes?\b|prix homologu|stations?-hubs?|hubs-dépôts|filiale dédiée|franchise, dépositaire|co-investissement')
 OLD_EN = re.compile(r'(?i)three B2B offers|ARSAT price|ARSAT tariff|fair prices?\b|approved prices?\b|hub[- ]stations?|hub-depots?|dedicated subsidiary|franchising, depositaries|co-investment')
 for files, pat in ((FR, OLD_FR), (EN, OLD_EN)):

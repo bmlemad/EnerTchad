@@ -14,19 +14,19 @@ PAGES = {'enerconseils/index.html': False, 'engineering-services-en.html': True}
 START = '<!-- engineering-offer:start -->'
 END = '<!-- engineering-offer:end -->'
 ACTIVITIES = [
-    ('amont/index.html', 'pole-amont-en.html', '/amont/', '/pole-amont-en',
+    ('amont/index.html', 'amont-en.html', '/amont/', '/amont-en',
      'Exploration & production', 'Exploration & production',
      'Capacité prévue : études de réservoir, conception des installations, assistance au développement et suivi des projets.',
      'Planned capability: reservoir studies, facility design, development assistance and project monitoring.'),
-    ('intermediaire/index.html', 'pole-intermediaire-en.html', '/intermediaire/', '/pole-intermediaire-en',
+    ('intermediaire/index.html', 'intermediaire-en.html', '/intermediaire/', '/intermediaire-en',
      'Transport & Logistique', 'Transport & Logistics',
      'Capacité prévue : études de flux, conception des dépôts et réseaux, assistance technique et suivi des infrastructures.',
      'Planned capability: flow studies, depot and network design, technical assistance and infrastructure monitoring.'),
-    ('aval/index.html', 'pole-aval-en.html', '/aval/', '/pole-aval-en',
+    ('aval/index.html', 'aval-en.html', '/aval/', '/aval-en',
      'Raffinage & distribution', 'Refining & distribution',
      'Capacité prévue : études de procédés, conception des unités et stations, assistance technique et suivi des projets.',
      'Planned capability: process studies, plant and station design, technical assistance and project monitoring.'),
-    ('petrochimie/index.html', 'pole-enerchimie-en.html', '/petrochimie/', '/pole-enerchimie-en',
+    ('petrochimie/index.html', 'petrochimie-en.html', '/petrochimie/', '/petrochimie-en',
      'Pétrochimie', 'Petrochemicals',
      'Capacité prévue : études de faisabilité, choix des procédés, coordination de la conception et suivi des unités.',
      'Planned capability: feasibility studies, process selection, design coordination and plant project monitoring.'),

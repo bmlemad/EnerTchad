@@ -10,19 +10,19 @@ EXCLUDE = {'.git', '.next', 'out', 'public', 'node_modules', 'reports', 'qa', 'd
 VERSION = '2026101703'
 START, END = '<!-- et-modern:start -->', '<!-- et-modern:end -->'
 SERVICES = [
-    ('amont/index.html', 'pole-amont-en.html', 'amont', 'Étude de développement amont', 'Upstream development study',
+    ('amont/index.html', 'amont-en.html', 'amont', 'Étude de développement amont', 'Upstream development study',
      'Préparer le développement d’un champ ou une intervention sur un actif existant.', 'Prepare field development or an intervention on an existing asset.',
      'Cadrage des données, comparaison des options et coordination des expertises nécessaires.', 'Scope the available data, compare options and coordinate the required expertise.',
      'Note de cadrage, options techniques et liste des études complémentaires.', 'Scoping note, technical options and further-study requirements.'),
-    ('intermediaire/index.html', 'pole-intermediaire-en.html', 'depot', 'Étude de dépôt et de logistique', 'Storage and logistics study',
+    ('intermediaire/index.html', 'intermediaire-en.html', 'depot', 'Étude de dépôt et de logistique', 'Storage and logistics study',
      'Dimensionner une solution de stockage et organiser les flux.', 'Size a storage solution and plan product flows.',
      'Analyse des besoins, scénarios d’implantation et interfaces logistiques.', 'Requirements analysis, siting scenarios and logistics interfaces.',
      'Scénarios de capacité, schéma de flux et points de décision.', 'Capacity scenarios, flow diagram and decision points.'),
-    ('aval/index.html', 'pole-aval-en.html', 'distribution', 'Étude de distribution', 'Distribution study',
+    ('aval/index.html', 'aval-en.html', 'distribution', 'Étude de distribution', 'Distribution study',
      'Évaluer un dispositif de distribution.', 'Assess a distribution solution.',
      'Cadrage des volumes et des produits, revue des dépôts et des interfaces de distribution.', 'Scope volumes and products, review depots and distribution interfaces.',
      'Bases de conception, options de desserte et conditions de réalisation.', 'Design basis, supply options and implementation conditions.'),
-    ('petrochimie/index.html', 'pole-enerchimie-en.html', 'petrochimie', 'Faisabilité de raffinage et de pétrochimie', 'Refining and petrochemical feasibility',
+    ('petrochimie/index.html', 'petrochimie-en.html', 'petrochimie', 'Faisabilité de raffinage et de pétrochimie', 'Refining and petrochemical feasibility',
      'Évaluer une unité de transformation, la valorisation d’une ressource et ses débouchés industriels.', 'Assess a processing unit, resource valorisation and industrial markets.',
      'Revue des intrants, des technologies, des utilités et des débouchés.', 'Review inputs, technologies, utilities and market outlets.',
      'Analyse des options et des prérequis techniques, environnementaux et économiques.', 'Options analysis and technical, environmental and economic prerequisites.'),

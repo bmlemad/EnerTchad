@@ -8,7 +8,7 @@ const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const pages = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
-  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/energy-transition-en', '/technologies-en',
+  '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en',
   '/academie-en', '/engineering-services-en', '/gouvernance', '/boutique/clients', '/petrochimie/raffinage', '/carrieres', '/cadre-hse'];
 
 for (const width of [390, 1440]) test(`mobile navigation — secondary scene artwork and frame ${width}`, async ({browser}) => {

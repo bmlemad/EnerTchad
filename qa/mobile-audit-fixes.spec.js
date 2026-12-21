@@ -10,7 +10,7 @@ const at = async (browser, path, width = 390) => {
   return page;
 };
 
-for (const path of ['/gouvernance', '/aval/', '/savoirs', '/pole-aval-en']) {
+for (const path of ['/gouvernance', '/aval/', '/savoirs', '/aval-en']) {
   test(`mobile navigation — footer tagline is shown whole ${path}`, async ({ browser }) => {
     const page = await at(browser, path);
     const tag = await page.locator('footer .brand-tx.et-tag').first().evaluate(el => {

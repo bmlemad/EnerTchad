@@ -122,10 +122,10 @@ def nav_en(brand, lang, act):
              feat('/societe-en', 'Featured', 'The EnerTchad Way',
                   'From source rock to the pump — an integrated chain built in Chad.', 'Discover →')),
         item(2, 'Our business', a(2),
-             ('Upstream', [link('/pole-amont-en', 'Exploration-Production', 'The E&amp;P core'),
+             ('Upstream', [link('/amont-en', 'Exploration-Production', 'The E&amp;P core'),
                            link('/stim/services#services-ep', 'Oilfield services', 'From seismic to the pump'),
                            link('/amont/eor#eor', 'Enhanced oil recovery', 'EOR with local inputs')]),
-             ('Midstream &amp; Downstream', [link('/pole-intermediaire-en', 'Transport &amp; Logistics', 'Corridor · depots · trucking'),
+             ('Midstream &amp; Downstream', [link('/intermediaire-en', 'Transport &amp; Logistics', 'Corridor · depots · trucking'),
                                              link('/petrochimie/raffinage', 'Refining &amp; mini-refinery', 'Modular · 500–2,000 b/d'),
                                              link('/aval/reseau#reseau', 'Distribution &amp; stations', '“Le Relais” network')]),
              feat('/aval/produits#produits', 'Cross-cutting', 'Products · Petrochemicals · GreenTech',
@@ -146,7 +146,7 @@ def nav_en(brand, lang, act):
              ('Land &amp; planet', [link('/communautes', 'Communities', 'Local content · opening up regions'),
                                     link('/transition-energetique/transition#transition', 'Water &amp; transition', 'Closed loop · decarbonisation'),
                                     link('/transition-energetique/patrimoine#patrimoine', 'Wildlife &amp; heritage', 'Biodiversity · UNESCO sites')]),
-             feat('/energy-transition-en', 'Priority', 'Local content',
+             feat('/transition-energetique-en', 'Priority', 'Local content',
                   'Train before extracting — Chadians first.', 'Our commitments →', 'rgba(27,140,61,.26)')),
         item(5, 'Investors', a(5),
              ('The thesis', [link('/investisseurs-en', 'Business model', 'Each tier funds the next'),
@@ -196,10 +196,10 @@ FR_ACT = [
 ]
 EN_ACT = [
     (1, ('societe-en.html',)),
-    (2, ('pole-amont-en.html', 'pole-intermediaire-en.html', 'pole-aval-en.html',
-         'pole-enerchimie-en.html', 'activites-en.html')),
+    (2, ('amont-en.html', 'intermediaire-en.html', 'aval-en.html',
+         'petrochimie-en.html', 'activites-en.html')),
     (3, ('technologies-en.html', 'engineering-services-en.html')),
-    (4, ('energy-transition-en.html', 'engagements-en.html', 'pole-enertalents-en.html')),
+    (4, ('transition-energetique-en.html', 'engagements-en.html', 'pole-enertalents-en.html')),
     (5, ('investisseurs-en.html', 'projets-en.html')),
 ]
 

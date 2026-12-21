@@ -23,7 +23,7 @@ def classify(path):
     if p.startswith("amont/") or p.startswith("pole-amont"): return "01 · Exploration & Production"
     if p.startswith("intermediaire/") or p.startswith("pole-intermediaire"): return "01 · Transport & Logistique"
     if p.startswith("aval/") or p.startswith("pole-aval"): return "01 · Raffinage & distribution"
-    if p.startswith("transition-energetique/") or p.startswith("energy-transition-en"): return "02 · Durabilité"
+    if p.startswith("transition-energetique/") or p.startswith("transition-energetique-en"): return "02 · Durabilité"
     if p.startswith("technologies/") or p.startswith("technologies-en"): return "02 · Technologies"
     if p.startswith("academie/") or p.startswith("academie-en"): return "02 · Académie"
     if p.startswith("enerconseils/") or p.startswith("pole-enerconseils"): return "02 · EnerConseils"

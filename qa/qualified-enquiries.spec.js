@@ -6,12 +6,12 @@ for(const en of [false,true])for(const width of [320,1440]){
     test.setTimeout(90000);
     const page=await browser.newPage({viewport:{width,height:900}});
     for(const [fr,english,activity,profile,service]of [
-      ['/amont/','/pole-amont-en','amont','ep','faisabilite'],
-      ['/intermediaire/','/pole-intermediaire-en','intermediaire','',''],
-      ['/aval/','/pole-aval-en','aval','b2b',''],
-      ['/petrochimie/','/pole-enerchimie-en','petrochimie','',''],
+      ['/amont/','/amont-en','amont','ep','faisabilite'],
+      ['/intermediaire/','/intermediaire-en','intermediaire','',''],
+      ['/aval/','/aval-en','aval','b2b',''],
+      ['/petrochimie/','/petrochimie-en','petrochimie','',''],
       ['/enerconseils/','/engineering-services-en','ingenierie','ep',''],
-      ['/transition-energetique/','/energy-transition-en','transition','','']
+      ['/transition-energetique/','/transition-energetique-en','transition','','']
     ]){
       await page.goto(new URL(en?english:fr,base).href,{waitUntil:'networkidle'});
       await refuseOptionalMeasurement(page);

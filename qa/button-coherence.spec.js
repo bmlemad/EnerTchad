@@ -55,7 +55,7 @@ for (const [path, width] of [['/', 1440], ['/', 390], ['/index-en', 1440]]) {
 // (#0A1A2F), des libellés canoniques. Pages relevées avant correction avec des arrondis de 8 ou 10 px, des hauteurs de 44 à
 // 52 px, un second or, un bleu, des pilules de 40 px ; ces tests échouent sur l'export précédent.
 const ACTIONS = 'main :is(.pp-btn,.mod-button,.mod-preview,.isv-cta,.btn,.fl-cta,.et-primary,.et-secondary,.ec-primary,#ctSend,#sfForm button[type=submit])';
-for (const path of ['/', '/transition-energetique/', '/intermediaire/collecte', '/publications', '/achats', '/contact', '/amont/', '/atlas/cadre-sectoriel', '/carnets', '/aval/reseau', '/boutique/clients', '/pole-aval-en']) {
+for (const path of ['/', '/transition-energetique/', '/intermediaire/collecte', '/publications', '/achats', '/contact', '/amont/', '/atlas/cadre-sectoriel', '/carnets', '/aval/reseau', '/boutique/clients', '/aval-en']) {
   test(`mobile navigation — action buttons share one geometry and one gold ${path}`, async ({ browser }) => {
     const page = await open(browser, path);
     // Les boutons apparaissent avec une transition : on parcourt la page puis on laisse les couleurs se poser.
@@ -89,7 +89,7 @@ for (const path of ['/contact', '/contact-en']) {
 test('CTA vocabulary — core actions use one wording for contact and project discussion', async ({ browser }) => {
   const page = await browser.newPage();
   const old = /^(Nous écrire|Écrire à EnerTchad|Contacter EnerTchad|Write to us|Write to EnerTchad|Contact EnerTchad|Discuter de cette étude|Discuter de ce service|Discuter ce périmètre avec nous|Discuter ce chantier|Parler de votre projet|Discuss this study|Discuss this service|Discuss this scope with us)\b/;
-  for (const path of ['/charte', '/amont/', '/aval/', '/intermediaire/collecte', '/presse', '/pole-amont-en', '/intermediaire/services-en']) {
+  for (const path of ['/charte', '/amont/', '/aval/', '/intermediaire/collecte', '/presse', '/amont-en', '/intermediaire/services-en']) {
     await page.goto(new URL(path, base).href, { waitUntil: 'load', timeout: 45000 });
     const labels = await page.locator(ACTIONS).allTextContents();
     for (const l of labels) expect(l.trim(), path).not.toMatch(old);

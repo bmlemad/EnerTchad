@@ -13,12 +13,12 @@ function nodes(html){const all=[],walk=n=>{all.push(n);(n.children||[]).forEach(
 
 test('pole contact actions preserve their activity and select only an explicit enquiry intent',()=>{
   for(const [fr,en,activity,profile,service] of [
-    ['amont/index.html','pole-amont-en.html','amont','ep','faisabilite'],
-    ['intermediaire/index.html','pole-intermediaire-en.html','intermediaire','',''],
-    ['aval/index.html','pole-aval-en.html','aval','b2b',''],
-    ['petrochimie/index.html','pole-enerchimie-en.html','petrochimie','',''],
+    ['amont/index.html','amont-en.html','amont','ep','faisabilite'],
+    ['intermediaire/index.html','intermediaire-en.html','intermediaire','',''],
+    ['aval/index.html','aval-en.html','aval','b2b',''],
+    ['petrochimie/index.html','petrochimie-en.html','petrochimie','',''],
     ['enerconseils/index.html','engineering-services-en.html','ingenierie','ep',''],
-    ['transition-energetique/index.html','energy-transition-en.html','transition','','']
+    ['transition-energetique/index.html','transition-energetique-en.html','transition','','']
   ])for(const [source,lang]of [[fr,'fr'],[en,'en']]){
     const before=read(source),after=withQualifiedEnquiries(before),all=nodes(after);
     assert.equal(withQualifiedEnquiries(after),after,source+' remains idempotent');

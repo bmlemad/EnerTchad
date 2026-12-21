@@ -35,7 +35,7 @@ for(const en of [false,true])for(const width of [320,1440]){
         await page.keyboard.press('Escape');await expect(page.locator('#nav details.et-al-tog')).not.toHaveAttribute('open','');
       }
     }
-    await open(page,en?'/pole-amont-en':'/amont/');
+    await open(page,en?'/amont-en':'/amont/');
     await expect(page.locator('.pp-sub a')).toHaveCount(5);
     // Lot 3 (1er décembre 2026, #374) : l'offre technique est repliée ; le lien de la sous-navigation l'ouvre d'abord.
     await page.locator('.pp-sub a[href="#offre"]').click();

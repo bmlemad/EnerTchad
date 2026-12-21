@@ -231,7 +231,7 @@ export const deferScripts = html => html.replace(DEFER_RX, '<script defer src="$
 const NAV_CAPS = {
   fr: { tech: '/technologies/', green: ['/transition-energetique/', 'Durabilité', 'Eau, torchage, HSE-Q', 'transition-energetique/index.html'],
         human: ['/academie/', 'Capital humain', 'Académie EnerTchad : formation, relève', 'academie/index.html'] },
-  en: { tech: '/technologies-en', green: ['/energy-transition-en', 'Sustainability', 'Water, flaring, HSE-Q', 'energy-transition-en.html'],
+  en: { tech: '/technologies-en', green: ['/transition-energetique-en', 'Sustainability', 'Water, flaring, HSE-Q', 'transition-energetique-en.html'],
         human: ['/academie-en', 'Human capital', 'EnerTchad Academy: training, next generation', 'academie-en.html'] },
 };
 export function navCapabilities(html, page = '') {

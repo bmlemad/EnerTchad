@@ -167,9 +167,9 @@ SECTIONS = [
     (5, r'^carrieres(-en)?\.html$'),
 ]
 
-EN_HUB = {'/amont/': '/pole-amont-en', '/intermediaire/': '/pole-intermediaire-en', '/aval/': '/pole-aval-en',
-          '/petrochimie/': '/pole-enerchimie-en', '/technologies/': '/technologies-en', '/enerconseils/': '/engineering-services-en',
-          '/transition-energetique/': '/energy-transition-en', '/academie/': '/academie-en', '/enerconseils/atlas': '/enerconseils/atlas-en'}
+EN_HUB = {'/amont/': '/amont-en', '/intermediaire/': '/intermediaire-en', '/aval/': '/aval-en',
+          '/petrochimie/': '/petrochimie-en', '/technologies/': '/technologies-en', '/enerconseils/': '/engineering-services-en',
+          '/transition-energetique/': '/transition-energetique-en', '/academie/': '/academie-en', '/enerconseils/atlas': '/enerconseils/atlas-en'}
 NO_EN = {'/amont/calculateur-baril-additionnel'}
 
 

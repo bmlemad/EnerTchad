@@ -29,7 +29,7 @@ def launch_presentation(text, name, en):
             s=re.sub(r'<p class="pp-lp">.*?</p>', '<p class="pp-lp">'+paragraph+'</p>', s, count=1, flags=re.S)
             s=s.replace('<span>Pôle</span>', '<span>Segment</span>').replace('<span>Pole</span>', '<span>Segment</span>').replace('DGA ', '').replace('DGM ', '')
             s=re.sub(r'<li>(?:Pétrochimie|Petrochemicals) <em>.*?</em></li>', '', s)
-            url='/pole-enerchimie-en' if en else '/petrochimie/'
+            url='/petrochimie-en' if en else '/petrochimie/'
             label='Petrochemicals' if en else 'Pétrochimie'
             detail='Chemicals, gas valorisation and fertiliser projects; studies and approvals before implementation.' if en else 'Chimie, valorisation du gaz et projets d’engrais ; études et autorisations avant réalisation.'
             cell=f'<div class="pp-cell"><span>Segment</span><b><a href="{url}">{label}</a></b><p>{detail}</p></div>'

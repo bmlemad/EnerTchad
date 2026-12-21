@@ -18,14 +18,14 @@ import subprocess
 import sys
 
 HUBS = {
-    'amont': ('amont/index.html', 'pole-amont-en.html', 'Segment 01 · Exploration &amp; Production', 'Segment 01 · Exploration &amp; Production'),
-    'inter': ('intermediaire/index.html', 'pole-intermediaire-en.html', 'Segment 02 · Transport &amp; Logistique', 'Segment 02 · Transport &amp; Logistics'),
-    'petro': ('petrochimie/index.html', 'pole-enerchimie-en.html', 'Segment 03 · Raffinage &amp; Pétrochimie', 'Segment 03 · Refining &amp; Petrochemicals'),
-    'aval': ('aval/index.html', 'pole-aval-en.html', 'Segment 04 · Distribution &amp; Commercialisation', 'Segment 04 · Distribution &amp; Marketing'),
+    'amont': ('amont/index.html', 'amont-en.html', 'Segment 01 · Exploration &amp; Production', 'Segment 01 · Exploration &amp; Production'),
+    'inter': ('intermediaire/index.html', 'intermediaire-en.html', 'Segment 02 · Transport &amp; Logistique', 'Segment 02 · Transport &amp; Logistics'),
+    'petro': ('petrochimie/index.html', 'petrochimie-en.html', 'Segment 03 · Raffinage &amp; Pétrochimie', 'Segment 03 · Refining &amp; Petrochemicals'),
+    'aval': ('aval/index.html', 'aval-en.html', 'Segment 04 · Distribution &amp; Commercialisation', 'Segment 04 · Distribution &amp; Marketing'),
 }
 HREF = {
-    'amont': ('/amont/', '/pole-amont-en'), 'inter': ('/intermediaire/', '/pole-intermediaire-en'),
-    'petro': ('/petrochimie/', '/pole-enerchimie-en'), 'aval': ('/aval/', '/pole-aval-en'),
+    'amont': ('/amont/', '/amont-en'), 'inter': ('/intermediaire/', '/intermediaire-en'),
+    'petro': ('/petrochimie/', '/petrochimie-en'), 'aval': ('/aval/', '/aval-en'),
 }
 NEIGHBOURS = {'amont': ['petro'], 'petro': ['amont', 'inter'], 'inter': ['petro', 'aval'], 'aval': ['inter']}
 

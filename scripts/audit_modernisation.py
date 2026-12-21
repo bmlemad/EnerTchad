@@ -35,7 +35,7 @@ for suffix in ('', '-en'):
     module = re.search(r'<!-- modern-projects:start -->(.*?)<!-- modern-projects:end -->', progress, re.S)[1]
     assert module.count('class="mod-card"') == 7
     assert 'class="et-project-table"' in progress
-for path in ['amont/index.html', 'intermediaire/index.html', 'aval/index.html', 'petrochimie/index.html', 'pole-amont-en.html', 'pole-intermediaire-en.html', 'pole-aval-en.html', 'pole-enerchimie-en.html']:
+for path in ['amont/index.html', 'intermediaire/index.html', 'aval/index.html', 'petrochimie/index.html', 'amont-en.html', 'intermediaire-en.html', 'aval-en.html', 'petrochimie-en.html']:
     text = (ROOT / path).read_text()
     assert 'id="offre-services"' in text, path
     # 23 novembre 2026 (décision du DG) : les études projet sont regroupées sur « Services aux tiers » ; le pôle y renvoie.

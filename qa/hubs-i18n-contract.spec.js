@@ -3,17 +3,17 @@ const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 
 const matrix = [
-  ['/amont/', 'fr', '/amont/', { fr: '/amont/', en: '/pole-amont-en', ar: '/ar-amont', 'x-default': '/amont/' }],
-  ['/pole-amont-en', 'en', '/pole-amont-en', { fr: '/amont/', en: '/pole-amont-en', ar: '/ar-amont', 'x-default': '/amont/' }],
-  ['/ar-amont', 'ar', '/ar-amont', { fr: '/amont/', en: '/pole-amont-en', ar: '/ar-amont', 'x-default': '/amont/' }],
-  ['/aval/', 'fr', '/aval/', { fr: '/aval/', en: '/pole-aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
-  ['/pole-aval-en', 'en', '/pole-aval-en', { fr: '/aval/', en: '/pole-aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
-  ['/ar-aval', 'ar', '/ar-aval', { fr: '/aval/', en: '/pole-aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
-  ['/intermediaire/', 'fr', '/intermediaire/', { fr: '/intermediaire/', en: '/pole-intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
-  ['/pole-intermediaire-en', 'en', '/pole-intermediaire-en', { fr: '/intermediaire/', en: '/pole-intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
-  ['/ar-intermediaire', 'ar', '/ar-intermediaire', { fr: '/intermediaire/', en: '/pole-intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
-  ['/transition-energetique/', 'fr', '/transition-energetique/', { fr: '/transition-energetique/', en: '/energy-transition-en', 'x-default': '/transition-energetique/' }],
-  ['/energy-transition-en', 'en', '/energy-transition-en', { fr: '/transition-energetique/', en: '/energy-transition-en', 'x-default': '/transition-energetique/' }],
+  ['/amont/', 'fr', '/amont/', { fr: '/amont/', en: '/amont-en', ar: '/ar-amont', 'x-default': '/amont/' }],
+  ['/amont-en', 'en', '/amont-en', { fr: '/amont/', en: '/amont-en', ar: '/ar-amont', 'x-default': '/amont/' }],
+  ['/ar-amont', 'ar', '/ar-amont', { fr: '/amont/', en: '/amont-en', ar: '/ar-amont', 'x-default': '/amont/' }],
+  ['/aval/', 'fr', '/aval/', { fr: '/aval/', en: '/aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
+  ['/aval-en', 'en', '/aval-en', { fr: '/aval/', en: '/aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
+  ['/ar-aval', 'ar', '/ar-aval', { fr: '/aval/', en: '/aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
+  ['/intermediaire/', 'fr', '/intermediaire/', { fr: '/intermediaire/', en: '/intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
+  ['/intermediaire-en', 'en', '/intermediaire-en', { fr: '/intermediaire/', en: '/intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
+  ['/ar-intermediaire', 'ar', '/ar-intermediaire', { fr: '/intermediaire/', en: '/intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
+  ['/transition-energetique/', 'fr', '/transition-energetique/', { fr: '/transition-energetique/', en: '/transition-energetique-en', 'x-default': '/transition-energetique/' }],
+  ['/transition-energetique-en', 'en', '/transition-energetique-en', { fr: '/transition-energetique/', en: '/transition-energetique-en', 'x-default': '/transition-energetique/' }],
 ];
 
 test('hubs — FR/EN/AR canonical and available hreflang mappings stay reciprocal', async ({ browser }) => {

@@ -5,7 +5,7 @@ const routes=['/','/index-en','/amont/','/aval/','/intermediaire/','/ingenierie-
 for(const width of [320,360,390,1440])test(`forms, anchors and interactive — thematic keyboard theme switch ${width}`,async({browser})=>{
   test.setTimeout(60000); // Lot 121 (12 novembre 2026) : 27 à 44 s mesurés en ligne, contre 30 s par défaut
   const page=await browser.newPage({viewport:{width,height:900}});
-  for(const route of ['/amont/','/pole-amont-en','/intermediaire/','/aval/','/petrochimie/','/ingenierie-services','/transition-energetique/']){
+  for(const route of ['/amont/','/amont-en','/intermediaire/','/aval/','/petrochimie/','/ingenierie-services','/transition-energetique/']){
     await page.goto(new URL(route,base).href,{waitUntil:'networkidle'});
     const toggle=page.locator('#etThemeHdr');
     await expect(toggle,route+' theme control').toBeVisible();

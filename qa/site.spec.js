@@ -105,7 +105,7 @@ test('legacy redirects — canonical routes', async ({ request }) => {
     ['/pole-greentech', '/transition-energetique/'],
     ['/pole-tchaditech-en', '/technologies-en'],
     ['/pole-enertalents-en.html', '/academie-en'],
-    ['/hseq-en', '/energy-transition-en'],
+    ['/hseq-en', '/transition-energetique-en'],
     ['/pole-enerchimie', '/petrochimie/']
   ];
   for (const [from, to] of cases) {
@@ -147,7 +147,7 @@ test('language entry points — FR EN AR', async ({ browser }) => {
 });
 
 test('EN pole pages — served directly in English, no redirect to French', async ({ request }) => {
-  const paths = ['/pole-amont-en', '/pole-aval-en', '/pole-enerchimie-en', '/engineering-services-en', '/energy-transition-en', '/pole-intermediaire-en', '/technologies-en', '/academie-en'];
+  const paths = ['/amont-en', '/aval-en', '/petrochimie-en', '/engineering-services-en', '/transition-energetique-en', '/intermediaire-en', '/technologies-en', '/academie-en'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { maxRedirects: 0 });
     expect(response.status(), path).toBe(200);
@@ -1832,7 +1832,7 @@ test('routing — legacy redirects are permanent and terminate on canonical cont
     ['/pole-greentech', '/transition-energetique/'],
     ['/pole-tchaditech-en', '/technologies-en'],
     ['/pole-enertalents-en.html', '/academie-en'],
-    ['/transition-energetique/hseq-en', '/energy-transition-en'],
+    ['/transition-energetique/hseq-en', '/transition-energetique-en'],
     ['/pole-enerchimie', '/petrochimie/'],
     ['/pole-intermediaire', '/intermediaire/']
   ];

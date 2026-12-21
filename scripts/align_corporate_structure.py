@@ -101,7 +101,7 @@ def activities(text, en):
                             'Extract, transport, refine, transform — the same crude molecule crosses four industrial segments,')
         text = text.replace('Petrochemicals extends the industrial chain. Four integrated capabilities',
                             'Four integrated capabilities')
-        card = ('<a class="pp-cell" href="/pole-enerchimie-en"><i>04 · Petrochemicals</i><b>Petrochemicals</b>'
+        card = ('<a class="pp-cell" href="/petrochimie-en"><i>04 · Petrochemicals</i><b>Petrochemicals</b>'
                 '<p>Methanol, urea and bitumen: local transformation for agriculture, construction and industry.</p>'
                 '<span>6 units planned in 3 phases</span><span>Explore →</span></a>')
     else:
@@ -118,9 +118,9 @@ def activities(text, en):
         return section
     text = replace_block(text, r'<section aria-labelledby="pp-h1">.*?</section>', segment)
     def capabilities(section):
-        section = re.sub(r'<a href="/(?:petrochimie/|pole-enerchimie-en)">[^<]*</a>', '', section)
+        section = re.sub(r'<a href="/(?:petrochimie/|petrochimie-en)">[^<]*</a>', '', section)
         if en:
-            for a, b in [('/transition-energetique/', '/energy-transition-en'), ('/technologies/', '/technologies-en'),
+            for a, b in [('/transition-energetique/', '/transition-energetique-en'), ('/technologies/', '/technologies-en'),
                          ('/academie/', '/academie-en'), ('/enerconseils/', '/engineering-services-en')]:
                 section = section.replace(f'href="{a}"', f'href="{b}"')
         return section
@@ -238,8 +238,8 @@ def main():
         institutional = {'societe.html', 'societe-en.html', 'faq.html', 'faq-en.html',
                          'presse.html', 'presse-en.html', 'brochure.html', 'brochure-en.html', 'charte.html', 'charte-en.html',
                          'cibles-2030.html', 'cibles-2030-en.html', 'plan-du-site.html', 'plan-du-site-en.html',
-                         'pole-enerchimie-en.html', 'academie-en.html', 'technologies-en.html',
-                         'energy-transition-en.html', 'engineering-services-en.html'}
+                         'petrochimie-en.html', 'academie-en.html', 'technologies-en.html',
+                         'transition-energetique-en.html', 'engineering-services-en.html'}
         capability_hubs = {'petrochimie/index.html', 'academie/index.html', 'technologies/index.html',
                            'transition-energetique/index.html', 'enerconseils/index.html'}
         if page.name in institutional or page.as_posix() in capability_hubs:
@@ -266,7 +266,7 @@ def main():
                                 'Quatre segments industriels, quatre capacités intégrées, actualités et ressources : tapez un mot, la liste se filtre.')
             text = text.replace('More than one hundred pages, three core poles, thirty-two notebooks, eighty glossary terms: type a word and the list narrows.',
                                 'Four industrial segments, four integrated capabilities, news and resources: type a word and the list narrows.')
-        if page.as_posix() in ('petrochimie/index.html', 'pole-enerchimie-en.html'):
+        if page.as_posix() in ('petrochimie/index.html', 'petrochimie-en.html'):
             text = text.replace('Aval · Extension chimie', 'Pétrochimie · quatrième segment').replace('Downstream · Chemicals extension', 'Petrochemicals · fourth segment')
         if page.name in ('investor-center.html', 'investor-center-en.html'):
             text = text.replace('Investor Command Center', 'Investor Centre' if en else 'Centre investisseurs')

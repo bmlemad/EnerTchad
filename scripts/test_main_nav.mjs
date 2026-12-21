@@ -59,7 +59,7 @@ test('search data deduplicates hub aliases and uses segment labels',()=>{
  for(const lang of ['fr','en']){
   const data=JSON.parse(read('assets/data/recherche-'+lang+'.json')),hrefs=data.map(e=>e.u.replace(/\/$/,''));
   assert.equal(new Set(hrefs).size,hrefs.length);assert(!hrefs.some(u=>/^\/aval\/index(?:#|$)/.test(u)));
-  const hub=data.find(e=>e.u.replace(/\/$/,'')===(lang==='fr'?'/aval':'/pole-aval-en'));
+  const hub=data.find(e=>e.u.replace(/\/$/,'')===(lang==='fr'?'/aval':'/aval-en'));
   assert.equal(hub?.t,lang==='fr'?'Distribution & Commercialisation':'Distribution & Marketing');
  }
 });
