@@ -759,3 +759,26 @@ Règle : une nouvelle règle va dans `et-verre` si elle doit gagner, dans `et-de
 On n'ajoute rien à `et-glass` ni à `verre`. À noter : sur l'accueil arabe, `verre` est déclarée avant `et-glass` (déclaration
 `@layer verre,et-glass;` lue en premier), l'inverse des autres pages.
 
+## Ombres et arrondis : trois niveaux, cinq rayons (21 décembre 2026, aperçu validé par le DG)
+
+Inventaire mesuré dans le navigateur (26 pages, deux thèmes, 1 440 px) : 44 ombres et 15 rayons réellement rendus, pour 254 ombres et 47 rayons écrits dans les feuilles. Règles ajoutées en fin de couche `et-verre` de `assets/chrome/verre-2026.css`.
+
+| Rayon | Pour quoi | Ramené ici |
+|---|---|---|
+| 0 | contrôles : boutons, champs, menus déroulants | menus de conditionnement (Boutique, 9 px), menus de la carte (12 px), filtres de Savoirs (8 px) et de Cibles 2030 (6 px), boutons d'appel du Journal (10 px), bouton de commande de la Boutique (12 px) |
+| 2 px | petites cases et étiquettes | boutons de section du pied de page (4 px), liens d'évitement (10 px), étiquettes et icônes des fiches Boutique (6, 11, 5 px), icônes des documents Investisseurs (13 px), pastilles des coordonnées (10 px) |
+| 18 px | cartes et panneaux | panneaux et segments de l'accueil (28 px), filtres de la Boutique (14 px), encadré de statut (6 px) |
+| pilule | statuts et pastilles | statuts de Cibles 2030 (6 px) |
+| cercle | icônes rondes | inchangé |
+
+Images et cases de quantité restent hors règle.
+
+| Ombre | Valeur | Pour quoi |
+|---|---|---|
+| niveau 0 | aucune | icônes sociales du pied de page en thème sombre, filtre actif de la Boutique (halo doré retiré) |
+| niveau 1, carte | `inset 0 1px 0 var(--vc-reflet), var(--vc-ombre)` | cartes en verre, indicateurs, encadrés d'article, figures, pavés de chiffres |
+| niveau 2, panneau ou flottant | `inset 0 1px 0 var(--vc-reflet), var(--vc-ombre-2)` ; `--vc-ombre-2` = 0 24px 48px −24px, rgba(16,42,42,.32) en clair, rgba(0,0,0,.6) en sombre | panneaux de l'accueil, panneaux de verre des scènes, panneau Contact, contexte d'architecture, info-bulle de l'Atlas, bouton de luminosité |
+
+Un panneau posé sur un fond sombre garde, en thème clair, l'ombre du thème sombre (même logique que les sur-titres de ces contextes). Restent hors niveaux : filets intérieurs des contrôles de l'en-tête, soulignement du menu actif, contours de focus, halos de la carte et de la chaîne de valeur.
+
+Vérification : diff des styles calculés contre la version en ligne, avec témoin négatif (version en ligne contre elle-même) ; seuls le rayon et l'ombre changent, le reste relève du bruit déjà présent dans le témoin.
