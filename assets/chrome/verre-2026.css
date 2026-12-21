@@ -466,4 +466,9 @@ html.et-plight:not(#z1):not(#z2):not(#z3):not(#z4) :is(.et-hero .hm-verre,#impac
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-add,#oCta,.cart-btn) {background:#D4A64A!important;background-image:none!important;color:#102A2A!important;-webkit-text-fill-color:#102A2A!important;border-color:#D4A64A!important}
 html:has(link[href*="/ios_hb1.css"]):not(#z1):not(#z2):not(#z3):not(#z4) #nav a.nav-trigger {background:none!important;border-color:transparent!important;border-radius:0!important;font-family:Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:500!important}
 
+/* Contraste des liens sur la bande sombre des pages de pôle (21 décembre 2026, mesure WCAG 2.2 mobile, choix du DG) :
+   en thème clair, les liens de la bande .pp-night gardaient le vert du fond clair (#00665C, environ 2:1) ;
+   ils prennent la teinte qu'ils ont en thème sombre (#74DDC7, environ 6,5:1 au pire endroit du dégradé). */
+html.et-plight:not(#z1):not(#z2):not(#z3):not(#z4) .pp-night a.pp-link {color:#74DDC7!important;-webkit-text-fill-color:#74DDC7!important}
+
 }
