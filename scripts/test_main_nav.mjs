@@ -18,7 +18,8 @@ test('five global entries, three audience links and five business segments in bo
   for(const [,href] of nav.audiences[lang].links)assert(exists(href),href);
   for(const [,href] of cfg.links)assert(exists(href),href);
   const business=cfg.panels.find(p=>p.id==='activites');assert.equal(business.links.length,5);
-  assert.equal(business.links.at(-1)[0],lang==='en'?'Engineering & Services':'Ingénierie & Services');
+  // 21 décembre 2026 (décision du DG) : la cinquième entrée est la filiale STIM SA (services pétroliers intégrés, Ingénierie & Services compris).
+  assert.equal(business.links.at(-1)[0],'STIM SA');assert.equal(business.links.at(-1)[2],lang==='en'?'/stim-en':'/stim/');
   for(const p of cfg.panels){assert(cfg.links.some(l=>l[1]===p.for));for(const l of [...p.links,p.extra,p.spotlight].filter(Boolean))assert(exists(l[2]),l[2]);assert(exists(p.overview[1]));}
  }
 });

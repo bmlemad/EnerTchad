@@ -92,7 +92,7 @@ def customer_blocks(en):
     b2b = contact + '?profil=b2b#ctForm'
     ep = contact + '?profil=ep#ctForm'
     engineering = '/engineering-services-en#ingenierie' if en else '/enerconseils/#ingenierie'
-    oilfield = '/amont/services-ep-en' if en else '/amont/services-ep'
+    oilfield = '/stim/services-en' if en else '/stim/services'
     if en:
         return {
             'industriels': block('industriels', 'Professional fuel supply',

@@ -106,7 +106,7 @@ for (const theme of ['clair', 'sombre']) {
 
 // 7 décembre 2026 (audit verre, choix du DG : filet 1 px) : une seule épaisseur de filet sur les surfaces de verre hors scènes
 // (les liserés or de 2 px des bandes et scènes restent des accents), un seul voile pour le verre posé sur photo (88 % depuis le verre architectural du 8 décembre 2026, 58 % avant).
-const MATIERE = ['/investisseurs', '/amont/services-ep-en', '/technologies/outils-en', '/gouvernance', '/journal-corridor-doba-kribi', '/carrieres'];
+const MATIERE = ['/investisseurs', '/stim/services-en', '/technologies/outils-en', '/gouvernance', '/journal-corridor-doba-kribi', '/carrieres'];
 for (const theme of ['clair', 'sombre']) {
   for (const path of MATIERE) {
     test(`${path} ${theme} : filet de 1 px, voile de scène unique`, async ({ browser }) => {

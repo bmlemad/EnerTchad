@@ -51,7 +51,7 @@ class SiteAuditTests(unittest.TestCase):
         self.assertEqual(transform(source, 'example.html'), source)
 
     def test_prepared_english_atlas_and_tools(self):
-        for path in ('index-en.html', 'projets-en.html', 'amont/services-ep-en.html', 'intermediaire/collecte-en.html', 'intermediaire/services-en.html', 'pole-aval-en.html'):
+        for path in ('index-en.html', 'projets-en.html', 'stim/services-en.html', 'intermediaire/collecte-en.html', 'intermediaire/services-en.html', 'pole-aval-en.html'):
             source = (ROOT / path).read_text()
             self.assertNotRegex(source, r'href="/atlas/?"', path)
             for opening, body in re.findall(r'(<a\b[^>]*>)(.*?)</a>', source, re.S):
