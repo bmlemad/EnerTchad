@@ -49,6 +49,8 @@ jobs:
         run: python3 scripts/test_distribution_modele.py
       - name: Check the Inter fallback font and the declared header heights (14 December 2026)
         run: python3 scripts/test_inter_repli.py
+      - name: Vocabulaire « prix officiel »
+        run: python3 scripts/test_prix_officiel.py
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
