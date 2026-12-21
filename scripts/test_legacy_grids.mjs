@@ -40,7 +40,7 @@ test('legacy grid — same chapters fold in French and English', () => {
 });
 
 test('legacy grid — other pages are untouched', () => {
-  for (const file of ['index.html', 'amont/services-ep.html', 'aval/reseau.html', 'aval/produits.html']) {
+  for (const file of ['index.html', 'stim/services.html', 'aval/reseau.html', 'aval/produits.html']) {
     const html = readFileSync(file, 'utf8');
     assert.equal(withLegacyGrids(html), html);
   }

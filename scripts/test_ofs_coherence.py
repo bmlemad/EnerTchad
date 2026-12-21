@@ -54,8 +54,8 @@ for f in files:
 CARRIER = {
     'amont/index.html': r'services parapétroliers[^.]{0,60}portés par STIM SA',
     'pole-amont-en.html': r'oilfield services[^.]{0,60}carried by STIM SA',
-    'amont/services-ep.html': r'data-et-ofs-stim',
-    'amont/services-ep-en.html': r'data-et-ofs-stim',
+    'stim/services.html': r'data-et-ofs-stim',
+    'stim/services-en.html': r'data-et-ofs-stim',
     'societe.html': r'STIM SA[^.]{0,160}services parapétroliers',
     'societe-en.html': r'STIM SA[^.]{0,160}oilfield services',
     'gouvernance.html': r'STIM SA[^.]{0,200}services parapétroliers',
@@ -63,8 +63,8 @@ CARRIER = {
     'groupe.html': r'services parapétroliers',
     'groupe-en.html': r'oilfield services',
     # 18 décembre 2026 (textes validés par le DG) : pages qui vendent l'offre
-    'amont/parc.html': r'parc serait celui de STIM SA',
-    'amont/parc-en.html': r'fleet would be that of STIM SA',
+    'stim/parc.html': r'parc serait celui de STIM SA',
+    'stim/parc-en.html': r'fleet would be that of STIM SA',
     'services-tiers.html': r'portés par STIM SA, société de services pétroliers du groupe',
     'services-tiers-en.html': r'carried by STIM SA, the Group’s oilfield services company',
     'brochure.html': r'portés par STIM SA, société de services pétroliers du groupe',
@@ -76,8 +76,8 @@ CARRIER = {
 }
 # NGSC : partenaire d'EnerTchad (décision du DG du 18 décembre 2026), pas de STIM SA
 NGSC = {
-    'amont/services-ep.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
-    'amont/services-ep-en.html': 'EnerTchad’s partner and artificial lift specialist',
+    'stim/services.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
+    'stim/services-en.html': 'EnerTchad’s partner and artificial lift specialist',
     'amont/index.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
     'pole-amont-en.html': 'EnerTchad’s partner and artificial lift specialist',
     'groupe.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',

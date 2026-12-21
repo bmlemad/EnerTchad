@@ -85,8 +85,8 @@ test.describe('immersive amont sub-pages — implementation scene', () => {
 
 // Lot 123 (étape 2) : six pages à la structure propre (FR et EN), une section chacune devient une scène. Section choisie par son id.
 const picks = [
-  ['activites', 'ep-parcours', 'pipeline', 6], ['eor', 'eor-science', 'pompe-petrole', 8], ['parc', 'mobilisation', 'camion-route', 6],
-  ['services-ep', 'g568-u', 'complexe-industriel', 14], ['methane-torchage', 'cibles', 'flamme-gaz', 3],
+  ['activites', 'ep-parcours', 'pipeline', 6], ['eor', 'eor-science', 'pompe-petrole', 8], ['../stim/parc', 'mobilisation', 'camion-route', 6],
+  ['../stim/services', 'g568-u', 'complexe-industriel', 14], ['methane-torchage', 'cibles', 'flamme-gaz', 3],
   ['titulaire-droits-petroliers', 'modeles', 'dunes-sahara', 3]
 ];
 
@@ -94,7 +94,7 @@ test.describe('immersive amont sub-pages — step 2, six pages with their own te
   for (const width of [390, 1440]) {
     for (const [slug, id, photo, cellCount] of picks) {
       for (const lang of ['', '-en']) {
-        const path = `/amont/${slug}${lang}`;
+        const path = slug.startsWith('../') ? `${slug.slice(2)}${lang}` : `/amont/${slug}${lang}`; // parc et services : rangés sous /stim le 21 déc. 2026
         test(`${path} at ${width}px`, async ({ page }) => {
           await page.setViewportSize({ width, height: 900 });
           const response = await page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded', timeout: 45000 });

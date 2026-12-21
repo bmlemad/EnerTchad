@@ -261,7 +261,7 @@ var hit=null;
   if(u.origin!==location.origin)return;
   if(norm(u.pathname)===here)hit=a;});
 if(!hit){
-  /* page pointee par un lien d'ancre du meme document (ex. Services sur /amont/services-ep) :
+  /* page pointee par un lien d'ancre du meme document (ex. Services sur /stim/services) :
      l'IO ne marquera l'onglet qu'a l'intersection de la section — on pose l'etat initial ici */
   [].slice.call(bar.querySelectorAll('a[href^="#"]')).some(function(a){
     var id=a.getAttribute('href').slice(1);
