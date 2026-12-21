@@ -7,7 +7,9 @@ import { htmlToDOM } from 'html-react-parser';
 import { logoSvg } from '../../lib/logo.js'; // lot 29 (B3)
 
 export const corporate = 'https://enertchad.com';
-export const atlasSlugs = ['', 'carte', 'bassins-champs', 'infrastructures', 'cadre-sectoriel', 'sources'];
+// 21 décembre 2026 : page Opportunités, deuxième entrée de l'Atlas (mission fixée par le DG : faire découvrir les
+// opportunités du secteur pétrolier tchadien, contribution d'EnerTchad à son développement responsable).
+export const atlasSlugs = ['', 'opportunites', 'carte', 'bassins-champs', 'infrastructures', 'cadre-sectoriel', 'sources'];
 export const commercialPages = [
   { source: 'aval/boutique.html', route: '/boutique/', local: '/boutique', language: 'fr', kind: 'catalogue' },
   { source: 'aval/boutique-en.html', route: '/boutique/en/', local: '/en/boutique', language: 'en', kind: 'catalogue' },
@@ -82,7 +84,7 @@ export function renderSubsite(html, page, space, hosted = false) {
     [pathFor(client), en ? 'Solutions & services' : 'Solutions & services', page.kind === 'clients'],
     [pathFor(client) + '#operateurs', en ? 'Engineering' : 'Ingénierie', false],
     [pathFor(catalogue) + '#boutique', en ? 'Prepare a quote' : 'Préparer un devis', false]
-  ] : atlasPages.filter(p => p.language === page.language).map((p, i) => [pathFor(p), (en ? ['Atlas home', 'Map', 'Basins & fields', 'Infrastructure', 'Sector framework', 'Sources'] : ['Accueil Atlas', 'Carte', 'Bassins & champs', 'Infrastructures', 'Cadre sectoriel', 'Sources'])[i], page.kind === p.kind]);
+  ] : atlasPages.filter(p => p.language === page.language).map((p, i) => [pathFor(p), (en ? ['Atlas home', 'Opportunities', 'Map', 'Basins & fields', 'Infrastructure', 'Sector framework', 'Sources'] : ['Accueil Atlas', 'Opportunités', 'Carte', 'Bassins & champs', 'Infrastructures', 'Cadre sectoriel', 'Sources'])[i], page.kind === p.kind]);
   const label = space === 'boutique' ? en ? 'Customer space' : 'Espace clients' : 'Atlas';
   // Header aligned on the corporate navigation (audit, item 7): utility bar with
   // Contact, FR · EN, Arabic and Invest — the same destinations as the source page's
