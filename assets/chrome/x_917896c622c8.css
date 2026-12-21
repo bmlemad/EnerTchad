@@ -355,7 +355,7 @@ html[lang="ar"].et-jlight header.pghero{
 html header.pghero > .hero-cap,
 html body div.hero > .hero-cap{display:none}
 /* Ch589 — meme correction pour les pages hors nav_a.css. */
-@media(max-width:768px){
+@media(max-width:760px){
   html body:where([data-eh~=eh1]) #ckn{
     bottom:calc(62px + env(safe-area-inset-bottom));
     z-index:96}

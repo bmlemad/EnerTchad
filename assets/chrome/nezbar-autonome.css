@@ -1,7 +1,7 @@
 /* 13 décembre 2026 : barre du bas mobile des pages qui n'avaient pas #nezBar (Calculateur, Configurateur), posée au build par lib/mobile-bar.js. Feuille autonome : ces gabarits ne chargent pas
    bundle_core_a1.css. Mesures et couleurs relevées sur la barre du site principal (68 px, verre 0,95). */
 #nezBar.nez-auto{display:none}
-@media (max-width:768px){
+@media (max-width:760px){
   #nezBar.nez-auto{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(12,22,38,.95);border-top:1px solid rgba(255,255,255,.14);
     -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);margin:0}
