@@ -163,22 +163,22 @@
     },
     {
       "source": "/parc-en",
-      "destination": "/amont/parc-en",
+      "destination": "/stim/parc-en",
       "permanent": true
     },
     {
       "source": "/parc-en.html",
-      "destination": "/amont/parc-en",
+      "destination": "/stim/parc-en",
       "permanent": true
     },
     {
       "source": "/services-ep-en",
-      "destination": "/amont/services-ep-en",
+      "destination": "/stim/services-en",
       "permanent": true
     },
     {
       "source": "/services-ep-en.html",
-      "destination": "/amont/services-ep-en",
+      "destination": "/stim/services-en",
       "permanent": true
     },
     {
@@ -288,12 +288,12 @@
     },
     {
       "source": "/pole-amont-services-ep",
-      "destination": "/amont/services-ep",
+      "destination": "/stim/services",
       "permanent": true
     },
     {
       "source": "/pole-amont-services-ep.html",
-      "destination": "/amont/services-ep",
+      "destination": "/stim/services",
       "permanent": true
     },
     {
@@ -1454,6 +1454,106 @@
     {
       "source": "/aval/raffinage-en.html",
       "destination": "/petrochimie/raffinage-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/forage",
+      "destination": "/stim/forage",
+      "permanent": true
+    },
+    {
+      "source": "/amont/forage.html",
+      "destination": "/stim/forage",
+      "permanent": true
+    },
+    {
+      "source": "/amont/forage-en",
+      "destination": "/stim/forage-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/forage-en.html",
+      "destination": "/stim/forage-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau",
+      "destination": "/stim/eau",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau.html",
+      "destination": "/stim/eau",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau-en",
+      "destination": "/stim/eau-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau-en.html",
+      "destination": "/stim/eau-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement",
+      "destination": "/stim/traitement",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement.html",
+      "destination": "/stim/traitement",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement-en",
+      "destination": "/stim/traitement-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement-en.html",
+      "destination": "/stim/traitement-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/services-ep",
+      "destination": "/stim/services",
+      "permanent": true
+    },
+    {
+      "source": "/amont/services-ep.html",
+      "destination": "/stim/services",
+      "permanent": true
+    },
+    {
+      "source": "/amont/services-ep-en",
+      "destination": "/stim/services-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/services-ep-en.html",
+      "destination": "/stim/services-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/parc",
+      "destination": "/stim/parc",
+      "permanent": true
+    },
+    {
+      "source": "/amont/parc.html",
+      "destination": "/stim/parc",
+      "permanent": true
+    },
+    {
+      "source": "/amont/parc-en",
+      "destination": "/stim/parc-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/parc-en.html",
+      "destination": "/stim/parc-en",
       "permanent": true
     },
     {

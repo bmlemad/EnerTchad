@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const journeys = [
-  ['/amont/', ['/amont/services-ep', '/boutique/clients', '/contact']],
+  ['/amont/', ['/stim/services', '/stim/#contact', '/contact']], // 21 déc. 2026 : la demande de services passe par la filiale STIM SA
   ['/aval/', ['/boutique/', '/boutique/clients', '/contact']],
   ['/intermediaire/', ['/configurateur-service-integre', '/boutique/clients', '/contact']],
   ['/transition-energetique/', ['/transition-energetique/#transition', '/boutique/clients', '/contact']]

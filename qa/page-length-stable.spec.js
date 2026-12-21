@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 // et la barre de défilement sautait pendant la lecture. Le rendu différé est retiré ; ces tests échouent sur l'export précédent.
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const pages = ['/aval/reseau', '/aval/reseau-en', '/intermediaire/logistique', '/engagements', '/amont/services-ep', '/societe'];
+const pages = ['/aval/reseau', '/aval/reseau-en', '/intermediaire/logistique', '/engagements', '/stim/services', '/societe'];
 
 for (const path of pages) for (const width of [390, 1440]) {
   test(`mobile navigation — page length does not change while scrolling ${path} ${width}`, async ({ browser }) => {

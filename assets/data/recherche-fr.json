@@ -49,14 +49,14 @@
   "k": "Récupérer les barils que les majors laissent Faire produire les barils oubliés du Tchad. Ce que nous mettons en œuvre Frugale, intégrée, souveraine : la méthode Amont Du problème réel à la réponse EnerTchad Nos capacités Ce que l’Amont propose aux tiers. NGSC Next Gen Solutions Company artificial lift activation des puits"
  },
  {
-  "u": "/amont/parc",
+  "u": "/stim/parc",
   "t": "Parc d’équipements · Exploration & Production",
   "d": "Huit familles d’équipements mobilisables et trois formules contractuelles : contrat de service, mise à disposition avec opérateur, ou sans opérateur.",
   "s": "Exploration & Production",
   "k": "Trois façons de travailler avec notre parc. Huit familles, un seul chantier. Six étapes, dont deux avant de parler de matériel. Un équipement, c’est aussi un dossier. Ce que nous ne faisons pas. De la roche-mère à la pom"
  },
  {
-  "u": "/amont/services-ep",
+  "u": "/stim/services",
   "t": "Services parapétroliers · Exploration & Production",
   "d": "Catalogue OFS amont envisagé de STIM SA : géosciences, forage, complétion, installations, intégrité et maintenance, sous réserve de qualification.",
   "s": "Exploration & Production",
@@ -966,14 +966,14 @@
   "k": "Crédits des illustrations Illustrations du site Territoires Métiers et installations"
  },
  {
-  "u": "/amont/traitement",
+  "u": "/stim/traitement",
   "t": "Traitement primaire · Exploration & Production",
   "d": "Du puits au brut expédiable : séparation, déshydratation, dessalage, stabilisation, gaz associé et eau de production — les bruts lourds et acides de Doba.",
   "s": "Exploration & Production",
   "k": "Traitement primaire Ce que le puits livre, et ce que le tube exige Les six opérations, dans l’ordre du flux Au Tchad : un brut lourd, acide, qui se traite avec méthode Ce que nous mettons en œuvre Repères Lire ensuite"
  },
  {
-  "u": "/amont/forage",
+  "u": "/stim/forage",
   "t": "Forage & complétion · Exploration & Production",
   "d": "Du wellpad à la mise en production : appareils de forage, forage directionnel, tubage et cimentation, complétion, interventions sur puits.",
   "s": "Exploration & Production",
@@ -1008,7 +1008,7 @@
   "k": "Développement de champ Du modèle à la décision Les étapes, dans l’ordre L’économie pétrolière, ou pourquoi tout se chiffre Ce que nous mettons en œuvre Repères Lire ensuite"
  },
  {
-  "u": "/amont/eau",
+  "u": "/stim/eau",
   "t": "Eau de production · Exploration & Production",
   "d": "Sur un champ mature, il sort plus d’eau que d’huile. Traiter, réinjecter, valoriser l’eau de production : le second gisement de l’Exploration & Production.",
   "s": "Exploration & Production",

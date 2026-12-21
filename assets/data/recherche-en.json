@@ -28,14 +28,14 @@
   "k": "Every point of recovery is more crude. Recover 2 to 3× more from every reservoir. Chad’s subsoil holds what the industry imports. Why oil stays trapped — and how we go and get it. The right EOR is chosen in the data, not STIM SA"
  },
  {
-  "u": "/amont/parc-en",
+  "u": "/stim/parc-en",
   "t": "Equipment fleet & hire · Exploration & Production",
   "d": "Eight families of deployable equipment and three contractual arrangements: service contract, hire with operator, or bare hire.",
   "s": "Exploration & Production",
   "k": "Three ways to work with our fleet. Eight families, one job site. Six steps, two of them before equipment is even discussed. A piece of equipment is also a file. What we do not do. From source rock to the pump, built in Ch"
  },
  {
-  "u": "/amont/services-ep-en",
+  "u": "/stim/services-en",
   "t": "Oilfield services (OFS) · Exploration & Production",
   "d": "STIM SA’s proposed upstream OFS catalogue: geosciences, drilling, completion, facilities, integrity and maintenance, subject to qualification.",
   "s": "Exploration & Production",
@@ -952,14 +952,14 @@
   "k": "Illustration credits Illustrations on this site Territories Trades and facilities"
  },
  {
-  "u": "/amont/traitement-en",
+  "u": "/stim/traitement-en",
   "t": "Primary crude treatment · Exploration & Production",
   "d": "From wellhead to shipment-ready crude: separation, dehydration, desalting, stabilisation, associated gas — Doba’s heavy, acidic crudes.",
   "s": "Exploration & Production",
   "k": "Primary treatment What the well delivers, and what the pipe demands The six operations, in flow order In Chad: a heavy, acidic crude that rewards method What we put in place Benchmarks Read next"
  },
  {
-  "u": "/amont/forage-en",
+  "u": "/stim/forage-en",
   "t": "Drilling & completion · Exploration & Production",
   "d": "From wellpad to first oil: rigs, directional drilling, casing and cementing, completion, well interventions — how EnerTchad drills in Chad.",
   "s": "Exploration & Production",
@@ -994,7 +994,7 @@
   "k": "Field development From model to decision The steps, in order Petroleum economics, or why everything is costed What we put in place Benchmarks Read next"
  },
  {
-  "u": "/amont/eau-en",
+  "u": "/stim/eau-en",
   "t": "Produced water · Exploration & Production",
   "d": "On a mature field more water comes out than oil. Treating, reinjecting, valorising produced water: the second reservoir of Exploration & Production.",
   "s": "Exploration & Production",

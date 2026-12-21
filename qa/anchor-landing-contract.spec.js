@@ -39,7 +39,7 @@ const couples = [
   ['/academie-en', ['partenariats']],
   ['/petrochimie/', ['carnets-petro']],
   ['/pole-enerchimie-en', ['carnets-petrochemicals']],
-  ['/amont/services-ep', ['operations-production']],
+  ['/stim/services', ['operations-production']],
   ['/aval/produits-en', ['lubrifiants-bitumes', 'partenariats']],
   ['/aval/distribution-en', ['partenaire', 'dst-steps', 'marque']],
   ['/aval/commercialisation-en', ['litre-proof']],
