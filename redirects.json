@@ -1457,6 +1457,66 @@
       "permanent": true
     },
     {
+      "source": "/amont/forage",
+      "destination": "/stim/forage",
+      "permanent": true
+    },
+    {
+      "source": "/amont/forage.html",
+      "destination": "/stim/forage",
+      "permanent": true
+    },
+    {
+      "source": "/amont/forage-en",
+      "destination": "/stim/forage-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/forage-en.html",
+      "destination": "/stim/forage-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau",
+      "destination": "/stim/eau",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau.html",
+      "destination": "/stim/eau",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau-en",
+      "destination": "/stim/eau-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/eau-en.html",
+      "destination": "/stim/eau-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement",
+      "destination": "/stim/traitement",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement.html",
+      "destination": "/stim/traitement",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement-en",
+      "destination": "/stim/traitement-en",
+      "permanent": true
+    },
+    {
+      "source": "/amont/traitement-en.html",
+      "destination": "/stim/traitement-en",
+      "permanent": true
+    },
+    {
       "source": "/amont/services-ep",
       "destination": "/stim/services",
       "permanent": true

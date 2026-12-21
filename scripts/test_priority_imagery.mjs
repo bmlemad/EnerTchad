@@ -9,7 +9,7 @@ import { withImageCollection } from '../lib/image-collection.js';
 
 const nodes = html => { const all = [], walk = n => { all.push(n); (n.children || []).forEach(walk); }; htmlToDOM(html).forEach(walk); return all; };
 const text = n => n.data || (n.children || []).map(text).join('');
-const cases = [['amont/eau', 'eau-production'], ['amont/methane-torchage', 'methane'], ['aval/reseau', 'tchadium'], ['journal-eau-de-production', 'eau-production'], ['journal-gpl-bois-energie', 'gpl'], ['journal-mobile-stations', 'station-mobile']];
+const cases = [['stim/eau', 'eau-production'], ['amont/methane-torchage', 'methane'], ['aval/reseau', 'tchadium'], ['journal-eau-de-production', 'eau-production'], ['journal-gpl-bois-energie', 'gpl'], ['journal-mobile-stations', 'station-mobile']];
 for (const [route, key] of cases) for (const en of [false, true]) test(`priority images preserve content and disclosure: ${route}${en ? '-en' : ''}`, () => {
   const source = fs.readFileSync(route + (en ? '-en' : '') + '.html', 'utf8');
   const before = withRealisticImages(withImmersifJournal(source));

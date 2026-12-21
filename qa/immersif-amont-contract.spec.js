@@ -9,7 +9,9 @@ const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const bases = ['developpement', 'eau', 'forage', 'reserves', 'traitement'];
-const pages = bases.flatMap(b => [`/amont/${b}`, `/amont/${b}-en`]);
+// 21 déc. 2026 : eau, forage et traitement rangés sous /stim (STIM SA).
+const dir = b => ['eau', 'forage', 'traitement'].includes(b) ? 'stim' : 'amont';
+const pages = bases.flatMap(b => [`/${dir(b)}/${b}`, `/${dir(b)}/${b}-en`]);
 
 function luminance(color) {
   const m = String(color).match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
