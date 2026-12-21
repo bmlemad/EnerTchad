@@ -387,4 +387,39 @@ html.et-plight #cmdk-results :is(a[href$="services-ep"],a[href$="services-ep-en"
   color:var(--et-premium-petrol)!important;-webkit-text-fill-color:currentColor!important;
 }
 
+/* 21 décembre 2026 (choix du DG) : une carte, un sur-titre.
+   Inventaire mesuré sur 26 pages : 402 cartes en 25 signatures, 343 sur-titres en 17 signatures.
+   Sur-titre : Inter 12 px / 600, capitales, interlettrage 0,2 em ; bronze sur fond clair, or sable sur fond sombre
+   (bandeaux bleu nuit, scènes, verres sombres, thème sombre). La police mono reste aux chiffres et aux données.
+   Carte claire : verre du site (--vc-verre, --vc-filet, --vc-reflet, --vc-ombre), rayon 18 px, retrait 24 px.
+   Carte sombre (bandeaux bleu nuit) : filet blanc de 1 px à 16 %, sans ombre, retrait 24 px.
+   Carte accent (horizons et jalons de Cibles 2030) : carte claire, filet gauche de 3 px gardé.
+   Hors composant : les panneaux (contact et impact de l'accueil, manifeste des pôles) et les cadres de catégorie de
+   la Boutique, qui gardent leur couleur (seul leur retrait s'aligne). */
+#main-content#main-content#main-content :is(.pp-k,.hm-eyebrow,.pv-category,.jn-kick,.atlas-kicker,.hm-seg-k,.mod-eyebrow,.seg-topics-k,.et-map-kicker,.ec-kicker,.hz .hk,.pp-cell>span:has(+:is(h2,h3,h4))) {
+  font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:12px!important;font-weight:600!important;
+  text-transform:uppercase!important;letter-spacing:.2em!important;
+  color:var(--et-c-or-sable,#D9B567)!important;-webkit-text-fill-color:currentColor!important;
+}
+html:is(.et-plight,.et-jlight) #main-content#main-content#main-content :is(.pp-k,.hm-eyebrow,.pv-category,.jn-kick,.atlas-kicker,.hm-seg-k,.mod-eyebrow,.seg-topics-k,.et-map-kicker,.ec-kicker,.hz .hk,.pp-cell>span:has(+:is(h2,h3,h4))) {color:var(--et-c-bronze,#7A5A12)!important}
+html:is(.et-plight,.et-jlight) #main-content#main-content#main-content :is(.pp-hero,.atlas-hero,.pp-night,.vi-band,.im-scene,.im-glass,#impact.hm-dark,#contact-accueil.hm-dark,.hm-seg) :is(.pp-k,.hm-eyebrow,.pv-category,.jn-kick,.atlas-kicker,.hm-seg-k,.mod-eyebrow,.seg-topics-k,.et-map-kicker,.ec-kicker,.hz .hk,.pp-cell>span:has(+:is(h2,h3,h4))) {
+  color:var(--et-c-or-sable,#D9B567)!important;
+}
+#main-content#main-content#main-content :is(.pp-cell,.ec-offer,.grid>.pc,.hz>.h,.cops-list>li,.mod-card,.hm-maquette-card,.hm-impact>li,.hm-seg-body),
+html[lang^="ar"] #main-content#main-content#main-content .et-segments>article {padding:24px!important}
+#main-content#main-content#main-content .tc-list>li {padding:24px 24px 24px 58px!important}
+#main-content#main-content#main-content .tc-list>li::before {top:24px!important;left:24px!important}
+#main-content#main-content#main-content :is(.mod-card,.hm-maquette-card,.tc-list>li,.hz>.h,.cops-list>li),
+html[lang^="ar"] #main-content#main-content#main-content .et-segments>article {
+  background-color:var(--vc-verre)!important;background-image:none!important;
+  border-top:1px solid var(--vc-filet)!important;border-right:1px solid var(--vc-filet)!important;
+  border-bottom:1px solid var(--vc-filet)!important;border-radius:18px!important;
+  box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important;
+}
+#main-content#main-content#main-content :is(.mod-card,.hm-maquette-card,.tc-list>li),
+html[lang^="ar"] #main-content#main-content#main-content .et-segments>article {border-left:1px solid var(--vc-filet)!important}
+#main-content#main-content#main-content :is(.im-glass .pp-cell,.vi-band .pp-cell,.hm-impact>li,.hm-seg-body) {
+  border:1px solid rgba(255,255,255,.16)!important;border-radius:18px!important;box-shadow:none!important;
+}
+
 }
