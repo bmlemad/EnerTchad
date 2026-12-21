@@ -454,4 +454,10 @@ html:not(.et-plight){--vc-ombre-2:0 24px 48px -24px rgba(0,0,0,.6)}
 html.et-plight:not(#z1):not(#z2):not(#z3):not(#z4) :is(.et-hero .hm-verre,#impact .hm-verre-tete,.hm-band#contact-accueil>.et-inner>div,.im-scene .im-glass:not(.pp-cell),.pp-hero .pp-figs,.pp-hero .et-architecture-context,#maptip) {--vc-reflet:rgba(255,255,255,.12);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.55);--vc-ombre-2:0 24px 48px -24px rgba(0,0,0,.6)}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.foot-social>a,#filters .chip.on,#catalogue-filters>button.on) {box-shadow:none!important}
 
+/* Derniers boutons en pilule passés aux angles vifs (21 décembre 2026, aperçu validé par le DG) : partage des articles,
+   liens de la page Contact, « Ajouter » et demande de devis de la Boutique, portail du segment (Activités),
+   « Continuer » (Technologies), couches de la carte Atlas. Filtres, pastilles, statuts, compteurs et cases de quantité
+   restent en pilule. */
+:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.prt560>a,.prt560>button,.ct-fold>div>a,.pc-add,.cart-btn,#p-go.pgo467,.sec-next>a,.atc-ctrls>.atc-btn) {border-radius:0!important}
+
 }
