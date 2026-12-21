@@ -109,8 +109,9 @@ try{(function(){
   if(!n)return;
   function pose(){
     var h=Math.round(n.getBoundingClientRect().height);
-    if(h>0&&document.documentElement.style.getPropertyValue('--nav-h')!==h+'px')
-      document.documentElement.style.setProperty('--nav-h',h+'px');
+    var re=document.documentElement,now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();
+    /* Rien si la valeur est deja la bonne (valeur de depart posee en CSS) : ecrire sur la racine fait recalculer toute la page. */
+    if(h>0&&now!==h+'px')re.style.setProperty('--nav-h',h+'px');
   }
   pose();
   if(window.ResizeObserver)new ResizeObserver(pose).observe(n);
