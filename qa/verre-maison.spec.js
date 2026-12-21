@@ -42,7 +42,7 @@ for (const theme of ['clair', 'sombre']) {
 // Lot 2 du 1er décembre 2026 (« next ») : même matière sur les pages intérieures. Bande de chiffres des héros, cellules de la
 // bande Gouvernance, cartes posées sur photo et tableaux passent à la recette des surfaces (20 px, saturation 1,3) et au rayon 18 px.
 // Exclu à dessein : l'encadré de statut daté (aside.et-status), note éditoriale à filet or de 4 px, rayon 0,4 rem.
-const INTERIEURES = ['/investisseurs', '/groupe', '/gouvernance', '/amont/', '/carrieres', '/aval/', '/pole-amont-en'];
+const INTERIEURES = ['/investisseurs', '/groupe', '/gouvernance', '/amont/', '/carrieres', '/aval/', '/amont-en'];
 for (const theme of ['clair', 'sombre']) {
   for (const path of INTERIEURES) {
     test(`${path} ${theme} : une matière de verre, deux rayons`, async ({ browser }) => {

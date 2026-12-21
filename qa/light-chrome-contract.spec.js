@@ -13,7 +13,7 @@
 const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const pages = ['/amont/', '/', '/pole-amont-en'];
+const pages = ['/amont/', '/', '/amont-en'];
 
 const MEASURE = () => {
   const q = s => document.querySelector(s);

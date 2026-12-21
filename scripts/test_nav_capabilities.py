@@ -5,7 +5,7 @@ import re
 import sys
 
 ORDER = {'fr': ['/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/'],
-         'en': ['/energy-transition-en', '/technologies-en', '/academie-en', '/engineering-services-en']}
+         'en': ['/transition-energetique-en', '/technologies-en', '/academie-en', '/engineering-services-en']}
 pages = bad = 0
 for f in glob.glob('out/**/*.html', recursive=True):
     h = open(f, encoding='utf-8').read()

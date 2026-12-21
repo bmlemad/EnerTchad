@@ -173,8 +173,8 @@ for route in EXPECTED_HUBS:
 # Pages polaires anglaises : de vraies pages servies en anglais depuis le Ch742
 # (cibles hreflang « en » des pages françaises) — elles ne doivent plus être redirigées.
 EXPECTED_EN_POLES = [
-    '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en',
-    '/pole-enerchimie-en', '/energy-transition-en', '/technologies-en',
+    '/amont-en', '/intermediaire-en', '/aval-en',
+    '/petrochimie-en', '/transition-energetique-en', '/technologies-en',
     '/academie-en', '/engineering-services-en',
 ]
 redirect_sources = set()

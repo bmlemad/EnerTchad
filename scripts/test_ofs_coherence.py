@@ -53,7 +53,7 @@ for f in files:
 # 3. STIM SA nommée comme porteur
 CARRIER = {
     'amont/index.html': r'services parapétroliers[^.]{0,60}portés par STIM SA',
-    'pole-amont-en.html': r'oilfield services[^.]{0,60}carried by STIM SA',
+    'amont-en.html': r'oilfield services[^.]{0,60}carried by STIM SA',
     'stim/services.html': r'data-et-ofs-stim',
     'stim/services-en.html': r'data-et-ofs-stim',
     'societe.html': r'STIM SA[^.]{0,160}services parapétroliers',
@@ -79,7 +79,7 @@ NGSC = {
     'stim/services.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
     'stim/services-en.html': 'EnerTchad’s partner and artificial lift specialist',
     'amont/index.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
-    'pole-amont-en.html': 'EnerTchad’s partner and artificial lift specialist',
+    'amont-en.html': 'EnerTchad’s partner and artificial lift specialist',
     'groupe.html': 'partenaire d’EnerTchad et spécialiste du levage artificiel',
     'groupe-en.html': 'EnerTchad’s partner and artificial lift specialist',
 }

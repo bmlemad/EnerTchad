@@ -10,7 +10,7 @@ const LINE = /\/assets\/img\/p\/|\/assets\/img\/(chantier-ferraillage|casques-ch
 // 3 décembre 2026 : investisseurs.html ouvre sur « engineering » depuis #383 (1er décembre, accord du DG « les deux » :
 // la photo de raffinerie ouvrait 39 pages, répartition par sujet via FIRST) ; le test attendait encore « refining ».
 const cases = [
-  ['amont/index.html', 'upstream'], ['pole-amont-en.html', 'upstream'], ['achats.html', 'clients'],
+  ['amont/index.html', 'upstream'], ['amont-en.html', 'upstream'], ['achats.html', 'clients'],
   ['investisseurs.html', 'engineering'], ['communautes.html', 'communautes-eau'], ['academie/index.html', 'formation-talents'],
   ['intermediaire/index.html', 'transport'], ['petrochimie/index.html', 'petrochemicals'], ['aval/produits.html', 'station-service']
 ];

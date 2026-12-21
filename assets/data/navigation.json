@@ -246,22 +246,22 @@
       [
        "Exploration & Production",
        "01 · Produce",
-       "/pole-amont-en"
+       "/amont-en"
       ],
       [
        "Transport & Logistics",
        "02 · Transport",
-       "/pole-intermediaire-en"
+       "/intermediaire-en"
       ],
       [
        "Refining & Petrochemicals",
        "03 · Refine, transform",
-       "/pole-enerchimie-en"
+       "/petrochimie-en"
       ],
       [
        "Distribution & Marketing",
        "04 · Distribute, sell",
-       "/pole-aval-en"
+       "/aval-en"
       ],
       [
        "STIM SA",
@@ -284,7 +284,7 @@
       [
        "Sustainability",
        "With partner AfrikSafe",
-       "/energy-transition-en"
+       "/transition-energetique-en"
       ]
      ]
     },
@@ -982,22 +982,22 @@
       [
        "Exploration & Production",
        "Produce",
-       "/pole-amont-en"
+       "/amont-en"
       ],
       [
        "Transport & Logistics",
        "Transport",
-       "/pole-intermediaire-en"
+       "/intermediaire-en"
       ],
       [
        "Refining & Petrochemicals",
        "Refine, transform",
-       "/pole-enerchimie-en"
+       "/petrochimie-en"
       ],
       [
        "Distribution & Marketing",
        "Distribute, sell",
-       "/pole-aval-en"
+       "/aval-en"
       ],
       [
        "STIM SA",
@@ -1012,7 +1012,7 @@
       [
        "Sustainability",
        "AfrikSafe partner",
-       "/energy-transition-en"
+       "/transition-energetique-en"
       ],
       [
        "Technology & data",
@@ -1158,7 +1158,7 @@
       [
        "Energy transition",
        "Climate and energy",
-       "/energy-transition-en#transition"
+       "/transition-energetique-en#transition"
       ]
      ]
     },

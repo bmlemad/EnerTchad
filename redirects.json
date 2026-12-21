@@ -223,37 +223,87 @@
     },
     {
       "source": "/hseq-en",
-      "destination": "/energy-transition-en#hseq",
+      "destination": "/transition-energetique-en#hseq",
       "permanent": true
     },
     {
       "source": "/hseq-en.html",
-      "destination": "/energy-transition-en#hseq",
+      "destination": "/transition-energetique-en#hseq",
       "permanent": true
     },
     {
       "source": "/patrimoine-en",
-      "destination": "/energy-transition-en#patrimoine",
+      "destination": "/transition-energetique-en#patrimoine",
       "permanent": true
     },
     {
       "source": "/patrimoine-en.html",
-      "destination": "/energy-transition-en#patrimoine",
+      "destination": "/transition-energetique-en#patrimoine",
       "permanent": true
     },
     {
       "source": "/transition-en",
-      "destination": "/energy-transition-en#transition",
+      "destination": "/transition-energetique-en#transition",
       "permanent": true
     },
     {
       "source": "/transition-en.html",
-      "destination": "/energy-transition-en#transition",
+      "destination": "/transition-energetique-en#transition",
       "permanent": true
     },
     {
       "source": "/Configurateur_Service_Integre",
       "destination": "/configurateur-service-integre",
+      "permanent": true
+    },
+    {
+      "source": "/pole-amont-en",
+      "destination": "/amont-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-amont-en.html",
+      "destination": "/amont-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-intermediaire-en",
+      "destination": "/intermediaire-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-intermediaire-en.html",
+      "destination": "/intermediaire-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-enerchimie-en",
+      "destination": "/petrochimie-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-enerchimie-en.html",
+      "destination": "/petrochimie-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-aval-en",
+      "destination": "/aval-en",
+      "permanent": true
+    },
+    {
+      "source": "/pole-aval-en.html",
+      "destination": "/aval-en",
+      "permanent": true
+    },
+    {
+      "source": "/energy-transition-en",
+      "destination": "/transition-energetique-en",
+      "permanent": true
+    },
+    {
+      "source": "/energy-transition-en.html",
+      "destination": "/transition-energetique-en",
       "permanent": true
     },
     {
@@ -833,22 +883,22 @@
     },
     {
       "source": "/greentech/hseq-en",
-      "destination": "/energy-transition-en#hseq",
+      "destination": "/transition-energetique-en#hseq",
       "permanent": true
     },
     {
       "source": "/greentech/impact-en",
-      "destination": "/energy-transition-en#impact",
+      "destination": "/transition-energetique-en#impact",
       "permanent": true
     },
     {
       "source": "/greentech/transition-en",
-      "destination": "/energy-transition-en#transition",
+      "destination": "/transition-energetique-en#transition",
       "permanent": true
     },
     {
       "source": "/greentech/patrimoine-en",
-      "destination": "/energy-transition-en#patrimoine",
+      "destination": "/transition-energetique-en#patrimoine",
       "permanent": true
     },
     {
@@ -1218,12 +1268,12 @@
     },
     {
       "source": "/pole-greentech-en",
-      "destination": "/energy-transition-en",
+      "destination": "/transition-energetique-en",
       "permanent": true
     },
     {
       "source": "/pole-greentech-en.html",
-      "destination": "/energy-transition-en",
+      "destination": "/transition-energetique-en",
       "permanent": true
     },
     {
@@ -1318,22 +1368,22 @@
     },
     {
       "source": "/transition-energetique/hseq-en",
-      "destination": "/energy-transition-en#hseq",
+      "destination": "/transition-energetique-en#hseq",
       "permanent": true
     },
     {
       "source": "/transition-energetique/impact-en",
-      "destination": "/energy-transition-en#impact",
+      "destination": "/transition-energetique-en#impact",
       "permanent": true
     },
     {
       "source": "/transition-energetique/transition-en",
-      "destination": "/energy-transition-en#transition",
+      "destination": "/transition-energetique-en#transition",
       "permanent": true
     },
     {
       "source": "/transition-energetique/patrimoine-en",
-      "destination": "/energy-transition-en#patrimoine",
+      "destination": "/transition-energetique-en#patrimoine",
       "permanent": true
     },
     {

@@ -4,7 +4,7 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 const poles = ['produire', 'transporter', 'raffiner', 'distribuer', 'developper'];
 const pages = [
   ['/', ['/amont/', '/intermediaire/', '/petrochimie/raffinage', '/aval/', '/ingenierie-services'], /Illustration de synthèse/, /Aucune installation réelle/],
-  ['/index-en', ['/pole-amont-en', '/pole-intermediaire-en', '/petrochimie/raffinage-en', '/pole-aval-en', '/engineering-services-en'], /Conceptual illustration/, /No actual EnerTchad facility/],
+  ['/index-en', ['/amont-en', '/intermediaire-en', '/petrochimie/raffinage-en', '/aval-en', '/engineering-services-en'], /Conceptual illustration/, /No actual EnerTchad facility/],
   ['/ar', ['/ar-amont', '/ar-intermediaire', null, '/ar-aval', null], /صورة توضيحية/, /لا تمثّل أي منشأة فعلية/]
 ];
 

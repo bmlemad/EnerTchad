@@ -7,9 +7,9 @@ const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const hubs = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
-  '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en', '/energy-transition-en', '/technologies-en', '/academie-en', '/engineering-services-en'];
-const withStatus = new Set(['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/pole-amont-en', '/pole-intermediaire-en', '/pole-aval-en', '/pole-enerchimie-en']);
-const SEGMENTS = ['/amont/', '/pole-amont-en', '/intermediaire/', '/pole-intermediaire-en', '/aval/', '/pole-aval-en', '/petrochimie/', '/pole-enerchimie-en'];
+  '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en', '/academie-en', '/engineering-services-en'];
+const withStatus = new Set(['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en']);
+const SEGMENTS = ['/amont/', '/amont-en', '/intermediaire/', '/intermediaire-en', '/aval/', '/aval-en', '/petrochimie/', '/petrochimie-en'];
 
 function luminance(color) {
   const m = String(color).match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });

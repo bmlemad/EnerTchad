@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {withVisualPriorities} from '../lib/visual-priorities.js';
 const read=p=>readFileSync(p,'utf8');
-for(const path of ['amont/index.html','pole-amont-en.html'])test(`upstream groups retain every technical item and deep link: ${path}`,()=>{
+for(const path of ['amont/index.html','amont-en.html'])test(`upstream groups retain every technical item and deep link: ${path}`,()=>{
   const source=read(path),out=withVisualPriorities(source);
   const section=s=>s.match(/<section id="offre"[\s\S]*?<\/section>/)[0];
   const items=s=>[...s.matchAll(/<li>[\s\S]*?<\/li>/g)].map(m=>m[0]);

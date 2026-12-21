@@ -8,10 +8,10 @@ import { withPoleCompact } from '../lib/pole-compact.js';
 import { withEngineeringRoute } from '../lib/engineering-route.js';
 
 const PAGES = {
-  'amont/index.html': 'out/amont/index.html', 'pole-amont-en.html': 'out/pole-amont-en.html',
-  'intermediaire/index.html': 'out/intermediaire/index.html', 'pole-intermediaire-en.html': 'out/pole-intermediaire-en.html',
-  'aval/index.html': 'out/aval/index.html', 'pole-aval-en.html': 'out/pole-aval-en.html',
-  'petrochimie/index.html': 'out/petrochimie/index.html', 'pole-enerchimie-en.html': 'out/pole-enerchimie-en.html',
+  'amont/index.html': 'out/amont/index.html', 'amont-en.html': 'out/amont-en.html',
+  'intermediaire/index.html': 'out/intermediaire/index.html', 'intermediaire-en.html': 'out/intermediaire-en.html',
+  'aval/index.html': 'out/aval/index.html', 'aval-en.html': 'out/aval-en.html',
+  'petrochimie/index.html': 'out/petrochimie/index.html', 'petrochimie-en.html': 'out/petrochimie-en.html',
 };
 const links = html => new Set([...html.replace(/<header\b[\s\S]*?<\/header>|<footer\b[\s\S]*?<\/footer>/g, '')
   .matchAll(/<a\b[^>]*\bhref="(\/[^"#?]*)/g)].map(m => m[1]));
