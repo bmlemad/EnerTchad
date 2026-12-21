@@ -538,6 +538,7 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 | `--et-c-creme` | #faf7f1 | #faf7f1 |
 
 - **21 décembre 2026** : même conversion pour `x_cd256286824c.css` (accueils FR et EN, 99 emplois) et `bundle_head_b2.css` (237 pages, 29 emplois, avec ses 27 copies de CSS critique et leur empreinte). Les couleurs déjà écrites en `var(--…,#hex)` ne sont pas reconverties ; `@property` n'est pas touché. Rendu identique au pixel sur les accueils FR/EN, Groupe et Contact (clair/sombre, 1440/390).
+- **21 décembre 2026, suite** : `verre-2026.css` (en tête de toutes les pages, 51 emplois), `plight_extrait.css` (Nos activités FR/EN et deux outils, 30, avec sa copie de CSS critique), `hub-nav-lisible-a.css` et `-b.css` (pages de segments, 34 chacune). Styles calculés identiques sur 47 000 éléments (toutes propriétés de couleur, ::before et ::after compris, 10 pages, clair/sombre, 1440/1241/390).
 
 ## Une teinte de bandeau, des angles droits (20 décembre 2026, QA du design, choix du DG sur aperçus)
 
