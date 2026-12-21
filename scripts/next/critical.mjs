@@ -66,7 +66,7 @@ function load() {
 
 const nameOf = href => href.split('?')[0].split('/').pop();
 
-// html : page exportée (URL déjà versionnées) ; page : chemin relatif (ex. « amont/eau.html ») ;
+// html : page exportée (URL déjà versionnées) ; page : chemin relatif (ex. « stim/eau.html ») ;
 // versions : table des empreintes (.generated/fingerprints.json).
 export function inlineCritical(html, page, versions) {
   if (html.includes('data-et-defer')) return html;
