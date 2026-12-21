@@ -153,7 +153,7 @@ html.et-jlight footer:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .jfoot:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   background:linear-gradient(180deg,#F7F3EC 0%,#EFE9DE 100%)!important;
   background-color:#F3EEE5!important;
-  color:#2A3648!important;
+  color:var(--et-c-ardoise,#2A3648)!important;
   border-top:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
   text-shadow:none}
 
@@ -167,14 +167,14 @@ html.et-jlight footer::before{
 html.et-plight footer *:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight footer *:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .jfoot *:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#2A3648!important;text-shadow:none!important}
+  color:var(--et-c-ardoise,#2A3648)!important;text-shadow:none!important}
 
 html.et-plight footer p:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight footer small:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight footer .foot-desc:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight footer p:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight footer .foot-desc:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#4A5668!important}
+  color:var(--et-c-gris-bleu,#4A5668)!important}
 
 html.et-plight footer h3:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight footer h3:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
@@ -190,7 +190,7 @@ html.et-plight footer b,
 html.et-plight footer strong,
 html.et-jlight footer b,
 html.et-jlight footer strong{
-  color:#10161F}
+  color:var(--et-c-encre-profonde,#10161F)}
 
 /* ---------- 3. PIED DE PAGE : liens ---------- */
 html.et-plight footer a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
@@ -211,7 +211,7 @@ html.et-jlight footer a:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
 /* pastilles des poles */
 html.et-plight footer a.foot-pole,
 html.et-jlight footer a.foot-pole{
-  color:#2A3648;
+  color:var(--et-c-ardoise,#2A3648);
   background:rgba(255,255,255,.62)!important;
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16));
   box-shadow:0 1px 2px rgba(26,35,48,.05)!important}
@@ -245,12 +245,12 @@ html.et-jlight footer .foot-legal:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   border-top:1px solid rgba(26,35,48,.14)!important}
 html.et-plight footer .foot-legal:not(#e1):not(#e2):not(#e3):not(#e4) span:not(#e5),
 html.et-jlight footer .foot-legal:not(#e1):not(#e2):not(#e3):not(#e4) span:not(#e5){
-  color:#4A5668!important}
+  color:var(--et-c-gris-bleu,#4A5668)!important}
 
 /* marque du pied : la pastille garde sa tuile sombre, le logo reste lisible */
 html.et-plight footer .brand-mk,
 html.et-jlight footer .brand-mk{
-  background:linear-gradient(145deg,#16294A,#0B1422)!important;
+  background:linear-gradient(145deg,#16294A,var(--et-c-encre,#0B1422))!important;
   border:1px solid rgba(138,98,16,.38);
   box-shadow:0 4px 16px rgba(26,35,48,.22),inset 0 1px 0 rgba(255,255,255,.08)!important}
 html.et-plight footer .brand-tx .s,
@@ -268,7 +268,7 @@ html.et-jlight footer .logo-img{
 /* ---------- 4. BARRE DE NAVIGATION : verre clair ---------- */
 html.et-plight .nav:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#2A3648!important}
+  color:var(--et-c-ardoise,#2A3648)!important}
 
 html.et-plight .nav.scrolled::after,
 html.et-jlight .nav.scrolled::after{
@@ -277,7 +277,7 @@ html.et-jlight .nav.scrolled::after{
 /* bandeau utilitaire du haut */
 html.et-plight .nx-util-in>a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nx-util-in>a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#4A5668!important}
+  color:var(--et-c-gris-bleu,#4A5668)!important}
 html.et-plight .nx-util-in>a:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   color:var(--et-gold-800,#6B500F)!important}
 html.et-plight .nx-util-in>a[aria-current]:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -285,7 +285,7 @@ html.et-plight .nx-util-in>a[aria-current]:not(#e1):not(#e2):not(#e3):not(#e4):n
 html.et-plight .nx-util-in .nx-lang:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx-util-in .nx-langx:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nx-util-in .nx-lang:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#2A3648!important;border-color:rgba(26,35,48,.22)!important}
+  color:var(--et-c-ardoise,#2A3648)!important;border-color:rgba(26,35,48,.22)!important}
 html.et-plight .nx-util-in .nx-lang b:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   color:#77530C!important}
 html.et-plight .nx-util-in .nx-lang:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -299,14 +299,14 @@ html.et-plight .nx-util-in .nx-invest:hover:not(#e1):not(#e2):not(#e3):not(#e4):
 /* marque */
 html.et-plight .nav .brand-mk,
 html.et-jlight .nav .brand-mk{
-  background:linear-gradient(145deg,#16294A,#0B1422)!important;
+  background:linear-gradient(145deg,#16294A,var(--et-c-encre,#0B1422))!important;
   border:1px solid rgba(138,98,16,.38);
   box-shadow:0 4px 16px rgba(26,35,48,.20),inset 0 1px 0 rgba(255,255,255,.08)!important}
 /* « Ener » est un noeud de texte nu dans .brand-tx : il heritait de --cream
    (quasi blanc) et devenait invisible sur la barre claire. */
 html.et-plight .nav .brand-tx:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav .brand-tx:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#10161F!important;text-shadow:none}
+  color:var(--et-c-encre-profonde,#10161F)!important;text-shadow:none}
 html.et-plight .nav .brand-tx .s,
 html.et-jlight .nav .brand-tx .s{
   background:linear-gradient(110deg,#12558F,#7A5C14)!important;
@@ -314,7 +314,7 @@ html.et-jlight .nav .brand-tx .s{
   -webkit-text-fill-color:transparent}
 html.et-plight .nav .brand-tx small:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav .brand-tx small:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#4A5668!important}
+  color:var(--et-c-gris-bleu,#4A5668)!important}
 html.et-plight .nav .logo-img{
   filter:none!important}
 
@@ -322,7 +322,7 @@ html.et-plight .nav .logo-img{
 html.et-plight .nav-trigger:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nav .nav-links>.nav-item>.nav-trigger:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav-trigger:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#2A3648!important;
+  color:var(--et-c-ardoise,#2A3648)!important;
   background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.34))!important;
   border:1px solid rgba(26,35,48,.13)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
@@ -330,12 +330,12 @@ html.et-plight .nav-trigger:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nav .nav-links>.nav-item>.nav-trigger:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nav .nav-links>.nav-item>.nav-trigger[aria-expanded="true"]:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nav-trigger[aria-expanded="true"]:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#10161F!important;
+  color:var(--et-c-encre-profonde,#10161F)!important;
   background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.62))!important;
   border-color:rgba(138,98,16,.45)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 22px -8px rgba(138,98,16,.4)!important}
 html.et-plight .nav-trigger.is-active:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#10161F!important;
+  color:var(--et-c-encre-profonde,#10161F)!important;
   background:linear-gradient(180deg,rgba(184,138,42,.20),rgba(184,138,42,.08))!important;
   box-shadow:inset 0 0 0 1px rgba(138,98,16,.38)!important}
 
@@ -346,7 +346,7 @@ html.et-plight .nx .nav-search:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nav-tog:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav-search:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav-tog:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#2A3648!important;
+  color:var(--et-c-ardoise,#2A3648)!important;
   background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.4))!important;
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75)!important}
@@ -366,7 +366,7 @@ html.et-plight .nx .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
   box-shadow:0 44px 90px -34px rgba(26,35,48,.38)!important;
-  color:#2A3648!important}
+  color:var(--et-c-ardoise,#2A3648)!important}
 }
 html.et-plight .nx .nx-mega::before{
   background:linear-gradient(90deg,transparent,rgba(138,98,16,.7),rgba(138,98,16,.28),transparent)!important}
@@ -375,8 +375,8 @@ html.et-plight .nx .nx-col .nxh:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   color:var(--et-gold-800,#6B500F)!important;border-bottom-color:rgba(138,98,16,.25)!important}
 html.et-plight .nx-col a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx .nx-col a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#2A3648!important}
-html.et-plight .nx-col a strong:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:#10161F!important}
+  color:var(--et-c-ardoise,#2A3648)!important}
+html.et-plight .nx-col a strong:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:var(--et-c-encre-profonde,#10161F)!important}
 html.et-plight .nx-col a em:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:#5C6879!important}
 html.et-plight .nx-col a:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx .nx-col a:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -392,7 +392,7 @@ html.et-plight .nx-col a[aria-current="page"] strong:not(#e1):not(#e2):not(#e3):
 /* carte mise en avant du mega-menu */
 html.et-plight .nx-feat:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx .nx-feat:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#2A3648!important;
+  color:var(--et-c-ardoise,#2A3648)!important;
   border:1px solid rgba(138,98,16,.28)!important;
   background-image:linear-gradient(165deg,rgba(21,95,168,.12),rgba(255,255,255,.94)),radial-gradient(120% 90% at 100% 0%,rgba(184,138,42,.16),transparent 55%)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
@@ -401,8 +401,8 @@ html.et-plight .nx .nx-feat .tag:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx-feat .arr:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx .nx-feat .arr:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   color:var(--et-gold-800,#6B500F)!important}
-html.et-plight .nx-feat em:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:#4A5668!important}
-html.et-plight .nx-feat strong:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:#10161F!important}
+html.et-plight .nx-feat em:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:var(--et-c-gris-bleu,#4A5668)!important}
+html.et-plight .nx-feat strong:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:var(--et-c-encre-profonde,#10161F)!important}
 
 /* ---------- 6. TIROIR MOBILE (sous 1241px seulement) ---------- */
 @media(max-width:1240px){
@@ -414,15 +414,15 @@ html.et-plight #nav .nav-links:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav-links:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   /* Panneau modal : fond plein. A .985 le titre blanc du hero transparaissait
      en filigrane derriere les libelles du tiroir. */
-  background:linear-gradient(180deg,#FAF7F1,#F3EFE7)!important;
+  background:linear-gradient(180deg,var(--et-c-creme,#FAF7F1),#F3EFE7)!important;
   -webkit-backdrop-filter:blur(24px) saturate(155%);
   backdrop-filter:blur(24px) saturate(155%)!important;
   box-shadow:0 34px 70px -22px rgba(26,35,48,.28)!important;
   border-bottom-color:var(--et-hair-ink,rgba(26,35,48,.16))!important}
 html.et-plight .nx .nav-item:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   border-bottom:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important}
-html.et-plight .nav-links a.active:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:#10161F!important}
-html.et-plight .nx-util-m a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:#4A5668!important}
+html.et-plight .nav-links a.active:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:var(--et-c-encre-profonde,#10161F)!important}
+html.et-plight .nx-util-m a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){color:var(--et-c-gris-bleu,#4A5668)!important}
 html.et-plight .nx-util-m a.cta:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   background:linear-gradient(180deg,#D8A63F,#C08E28)!important;color:#22170A!important;
   border:1px solid rgba(94,68,10,.42)!important}
@@ -434,7 +434,7 @@ html.et-plight .nx-util-m a.cta:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
 html.et-plight #nezBar:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight #nezBar:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   border-top:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
-  color:#2A3648!important}
+  color:var(--et-c-ardoise,#2A3648)!important}
 html.et-plight #nezBar a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nezBar button:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight #nezBar a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -452,7 +452,7 @@ html.et-plight main .hubdrawer{
  background:rgba(255,255,255,.66)!important;
  border-top:1px solid rgba(26,35,48,.14);
  box-shadow:0 10px 30px -18px rgba(26,35,48,.35)!important}
-html.et-plight main .hubdrawer a{color:#155FA8}
+html.et-plight main .hubdrawer a{color:var(--et-c-bleu,#155FA8)}
 html.et-plight main .hubdrawer a:hover{background:rgba(26,35,48,.055)!important;color:#0E4172}
 html.et-plight main .hubdrawer .hd-h{color:#5C6879}
 /* ======================================================================
@@ -879,7 +879,7 @@ main .mseg{
  background:color-mix(in srgb, var(--mc,#155FA8) 13%, transparent)!important;
  border:1px solid color-mix(in srgb, var(--mc,#155FA8) 26%, transparent)}
 html.et-plight main .mseg{
- color:color-mix(in srgb, var(--mc,#155FA8) 42%, #0B1422)}
+ color:color-mix(in srgb, var(--mc,#155FA8) 42%, var(--et-c-encre,#0B1422))}
 html:not(.et-plight) main .mseg{
  color:color-mix(in srgb, var(--mc,#9FB4CE) 72%, var(--et-white,#FFFFFF))}
 
@@ -1058,7 +1058,7 @@ html:is(.et-plight,.et-jlight) .pgh-main .pgl b{
 /* 239.7 — Deux encres bleues trop sombres pour le fond nuit qui les porte :
    le numero des cartes ESG (#1B4E8C sur #0D1423) et le sur-titre de section de
    societe.html (#5AA7F0 sur une photo de sable). */
-html:not(.et-plight):not(.et-jlight) .esg-card .v{color:#5AA7F0}
+html:not(.et-plight):not(.et-jlight) .esg-card .v{color:var(--et-c-bleu-clair,#5AA7F0)}
 html:not(.et-plight):not(.et-jlight) .sk{color:#9CC7F6;text-shadow:0 1px 2px rgba(4,8,16,.9),0 0 10px rgba(4,8,16,.7)}
 
 /* 239.8 — correction de ma propre erreur, posee quelques minutes plus tot dans ce meme
