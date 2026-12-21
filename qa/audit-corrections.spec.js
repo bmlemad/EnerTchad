@@ -81,7 +81,7 @@ for (const path of ['/contact','/contact-en']) {
 
 test('forms, anchors and interactive — mobile footer controls meet text contrast in both themes', async ({page}) => {
   await page.setViewportSize({width:390,height:900});
-  await open(page,'/ingenierie-services');
+  await open(page,'/stim/ingenierie');
   const buttons=page.locator('footer.pft .pft-acc-btn');
   expect(await buttons.count()).toBeGreaterThanOrEqual(2);
   for(const light of [true,false]){
@@ -100,7 +100,7 @@ test('forms, anchors and interactive — mobile footer controls meet text contra
 
 test('forms, anchors and interactive — duplicate URLs redirect to their canonical pages', async ({request}) => {
   for(const [alias, canonical] of [
-    ['/index','/'],['/ingenierie-services/','/ingenierie-services'],['/index-en/','/index-en'],
+    ['/index','/'],['/stim/ingenierie/','/stim/ingenierie'],['/ingenierie-services','/stim/ingenierie'],['/index-en/','/index-en'],
     ['/ar/','/ar'],['/societe/','/societe'],['/contact/','/contact'],
     ['/atlas/infrastructures-en/','/atlas/infrastructures-en'],['/carnets/','/carnets']
   ]){

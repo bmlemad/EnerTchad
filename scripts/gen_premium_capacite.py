@@ -34,7 +34,7 @@ CAPS = [
     ('transition-energetique-en.html', 'en', 'solaire-champ', ('acacia-couchant', 800, 533), None),
     ('technologies-en.html', 'en', 'code-numerique', ('datacenter', 800, 449), ACT),
     ('academie-en.html', 'en', 'village-sahel', ('casques-chantier', 700, 933), DUR),
-    ('engineering-services-en.html', 'en', 'lac-tchad-espace', ('piste-desert', 800, 640), ACT),
+    ('stim/ingenierie-en.html', 'en', 'lac-tchad-espace', ('piste-desert', 800, 640), ACT),
 ]
 ALT = {
     'solaire-champ': ('Champ de panneaux solaires', 'Solar panel field'),

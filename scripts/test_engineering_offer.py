@@ -9,15 +9,15 @@ class EngineeringNavigation(unittest.TestCase):
                 '<strong>Advisory</strong><em>EnerConseils: studies, audits</em></a>'
                 '<a href="/enerconseils/" lang="fr">Français</a></html>')
         result = navigation(html)
-        self.assertIn('href="/engineering-services-en"><strong>Engineering &amp; Services</strong>', result)
+        self.assertIn('href="/stim/ingenierie-en"><strong>Engineering &amp; Services</strong>', result)
         self.assertIn('href="/enerconseils/" lang="fr">Français</a>', result)
 
     def test_french_menu_preserves_english_destination(self):
         html = ('<html lang="fr"><a href="/enerconseils/">Conseil</a>'
-                '<a href="/engineering-services-en" lang="en">English</a></html>')
+                '<a href="/stim/ingenierie-en" lang="en">English</a></html>')
         result = navigation(html)
         self.assertIn('href="/enerconseils/">Ingénierie &amp; Services</a>', result)
-        self.assertIn('href="/engineering-services-en" lang="en">English</a>', result)
+        self.assertIn('href="/stim/ingenierie-en" lang="en">English</a>', result)
         self.assertEqual(navigation(result), result)
 
     def test_contextual_advisory_anchors_survive(self):
@@ -25,7 +25,7 @@ class EngineeringNavigation(unittest.TestCase):
         self.assertIn('href="/enerconseils/#audits"', navigation(html))
 
     def test_homepage_keeps_four_industrial_segments(self):
-        for en, href in [(False, '/enerconseils/#ingenierie'), (True, '/engineering-services-en#ingenierie')]:
+        for en, href in [(False, '/enerconseils/#ingenierie'), (True, '/stim/ingenierie-en#ingenierie')]:
             cards = '<article>Industrial segment</article>' * 4
             html = '<section id="chaine"><div class="et-inner"><div class="et-segments">' + cards + '</div></div></section>'
             result = homepage_access(html, en)
@@ -37,7 +37,7 @@ class EngineeringNavigation(unittest.TestCase):
     def test_activity_links_target_engineering_without_changing_header(self):
         for activity in ACTIVITIES:
             for en in (False, True):
-                route = '/engineering-services-en' if en else '/enerconseils/'
+                route = '/stim/ingenierie-en' if en else '/enerconseils/'
                 anchor = '<a href="' + route + '"><b>Engineering</b><span>Old advisory description</span></a>'
                 html = '<nav>' + anchor + '</nav><main>' + anchor + '</main>'
                 result = activity_access(html, activity[1 if en else 0])

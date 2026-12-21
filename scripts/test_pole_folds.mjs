@@ -9,7 +9,7 @@ import { withPoleCompact } from '../lib/pole-compact.js';
 // 1er décembre 2026 (lot 3) : l'index des pages du segment se replie aussi, et l'offre technique de l'Exploration & Production.
 const pages = { 'amont/index.html': 8, 'amont-en.html': 8, 'intermediaire/index.html': 8, 'intermediaire-en.html': 8, 'aval/index.html': 8, 'aval-en.html': 8, 'petrochimie/index.html': 5, 'petrochimie-en.html': 5,
   // Lot 141 : les quatre points de service.
-  'transition-energetique/index.html': 5, 'transition-energetique-en.html': 5, 'enerconseils/index.html': 4, 'engineering-services-en.html': 4, 'technologies/index.html': 5, 'technologies-en.html': 5, 'academie/index.html': 4, 'academie-en.html': 4 };
+  'transition-energetique/index.html': 5, 'transition-energetique-en.html': 5, 'enerconseils/index.html': 4, 'stim/ingenierie-en.html': 4, 'technologies/index.html': 5, 'technologies-en.html': 5, 'academie/index.html': 4, 'academie-en.html': 4 };
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<summary>[\s\S]*?<\/summary>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const sorted = list => [...list].sort();
 

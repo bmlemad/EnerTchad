@@ -617,33 +617,53 @@
       "permanent": true
     },
     {
+      "source": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
+      "permanent": true
+    },
+    {
+      "source": "/ingenierie-services.html",
+      "destination": "/stim/ingenierie",
+      "permanent": true
+    },
+    {
+      "source": "/engineering-services-en",
+      "destination": "/stim/ingenierie-en",
+      "permanent": true
+    },
+    {
+      "source": "/engineering-services-en.html",
+      "destination": "/stim/ingenierie-en",
+      "permanent": true
+    },
+    {
       "source": "/enerconseils",
-      "destination": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
       "permanent": true
     },
     {
       "source": "/enerconseils/",
-      "destination": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
       "permanent": true
     },
     {
       "source": "/enerconseils/index",
-      "destination": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
       "permanent": true
     },
     {
       "source": "/enerconseils/index.html",
-      "destination": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
       "permanent": true
     },
     {
       "source": "/pole-enerconseils",
-      "destination": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
       "permanent": true
     },
     {
       "source": "/pole-enerconseils.html",
-      "destination": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
       "permanent": true
     },
     {
@@ -658,12 +678,12 @@
     },
     {
       "source": "/pole-enerconseils-conseil",
-      "destination": "/ingenierie-services#conseil",
+      "destination": "/stim/ingenierie#conseil",
       "permanent": true
     },
     {
       "source": "/pole-enerconseils-conseil.html",
-      "destination": "/ingenierie-services#conseil",
+      "destination": "/stim/ingenierie#conseil",
       "permanent": true
     },
     {
@@ -738,7 +758,12 @@
     },
     {
       "source": "/ingenierie-services/",
-      "destination": "/ingenierie-services",
+      "destination": "/stim/ingenierie",
+      "permanent": true
+    },
+    {
+      "source": "/stim/ingenierie/",
+      "destination": "/stim/ingenierie",
       "permanent": true
     },
     {
@@ -853,32 +878,32 @@
     },
     {
       "source": "/enerconseils/conseil",
-      "destination": "/ingenierie-services#conseil",
+      "destination": "/stim/ingenierie#conseil",
       "permanent": true
     },
     {
       "source": "/enerconseils/audits",
-      "destination": "/ingenierie-services#audits",
+      "destination": "/stim/ingenierie#audits",
       "permanent": true
     },
     {
       "source": "/enerconseils/esg",
-      "destination": "/ingenierie-services#esg",
+      "destination": "/stim/ingenierie#esg",
       "permanent": true
     },
     {
       "source": "/enerconseils/conseil-en",
-      "destination": "/engineering-services-en#conseil",
+      "destination": "/stim/ingenierie-en#conseil",
       "permanent": true
     },
     {
       "source": "/enerconseils/audits-en",
-      "destination": "/engineering-services-en#audits",
+      "destination": "/stim/ingenierie-en#audits",
       "permanent": true
     },
     {
       "source": "/enerconseils/esg-en",
-      "destination": "/engineering-services-en#esg",
+      "destination": "/stim/ingenierie-en#esg",
       "permanent": true
     },
     {
@@ -1278,12 +1303,12 @@
     },
     {
       "source": "/pole-enerconseils-en",
-      "destination": "/engineering-services-en",
+      "destination": "/stim/ingenierie-en",
       "permanent": true
     },
     {
       "source": "/pole-enerconseils-en.html",
-      "destination": "/engineering-services-en",
+      "destination": "/stim/ingenierie-en",
       "permanent": true
     },
     {

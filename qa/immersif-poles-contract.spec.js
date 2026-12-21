@@ -7,7 +7,7 @@ const { test, expect } = require('@playwright/test');
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const hubs = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
-  '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en', '/academie-en', '/engineering-services-en'];
+  '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en', '/academie-en', '/stim/ingenierie-en'];
 const withStatus = new Set(['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en']);
 const SEGMENTS = ['/amont/', '/amont-en', '/intermediaire/', '/intermediaire-en', '/aval/', '/aval-en', '/petrochimie/', '/petrochimie-en'];
 

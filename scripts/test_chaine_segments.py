@@ -111,7 +111,7 @@ for path in ('aval/distribution.html', 'aval/commercialisation.html', 'aval/prod
         gaps.append(f'{path} : « Continuer dans la Distribution » propose une page du segment Raffinage & Pétrochimie')
 
 for path, words in (('enerconseils/index.html', 'Au service des quatre segments'),
-                    ('engineering-services-en.html', 'Serving the Group’s four segments')):
+                    ('stim/ingenierie-en.html', 'Serving the Group’s four segments')):
     if words not in read(path):
         gaps.append(f'{path} : « {words} » absent')
 

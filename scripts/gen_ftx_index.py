@@ -25,7 +25,7 @@ MAX_WORDS = 1100
 
 
 def source(route):
-    if route == '/ingenierie-services':
+    if route == '/stim/ingenierie':
         return ROOT / 'enerconseils/index.html'
     if route == '/':
         return ROOT / 'index.html'

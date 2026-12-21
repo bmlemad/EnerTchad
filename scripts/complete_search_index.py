@@ -22,14 +22,14 @@ SECTIONS = (
     ('/intermediaire/', ('Transport & Logistique', 'Transport & Logistics')), ('/petrochimie/raffinage', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/petrochimie/rig-rig', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')),
     ('/aval/', ('Distribution & Commercialisation', 'Distribution & Marketing')),
     ('/petrochimie/', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/transition-energetique/', ('Durabilité', 'Sustainability')),
-    ('/technologies/', ('Technologies', 'Technology')), ('/ingenierie-services', ('Ingénierie & Services', 'Engineering & Services')),
+    ('/technologies/', ('Technologies', 'Technology')), ('/stim/ingenierie', ('Ingénierie & Services', 'Engineering & Services')),
     ('/academie/', ('Académie EnerTchad', 'EnerTchad Academy')), ('/boutique/', ('Solutions clients', 'Client solutions')),
     ('/journal-', ('Carnets', 'Notebooks')),
 )
 
 
 def source(route):
-    if route == '/ingenierie-services':
+    if route == '/stim/ingenierie':
         return ROOT / 'enerconseils/index.html'
     if route == '/':
         return ROOT / 'index.html'

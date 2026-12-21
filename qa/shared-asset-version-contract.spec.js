@@ -16,7 +16,7 @@ const paths = [
   '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/',
   '/academie/', '/enerconseils/',
   '/amont-en', '/intermediaire-en', '/aval-en', '/transition-energetique-en',
-  '/technologies-en', '/petrochimie-en', '/academie-en', '/engineering-services-en'
+  '/technologies-en', '/petrochimie-en', '/academie-en', '/stim/ingenierie-en'
 ];
 
 // Lot 104 (2 nov. 2026) : depuis le lot 26 les ressources de /assets/chrome portent ?v=<12 hex du SHA-256 du contenu>

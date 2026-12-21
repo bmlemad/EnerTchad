@@ -13,7 +13,7 @@ for (const en of [false, true]) {
   // Lot 3 (1er décembre 2026, #374) : l'index « Toutes les pages du segment » rejoint le détail replié sur les quatre segments
   // industriels, et l'offre technique aussi sur Exploration & Production (ses liens d'action restent visibles sous les solutions).
   for (const [path, count] of en
-    ? [['/amont-en', 8], ['/aval-en', 8], ['/intermediaire-en', 8], ['/petrochimie-en', 5], ['/transition-energetique-en', 5], ['/engineering-services-en', 4], ['/technologies-en', 5], ['/academie-en', 4]]
+    ? [['/amont-en', 8], ['/aval-en', 8], ['/intermediaire-en', 8], ['/petrochimie-en', 5], ['/transition-energetique-en', 5], ['/stim/ingenierie-en', 4], ['/technologies-en', 5], ['/academie-en', 4]]
     : [['/amont/', 8], ['/aval/', 8], ['/intermediaire/', 8], ['/petrochimie/', 5], ['/transition-energetique/', 5], ['/enerconseils/', 4], ['/technologies/', 5], ['/academie/', 4]]) {
     test(`mobile navigation — pole detail folds ${path}`, async ({ browser }) => {
       for (const width of [390, 1440]) {
@@ -54,7 +54,7 @@ for (const en of [false, true]) {
   }
   // Identifiants les plus liés depuis le reste du site (lot 141) : chacun ouvre sa rubrique, à 390 et 1440 px.
   for (const [route, enRoute, id, other] of [['/aval/', '/aval-en', 'chiffres', 'approche'], ['/transition-energetique/', '/transition-energetique-en', 'hseq', 'impact'], ['/transition-energetique/', '/transition-energetique-en', 'impact', 'hseq'],
-    ['/enerconseils/', '/engineering-services-en', 'esg', 'cas'], ['/technologies/', '/technologies-en', 'rd', 'socle'], ['/technologies/', '/technologies-en', 'socle', 'rd'],
+    ['/enerconseils/', '/stim/ingenierie-en', 'esg', 'cas'], ['/technologies/', '/technologies-en', 'rd', 'socle'], ['/technologies/', '/technologies-en', 'socle', 'rd'],
     ['/technologies/', '/technologies-en', 'recits', 'innovations'], ['/technologies/', '/technologies-en', 'innovations', 'recits'],
     ['/academie/', '/academie-en', 'academie', 'partenariats'], ['/academie/', '/academie-en', 'partenariats', 'academie']]) {
     test(`mobile navigation — pole detail opens from a deep link ${lang} ${route}#${id}`, async ({ browser }) => {

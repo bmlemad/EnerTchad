@@ -1,11 +1,11 @@
 const {test,expect}=require('@playwright/test');
-// 12 décembre 2026 : /enerconseils/ redirige vers /ingenierie-services, visité directement désormais.
+// 12 décembre 2026 : /enerconseils/ redirige vers /stim/ingenierie, visité directement désormais.
 const base=process.env.SITE_URL||'https://enertchad.com/';
-const routes=['/','/index-en','/amont/','/aval/','/intermediaire/','/ingenierie-services','/boutique/clients','/boutique/en/clients','/contact','/ar-presse'];
+const routes=['/','/index-en','/amont/','/aval/','/intermediaire/','/stim/ingenierie','/boutique/clients','/boutique/en/clients','/contact','/ar-presse'];
 for(const width of [320,360,390,1440])test(`forms, anchors and interactive — thematic keyboard theme switch ${width}`,async({browser})=>{
   test.setTimeout(60000); // Lot 121 (12 novembre 2026) : 27 à 44 s mesurés en ligne, contre 30 s par défaut
   const page=await browser.newPage({viewport:{width,height:900}});
-  for(const route of ['/amont/','/amont-en','/intermediaire/','/aval/','/petrochimie/','/ingenierie-services','/transition-energetique/']){
+  for(const route of ['/amont/','/amont-en','/intermediaire/','/aval/','/petrochimie/','/stim/ingenierie','/transition-energetique/']){
     await page.goto(new URL(route,base).href,{waitUntil:'networkidle'});
     const toggle=page.locator('#etThemeHdr');
     await expect(toggle,route+' theme control').toBeVisible();

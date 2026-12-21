@@ -198,7 +198,7 @@ EN_ACT = [
     (1, ('societe-en.html',)),
     (2, ('amont-en.html', 'intermediaire-en.html', 'aval-en.html',
          'petrochimie-en.html', 'activites-en.html')),
-    (3, ('technologies-en.html', 'engineering-services-en.html')),
+    (3, ('technologies-en.html', 'stim/ingenierie-en.html')),
     (4, ('transition-energetique-en.html', 'engagements-en.html', 'pole-enertalents-en.html')),
     (5, ('investisseurs-en.html', 'projets-en.html')),
 ]

@@ -32,7 +32,7 @@ const couples = [
   ['/publications-en', ['pub-inv']],
   ['/transition-energetique/', ['transition', 'patrimoine']],
   ['/transition-energetique-en', ['transition', 'patrimoine']],
-  ['/engineering-services-en', ['conseil']],
+  ['/stim/ingenierie-en', ['conseil']],
   ['/enerconseils/', ['audits']],
   ['/technologies/', ['socle']],
   ['/academie/', ['partenariats']],

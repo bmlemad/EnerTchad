@@ -10,7 +10,7 @@ def exists(path):
     path=path.split('#',1)[0].split('?',1)[0].lstrip('/') or 'index.html'
     c={path,path.rstrip('/')+'/index.html',path+'.html'}
     if path.endswith('/index'): c.add(path[:-6]+'/index.html')
-    if path == 'ingenierie-services': c.add('enerconseils/index.html')
+    if path == 'stim/ingenierie': c.add('enerconseils/index.html')
     if path.endswith('/'): c.add(path+'index.html')
     return any(x in files for x in c)
 sources={}; duplicates=[]; self_redirects=[]; chains=[]; cycles=[]; missing=[]

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {'.git', '.next', 'out', 'public', 'node_modules', 'reports', 'qa', 'docs-sources'}
-PAGES = {'enerconseils/index.html': False, 'engineering-services-en.html': True}
+PAGES = {'enerconseils/index.html': False, 'stim/ingenierie-en.html': True}
 START = '<!-- engineering-offer:start -->'
 END = '<!-- engineering-offer:end -->'
 ACTIVITIES = [
@@ -118,23 +118,23 @@ def hub(text, en):
 def navigation(text):
     def link(m):
         tag = m[0]
-        en = 'engineering-services-en' in tag
+        en = 'stim/ingenierie-en' in tag
         label = 'Engineering &amp; Services' if en else 'Ingénierie &amp; Services'
         # French links occasionally occur in the English source menu. The
         # page language is corrected below; do not infer language from copy.
         if re.search(r'<html\b[^>]*\blang="en(?:-[^"]*)?"', text) and re.search(r'>(Conseil|Advisory|EnerConseils|Conseil &amp; audits indépendants)<', tag):
             en = True
             label = 'Engineering &amp; Services'
-            tag = tag.replace('href="/enerconseils/"', 'href="/engineering-services-en"')
+            tag = tag.replace('href="/enerconseils/"', 'href="/stim/ingenierie-en"')
         if 'Français</a>' in tag:
-            return tag.replace('href="/engineering-services-en"', 'href="/enerconseils/"')
+            return tag.replace('href="/stim/ingenierie-en"', 'href="/enerconseils/"')
         tag = re.sub(r'>(Conseil|Advisory|EnerConseils|Conseil &amp; audits indépendants)<', lambda _: '>' + label + '<', tag)
         # lot16 : typographie française (espace insécable avant les deux-points) ; réécrit aussi un libellé déjà migré.
         tag = re.sub(r'EnerConseils(?:\s|&nbsp;)*:\s*(?:études, audits|studies, audits|études, conception, projets|studies, design, projects)', ('EnerConseils: studies, design, projects' if en else 'EnerConseils\u00a0: études, conception, projets'), tag)
         tag = tag.replace('Atlas du secteur, conseil, audits.', 'Ingénierie, conseil, atlas du secteur.')
         tag = tag.replace('Sector atlas, advisory, audits.', 'Engineering, advisory, sector atlas.')
         return tag
-    return re.sub(r'<a\b[^>]*href="/(?:enerconseils/(?:#[^"]*)?|engineering-services-en(?:#[^"]*)?)"[^>]*>.*?</a>', link, text, flags=re.S)
+    return re.sub(r'<a\b[^>]*href="/(?:enerconseils/(?:#[^"]*)?|stim/ingenierie-en(?:#[^"]*)?)"[^>]*>.*?</a>', link, text, flags=re.S)
 
 
 def homepage_access(text, en):
@@ -143,7 +143,7 @@ def homepage_access(text, en):
     if marker in text:
         return text
     label = 'Engineering &amp; Services' if en else 'Ingénierie &amp; Services'
-    href = '/engineering-services-en#ingenierie' if en else '/enerconseils/#ingenierie'
+    href = '/stim/ingenierie-en#ingenierie' if en else '/enerconseils/#ingenierie'
     note = ('Planned cross-cutting capability: studies, design, technical assistance and project monitoring.' if en else
             'Capacité transversale prévue : études, conception, assistance technique et suivi de projets.')
     block = (f'<div id="engineering-home-access"><p>{note}</p><div class="et-actions">'
@@ -164,7 +164,7 @@ def activity_access(text, page):
     if match is None:
         return text
     activity, en = match
-    route = '/engineering-services-en' if en else '/enerconseils/'
+    route = '/stim/ingenierie-en' if en else '/enerconseils/'
     description = activity[7] if en else activity[6]
     def body(m):
         def link(anchor):
@@ -204,7 +204,7 @@ def main():
         entries.append({'c': 'Advisory' if en else 'Conseil', 'id': ident,
                         't': 'Engineering & Services' if en else 'Ingénierie & Services',
                         'k': 'engineering ingénierie ingenierie études conception faisabilité feasibility design technical assistance assistance technique project monitoring suivi projets EnerConseils',
-                        'url': '/engineering-services-en#ingenierie' if en else '/enerconseils/#ingenierie'})
+                        'url': '/stim/ingenierie-en#ingenierie' if en else '/enerconseils/#ingenierie'})
         new = prefix + '=' + json.dumps(entries, ensure_ascii=False) + ';\n'
         if old != new:
             path.write_text(new)

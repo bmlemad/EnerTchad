@@ -147,7 +147,7 @@ test('language entry points — FR EN AR', async ({ browser }) => {
 });
 
 test('EN pole pages — served directly in English, no redirect to French', async ({ request }) => {
-  const paths = ['/amont-en', '/aval-en', '/petrochimie-en', '/engineering-services-en', '/transition-energetique-en', '/intermediaire-en', '/technologies-en', '/academie-en'];
+  const paths = ['/amont-en', '/aval-en', '/petrochimie-en', '/stim/ingenierie-en', '/transition-energetique-en', '/intermediaire-en', '/technologies-en', '/academie-en'];
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href, { maxRedirects: 0 });
     expect(response.status(), path).toBe(200);
@@ -500,7 +500,7 @@ test('SEO sitemap — every indexed URL resolves', async ({ request }) => {
 
 
 test('SEO representative pages — canonical matches requested route', async ({ request }) => {
-  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/boutique/clients', '/boutique/en/clients', '/investisseurs', '/investisseurs-en', '/faq', '/faq-en', '/amont/', '/aval/', '/intermediaire/', '/transition-energetique/', '/technologies/', '/academie/', '/ingenierie-services']; // 12 décembre 2026 : /enerconseils/ redirige vers /ingenierie-services
+  const paths = ['/', '/index-en', '/ar', '/contact', '/contact-en', '/boutique/clients', '/boutique/en/clients', '/investisseurs', '/investisseurs-en', '/faq', '/faq-en', '/amont/', '/aval/', '/intermediaire/', '/transition-energetique/', '/technologies/', '/academie/', '/stim/ingenierie']; // 12 décembre 2026 : /enerconseils/ redirige vers /stim/ingenierie
   for (const path of paths) {
     const response = await request.get(new URL(path, url).href);
     expect(response.status(), path).toBe(200);

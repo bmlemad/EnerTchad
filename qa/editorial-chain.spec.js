@@ -14,7 +14,7 @@ for (const width of [390, 1440]) {
     await expect(cards.locator('.pp-k')).toHaveText([
       '01 · Produire', '02 · Transporter', '03 · Raffiner, transformer', '04 · Distribuer, vendre', 'Au service des quatre'
     ]);
-    await expect(cards.last().getByRole('link', { name: 'Ingénierie & Services' })).toHaveAttribute('href', '/ingenierie-services');
+    await expect(cards.last().getByRole('link', { name: 'Ingénierie & Services' })).toHaveAttribute('href', '/stim/ingenierie');
     await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/petrochimie/rig-rig');
     await expect(page.locator('#carte figure')).toContainText('Sédigui');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
@@ -103,7 +103,7 @@ for (const width of [390, 1440]) {
           '01 · الإنتاج', '02 · النقل', '03 · التكرير والتحويل', '04 · التوزيع والبيع', '05 · التطوير'
         ]);
         await expect(page.locator('#cibles-poles .pp-cell')).toHaveCount(5);
-        await expect(cards.last().locator('a')).toHaveAttribute('href', '/ingenierie-services');
+        await expect(cards.last().locator('a')).toHaveAttribute('href', '/stim/ingenierie');
       } else {
         await expect(page.locator(topic)).toContainText('ISO 37001');
         await expect(page.locator(topic)).toContainText('OGMP 2.0');
