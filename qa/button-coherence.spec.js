@@ -51,7 +51,7 @@ for (const [path, width] of [['/', 1440], ['/', 390], ['/index-en', 1440]]) {
   });
 }
 
-// Audit « boutons face aux majors » du 22 novembre 2026 : une géométrie (angles vifs, 56 px), un or (#E3BC62), une encre
+// Audit « boutons face aux majors » du 22 novembre 2026 : une géométrie (angles vifs, 56 px), un or (#D4A64A depuis le 21 décembre 2026, avant #E3BC62), une encre
 // (#0A1A2F), des libellés canoniques. Pages relevées avant correction avec des arrondis de 8 ou 10 px, des hauteurs de 44 à
 // 52 px, un second or, un bleu, des pilules de 40 px ; ces tests échouent sur l'export précédent.
 const ACTIONS = 'main :is(.pp-btn,.mod-button,.mod-preview,.isv-cta,.btn,.fl-cta,.et-primary,.et-secondary,.ec-primary,#ctSend,#sfForm button[type=submit])';
