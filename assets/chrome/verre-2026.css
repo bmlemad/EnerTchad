@@ -335,6 +335,12 @@ html.et-plight #main-content :is(.ec-primary,.gp-button:not(.gp-secondary)) {
 #main-content .atlas-hero,#main-content .pp-hero.pp-hero-s {
   background-color:var(--et-c-encre-nuit,#0a1a2f)!important;
 }
+/* 21 décembre 2026 (choix du DG) : les deux derniers bandeaux alignés sur le bleu nuit.
+   Accueil en thème sombre : le héros reprend les valeurs du thème clair (fond --et-c-encre-nuit, voile bleu nuit) ; les autres
+   bandes de l'accueil gardent leur teinte (--hm-band n'est redéfini que sur le héros). */
+html:not(.et-plight,.et-jlight) #main-content.et-home .et-hero {--hm-band:var(--et-c-encre-nuit,#0a1a2f);--hm-hero-veil:rgba(10,26,47,.82)}
+/* Accueil arabe : #101a2c (clarity-20261005.css, hors couche) remplacé par le bleu nuit ; !important en couche nécessaire. */
+html[lang^="ar"] .et-home .et-hero {background-color:var(--et-c-encre-nuit,#0a1a2f)!important}
 /* Onglets des sous-sites (Atlas, Espace clients) : mêmes angles droits que l'en-tête. */
 html[data-et-space] #nav :is(.et-al-links,.et-al-links>a,.et-al-pill) {border-radius:2px!important}
 html[data-et-space].et-plight #nav .et-al-links>a[aria-current=page] {
