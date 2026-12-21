@@ -713,3 +713,49 @@ sur l'Atlas tout est plus lent (un aller-retour de plus avant l'affichage). Le C
 ne coûte aucune requête : il reste dans les pages. Action 3 de l'audit close comme « mesurée, non rentable ». À refaire
 seulement si les blocs dépassent nettement ces tailles ou si la page passe en HTTP/3 avec préchargement.
 
+## Échelle typographique (21 décembre 2026, choix du DG : regroupement de 0,5 px au plus)
+
+Mesure des feuilles partagées : 741 tailles de police écrites en px ou en rem (210 valeurs distinctes en comptant les
+autres écritures) ; 118 seulement tombaient exactement sur une échelle simple, 684 (92 %) à 0,5 px ou moins d'un pas.
+
+- **Échelle** (`design-system.css`, `--et-fs-N`, valeur en rem) : un pas par pixel de 12 à 18 px, puis 20, 22, 24, 28, 32,
+  36, 40 et 48 px.
+- **Regroupement** : chaque `font-size` à 0,5 px ou moins d'un pas y est ramené, unité gardée. En rem, il devient
+  `var(--et-fs-N,valeur)` (valeur de secours identique au jeton) ; en px, il prend la valeur entière du pas. Exemples :
+  .84rem (13,44 px), .85rem, .86rem → `var(--et-fs-13,.8125rem)` ; 15.2px → 15px.
+- **Gardées** : les tailles à plus de 0,5 px d'un pas (dont .6875rem, soit 11 px, et les tailles fluides `clamp()` de
+  l'échelle `--ts-*`), les tailles écrites dans la propriété raccourcie `font:` et le CSS écrit dans les pages.
+- Feuilles : 397 déclarations en rem et 26 en px ramenées, 118 exactes passées en jeton ; copies de CSS critique : 554 en
+  rem et 37 en px, empreintes mises à jour.
+
+Contrôle sur 20 pages, 1 440 et 390 px, deux thèmes : 23 558 éléments changent de taille, de 0,5 px au plus ; aucune autre
+propriété ne change hors des retraits exprimés en em (4,512 → 4,5 px) et du bouton « Partager » (son état varie d'un
+chargement à l'autre) ; aucun débordement horizontal ; pages 0 à 1,5 % moins hautes (lignes recalculées).
+
+## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
+
+L'audit du 20 décembre les présentait comme « trois noms pour la même couche ». Mesure faite, c'est faux : fusionner `verre`
+et `et-glass` dans `et-verre` change 609 styles sur 17 pages (comparaison des styles calculés). Ce sont trois niveaux de
+la cascade, gardés et décrits ici (choix du DG).
+
+Ordre mesuré dans le navigateur (première déclaration de chaque couche) :
+
+| Page | Ordre des couches |
+|---|---|
+| Accueil | et-verre > et-allege > et-verre.et-map-ui > et-image-qa > et-visual-coherence > et-design-system > et-glass > verre > et-verre.et-home-scale |
+| Le Groupe, Contact, Boutique | et-verre > et-allege > et-image-qa > et-design-system > et-glass > verre |
+| Amont | … > et-glass > verre > et-verre.et-pole-folds |
+| Atlas | et-verre > et-allege > et-design-system > et-glass > verre |
+| Accueil arabe | et-verre > et-allege > et-design-system > verre > et-glass |
+
+- **`et-verre`** (première couche, posée en tête de chaque page par `verre-2026.css`) : règles de dernier mot du site
+  (verre du chrome, harmonisations, bouton, carte, sur-titre). Ses `!important` l'emportent sur toutes les autres couches ;
+  ses déclarations normales perdent contre elles.
+- **`et-glass`** (`premium-chrome.css`, `home-2026.css`, feuilles des hubs et de l'arabe) : habillage premium des gabarits.
+- **`verre`** (`premium-chrome.css`, `pole-premium.css`, `nav_a.css`, `home-2026.css`, `lib/main-nav.js`) : corrections du
+  verre de l'en-tête et de l'accueil ; dernière couche déclarée, ses déclarations normales gagnent, ses `!important` perdent.
+
+Règle : une nouvelle règle va dans `et-verre` si elle doit gagner, dans `et-design-system` si c'est un composant du contrat.
+On n'ajoute rien à `et-glass` ni à `verre`. À noter : sur l'accueil arabe, `verre` est déclarée avant `et-glass` (déclaration
+`@layer verre,et-glass;` lue en premier), l'inverse des autres pages.
+
