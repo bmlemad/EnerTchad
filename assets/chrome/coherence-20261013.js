@@ -154,6 +154,13 @@ function init(){
     function setFoot(){if(!tall)return;if(fm.matches){foot.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');tall.style.setProperty('grid-column','2','important');tall.style.setProperty('grid-row','1 / span 3','important')}else{foot.style.removeProperty('grid-template-columns');tall.style.removeProperty('grid-column');tall.style.removeProperty('grid-row')}}
     if(tall){setFoot();if(fm.addEventListener)fm.addEventListener('change',setFoot)}
     run();
+    /* QA du design, 21 décembre 2026 : le premier passage a lieu avant la fin du chargement. Les feuilles différées et les
+       polices changent ensuite le nombre de colonnes sans changer la largeur de la grille : l'observateur de taille ne
+       relançait rien, et la dernière rangée se rééquilibrait seulement à l'entrée de la grille à l'écran, sous les yeux du
+       lecteur (Groupe EN, Contact). Nouveau passage à chaque feuille chargée, à la fin du chargement et polices prêtes. */
+    document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='LINK'&&/stylesheet/i.test(t.rel||''))requestAnimationFrame(run)},true);
+    window.addEventListener('load',function(){requestAnimationFrame(run)});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){requestAnimationFrame(run)});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 }catch(e){}})();
