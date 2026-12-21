@@ -10,8 +10,8 @@ class SearchNavigationTests(unittest.TestCase):
     def test_business_offers_are_discoverable_in_both_languages(self):
         root = Path(__file__).resolve().parents[1]
         cases = {
-            'fr': {'/amont/services-ep': 'ingénierie', '/enerconseils': 'ingénierie', '/boutique/clients': 'gestion flottes', '/aval/distribution': 'approvisionnement carburants'},
-            'en': {'/amont/services-ep-en': 'engineering', '/engineering-services-en': 'engineering', '/boutique/en/clients': 'fleet management', '/aval/distribution-en': 'fuel supply'},
+            'fr': {'/stim/services': 'ingénierie', '/enerconseils': 'ingénierie', '/boutique/clients': 'gestion flottes', '/aval/distribution': 'approvisionnement carburants'},
+            'en': {'/stim/services-en': 'engineering', '/engineering-services-en': 'engineering', '/boutique/en/clients': 'fleet management', '/aval/distribution-en': 'fuel supply'},
         }
         for lang, offers in cases.items():
             index = root / f'assets/data/recherche-{lang}.json'

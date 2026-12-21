@@ -7,7 +7,7 @@ import { withBlockFolds } from '../lib/block-folds.js';
 const sorted = list => [...list].sort();
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<summary[\s\S]*?<\/summary>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
-const pages = { 'investisseurs.html': 8, 'investisseurs-en.html': 8, 'amont/services-ep.html': 8, 'amont/services-ep-en.html': 8, 'engagements.html': 4, 'engagements-en.html': 4, 'societe.html': 10, 'societe-en.html': 10, 'aval/produits.html': 8, 'aval/produits-en.html': 8 };
+const pages = { 'investisseurs.html': 8, 'investisseurs-en.html': 8, 'stim/services.html': 8, 'stim/services-en.html': 8, 'engagements.html': 4, 'engagements-en.html': 4, 'societe.html': 10, 'societe-en.html': 10, 'aval/produits.html': 8, 'aval/produits-en.html': 8 };
 for (const [file, least] of Object.entries(pages)) test(`block folds — ${file}`, () => {
   const before = readFileSync(file, 'utf8'), after = withBlockFolds(before);
   assert.equal(withBlockFolds(after), after, 'idempotent');
@@ -39,7 +39,7 @@ test('block folds — other pages are untouched', () => {
 
 // Remarque de relecture (17 novembre 2026) : les mêmes blocs se replient en français et en anglais (seuil de mots propre à chaque langue).
 test('block folds — same number of folds in French and English', () => {
-  for (const [fr, en] of [['investisseurs.html', 'investisseurs-en.html'], ['amont/services-ep.html', 'amont/services-ep-en.html'], ['engagements.html', 'engagements-en.html'], ['societe.html', 'societe-en.html'], ['aval/produits.html', 'aval/produits-en.html']]) {
+  for (const [fr, en] of [['investisseurs.html', 'investisseurs-en.html'], ['stim/services.html', 'stim/services-en.html'], ['engagements.html', 'engagements-en.html'], ['societe.html', 'societe-en.html'], ['aval/produits.html', 'aval/produits-en.html']]) {
     const count = file => (withBlockFolds(readFileSync(file, 'utf8')).match(/<details class="pp-bfold" data-block-fold>/g) || []).length;
     assert.equal(count(en), count(fr), `${fr} / ${en}`);
   }
