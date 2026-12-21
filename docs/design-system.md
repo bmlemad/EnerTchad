@@ -786,3 +786,7 @@ Vérification : diff des styles calculés contre la version en ligne, avec témo
 ### Derniers boutons en pilule (21 décembre 2026, aperçu validé par le DG)
 
 Inventaire sur les 360 pages en thème clair : huit boutons ou liens d'action gardaient une forme de pilule malgré la règle des angles vifs du bouton unifié. Ils passent à 0 : partage des articles du Journal (78 articles), liens WhatsApp, appel et courriel de Contact, « Ajouter » et « Ma demande de devis » de la Boutique, lien vers le portail du segment (Activités), « Continuer » (Technologies, outils), boutons des couches de la carte Atlas. Restent en pilule les filtres et pastilles (Boutique, Glossaire, Cibles 2030, Atlas, Projets, sujets du Journal), les statuts, le compteur du panier et les cases de quantité. Les pages autonomes (maquette 3D de Rig-Rig, configurateur) gardent leur propre interface.
+
+### Or unique dans la Boutique, menu plat du configurateur (21 décembre 2026, aperçu validé par le DG)
+
+Les boutons « Ajouter », « Ma demande de devis » et « Demander mon devis » de la Boutique portaient encore un or dégradé ou un brun : ils prennent l'or du bouton unifié (#D4A64A, texte #102A2A) dans les deux thèmes. Le configurateur de service intégré charge une ancienne série de feuilles qui dessinait le menu d'en-tête en pilules : ses liens deviennent plats, en Inter, comme sur les autres pages.
