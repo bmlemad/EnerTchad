@@ -278,7 +278,7 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 
 /* 4. Leadership : les deux mandats cote a cote (le tableau d'etat est sur /gouvernance#etat-publie). */
 #main-content.et-home.hm-review section#gouvernance-accueil .mod-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,5vw,72px)}
-#main-content.et-home.hm-review section#gouvernance-accueil .mod-card h3{color:#fff}
+#main-content.et-home.hm-review section#gouvernance-accueil .mod-card h3{color:var(--et-c-blanc,#fff)}
 
 /* 5. Investisseurs : la these a gauche, trois lignes de reperes a droite, trois acces dessous. */
 #main-content.et-home.hm-review section#investisseurs-accueil>.et-inner,
@@ -391,7 +391,7 @@ body.hm #chaine#chaine .hm-seg .hm-seg-body{margin-top:auto}
 body.hm #chaine#chaine .hm-seg .hm-seg-body{flex:0 0 auto}
 /* Thème clair : la Vision passe en verre clair (le thème impose déjà un texte sombre) ; or assombri pour le contraste */
 html.et-plight body.hm #vision#vision .hm-head,html.et-plight body.hm #vision#vision .hm-brief>div{background-image:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72));border-color:rgba(10,18,32,.1);box-shadow:0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.9)}
-html.et-plight body.hm #vision#vision .hm-eyebrow,html.et-plight body.hm #vision#vision .hm-brief dd{color:#7a5a12}
+html.et-plight body.hm #vision#vision .hm-eyebrow,html.et-plight body.hm #vision#vision .hm-brief dd{color:var(--et-c-bronze,#7a5a12)}
 html.et-plight body.hm #vision#vision .hm-brief dt{color:#2a3446}
 /* Thème clair : le lien « La Société et sa vision » est posé sur la photo de nuit, hors du verre ; le thème lui impose l’encre sombre (clarity-20261005.css). Il reçoit donc le même verre clair que les cartes, par un pseudo-élément (25 novembre 2026 : contraste mesuré 1,1:1 avant). */
 html.et-plight body.hm #vision#vision>.et-inner>.et-actions a{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px}
@@ -510,17 +510,17 @@ body.hm #top[data-et-bg-layout]::before{content:none!important}
 @layer et-verre{
 html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil){background-color:transparent!important;background-image:none!important;border-color:transparent!important}
 html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil)::before{content:none!important}
-html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) :is(h2,h3,strong):not(:is(.hm-seg,.et-map) *){color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important}
-html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) :is(p,li,span,em,small,figcaption):not(:is(.hm-seg,.et-map,.tc-legend) *):not(.tc-legend>li){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
-html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) a:not(:is(.hm-seg,.et-map) *){color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
-html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) .hm-eyebrow{color:#7a5a12!important;-webkit-text-fill-color:#7a5a12!important}
-html.et-plight body.hm #main-content :is(#tchad .tc-list,#equipes-accueil .eq-list)>li::before{color:#7a5a12!important;-webkit-text-fill-color:#7a5a12!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) :is(h2,h3,strong):not(:is(.hm-seg,.et-map) *){color:var(--et-c-encre-nuit,#0a1a2f)!important;-webkit-text-fill-color:var(--et-c-encre-nuit,#0a1a2f)!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) :is(p,li,span,em,small,figcaption):not(:is(.hm-seg,.et-map,.tc-legend) *):not(.tc-legend>li){color:var(--et-c-ardoise,#2a3648)!important;-webkit-text-fill-color:var(--et-c-ardoise,#2a3648)!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) a:not(:is(.hm-seg,.et-map) *){color:var(--et-c-bleu,#155fa8)!important;-webkit-text-fill-color:var(--et-c-bleu,#155fa8)!important}
+html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) .hm-eyebrow{color:var(--et-c-bronze,#7a5a12)!important;-webkit-text-fill-color:var(--et-c-bronze,#7a5a12)!important}
+html.et-plight body.hm #main-content :is(#tchad .tc-list,#equipes-accueil .eq-list)>li::before{color:var(--et-c-bronze,#7a5a12)!important;-webkit-text-fill-color:var(--et-c-bronze,#7a5a12)!important}
 html.et-plight body.hm #main-content :is(#tchad .tc-list,#equipes-accueil .eq-list)>li::after,html.et-plight body.hm #main-content #tchad figure.tc-map::before{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.et-plight body.hm #main-content .hm-inv{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important}
-html.et-plight body.hm #main-content .hm-inv :is(h2,h3,strong,dt,dd,th,td){color:#0a1a2f!important;-webkit-text-fill-color:#0a1a2f!important}
-html.et-plight body.hm #main-content .hm-inv :is(p,span,li,small,em){color:#2a3648!important;-webkit-text-fill-color:#2a3648!important}
-html.et-plight body.hm #main-content .hm-inv .hm-eyebrow{color:#7a5a12!important;-webkit-text-fill-color:#7a5a12!important}
-html.et-plight body.hm #main-content .hm-inv a{color:#155fa8!important;-webkit-text-fill-color:#155fa8!important}
+html.et-plight body.hm #main-content .hm-inv :is(h2,h3,strong,dt,dd,th,td){color:var(--et-c-encre-nuit,#0a1a2f)!important;-webkit-text-fill-color:var(--et-c-encre-nuit,#0a1a2f)!important}
+html.et-plight body.hm #main-content .hm-inv :is(p,span,li,small,em){color:var(--et-c-ardoise,#2a3648)!important;-webkit-text-fill-color:var(--et-c-ardoise,#2a3648)!important}
+html.et-plight body.hm #main-content .hm-inv .hm-eyebrow{color:var(--et-c-bronze,#7a5a12)!important;-webkit-text-fill-color:var(--et-c-bronze,#7a5a12)!important}
+html.et-plight body.hm #main-content .hm-inv a{color:var(--et-c-bleu,#155fa8)!important;-webkit-text-fill-color:var(--et-c-bleu,#155fa8)!important}
 html.et-plight body.hm #main-content .hm-inv :is(hr,dl,dl>div,tr){border-color:rgba(16,26,44,.14)!important}
 }
 

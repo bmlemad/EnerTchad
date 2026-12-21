@@ -51,11 +51,11 @@
 @media(prefers-reduced-motion:reduce){.et-proof-card,.et-intent,.et-proof-card b i{transition:none}.et-proof-card:hover,.et-intent:hover{transform:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .et-proof-card,.et-intent{background:#101B2E!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-  html.et-plight .et-proof-card,html.et-plight .et-intent{background:#FAF7F1!important}
+  html.et-plight .et-proof-card,html.et-plight .et-intent{background:var(--et-c-creme,#FAF7F1)!important}
 }
 @media(prefers-reduced-transparency:reduce){
   .et-proof-card,.et-intent{background:#101B2E!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 12px 28px rgba(0,0,0,.24)!important}
-  html.et-plight .et-proof-card,html.et-plight .et-intent{background:#FAF7F1!important}
+  html.et-plight .et-proof-card,html.et-plight .et-intent{background:var(--et-c-creme,#FAF7F1)!important}
 }
 @media(forced-colors:active){
   .et-proof-card,.et-intent{background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
@@ -160,7 +160,7 @@ html.et-plight header.hero .nh-proof a:not(#_):not(#__):not(#___){color:#6B520D!
     box-shadow:0 12px 28px rgba(0,0,0,.24)!important;
   }
   html.et-plight .hpcard,html.et-plight .hxi-card,html.et-plight .sc-card,html.et-plight .hncard,
-  html.et-plight .et-command-card,html.et-plight .et-proof-card,html.et-plight .et-intent,html.et-plight .hubwrap .hubdrawer{background:#FAF7F1!important}
+  html.et-plight .et-command-card,html.et-plight .et-proof-card,html.et-plight .et-intent,html.et-plight .hubwrap .hubdrawer{background:var(--et-c-creme,#FAF7F1)!important}
 }
 @media(forced-colors:active){
   .hpcard,.hxi-card,.sc-card,.hncard,.et-command-card,.et-proof-card,.et-intent,.hubwrap .hubdrawer{
@@ -210,7 +210,7 @@ html.et-plight .et-intent{background:rgba(255,255,255,.82)!important}
 }
 @media(prefers-reduced-transparency:reduce){
  .hpcard,.hxi-card,.sc-card,.hncard,.et-command-card,.et-proof-card,.et-intent,.hubwrap .hubdrawer{background:#101B2E!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 10px 24px rgba(0,0,0,.22)!important}
- html.et-plight .hpcard,html.et-plight .hxi-card,html.et-plight .sc-card,html.et-plight .hncard,html.et-plight .et-command-card,html.et-plight .et-proof-card,html.et-plight .et-intent,html.et-plight .hubwrap .hubdrawer{background:#FAF7F1!important}
+ html.et-plight .hpcard,html.et-plight .hxi-card,html.et-plight .sc-card,html.et-plight .hncard,html.et-plight .et-command-card,html.et-plight .et-proof-card,html.et-plight .et-intent,html.et-plight .hubwrap .hubdrawer{background:var(--et-c-creme,#FAF7F1)!important}
 }
 @media(prefers-reduced-motion:reduce){
  .hpcard,.hxi-card,.sc-card,.hncard,.et-command-card,.et-proof-card,.et-intent,.hubwrap{transition:none!important}

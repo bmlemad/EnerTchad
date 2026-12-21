@@ -8,7 +8,7 @@
   #nezBar.nez-auto a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:54px;
     text-decoration:none;color:rgba(245,247,250,.72);font:400 12px/1.2 Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif;border:0;background:none}
   #nezBar.nez-auto svg{width:19px;height:19px;flex:none}
-  #nezBar.nez-auto a:focus-visible{outline:2px solid #E8C36A;outline-offset:-3px;border-radius:8px}
+  #nezBar.nez-auto a:focus-visible{outline:2px solid var(--et-c-or,#E8C36A);outline-offset:-3px;border-radius:8px}
   html:is(.et-plight,.et-jlight) #nezBar.nez-auto{background:rgba(255,255,255,.95);border-top-color:rgba(16,26,44,.14)}
   html:is(.et-plight,.et-jlight) #nezBar.nez-auto a{color:#3A4657}
   body:has(>#nezBar.nez-auto){padding-bottom:calc(68px + env(safe-area-inset-bottom))}
