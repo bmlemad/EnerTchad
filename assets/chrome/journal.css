@@ -69,7 +69,7 @@
 .jn-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:0 30px}
 .jn-cols>*{border-top:1px solid var(--hair,rgba(255,255,255,.10));padding:16px 0 18px}
 .jn-cols>*:first-child{border-top:0;padding-top:0}
-@media(min-width:760px){.jn-cols>:nth-child(-n+3){border-top:0;padding-top:0}}
+@media(min-width:761px){.jn-cols>:nth-child(-n+3){border-top:0;padding-top:0}}
 .jn-art{display:block;text-decoration:none;color:inherit}
 .jn-art h3{font-family:var(--fj);font-weight:400;line-height:1.1;font-size:1.3rem;margin:0 0 8px;text-wrap:balance}
 .jn-art p{margin:0 0 9px;font-size:.88rem;line-height:1.55;color:var(--muted)}
@@ -107,7 +107,7 @@
 .jn-renvoi a.jn-go{font-family:var(--fm,ui-monospace,monospace);font-size:.76rem;letter-spacing:.06em;
  color:var(--gold-l,var(--et-gold-brand,#E8C36A));text-decoration:none;white-space:nowrap}
 .jn-renvoi a.jn-go:hover{text-decoration:underline}
-@media(max-width:700px){.jn-renvoi{grid-template-columns:1fr}}
+@media(max-width:680px){.jn-renvoi{grid-template-columns:1fr}}
 
 /* ——— theme clair ——— */
 html.et-plight .jn-mast,html.et-jlight .jn-mast{border-bottom-color:rgba(26,35,48,.28)}
@@ -204,11 +204,11 @@ html body.jn-page :is(header,div):is(.hero,.pghero):not(#g0):not(#g1):not(#g2):n
 html body.jn-page main:not(#g0):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6):not(#g7):not(#g8):not(#g9):not(#g10):not(#g11){padding-top:10px!important}
 
 /* ——— 2. la une a trois colonnes ——— */
-@media(min-width:1080px){
+@media(min-width:1101px){
  .jn-une{grid-template-columns:minmax(0,2.05fr) minmax(228px,.95fr) minmax(206px,.8fr);gap:0 32px}
  .jn-une>.jn-rep{border-left:1px solid var(--hair,rgba(255,255,255,.16));padding-left:24px}
 }
-@media(min-width:861px) and (max-width:1079px){
+@media(min-width:861px) and (max-width:1100px){
  .jn-une{grid-template-columns:minmax(0,2.15fr) minmax(250px,1fr)}
  .jn-une>.jn-rep{grid-column:1 / -1;border-left:0;border-top:1px solid var(--hair,rgba(255,255,255,.16));
   padding-left:0;padding-top:20px;margin-top:24px}
@@ -235,7 +235,7 @@ html body.jn-page main:not(#g0):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not
  background-position:var(--jx,50%) center;
  border-top:1px solid var(--hair,rgba(255,255,255,.22));
  border-bottom:1px solid var(--hair,rgba(255,255,255,.22))}
-@media(max-width:700px){.jn-fig .jn-band{aspect-ratio:1200/420}}
+@media(max-width:680px){.jn-fig .jn-band{aspect-ratio:1200/420}}
 .jn-fig figcaption{margin:8px 0 0;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;
  color:var(--muted);opacity:.85;display:flex;gap:6px 14px;flex-wrap:wrap}
 .jn-fig figcaption b{font-weight:700;color:var(--gold-l,var(--et-gold-brand,#E8C36A))}
@@ -334,7 +334,7 @@ html:is(.et-plight,.et-jlight)[data-pl="colonne"] .jn-fig .jn-band{background-im
    Sans cela, la police de secours le passait sur deux lignes, puis l arrivee de
    Space Grotesk le ramenait a une : decalage de 35 px de toute la page (CLS 0,28). */
 @media (max-width:480px){.jn-mast-top{flex-wrap:nowrap;column-gap:10px;letter-spacing:.1em}.jn-mast-top>span{white-space:nowrap}}
-@media (max-width:359px){.jn-mast-top{letter-spacing:.04em}}
+@media (max-width:360px){.jn-mast-top{letter-spacing:.04em}}
 
 /* Journal : palette commune (audit du design, étape 3, variante B choisie le 12 octobre 2026).
    Variables lues par nav_a.css, bundle_core_a1.css, fond647.css et da_glass.css, qui gardent leur ancienne valeur

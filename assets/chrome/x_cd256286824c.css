@@ -11,7 +11,7 @@
 @media(max-width:480px){.brand-mk{width:46px!important;height:46px!important;padding:5px;border-radius:12px}.brand{gap:9px}.brand-tx{font-size:.92rem;max-width:150px}#navSearch{width:36px!important;height:36px!important}.nav-in{padding-left:14px;padding-right:14px}}
 .brand,.brand-mk{flex:none}.brand-tx{max-width:210px}
 
-@media(max-width:768px){#toTop{bottom:calc(64px + env(safe-area-inset-bottom));right:14px}}
+@media(max-width:760px){#toTop{bottom:calc(64px + env(safe-area-inset-bottom));right:14px}}
 
 @media(max-width:560px){#oilticker{display:none}.brand small{display:none}}
 /* ponts de sortie harmonisés */
@@ -28,7 +28,7 @@ section[id]{scroll-margin-top:96px}
 #nezBar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(245,247,250,.65);font-family:Inter,InterRepli,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:0.6875rem;letter-spacing:.04em;padding:4px 2px;border-radius:8px}
 #nezBar a svg{width:19px;height:19px}
 #nezBar a:active,#nezBar a:hover{color:var(--gold-l)}
-@media(max-width:768px){#nezBar{display:flex}}
+@media(max-width:760px){#nezBar{display:flex}}
 @media print{#nezProg,#nezBar{display:none}}
 @media(prefers-reduced-motion:reduce){#nezProg{transition:none}}
 
@@ -38,7 +38,7 @@ section[id]{scroll-margin-top:96px}
 html{scrollbar-gutter:stable}
 
 /* QA mobile : cibles tactiles & lisibilite des micro-etiquettes */
-@media (max-width:700px){
+@media (max-width:680px){
 .crumb a{display:inline-block;padding:7px 4px;margin:-7px -4px}
 .foot-col a,.foot-poles a,.foot-legal a,.foot-social a{display:inline-block;padding:6px 3px;margin:-6px -3px}
 .tri-more{padding:9px 12px 9px 0;margin-top:9px}
@@ -206,7 +206,7 @@ html.et-plight main .mkt-nav a{color:rgba(245,247,250,.74)}
 }
 
 /* mobile : cible tactile 44px pour la loupe ; indices clavier du cmdk masques au tactile */
-@media(max-width:768px){#nav .nav-search{width:44px!important;height:44px!important}}
+@media(max-width:760px){#nav .nav-search{width:44px!important;height:44px!important}}
 @media(hover:none) and (pointer:coarse){.cmdk-foot{display:none!important}}
 
 /* RTL : miroir complet des flottants — plightBtn a droite, toTop a gauche */
@@ -223,7 +223,7 @@ a[style*="underline"]{padding-top:8px;padding-bottom:8px}
 .go:not(#_x),.pmore-home:not(#_x),.foot-col a:not(.foot-pole):not(#_x),a[download]:not(#_x){padding-top:7px!important;padding-bottom:7px!important;margin-top:-7px!important;margin-bottom:-7px!important;position:relative;z-index:1}
 html[lang="ar"] a{padding-top:6px;padding-bottom:6px}
 }
-@media(max-width:768px){
+@media(max-width:760px){
 #navLinks.open:not(#_x),.nav-links.open:not(#_x){background:linear-gradient(180deg,rgba(9,15,27,.985),rgba(6,10,18,.995))!important}
 }
 
@@ -233,7 +233,7 @@ html.et-plight main .card:not(#_),html.et-plight main [class*="card"]:not(#_),ht
 
 /* --- polish 202607 : barre carnets, cue mobile, lisibilite nav mobile --- */
 header.jtop .hero-cap,header.jtop .hero-halo{display:none}
-@media(max-width:768px){.scrollcue{bottom:calc(70px + env(safe-area-inset-bottom))}}
+@media(max-width:760px){.scrollcue{bottom:calc(70px + env(safe-area-inset-bottom))}}
 #nezBar:not(#_){border-top:1px solid rgba(255,255,255,.12)}
 
 /* iOS safe-area : les commandes flottantes remontent au-dessus de l'indicateur d'accueil et s'ecartent des bords arrondis. No-op sur les appareils sans zone sure. */
@@ -1084,7 +1084,7 @@ input[type=range]:focus-visible{
 .esg3-grid{min-width:0}
 /* 2. un bouton insecable ne doit jamais depasser son conteneur */
 .btn{max-width:100%}
-@media(max-width:1040px){.btn,.fcta{white-space:normal}}
+@media(max-width:1024px){.btn,.fcta{white-space:normal}}
 @media(max-width:760px){
   /* 3. les mots trop longs se coupent au lieu de sortir de la boite */
   body :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,span,strong,b,em,td,th,label,figcaption,a,div){overflow-wrap:break-word}
@@ -1108,7 +1108,7 @@ input[type=range]:focus-visible{
    La signature sous le logo tombait a 9,6 px, le plus petit texte du site.
    Et sur ar.html le bouton de theme se posait sous le variateur de luminosite
    (chevauchement de 42 x 22 px), donc a moitie inatteignable. */
-@media(max-width:470px){
+@media(max-width:480px){
   .brand-tx small:not(#_):not(#__){font-size:11px!important;letter-spacing:.06em!important}
 }
 @media(max-width:720px){
@@ -1171,7 +1171,7 @@ html.et-plight main .note,html.et-plight body>section .note{color:#3A4657;backgr
    - renforce les modes contraste élevé / Windows High Contrast
    - conserve le fallback opaque et le comportement reduced-transparency
    ====================================================================== */
-@media (max-width:768px){
+@media (max-width:760px){
   #plightBtn{
     -webkit-backdrop-filter:blur(8px) saturate(120%);
     backdrop-filter:blur(8px) saturate(120%);

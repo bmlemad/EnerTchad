@@ -460,7 +460,7 @@ html.et-plight{
 #cta-band{
   margin-top:clamp(64px,9vw,120px);
 }
-@media(max-width:980px){
+@media(max-width:1000px){
   .nh-grid{grid-template-columns:1fr;gap:48px}
   .nh-h1{max-width:12ch}
   .nh-fig{max-width:680px;margin-inline:auto}

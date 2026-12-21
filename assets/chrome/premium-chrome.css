@@ -5,10 +5,10 @@
   /* The legacy language clone must never consume the Menu target on small screens
      or remain visible beside the desktop utility-bar language switch. */
   #nav.nx #mLang {display:none!important}
-  @media(min-width:471px) and (max-width:760px) {
+  @media(min-width:481px) and (max-width:760px) {
     #nav.nx #mLang {display:inline-flex!important}
   }
-  @media(max-width:470px) {
+  @media(max-width:480px) {
     #nav.nx .nav-cta {flex:0 0 auto;gap:6px!important}
     #nav.nx .nav-in.nx-bar {gap:8px!important}
     #nav.nx #navSearch,#nav.nx #navTog {flex:0 0 44px!important;width:44px;min-width:44px}
@@ -651,7 +651,7 @@ html:not(.et-plight):not(.et-jlight) .et-dr-card{background:rgba(255,255,255,.02
 html:not(.et-plight):not(.et-jlight) .et-dr-card p,
 html:not(.et-plight):not(.et-jlight) .et-dr-note,
 html:not(.et-plight):not(.et-jlight) .et-dr-meta span{color:#AAB5C6}
-@media(max-width:980px){.et-data-room{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.et-data-room{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.et-data-room{grid-template-columns:1fr}}
 
 
@@ -909,17 +909,17 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 #nezBar .et-mobile-label-short{display:none}
 #nezBar a{min-width:0}
 #nezBar .et-mobile-label-long,#nezBar .et-mobile-label-short{white-space:nowrap}
-@media(max-width:768px){
+@media(max-width:760px){
   #nezBar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
   #nezBar a{padding-inline:0;min-height:48px;box-sizing:border-box}
 }
-@media(max-width:519px){
+@media(max-width:520px){
   #nezBar a{letter-spacing:0}
   #nezBar .et-mobile-label-long.et-has-short{display:none}
   #nezBar .et-mobile-label-short{display:inline}
 }
 
-@media(max-width:768px){html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:760px){html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 
 /* et-mobile-quick-nav:end */
 
@@ -968,7 +968,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   @media(max-width:360px) {
     #nav #navSearch {display:inline-flex!important}
   }
-  @media(max-width:767px) {
+  @media(max-width:760px) {
     #nav .nav-links .nav-item .nx-mega {width:auto!important;min-width:0!important;max-width:100%!important;box-sizing:border-box}
     .arh-nav {flex-wrap:wrap!important;overflow:visible!important;gap:4px 12px!important}
   }
@@ -1039,7 +1039,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   html[data-et-modern] :is(.mod-card,.mod-filters,.mod-doc-shell,.mod-preview-dialog) :is(a,button,input,select,summary):focus-visible {outline:3px solid #b98a35!important;outline-offset:4px!important}
   html[data-et-modern] [hidden] {display:none!important}
   @media(max-width:900px) and (orientation:portrait),(max-width:900px) and (min-height:451px) {html[data-et-modern] #nezBar {display:grid!important}}
-  @media(max-width:767px) {
+  @media(max-width:760px) {
     .mod-grid,.mod-service-fields,.mod-filters {grid-template-columns:1fr!important}
     .mod-card {padding:20px!important}
     html[data-et-modern] #nav .nx-mega .pn-links {max-height:none!important;overflow:visible!important}
@@ -1056,7 +1056,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   #main-content .mod-doc-shell>.mod-card:not(#_){flex:1 1 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   #main-content .mod-doc-shell>.mod-card:not(#_)::before{content:none!important}
   #main-content .mod-doc-shell>.mod-preview{align-self:flex-start!important;min-height:44px!important}
-  @media(max-width:700px){#main-content .mod-doc-shell{padding:20px!important}}
+  @media(max-width:680px){#main-content .mod-doc-shell{padding:20px!important}}
 }
 @layer et-verre{
   #main-content .mod-doc-shell>.mod-card:not(#_){flex:1 1 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -1073,7 +1073,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   footer.pft {display:flow-root}
   footer .et-display-footer #lum-btn {position:static;inset:auto;min-width:44px;min-height:44px}
   footer .et-display-footer #lum-panel {bottom:calc(100% + 8px)!important;top:auto;right:0;max-width:calc(100vw - 40px)}
-  @media(max-width:767px) {
+  @media(max-width:760px) {
     html[data-et-visual="engineering"] .pp-hero-img {filter:brightness(.48)!important}
     html[data-et-visual="contact"] .pp-hero {min-height:0;padding-block:calc(var(--nav-h,77px) + 32px) 40px}
     html[data-et-visual="contact"] .pp-hero .pp-wrap {padding-top:0}
@@ -1120,7 +1120,7 @@ img.et-logo{height:44px!important;width:auto!important}
 .brand .brand-tx.et-tag{position:absolute;left:54px;top:31px;margin:0;padding:0;line-height:1!important;font-size:0!important;white-space:nowrap}
 .brand .brand-tx.et-tag small{display:block!important;font:500 12px/1.2 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.14em!important;text-transform:uppercase}
 #nav .brand .brand-tx.et-tag small{color:var(--et-glass-ink)!important;opacity:.78}
-@media(max-width:768px){.et-logo,img.et-logo{height:38px!important}#nav .brand .brand-tx.et-tag{display:none}}
+@media(max-width:760px){.et-logo,img.et-logo{height:38px!important}#nav .brand .brand-tx.et-tag{display:none}}
 }
 /* et-lot29-logo:end */
 
@@ -1196,11 +1196,11 @@ footer.pft .fn-form :is(input,button),footer.pft .foot-social a{border-radius:0!
 .et-centre-name{display:none}
 #nav[data-et-space="centre"] .brand .et-tag small{opacity:1;scale:1.14;transform-origin:left center}
 #nav[data-et-space="centre"] .nx-invest::before{content:"\2190\00a0"}
-@media (max-width:768px){
+@media (max-width:760px){
 #nav[data-et-space="centre"] .brand{position:relative;translate:0 -6px}
 .et-centre-name{display:block;position:absolute;left:47px;top:calc(100% - 3px);font:600 9px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
 }
-@media (max-width:400px){.et-centre-name{letter-spacing:.06em}}
+@media (max-width:390px){.et-centre-name{letter-spacing:.06em}}
 /* 360 px et moins : le nom passerait sous le bouton de thème (mesuré à 320 px) ; le filet doré reste seul. */
 @media (max-width:360px){.et-centre-name{display:none}#nav[data-et-space="centre"] .brand{translate:none}}
 /* Barre mobile du bas : masquée au défilement vers le bas et quand le menu est ouvert (classe posée par nav_a.js) */
@@ -1261,13 +1261,13 @@ html:not([lang=ar]):not(#ty0):not(#ty1):not(#ty2):not(#ty3):not(#ty4):not(#ty5):
 html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body :is(img.im-bg,img.vi-band-img){max-height:max(100vh,640px);-webkit-mask-image:linear-gradient(var(--et-c-noir,#000) 70%,transparent);mask-image:linear-gradient(var(--et-c-noir,#000) 70%,transparent)}
 /* Héros en photo : l'image s'efface sous le texte (moitié gauche) pour garder le titre et le chapeau lisibles,
    la photo restant entière à droite. */
-@media (min-width:700px){html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body header#top-pole :is(picture[data-et-realiste],picture[data-et-collection])>img.pp-hero-img{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,var(--et-c-noir,#000) 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,var(--et-c-noir,#000) 72%)}}
+@media (min-width:681px){html:not(#ri0):not(#ri1):not(#ri2):not(#ri3):not(#ri4):not(#ri5):not(#ri6):not(#ri7):not(#ri8):not(#ri9):not(#ri10):not(#ri11):not(#ri12):not(#ri13):not(#ri14):not(#ri15):not(#ri16):not(#ri17):not(#ri18):not(#ri19):not(#ri20):not(#ri21):not(#ri22):not(#ri23):not(#ri24):not(#ri25):not(#ri26):not(#ri27):not(#ri28):not(#ri29) body header#top-pole :is(picture[data-et-realiste],picture[data-et-collection])>img.pp-hero-img{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,var(--et-c-noir,#000) 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.42) 38%,var(--et-c-noir,#000) 72%)}}
 /* 1er decembre 2026 (revue mobile) : sur telephone, l’en-tete des pages secondaires (.pp-hero-s) ne reserve plus 92 % de l’ecran ;
    le titre suit le fil d’Ariane au lieu d’etre pousse sous la photo (Communiques, Cibles 2030, Carrieres, Reseau, Gouvernance, Projets...). */
 @media (max-width:760px){html:not(#hs0):not(#hs1):not(#hs2):not(#hs3):not(#hs4):not(#hs5):not(#hs6):not(#hs7):not(#hs8):not(#hs9):not(#hs10):not(#hs11):not(#hs12):not(#hs13):not(#hs14):not(#hs15):not(#hs16):not(#hs17):not(#hs18):not(#hs19):not(#hs20):not(#hs21):not(#hs22):not(#hs23):not(#hs24):not(#hs25):not(#hs26):not(#hs27):not(#hs28):not(#hs29) body main.ppl header.pp-hero-s{min-height:0}}
 
 /* 8 décembre 2026 (revue mobile, zones tactiles ≥ 44 × 44 px) : sur téléphone, le bouton de thème, les liens du fil d’Ariane et les liens « tout voir » atteignent 44 px de haut. Sans !important ; les liens « tout voir » gagnent leur hauteur par un remplissage compensé, sans déplacer la mise en page. */
-@media (max-width:768px){
+@media (max-width:760px){
 #nav .et-theme-hdr{width:44px;height:44px}
 /* Fil d’Ariane : la zone de toucher est étendue à 44 px par un pseudo-élément, sans changer la hauteur de la ligne (le formulaire de contact ne descend pas). */
 html body nav.pp-crumb a{position:relative}

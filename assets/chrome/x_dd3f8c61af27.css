@@ -36,7 +36,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
 .esg3-grid :where(li,p,strong,span){overflow-wrap:break-word}
 /* 2. un bouton insecable ne doit jamais depasser son conteneur */
 .btn:not(#_):not(#__){max-width:100%}
-@media(max-width:1040px){.btn,.fcta{white-space:normal!important}}
+@media(max-width:1024px){.btn,.fcta{white-space:normal!important}}
 @media(max-width:760px){
   /* 3. les mots trop longs se coupent au lieu de sortir de la boite */
   body :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,span,strong,b,em,td,th,label,figcaption,a,div){overflow-wrap:break-word}
@@ -60,7 +60,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
    La signature sous le logo tombait a 9,6 px, le plus petit texte du site.
    Et sur ar.html le bouton de theme se posait sous le variateur de luminosite
    (chevauchement de 42 x 22 px), donc a moitie inatteignable. */
-@media(max-width:470px){
+@media(max-width:480px){
   .brand-tx small:not(#_):not(#__){font-size:11px!important;letter-spacing:.06em!important}
 }
 @media(max-width:720px){

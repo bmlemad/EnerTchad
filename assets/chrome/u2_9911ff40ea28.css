@@ -9,7 +9,7 @@
 @media(max-width:520px){#ckn{display:flex;align-items:center;gap:8px;font-size:0;line-height:1.2;padding:8px 10px 8px 14px}#ckn b{font-size:.73rem;white-space:nowrap}#ckn .ck-row{margin-top:0;margin-left:auto;flex:none;gap:6px}#ckn a{font-size:.69rem;padding:10px 2px!important}#ckn button{padding:9px 12px;font-size:.69rem;white-space:nowrap}}
 
 /* mobile : le FAB accueil duplique l onglet Accueil de la tabbar et se retrouve sous elle */
-@media(max-width:768px){#homeFab{display:none!important}}
+@media(max-width:760px){#homeFab{display:none!important}}
 
 /* iOS safe-area : les commandes flottantes remontent au-dessus de l'indicateur d'accueil et s'ecartent des bords arrondis. No-op sur les appareils sans zone sure. */
 @supports(bottom:env(safe-area-inset-bottom)){#ckn:not(#_){margin-bottom:env(safe-area-inset-bottom);margin-left:env(safe-area-inset-left);margin-right:env(safe-area-inset-right)}#homeFab:not(#_){margin-bottom:env(safe-area-inset-bottom);margin-left:env(safe-area-inset-left)}}

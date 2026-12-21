@@ -85,7 +85,7 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 .nx-col a[aria-current="page"]{background:linear-gradient(90deg,rgba(217,168,79,.14),transparent 80%);box-shadow:inset 2px 0 0 var(--gold-l,var(--et-gold-brand,#E8C36A));padding-left:10px;border-radius:6px}
 .nx-col a[aria-current="page"] strong{color:var(--gold-l,var(--et-gold-brand,#E8C36A))}
 .nx-util-in>a[aria-current]{color:var(--gold-l,var(--et-gold-brand,#E8C36A));font-weight:600}
-@media(min-width:769px){
+@media(min-width:761px){
 .nx .nx-mega:not(#_x){min-width:720px;max-width:min(92vw,820px);
  border:1px solid var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));border-radius:20px;padding:22px 22px 18px;gap:8px 26px;
  box-shadow:0 24px 70px -18px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
@@ -122,7 +122,7 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 .nx-util-in .nx-invest:hover::after,.cb-btn.cb-p:hover::after,.nx-util-in .nx-invest:focus-visible::after,.cb-btn.cb-p:focus-visible::after{opacity:1;animation:etShine .8s ease}
 @keyframes etShine{from{left:-70%}to{left:110%}}
 }
-@media(max-width:470px){
+@media(max-width:480px){
   .nav-in.nx-bar,.nx-bar{padding-left:10px!important;padding-right:10px!important}
   .nav-cta{gap:6px!important}
   #mLang:not(#_):not(#__):not(#___){font-size:.75rem;padding:5px 7px;margin-right:2px;letter-spacing:.02em}
@@ -131,7 +131,7 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
   .brand-tx:not(#_){font-size:.98rem!important}
   .brand-tx small{font-size:.6rem!important;letter-spacing:.055em!important}
 }
-@media(max-width:374px){
+@media(max-width:360px){
   #mLang{display:none!important}
 }
 .foot-legal-links:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
@@ -347,7 +347,7 @@ html body div.hero .lead{
 html header.pghero > .hero-cap,
 html body div.hero > .hero-cap,
 html header.hero > .hero-cap{display:none}
-@media(max-width:768px){
+@media(max-width:760px){
   html body:where([data-eh~=eh1]) #ckn{
     bottom:calc(62px + env(safe-area-inset-bottom));
     z-index:96;
@@ -724,7 +724,7 @@ html:is(.et-plight,.et-jlight) body.hm #cta-band .cb-in{
   border:1px solid rgba(0,48,73,.16);
   box-shadow:0 12px 30px rgba(0,48,73,.10) !important;
 }
-@media(max-width:880px){
+@media(max-width:860px){
   html body.hm #coeurs .t550-p{
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:"k" "h" "m" "f" "c";
@@ -797,7 +797,7 @@ html:is(.et-plight,.et-jlight) body.hm:not(#_):not(#__):not(#___) main:not(#a1):
  .lum-ctl:not(#_a):not(#_b){bottom:calc(72px + env(safe-area-inset-bottom))!important;right:68px!important}
  .nav-links .nx-mega:not(#_a):not(#_b){max-height:none!important;overflow:visible}
 }
-@media(min-width:1100px){
+@media(min-width:1101px){
  .epw-g:not(#_g),.biz-grid:not(#_g),.rp-pts:not(#_g),.vt-grid:not(#_g),.plc-grid:not(#_g),.exp-g-in:not(#_g),.eth-g:not(#_g),.fam6:not(#_g),.profiles:not(#_g),.pubg:not(#_g),.tri-steps:not(#_g),.prix-grid:not(#_g),.htech-grid:not(#_g),.presse-grid:not(#_g),.secg:not(#_g),.docl:not(#_g),.cp-ct:not(#_g),.sw-grid:not(#_g),.tri-g:not(#_g),.d607-grid:not(#_g),.rtg:not(#_g),.atlas-grid:not(#_g),.glm-g:not(#_g),.fonctions-tete:not(#_g),.b111-dl:not(#_g),.docs:not(#_g),.ppl-grid:not(#_g),.sm-grid:not(#_g),.sw-row:not(#_g),.pj-grid:not(#_g),.fx2g:not(#_g){grid-template-columns:repeat(12,minmax(0,1fr))}
  .atlas-grid>*,.ppl-grid>*{grid-column:span 4}
  .atlas-grid:where([data-eh~=eh17]):not(.ehz):not(.ehz)>*,.ppl-grid:where([data-eh~=eh17]):not(.ehz):not(.ehz)>*{grid-column:span 6}
@@ -872,7 +872,7 @@ html.et-plight:not([lang="ar"]) .plmap-nb, html.et-jlight:not([lang="ar"]) .plma
 html.et-plight:not([lang="ar"]) .plmap-land, html.et-jlight:not([lang="ar"]) .plmap-land{fill:rgba(16,64,111,.05);stroke:rgba(16,64,111,.50)}
 html.et-plight:not([lang="ar"]) .plmap-lake, html.et-jlight:not([lang="ar"]) .plmap-lake{fill:rgba(16,64,111,.20)}
 html.et-plight:not([lang="ar"]) .plmap-cty, html.et-jlight:not([lang="ar"]) .plmap-cty{fill:rgba(11,20,34,.42)}
-@media (min-width:1241px) and (max-width:1379px){.nav-links>.nav-item>.nav-trigger>.nxdot{display:none}}
+@media (min-width:1241px) and (max-width:1399px){.nav-links>.nav-item>.nav-trigger>.nxdot{display:none}}
 html:is(.et-plight,.et-jlight) nav.corp-nav a{color:var(--et-c-ardoise,#2A3648)}
 html:is(.et-plight,.et-jlight) nav.corp-nav a:is(.on,:hover){color:var(--et-c-encre-profonde,#10161F)}
 @media (max-width:1240px){.nav-links>.nav-item>.nav-trigger{justify-content:flex-start;text-align:start}.nav-links>.nav-item>.nav-trigger>svg{margin-inline-start:auto}}
