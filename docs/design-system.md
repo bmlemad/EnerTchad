@@ -577,3 +577,32 @@ contour. Après correction, sur les mêmes 26 pages : 92 signatures, aucun bouto
 aucune page : aucune référence dans le HTML, les scripts ni le build (seulement un commentaire de `home-2026.css` et le test
 `test_home_major_review.py`, qui vérifie justement que l'accueil ne les charge plus). Ils sont supprimés ; le rendu ne change pas.
 Les jetons de couleur vivent dans `design-system.css` (`--et-ui-*`) et la palette `--et-c-*`.
+
+## Carte et sur-titre unifiés (21 décembre 2026, choix du DG)
+
+Inventaire mesuré avant correction (26 pages, 1 440 px, thème clair) : 402 cartes en 25 signatures, 343 sur-titres en
+17 signatures. Les classes (81 de carte, 69 de sur-titre) ne sont pas renommées : les règles s'appliquent par dessus, dans
+`verre-2026.css` (couche `et-verre`, mise en ligne en tête de chaque page).
+
+- **Sur-titre** : Inter 12 px / 600, capitales, interlettrage 0,2 em. Bronze #7A5A12 (`--et-c-bronze`, 6,4:1 sur blanc)
+  sur fond clair ; or sable #D9B567 (`--et-c-or-sable`, 9:1 sur bleu nuit) sur fond sombre (héros, bandeaux bleu nuit,
+  scènes, verres sombres, thème sombre). Classes couvertes : `.pp-k`, `.hm-eyebrow`, `.pv-category`, `.jn-kick`,
+  `.atlas-kicker`, `.hm-seg-k`, `.mod-eyebrow`, `.seg-topics-k`, `.et-map-kicker` (réglé dans `map-system.css`, sa propre
+  sous-couche), `.ec-kicker`, `.hz .hk` (Cibles 2030) et le sur-titre en `span` des cellules `.pp-cell`. Les deux sur-titres
+  en JetBrains Mono de l'accueil passent en Inter ; la police mono reste aux chiffres et aux données.
+- **Carte claire** : le verre du site (`--vc-verre`, `--vc-filet`, `--vc-reflet`, `--vc-ombre`, qui suivent le thème),
+  rayon 18 px, retrait 24 px. Alignées : `.pp-cell` (22 → 24 px), `.ec-offer` (26 → 24 px), `.mod-card` (fond blanc
+  plein → verre), cartes de l'accueil arabe (blanc 96 % sans ombre → verre), liste « Le Tchad » de l'accueil (`.tc-list`,
+  numéro à 24 px du bord), cartes de la maquette en thème sombre.
+- **Carte sombre** (bandeaux bleu nuit) : filet blanc 1 px à 16 %, sans ombre, retrait 24 px. Alignées : cellules des verres
+  sombres (`.im-glass .pp-cell`, filet de 2 px à 28 % avec ombre), standards de Gouvernance (`.vi-band .pp-cell`, filet or
+  de 2 px), cartes Impact (`.hm-impact>li`) et segments (`.hm-seg-body`) de l'accueil.
+- **Carte accent** (Cibles 2030 : horizons `.hz>.h`, jalons `.cops-list>li`) : carte claire, filet gauche de 3 px gardé.
+- **Hors composant** : les panneaux (contact et impact de l'accueil, manifeste des pôles) ; les cadres de catégorie de la
+  Boutique gardent leur couleur, seul leur retrait passe à 24 px.
+
+Après correction, sur 28 pages et deux thèmes : sur-titres en 2 teintes (bronze, or sable) et un seul gabarit ; cartes en
+3 gabarits (claire, sombre, accent) plus les cadres de la Boutique et les panneaux. Comparaison des styles calculés avant /
+après sur 16 pages et deux thèmes : aucun changement hors des cartes et des sur-titres (contrôle négatif : le bouton
+« Partager » change d'état d'un chargement à l'autre).
+
