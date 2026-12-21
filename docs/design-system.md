@@ -570,3 +570,10 @@ Référentiel : grand (56 px, 16 px) pour l'action de section, moyen (44 px, 14 
 cartes, compact (32 px, 13 px, rayon 2 px) dans l'en-tête seulement. Variantes : primaire or, encre (fond clair seulement),
 contour. Après correction, sur les mêmes 26 pages : 92 signatures, aucun bouton en #E3BC62, aucun bouton arrondi hors pastilles et tuiles. Empreinte de
 `home-2026.css` mise à jour dans les jeux critiques `home-fr` et `home-en`.
+
+## Fichiers morts retirés (21 décembre 2026)
+
+`assets/chrome/tokens.css` (second jeu de tokens abandonné) et `assets/chrome/qa-premium-20261003.css` ne sont chargés par
+aucune page : aucune référence dans le HTML, les scripts ni le build (seulement un commentaire de `home-2026.css` et le test
+`test_home_major_review.py`, qui vérifie justement que l'accueil ne les charge plus). Ils sont supprimés ; le rendu ne change pas.
+Les jetons de couleur vivent dans `design-system.css` (`--et-ui-*`) et la palette `--et-c-*`.
