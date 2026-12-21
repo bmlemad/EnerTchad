@@ -1358,6 +1358,42 @@ RewriteRule ^aval/raffinage\-en$ https://%{HTTP_HOST}/petrochimie/raffinage-en [
 # /aval/raffinage-en.html /petrochimie/raffinage-en 308!
 RewriteRule ^aval/raffinage\-en\.html$ https://%{HTTP_HOST}/petrochimie/raffinage-en [R=308,END,NE]
 
+# /amont/forage /stim/forage 308!
+RewriteRule ^amont/forage$ https://%{HTTP_HOST}/stim/forage [R=308,END,NE]
+
+# /amont/forage.html /stim/forage 308!
+RewriteRule ^amont/forage\.html$ https://%{HTTP_HOST}/stim/forage [R=308,END,NE]
+
+# /amont/forage-en /stim/forage-en 308!
+RewriteRule ^amont/forage\-en$ https://%{HTTP_HOST}/stim/forage-en [R=308,END,NE]
+
+# /amont/forage-en.html /stim/forage-en 308!
+RewriteRule ^amont/forage\-en\.html$ https://%{HTTP_HOST}/stim/forage-en [R=308,END,NE]
+
+# /amont/eau /stim/eau 308!
+RewriteRule ^amont/eau$ https://%{HTTP_HOST}/stim/eau [R=308,END,NE]
+
+# /amont/eau.html /stim/eau 308!
+RewriteRule ^amont/eau\.html$ https://%{HTTP_HOST}/stim/eau [R=308,END,NE]
+
+# /amont/eau-en /stim/eau-en 308!
+RewriteRule ^amont/eau\-en$ https://%{HTTP_HOST}/stim/eau-en [R=308,END,NE]
+
+# /amont/eau-en.html /stim/eau-en 308!
+RewriteRule ^amont/eau\-en\.html$ https://%{HTTP_HOST}/stim/eau-en [R=308,END,NE]
+
+# /amont/traitement /stim/traitement 308!
+RewriteRule ^amont/traitement$ https://%{HTTP_HOST}/stim/traitement [R=308,END,NE]
+
+# /amont/traitement.html /stim/traitement 308!
+RewriteRule ^amont/traitement\.html$ https://%{HTTP_HOST}/stim/traitement [R=308,END,NE]
+
+# /amont/traitement-en /stim/traitement-en 308!
+RewriteRule ^amont/traitement\-en$ https://%{HTTP_HOST}/stim/traitement-en [R=308,END,NE]
+
+# /amont/traitement-en.html /stim/traitement-en 308!
+RewriteRule ^amont/traitement\-en\.html$ https://%{HTTP_HOST}/stim/traitement-en [R=308,END,NE]
+
 # /amont/services-ep /stim/services 308!
 RewriteRule ^amont/services\-ep$ https://%{HTTP_HOST}/stim/services [R=308,END,NE]
 
