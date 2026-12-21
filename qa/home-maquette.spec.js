@@ -2,9 +2,9 @@ const {test, expect} = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const cases = [
   ['fr', '/', '/ingenierie-services#ingenierie', '/boutique/clients#industriels',
-    '/gouvernance', '/groupe#modele-integre', ['/amont/', '/intermediaire/', '/petrochimie/', '/aval/', '/ingenierie-services'], '/carnets'],
+    '/gouvernance', '/groupe#modele-integre', ['/amont/', '/intermediaire/', '/petrochimie/', '/aval/', '/stim/'], '/carnets'],
   ['en', '/index-en', '/engineering-services-en#ingenierie', '/boutique/en/clients#industriels',
-    '/gouvernance-en', '/groupe-en#modele-integre', ['/pole-amont-en', '/pole-intermediaire-en', '/pole-enerchimie-en', '/pole-aval-en', '/engineering-services-en'], '/carnets-en'],
+    '/gouvernance-en', '/groupe-en#modele-integre', ['/pole-amont-en', '/pole-intermediaire-en', '/pole-enerchimie-en', '/pole-aval-en', '/stim-en'], '/carnets-en'], // 21 déc. 2026 : cinquième carte = STIM SA
   ['ar', '/ar', '/ingenierie-services#ingenierie', '/ar-aval#industriels',
     '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/ingenierie-services'], '/carnets']
 ];
