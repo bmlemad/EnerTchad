@@ -6,7 +6,7 @@
   if (!form) return;
   var css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/assets/chrome/fournisseur-form.css?v=90797d00fe66';
+  css.href = '/assets/chrome/fournisseur-form.css?v=2bfbc0434430';
   document.head.appendChild(css);
   var en = document.documentElement.lang === 'en';
   var status = document.getElementById('sfStatus');
