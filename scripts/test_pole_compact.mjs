@@ -25,7 +25,7 @@ for (const [source, built] of Object.entries(PAGES)) {
     assert.ok(/<section id="pages-segment"[^>]*><details class="pp-dfold"/.test(out), 'index des pages replié');
     assert.ok(!/<div class="pp-cap">/.test(out.match(/<section[^>]*id="conviction"[\s\S]*?<\/section>/)[0]), 'paragraphe répété retiré');
     const kept = links(out);
-    // 12 décembre 2026 : l'ancienne adresse du pôle 05 (/enerconseils/) est réécrite en /ingenierie-services à l'export ;
+    // 12 décembre 2026 : l'ancienne adresse du pôle 05 (/enerconseils/) est réécrite en /stim/ingenierie à l'export ;
     // depuis que l'en-tête ne porte plus d'entrée « Ingénierie & Services », le lien de la page n'existe plus que sous sa forme réécrite.
     const lost = [...links(withEngineeringRoute(src))].filter(href => !kept.has(href));
     assert.deepEqual(lost, [], `liens perdus : ${lost.join(', ')}`);

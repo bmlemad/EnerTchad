@@ -119,7 +119,7 @@ T = {
   caps=[('GreenTech', 'Sustainability, HSE-Q, energy transition.', '/transition-energetique-en'),
         ('EnerTech', 'Digital backbone, data, R&D.', '/technologies-en'),
         ('Tchaditude', 'Human capital, academy, next generation.', '/academie-en'),
-        ('EnerConseils', 'Sector atlas, advisory, audits.', '/engineering-services-en')],
+        ('EnerConseils', 'Sector atlas, advisory, audits.', '/stim/ingenierie-en')],
   i_k='Investors', i_h='Capital raised in tiers, milestones published.',
   i_lead='A market to win back, end-to-end vertical integration and a sequenced capital trajectory, under auditable OHADA governance.',
   i_cta1=('Subscribe to the capital', '/investisseurs-en#souscrire'), i_cta2=('The investment case', '/investisseurs-en#these'),

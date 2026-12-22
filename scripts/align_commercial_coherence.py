@@ -27,7 +27,7 @@ PAIRS = [
     ('clients.html', 'clients-en.html'),
     ('contact.html', 'contact-en.html'),
     ('achats.html', 'achats-en.html'),
-    ('enerconseils/index.html', 'engineering-services-en.html'),
+    ('enerconseils/index.html', 'stim/ingenierie-en.html'),
     ('stim/services.html', 'stim/services-en.html'),
     ('brochure.html', 'brochure-en.html'),
     ('projets.html', 'projets-en.html'),

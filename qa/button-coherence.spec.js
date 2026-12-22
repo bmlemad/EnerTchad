@@ -15,7 +15,7 @@ const box = locator => locator.evaluate(el => {
 });
 
 // Depuis #268 (pôles allégés), /aval/ et /amont/ n'ont plus de boutons de module : le contrôle porte sur les pages qui en ont.
-for (const path of ['/enerconseils/', '/engineering-services-en']) {
+for (const path of ['/enerconseils/', '/stim/ingenierie-en']) {
   test(`mobile navigation — module buttons share the square house button ${path}`, async ({ browser }) => {
     const page = await open(browser, path);
     const buttons = page.locator('.mod-button');

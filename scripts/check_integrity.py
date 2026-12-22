@@ -175,7 +175,7 @@ for route in EXPECTED_HUBS:
 EXPECTED_EN_POLES = [
     '/amont-en', '/intermediaire-en', '/aval-en',
     '/petrochimie-en', '/transition-energetique-en', '/technologies-en',
-    '/academie-en', '/engineering-services-en',
+    '/academie-en', '/stim/ingenierie-en',
 ]
 redirect_sources = set()
 if os.path.exists('redirects.json'):

@@ -1,12 +1,12 @@
 const {test, expect} = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const cases = [
-  ['fr', '/', '/ingenierie-services#ingenierie', '/boutique/clients#industriels',
+  ['fr', '/', '/stim/ingenierie#ingenierie', '/boutique/clients#industriels',
     '/gouvernance', '/groupe#modele-integre', ['/amont/', '/intermediaire/', '/petrochimie/', '/aval/', '/stim/'], '/carnets'],
-  ['en', '/index-en', '/engineering-services-en#ingenierie', '/boutique/en/clients#industriels',
+  ['en', '/index-en', '/stim/ingenierie-en#ingenierie', '/boutique/en/clients#industriels',
     '/gouvernance-en', '/groupe-en#modele-integre', ['/amont-en', '/intermediaire-en', '/petrochimie-en', '/aval-en', '/stim-en'], '/carnets-en'], // 21 déc. 2026 : cinquième carte = STIM SA
-  ['ar', '/ar', '/ingenierie-services#ingenierie', '/ar-aval#industriels',
-    '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/ingenierie-services'], '/carnets']
+  ['ar', '/ar', '/stim/ingenierie#ingenierie', '/ar-aval#industriels',
+    '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/stim/ingenierie'], '/carnets']
 ];
 
 for (const [lang, path, engineering, client, governance, model, poles, journal] of cases) for (const width of [320, 390, 1440]) {
@@ -49,7 +49,7 @@ for (const [lang, path, engineering, client, governance, model, poles, journal] 
         await expect(page.locator(href)).toHaveCount(1);
         continue;
       }
-      if (lang === 'ar' && /^(?:\/boutique|\/journal|\/ingenierie-services|\/gouvernance|\/ethique|\/cadre-hse|\/carnets|\/petrochimie)/.test(href)) expect(targetLang, href).toBe('fr');
+      if (lang === 'ar' && /^(?:\/boutique|\/journal|\/stim\/ingenierie|\/gouvernance|\/ethique|\/cadre-hse|\/carnets|\/petrochimie)/.test(href)) expect(targetLang, href).toBe('fr');
       paths.add(href);
     }
     for (const href of paths) {

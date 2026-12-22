@@ -121,7 +121,7 @@ def activities(text, en):
         section = re.sub(r'<a href="/(?:petrochimie/|petrochimie-en)">[^<]*</a>', '', section)
         if en:
             for a, b in [('/transition-energetique/', '/transition-energetique-en'), ('/technologies/', '/technologies-en'),
-                         ('/academie/', '/academie-en'), ('/enerconseils/', '/engineering-services-en')]:
+                         ('/academie/', '/academie-en'), ('/enerconseils/', '/stim/ingenierie-en')]:
                 section = section.replace(f'href="{a}"', f'href="{b}"')
         return section
     return replace_block(text, r'<section aria-labelledby="pp-h3">.*?</section>', capabilities)
@@ -239,7 +239,7 @@ def main():
                          'presse.html', 'presse-en.html', 'brochure.html', 'brochure-en.html', 'charte.html', 'charte-en.html',
                          'cibles-2030.html', 'cibles-2030-en.html', 'plan-du-site.html', 'plan-du-site-en.html',
                          'petrochimie-en.html', 'academie-en.html', 'technologies-en.html',
-                         'transition-energetique-en.html', 'engineering-services-en.html'}
+                         'transition-energetique-en.html', 'stim/ingenierie-en.html'}
         capability_hubs = {'petrochimie/index.html', 'academie/index.html', 'technologies/index.html',
                            'transition-energetique/index.html', 'enerconseils/index.html'}
         if page.name in institutional or page.as_posix() in capability_hubs:

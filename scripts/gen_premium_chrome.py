@@ -168,7 +168,7 @@ SECTIONS = [
 ]
 
 EN_HUB = {'/amont/': '/amont-en', '/intermediaire/': '/intermediaire-en', '/aval/': '/aval-en',
-          '/petrochimie/': '/petrochimie-en', '/technologies/': '/technologies-en', '/enerconseils/': '/engineering-services-en',
+          '/petrochimie/': '/petrochimie-en', '/technologies/': '/technologies-en', '/enerconseils/': '/stim/ingenierie-en',
           '/transition-energetique/': '/transition-energetique-en', '/academie/': '/academie-en', '/enerconseils/atlas': '/enerconseils/atlas-en'}
 NO_EN = {'/amont/calculateur-baril-additionnel'}
 

@@ -17,7 +17,7 @@ test('pole contact actions preserve their activity and select only an explicit e
     ['intermediaire/index.html','intermediaire-en.html','intermediaire','',''],
     ['aval/index.html','aval-en.html','aval','b2b',''],
     ['petrochimie/index.html','petrochimie-en.html','petrochimie','',''],
-    ['enerconseils/index.html','engineering-services-en.html','ingenierie','ep',''],
+    ['enerconseils/index.html','stim/ingenierie-en.html','ingenierie','ep',''],
     ['transition-energetique/index.html','transition-energetique-en.html','transition','','']
   ])for(const [source,lang]of [[fr,'fr'],[en,'en']]){
     const before=read(source),after=withQualifiedEnquiries(before),all=nodes(after);
@@ -38,7 +38,7 @@ test('pole contact actions preserve their activity and select only an explicit e
 });
 
 test('engineering assignments retain limits and outputs, add four scoping briefs, and use the engineering profile',()=>{
-  for(const p of ['enerconseils/index.html','engineering-services-en.html']){
+  for(const p of ['enerconseils/index.html','stim/ingenierie-en.html']){
     const before=read(p),after=withQualifiedEnquiries(before),all=nodes(after);
     assert.equal(withQualifiedEnquiries(after),after);
     assert.equal(all.filter(n=>n.attribs&&'data-engineering-brief' in n.attribs).length,4);

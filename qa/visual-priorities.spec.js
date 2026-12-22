@@ -61,7 +61,7 @@ for(const en of [false,true])for(const width of [320,1440]){
     await expect(page).toHaveURL(/#ctForm$/);
     await expect(page.locator('#ctForm')).toBeInViewport();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-    await open(page,en?'/engineering-services-en':'/enerconseils/');
+    await open(page,en?'/stim/ingenierie-en':'/enerconseils/');
     const img=page.locator('#top-pole img.pp-hero-img');
     await expect(img).toHaveAttribute('src',/poles-20261211\/developper-1400\.webp$/);
     await expect(img).toHaveAttribute('alt',en?/reviewing drawings/:/examinant des plans/);
