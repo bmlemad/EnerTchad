@@ -270,7 +270,7 @@ html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not
 .atlas-cover-card{margin:8px 0 0;padding:20px 24px;border:1px solid var(--hair);border-radius:16px;background:linear-gradient(135deg,rgba(217,168,79,.06),rgba(46,134,222,.04));display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
 .atlas-gold-panel{margin-top:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,rgba(217,168,79,.10),rgba(255,255,255,.01));border:1px solid rgba(217,168,79,.3);border-radius:14px;padding:18px 20px}
 .atlas-blue-panel{margin-top:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,rgba(46,134,222,.12),rgba(255,255,255,.01));border:1px solid rgba(90,167,240,.3);border-radius:16px;padding:22px}
-.tool-feature-card,.tool-card{display:block;text-decoration:none;color:inherit;transition:transform .18s,border-color .18s}
+.tool-feature-card,.tool-card{display:block;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
 .tool-feature-card{margin-top:44px;background:linear-gradient(160deg,rgba(232,195,106,.14),rgba(6,11,20,.72));border:1px solid var(--hair);border-top:3px solid var(--gold-l);border-radius:20px;padding:30px 28px}
 .tool-card{background:rgba(255,255,255,.03);border:1px solid var(--hair);border-radius:18px;padding:26px 24px}
 .tool-card-gold{border-top:3px solid var(--gold-l)}.tool-card-green{border-top:3px solid #34D399}.tool-card-blue{border-top:3px solid var(--blue-l,#5AA7F0)}
@@ -437,7 +437,7 @@ html:not(.et-plight):not(.et-jlight){
   width:10px!important;
   height:10px!important;
   opacity:.68!important;
-  transition:transform .22s ease,opacity .22s ease;
+  transition:transform .2s ease,opacity .2s ease;
 }
 #nav.pn .pn-item>.nav-trigger[aria-expanded="true"] svg{
   transform:rotate(180deg);
@@ -452,7 +452,7 @@ html:not(.et-plight):not(.et-jlight){
   border:1px solid color-mix(in srgb,var(--pn-gold) 28%,transparent);
   font-size:var(--et-fs-15,.9375rem);
   line-height:1;
-  transition:transform .22s ease,border-color .22s ease,background .22s ease;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
 }
 #nav.pn .pn-feat:hover .arr{
   transform:translateX(3px);
@@ -505,7 +505,7 @@ footer.pft .foot-social a{
   place-items:center;
   border-radius:999px!important;
   border:1px solid var(--pf-line)!important;
-  transition:transform .22s ease,border-color .22s ease,background .22s ease!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease!important;
 }
 footer.pft .foot-social a:hover{
   transform:translateY(-2px);
@@ -1234,7 +1234,7 @@ footer.pft .fn-form :is(input,button),footer.pft .foot-social a{border-radius:0!
 @media (max-width:360px){.et-centre-name{display:none}#nav[data-et-space="centre"] .brand{translate:none}}
 /* Barre mobile du bas : masquée au défilement vers le bas et quand le menu est ouvert (classe posée par nav_a.js) */
 html body #nezBar.nez-cache{transform:translateY(calc(100% + 2px))!important;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){html body #nezBar{transition:transform .25s ease}}
+@media (prefers-reduced-motion:no-preference){html body #nezBar{transition:transform .2s ease}}
 /* 28 nov. 2026 (inspection visuelle) : fil d’Ariane des Carnets à 12 px (règle inline .crumb à .7rem dans chaque carnet daté, non réécrit). */
 .jhero nav.crumb:not(#_):not(#__){font-size:var(--et-fs-12,.75rem)}
 /* 30 nov. 2026 (revue design, constat 1) : courbe de trajectoire d’Investisseurs (FR/EN). Ses styles avaient disparu le 1er oct. 2026
@@ -1322,3 +1322,6 @@ html:not(.et-plight) #main-content.atlas-space .atlas-fig h3{color:var(--et-c-or
 html:not(.et-plight) #main-content.atlas-space .atlas-note a{text-decoration:underline}
 @media (max-width:1024px){#main-content.atlas-space .atlas-prof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){#main-content.atlas-space .atlas-prof{grid-template-columns:1fr}}
+
+/* Jetons de mouvement (22 décembre 2026, choix du DG) : cinq durées pour les transitions d’interface, une courbe de sortie. Les entrées de 600 ms et plus, les boucles lentes et la réduction des mouvements restent hors échelle. Valeurs arrondies en place dans les feuilles et le CSS critique ; les jetons servent aux nouvelles règles. */
+:root{--et-dur-1:150ms;--et-dur-2:200ms;--et-dur-3:300ms;--et-dur-4:400ms;--et-dur-5:550ms;--et-ease-out:cubic-bezier(.2,.7,.2,1)}

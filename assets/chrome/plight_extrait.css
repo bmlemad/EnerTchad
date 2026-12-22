@@ -823,7 +823,7 @@ html:not(.et-plight) main .ngs-t:not(#_):not(#__){
  main button.dist-btn,
  main button.ets-bar,
  main label.ct-card{
-  transition:transform .22s cubic-bezier(.22,.61,.36,1),box-shadow .22s ease,border-color .22s ease}
+  transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease,border-color .2s ease}
  html.et-plight main a.ttg-t:hover,
  html.et-plight main a.prof:hover,
  html.et-plight main a.pubc:hover,
@@ -1248,7 +1248,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
 #preloader{position:fixed;inset:0;z-index:9999;pointer-events:none}
 /* et le voile doit s'effacer des que le script le marque « done » : sans cette
    regle il restait opaque une seconde et demie par-dessus la page. */
-#preloader.done{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+#preloader.done{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
 
 /* Ch332 : les pastilles de pole du pied de page tiraient leur teinte des
    variables de theme de chaque page — quatre familles de feuilles, quatre
