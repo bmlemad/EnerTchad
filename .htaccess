@@ -854,23 +854,35 @@ RewriteRule ^pole\-enertalents\-rayonnement$ https://%{HTTP_HOST}/academie/#rayo
 # /pole-enertalents-rayonnement.html /academie/#rayonnement 308!
 RewriteRule ^pole\-enertalents\-rayonnement\.html$ https://%{HTTP_HOST}/academie/#rayonnement [R=308,END,NE]
 
-# /enerconseils /ingenierie-services 308!
-RewriteRule ^enerconseils$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+# /ingenierie-services /stim/ingenierie 308!
+RewriteRule ^ingenierie\-services$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
 
-# /enerconseils/ /ingenierie-services 308!
-RewriteRule ^enerconseils/$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+# /ingenierie-services.html /stim/ingenierie 308!
+RewriteRule ^ingenierie\-services\.html$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
 
-# /enerconseils/index /ingenierie-services 308!
-RewriteRule ^enerconseils/index$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+# /engineering-services-en /stim/ingenierie-en 308!
+RewriteRule ^engineering\-services\-en$ https://%{HTTP_HOST}/stim/ingenierie-en [R=308,END,NE]
 
-# /enerconseils/index.html /ingenierie-services 308!
-RewriteRule ^enerconseils/index\.html$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+# /engineering-services-en.html /stim/ingenierie-en 308!
+RewriteRule ^engineering\-services\-en\.html$ https://%{HTTP_HOST}/stim/ingenierie-en [R=308,END,NE]
 
-# /pole-enerconseils /ingenierie-services 308!
-RewriteRule ^pole\-enerconseils$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+# /enerconseils /stim/ingenierie 308!
+RewriteRule ^enerconseils$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
 
-# /pole-enerconseils.html /ingenierie-services 308!
-RewriteRule ^pole\-enerconseils\.html$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+# /enerconseils/ /stim/ingenierie 308!
+RewriteRule ^enerconseils/$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
+
+# /enerconseils/index /stim/ingenierie 308!
+RewriteRule ^enerconseils/index$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
+
+# /enerconseils/index.html /stim/ingenierie 308!
+RewriteRule ^enerconseils/index\.html$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
+
+# /pole-enerconseils /stim/ingenierie 308!
+RewriteRule ^pole\-enerconseils$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
+
+# /pole-enerconseils.html /stim/ingenierie 308!
+RewriteRule ^pole\-enerconseils\.html$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
 
 # /pole-enerconseils-atlas /atlas/ 308!
 RewriteRule ^pole\-enerconseils\-atlas$ https://%{HTTP_HOST}/atlas/ [R=308,END,NE]
@@ -878,11 +890,11 @@ RewriteRule ^pole\-enerconseils\-atlas$ https://%{HTTP_HOST}/atlas/ [R=308,END,N
 # /pole-enerconseils-atlas.html /atlas/ 308!
 RewriteRule ^pole\-enerconseils\-atlas\.html$ https://%{HTTP_HOST}/atlas/ [R=308,END,NE]
 
-# /pole-enerconseils-conseil /ingenierie-services#conseil 308!
-RewriteRule ^pole\-enerconseils\-conseil$ https://%{HTTP_HOST}/ingenierie-services#conseil [R=308,END,NE]
+# /pole-enerconseils-conseil /stim/ingenierie#conseil 308!
+RewriteRule ^pole\-enerconseils\-conseil$ https://%{HTTP_HOST}/stim/ingenierie#conseil [R=308,END,NE]
 
-# /pole-enerconseils-conseil.html /ingenierie-services#conseil 308!
-RewriteRule ^pole\-enerconseils\-conseil\.html$ https://%{HTTP_HOST}/ingenierie-services#conseil [R=308,END,NE]
+# /pole-enerconseils-conseil.html /stim/ingenierie#conseil 308!
+RewriteRule ^pole\-enerconseils\-conseil\.html$ https://%{HTTP_HOST}/stim/ingenierie#conseil [R=308,END,NE]
 
 # /enerchimie /petrochimie/ 308!
 RewriteRule ^enerchimie$ https://%{HTTP_HOST}/petrochimie/ [R=308,END,NE]
@@ -926,8 +938,11 @@ RewriteRule ^og\-enerchimie\.png$ https://%{HTTP_HOST}/og-petrochimie.jpg [R=308
 # /index / 308!
 RewriteRule ^index$ https://%{HTTP_HOST}/ [R=308,END,NE]
 
-# /ingenierie-services/ /ingenierie-services 308!
-RewriteRule ^ingenierie\-services/$ https://%{HTTP_HOST}/ingenierie-services [R=308,END,NE]
+# /ingenierie-services/ /stim/ingenierie 308!
+RewriteRule ^ingenierie\-services/$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
+
+# /stim/ingenierie/ /stim/ingenierie 308!
+RewriteRule ^stim/ingenierie/$ https://%{HTTP_HOST}/stim/ingenierie [R=308,END,NE]
 
 # /index-en/ /index-en 308!
 RewriteRule ^index\-en/$ https://%{HTTP_HOST}/index-en [R=308,END,NE]
@@ -995,23 +1010,23 @@ RewriteRule ^Configurateur_Service_Integre_v2$ https://%{HTTP_HOST}/configurateu
 # /Calculateur_Baril_Additionnel /amont/calculateur-baril-additionnel 308!
 RewriteRule ^Calculateur_Baril_Additionnel$ https://%{HTTP_HOST}/amont/calculateur-baril-additionnel [R=308,END,NE]
 
-# /enerconseils/conseil /ingenierie-services#conseil 308!
-RewriteRule ^enerconseils/conseil$ https://%{HTTP_HOST}/ingenierie-services#conseil [R=308,END,NE]
+# /enerconseils/conseil /stim/ingenierie#conseil 308!
+RewriteRule ^enerconseils/conseil$ https://%{HTTP_HOST}/stim/ingenierie#conseil [R=308,END,NE]
 
-# /enerconseils/audits /ingenierie-services#audits 308!
-RewriteRule ^enerconseils/audits$ https://%{HTTP_HOST}/ingenierie-services#audits [R=308,END,NE]
+# /enerconseils/audits /stim/ingenierie#audits 308!
+RewriteRule ^enerconseils/audits$ https://%{HTTP_HOST}/stim/ingenierie#audits [R=308,END,NE]
 
-# /enerconseils/esg /ingenierie-services#esg 308!
-RewriteRule ^enerconseils/esg$ https://%{HTTP_HOST}/ingenierie-services#esg [R=308,END,NE]
+# /enerconseils/esg /stim/ingenierie#esg 308!
+RewriteRule ^enerconseils/esg$ https://%{HTTP_HOST}/stim/ingenierie#esg [R=308,END,NE]
 
-# /enerconseils/conseil-en /engineering-services-en#conseil 308!
-RewriteRule ^enerconseils/conseil\-en$ https://%{HTTP_HOST}/engineering-services-en#conseil [R=308,END,NE]
+# /enerconseils/conseil-en /stim/ingenierie-en#conseil 308!
+RewriteRule ^enerconseils/conseil\-en$ https://%{HTTP_HOST}/stim/ingenierie-en#conseil [R=308,END,NE]
 
-# /enerconseils/audits-en /engineering-services-en#audits 308!
-RewriteRule ^enerconseils/audits\-en$ https://%{HTTP_HOST}/engineering-services-en#audits [R=308,END,NE]
+# /enerconseils/audits-en /stim/ingenierie-en#audits 308!
+RewriteRule ^enerconseils/audits\-en$ https://%{HTTP_HOST}/stim/ingenierie-en#audits [R=308,END,NE]
 
-# /enerconseils/esg-en /engineering-services-en#esg 308!
-RewriteRule ^enerconseils/esg\-en$ https://%{HTTP_HOST}/engineering-services-en#esg [R=308,END,NE]
+# /enerconseils/esg-en /stim/ingenierie-en#esg 308!
+RewriteRule ^enerconseils/esg\-en$ https://%{HTTP_HOST}/stim/ingenierie-en#esg [R=308,END,NE]
 
 # /greentech/hseq-en /transition-energetique-en#hseq 308!
 RewriteRule ^greentech/hseq\-en$ https://%{HTTP_HOST}/transition-energetique-en#hseq [R=308,END,NE]
@@ -1250,11 +1265,11 @@ RewriteRule ^pole\-greentech\-en$ https://%{HTTP_HOST}/transition-energetique-en
 # /pole-greentech-en.html /transition-energetique-en 308!
 RewriteRule ^pole\-greentech\-en\.html$ https://%{HTTP_HOST}/transition-energetique-en [R=308,END,NE]
 
-# /pole-enerconseils-en /engineering-services-en 308!
-RewriteRule ^pole\-enerconseils\-en$ https://%{HTTP_HOST}/engineering-services-en [R=308,END,NE]
+# /pole-enerconseils-en /stim/ingenierie-en 308!
+RewriteRule ^pole\-enerconseils\-en$ https://%{HTTP_HOST}/stim/ingenierie-en [R=308,END,NE]
 
-# /pole-enerconseils-en.html /engineering-services-en 308!
-RewriteRule ^pole\-enerconseils\-en\.html$ https://%{HTTP_HOST}/engineering-services-en [R=308,END,NE]
+# /pole-enerconseils-en.html /stim/ingenierie-en 308!
+RewriteRule ^pole\-enerconseils\-en\.html$ https://%{HTTP_HOST}/stim/ingenierie-en [R=308,END,NE]
 
 # /tchadium-en /aval/reseau-en 308!
 RewriteRule ^tchadium\-en$ https://%{HTTP_HOST}/aval/reseau-en [R=308,END,NE]
