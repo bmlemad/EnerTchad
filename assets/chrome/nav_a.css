@@ -1,6 +1,6 @@
 @layer verre,et-glass;
 .nx-util{
-  transition:margin-top .32s var(--ease),opacity .25s var(--ease)}
+  transition:margin-top .3s var(--ease),opacity .2s var(--ease)}
 .nx-util-in{display:flex;justify-content:flex-end;align-items:center;gap:20px;
   height:38px;padding:0 var(--gut);max-width:var(--max);margin:0 auto;font-size:var(--et-fs-12,.75rem)}
 .nx-util-in>a{color:var(--muted);text-decoration:none;transition:color .2s}
@@ -18,7 +18,7 @@
 .nx-mega{position:absolute;top:calc(100% + 10px);left:0;min-width:680px;max-width:min(90vw,780px);border:1px solid var(--hair);border-radius:18px;
   box-shadow:0 44px 90px -34px rgba(0,0,0,.9);padding:20px;z-index:60;
   opacity:0;visibility:hidden;transform:translateY(8px);
-  transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;
+  transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;
   display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 24px}
 @media(min-width:1241px){
   /* lot 20 : plus d'ouverture au simple focus (:focus-within) ; clic, Entree, Espace ou fleche bas */
@@ -63,7 +63,7 @@ body.nx-clear .hero{padding-top:72px}
   .nx .nav-trigger{font-family:var(--fd);font-weight:700;font-size:var(--et-fs-17,1.0625rem);padding:16px 10px}
   .nx-mega{position:static;min-width:0;max-width:none;display:none;opacity:1;visibility:visible;
     transform:none;border:0;border-radius:0;box-shadow:none;padding:2px 10px 16px}
-  .nav-item.open .nx-mega{display:block;animation:nxIn .28s var(--ease)}.nx-col .nxh{margin:12px 0 4px;padding-bottom:0;border-bottom:0;min-height:44px;display:flex;align-items:center}
+  .nav-item.open .nx-mega{display:block;animation:nxIn .3s var(--ease)}.nx-col .nxh{margin:12px 0 4px;padding-bottom:0;border-bottom:0;min-height:44px;display:flex;align-items:center}
   .nx-col a{padding:9px 0}
   .nx-col a strong{font-size:var(--et-fs-16,1rem)}
   .nx-feat{display:none}
@@ -96,12 +96,12 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 .nx .nx-mega::before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;border-radius:2px;
  background:linear-gradient(90deg,transparent,rgba(219,174,74,.75),rgba(194,146,46,.3),transparent)}
 .nx .nx-col .nxh{color:#DBAE4A;border-bottom-color:rgba(219,174,74,.22)}
-.nx .nx-col a{position:relative;padding:9px 26px 9px 12px;transition:background .16s,transform .16s}
+.nx .nx-col a{position:relative;padding:9px 26px 9px 12px;transition:background .15s,transform .15s}
 .nx .nx-col a::after{content:"\2192";position:absolute;right:12px;top:50%;translate:0 -50%;opacity:0;
- color:#DBAE4A;font-size:var(--et-fs-13,.8125rem);transition:opacity .16s,right .16s}
+ color:#DBAE4A;font-size:var(--et-fs-13,.8125rem);transition:opacity .15s,right .15s}
 .nx .nx-col a:hover{background:rgba(255,255,255,.055);transform:translateX(2px)}
 .nx .nx-col a:hover::after{opacity:1;right:8px}
-.nx .nx-col a strong{transition:color .16s}
+.nx .nx-col a strong{transition:color .15s}
 .nx .nx-col a:hover strong{color:#F3D9A0}
 .nx .nx-feat{border:1px solid rgba(219,174,74,.28);transition:border-color .2s,transform .2s;
  background-image:linear-gradient(165deg,rgba(46,134,222,.16),rgba(8,14,25,.9)),
@@ -1077,7 +1077,7 @@ html.et-plight #nav .logo-img{background-image:url("data:image/svg+xml,%3Csvg%20
 
 /* Feuille Activités de la barre mobile : panneau centré (17 oct. 2026) */
 #nezDim{position:fixed;inset:0;z-index:9998;background:rgba(5,12,22,.55)}
-#nezSheet{position:fixed;left:50%;z-index:9999;width:min(calc(100vw - 24px),420px);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--et-glass-solid,#ffffff);color:var(--et-glass-ink,#0a1a2f);box-shadow:0 18px 48px rgba(0,0,0,.35);border:1px solid rgba(201,162,74,.35);transform:translate(-50%,-50%);animation:nzs .18s ease-out;outline:0}
+#nezSheet{position:fixed;left:50%;z-index:9999;width:min(calc(100vw - 24px),420px);display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--et-glass-solid,#ffffff);color:var(--et-glass-ink,#0a1a2f);box-shadow:0 18px 48px rgba(0,0,0,.35);border:1px solid rgba(201,162,74,.35);transform:translate(-50%,-50%);animation:nzs .2s ease-out;outline:0}
 #nezDim[hidden],#nezSheet[hidden]{display:none}
 @keyframes nzs{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
 @media(prefers-reduced-motion:reduce){#nezSheet{animation:none}}
@@ -1125,11 +1125,11 @@ html:not(:has(link#premium-chrome)) #nav.nx .nx-bar{background:transparent!impor
    n’étaient que dans x_00bf8a1c8438.css et c_c79b7a1d9fec.css, absentes de ces pages. nav_a.css est chargé
    par toutes les pages qui ont la recherche ; les règles y sont recopiées telles quelles. */
 
-.cmdk-panel{animation:ckIn .18s cubic-bezier(.2,.8,.2,1)}
+.cmdk-panel{animation:ckIn .2s cubic-bezier(.2,.7,.2,1)}
 @keyframes ckIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
 .ck-k{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;padding:0 5px;margin-right:3px;border:1px solid var(--hair);border-radius:5px;background:rgba(255,255,255,.04);font-size:0.6875rem;color:#C4D0E2}
 .cmdk-group{font-family:var(--fm);font-size:0.6875rem;letter-spacing:.14em;text-transform:uppercase;color:#8EA0BC;padding:12px 14px 5px}
-.cmdk-item{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:11px;text-decoration:none;border:1px solid transparent;transition:background .14s,border-color .14s}
+.cmdk-item{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:11px;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s}
 .cmdk-item .ci-ic{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(90,167,240,.10);color:var(--blue-l)}
 .cmdk-item .ci-tx{min-width:0}
 .cmdk-item .ci-t{font-family:var(--fd);font-size:var(--et-fs-15,.9375rem);color:var(--cream);display:block;line-height:1.25}
@@ -1137,7 +1137,7 @@ html:not(:has(link#premium-chrome)) #nav.nx .nx-bar{background:transparent!impor
 .cmdk-item.on{background:rgba(90,167,240,.13);border-color:rgba(90,167,240,.32)}
 .cmdk-item.on .ci-t{color:var(--et-white,#fff)}
 .cmdk-item.on .ci-ic{background:rgba(232,195,106,.16);color:var(--gold-l)}
-.cmdk-item .ci-go{margin-left:auto;color:var(--gold-l);opacity:0;transform:translateX(-4px);transition:.16s}
+.cmdk-item .ci-go{margin-left:auto;color:var(--gold-l);opacity:0;transform:translateX(-4px);transition:.15s}
 .cmdk-item.on .ci-go{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.cmdk-panel{animation:none}.cmdk-item,.cmdk-item .ci-go{transition:none}}
 

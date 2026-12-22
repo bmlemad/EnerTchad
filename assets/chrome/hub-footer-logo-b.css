@@ -91,7 +91,7 @@ body::after{
   border:1px solid var(--g-brd-str)!important;
   -webkit-backdrop-filter:saturate(170%) blur(16px);backdrop-filter:saturate(170%) blur(16px);
   box-shadow:var(--g-spec), 0 8px 24px rgba(0,0,0,.34)!important;
-  transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s;
 }
 .btn:hover{transform:translateY(-2px)}
 

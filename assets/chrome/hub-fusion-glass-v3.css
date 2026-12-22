@@ -190,7 +190,7 @@ html.et-jlight .rootland::after{
    Le confort 44 px ne s'applique qu'aux pointeurs grossiers : l'esthetique
    souris reste inchangee. */
 a.glm-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){
-  transition:border-color .2s,transform .25s var(--ease,ease),box-shadow .25s!important;
+  transition:border-color .2s,transform .2s var(--ease,ease),box-shadow .2s!important;
 }
 a.glm-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):hover{
   border-color:var(--gold-l,var(--et-gold-brand,#E8C36A))!important;

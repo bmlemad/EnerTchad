@@ -85,7 +85,7 @@ p{line-height:1.68}
   backdrop-filter:blur(16px) saturate(130%);
 }
 .hpcard,.hxi-card,.sc-card,.hncard{
-  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s!important;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s!important;
 }
 .hpcard:hover,.hxi-card:hover,.sc-card:hover,.hncard:hover{
   transform:translateY(-7px)!important;
@@ -106,7 +106,7 @@ main>section:not(.hero){padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(6
 
 /* buttons */
 a.btn,a.button,.btn-shop,.cta,.hero a[href]{
-  transition:transform .22s ease,box-shadow .22s ease,background .22s ease!important;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
 }
 a.btn:hover,a.button:hover,.btn-shop:hover,.cta:hover{
   transform:translateY(-2px);
@@ -114,7 +114,7 @@ a.btn:hover,a.button:hover,.btn-shop:hover,.cta:hover{
 }
 
 /* timeline */
-.j640-i{transition:transform .25s ease}
+.j640-i{transition:transform .2s ease}
 .j640-i:hover{transform:translateX(5px)}
 .j640-i[data-e="prochain"] b{color:var(--et-gold)}
 

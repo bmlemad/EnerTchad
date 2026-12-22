@@ -424,9 +424,9 @@ html.et-jlight #nav.nav:not(.scrolled)::after{content:none!important}
 #homeFab:not(.show){visibility:hidden}
 #secrail:not(.show) a{visibility:hidden}
 @media (prefers-reduced-motion:no-preference){
-#ckn:not(.show){transition:transform .45s var(--ease,ease),visibility 0s linear .45s}
+#ckn:not(.show){transition:transform .4s var(--ease,ease),visibility 0s linear .45s}
 #homeFab:not(.show){transition:opacity .3s var(--ease,ease),transform .3s var(--ease,ease),border-color .2s,background .2s,visibility 0s linear .3s}
-#secrail:not(.show):not(#z1):not(#z2) a{transition:opacity .5s var(--ease,ease) calc(var(--d,0)*.07s),transform .5s var(--ease,ease) calc(var(--d,0)*.07s),border-color .25s,background .25s,box-shadow .25s,color .25s,visibility 0s linear calc(.5s + var(--d,0)*.07s)}
+#secrail:not(.show):not(#z1):not(#z2) a{transition:opacity .55s var(--ease,ease) calc(var(--d,0)*.07s),transform .55s var(--ease,ease) calc(var(--d,0)*.07s),border-color .2s,background .2s,box-shadow .2s,color .2s,visibility 0s linear calc(.5s + var(--d,0)*.07s)}
 }
 /* Ch717 - mobile : la barre d onglets fixe du bas (#nezBar, 61 px, jusqu a 768 px) et les boutons flottants poses au-dessus (theme, haut de page :
    118 px depuis le bas) recouvraient l element focalise au clavier quand le navigateur l amenait en bas d ecran ; marge de defilement basse reservee. */

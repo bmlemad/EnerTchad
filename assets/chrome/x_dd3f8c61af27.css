@@ -83,7 +83,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
 #preloader:not(#_):not(#__){position:fixed;inset:0;z-index:9999;pointer-events:none}
 /* et le voile doit s'effacer des que le script le marque « done » : sans cette
    regle il restait opaque une seconde et demie par-dessus la page. */
-#preloader.done:not(#_):not(#__){opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+#preloader.done:not(#_):not(#__){opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
 
 /* Ch332 : les pastilles de pole du pied de page tiraient leur teinte des
    variables de theme de chaque page — quatre familles de feuilles, quatre

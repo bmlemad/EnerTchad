@@ -142,7 +142,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 #main-content.et-home.hm-review .hm-route summary::-webkit-details-marker{display:none}
 #main-content.et-home.hm-review .hm-route summary::before{content:counter(hm-route,decimal-leading-zero);font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;color:var(--hm-accent);font-variant-numeric:tabular-nums}
 #main-content.et-home.hm-review .hm-route h3{font-size:1.2rem;margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#main-content.et-home.hm-review .hm-route h3::after{content:"+";font-weight:400;color:var(--hm-muted);transition:transform .25s ease}
+#main-content.et-home.hm-review .hm-route h3::after{content:"+";font-weight:400;color:var(--hm-muted);transition:transform .2s ease}
 #main-content.et-home.hm-review .hm-route details[open] h3::after{transform:rotate(45deg)}
 #main-content.et-home.hm-review .hm-route .hm-tag{font-size:var(--et-fs-13,.8125rem);color:var(--hm-muted);margin:0}
 #main-content.et-home.hm-review .hm-route li.hm-now .hm-tag{color:var(--hm-accent);font-weight:600}
@@ -362,7 +362,7 @@ body.hm #vision#vision h2,body.hm #impact#impact h2,body.hm #impact#impact h3,bo
 body.hm #vision#vision .hm-lead,body.hm #impact#impact .hm-lead,body.hm #contact-accueil#contact-accueil .hm-lead,body.hm #impact#impact li p{color:var(--hv-soft)}
 body.hm #vision#vision a,body.hm #impact#impact a,body.hm #contact-accueil#contact-accueil a,body.hm #chaine#chaine a{color:var(--hv-txt)}
 body.hm #vision#vision .hm-eyebrow,body.hm #impact#impact .hm-eyebrow,body.hm #contact-accueil#contact-accueil .hm-eyebrow,body.hm #chaine#chaine .hm-eyebrow,body.hm #chaine#chaine .hm-seg-k,body.hm #impact#impact .hm-flag{color:var(--hv-gold)}
-body.hm #vision#vision .hm-brief>div,body.hm #impact#impact .hm-impact>li{border-radius:18px;padding:26px;background-image:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .35s ease,border-color .35s ease}
+body.hm #vision#vision .hm-brief>div,body.hm #impact#impact .hm-impact>li{border-radius:18px;padding:26px;background-image:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .3s ease,border-color .3s ease}
 /* Cartes Impact en verre : la grille heritee des blocs a plat avait un ecart de rangee nul, les cartes empilees se touchaient */
 body.hm #impact#impact .hm-impact{row-gap:24px}
 @media (max-width:520px){body.hm #impact#impact .hm-impact{row-gap:16px}}
@@ -371,7 +371,7 @@ body.hm #vision#vision .hm-brief dd{color:var(--hv-gold)}
 body.hm #vision#vision .hm-brief dt{color:var(--hv-soft)}
 /* Activités : chaque segment sur sa scène, le texte dans un verre flottant */
 body.hm #chaine#chaine{background-image:linear-gradient(var(--hv-ink),var(--hv-ink))}
-body.hm #chaine#chaine .hm-seg{position:relative;min-height:520px;border-radius:28px;overflow:hidden;background-image:linear-gradient(var(--hv-ink),var(--hv-ink));border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:flex-end;transition:transform .35s ease,border-color .35s ease}
+body.hm #chaine#chaine .hm-seg{position:relative;min-height:520px;border-radius:28px;overflow:hidden;background-image:linear-gradient(var(--hv-ink),var(--hv-ink));border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s ease,border-color .3s ease}
 body.hm #chaine#chaine .hm-seg .et-seg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
 body.hm #chaine#chaine .hm-seg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,13,24,.05) 35%,rgba(7,13,24,.78) 100%)}
 body.hm #chaine#chaine .hm-seg .hm-seg-body{position:relative;z-index:1;margin:14px;border-radius:18px;padding:22px;background-image:linear-gradient(rgba(8,14,26,.5),rgba(8,14,26,.5));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.14)}
