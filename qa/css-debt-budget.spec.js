@@ -35,6 +35,11 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // failures; shared allowances and other ceilings remain unchanged. Portrait changes
 // add 52 minified stylesheet bytes, no important declarations or ID chains.
 const budgets = [
+  // 22 décembre 2026 (choix du DG : « Reposer à la mesure »). Le bloc du contrat partagé (data-et-design-system) repasse sous
+  // son allocation (4 769 octets sur 4 800 : jetons --et-fs-* et --et-c-* déplacés dans premium-chrome.css). Les plafonds que
+  // ce dépassement masquait étaient eux aussi dépassés, surtout par les lots de design validés du 17 au 21 décembre (couche
+  // verre-2026 : 117 → 263 !important ; premium-chrome +26, home-2026 +20, ar-nav +14). Reposés à la mesure de l'export, sans marge,
+  // sur ces seules cases : / !important 2716→2878 ; / octets 144890→161689 ; /index-en !important 2716→2878 ; /index-en octets 145094→161929 ; /amont/ !important 3304→3437 ; /amont/ octets 162239→173204 ; /petrochimie/raffinage !important 3531→3681 ; /petrochimie/raffinage octets 227735→244150 ; /carrieres !important 3544→3694 ; /carrieres octets 237572→253987 ; /contact !important 3242→3414 ; /carnets !important 3119→3252 ; /carnets octets 176972→185264 ; /journal-criblage-eor !important 2276→2409 ; /journal-criblage-eor octets 164950→175294 ; /atlas/ !important 3134→3268 ; /atlas/ :not(#…) 19578→19642 ; /atlas/ octets 197232→212399 ; /boutique/ !important 2950→3083 ; /boutique/ :not(#…) 18832→18896 ; /boutique/ octets 145314→161424 ; /ar-societe !important 2545→2726 ; /ar-societe :not(#…) 21958→22260 ; /ar-societe octets 103059→123486.
   // 15 décembre 2026 (DG : « corrige ») : 8 cases hors plafond sur le site en ligne. Mesure de l'export de main contre celui
   // de ecc9ec2 (#637, dernière pose), attribuée bloc par bloc :
   // - style essentiel écrit dans la page (data-et-crit) : règles des téléphones étroits (#668), +600 à +3 997 octets selon la page ;
@@ -113,8 +118,8 @@ const budgets = [
   // invisibles ; sans JavaScript, les deux accueils restaient vides sous le héros. Bloc <noscript><style id="et-reveal-noscript">,
   // 90 octets, lu par ce budget dans le source mais appliqué seulement sans JavaScript : plafonds des deux accueils relevés de 90 octets.
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
-  ['/', 2716, 10162, 144890, 44], // lot 106-A : accueil refondu (mesure du 8 novembre 2026, hors contrat de design)
-  ['/index-en', 2716, 10164, 145094, 44], // lot 106-B : accueil EN refondu (mesure du 8 novembre 2026, hors contrat de design)
+  ['/', 2878, 10162, 161689, 44], // lot 106-A : accueil refondu (mesure du 8 novembre 2026, hors contrat de design)
+  ['/index-en', 2878, 10164, 161929, 44], // lot 106-B : accueil EN refondu (mesure du 8 novembre 2026, hors contrat de design)
   // Lot 113 (10 novembre 2026, décision du DG) : direction immersive, phase B ; scène « conviction » des pôles posée au build par
   // lib/immersif-poles.js : +7 !important (verre, texte clair, hauteur de la photo ; couche et-verre) et +1 943 octets de CSS en ligne.
   // Lot 145 (17 novembre 2026, décision du DG après mesure, registre 1442) : les 9 pages ci-dessous dépassaient depuis les lots décidés
@@ -148,20 +153,20 @@ const budgets = [
   // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
   // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
-  ['/amont/', 3304, 21327, 162239, 40],
-  ['/petrochimie/raffinage', 3531, 22614, 227735, 40],
-  ['/carrieres', 3544, 22680, 237572, 40],
+  ['/amont/', 3437, 21327, 173204, 40],
+  ['/petrochimie/raffinage', 3681, 22614, 244150, 40],
+  ['/carrieres', 3694, 22680, 253987, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3242, 22047, 205939, 40],
-  ['/carnets', 3119, 19667, 176972, 40],
-  ['/journal-criblage-eor', 2276, 10646, 164950, 40],
-  ['/atlas/', 3134, 19578, 197232, 46],
-  ['/boutique/', 2950, 18832, 145314, 40],
+  ['/contact', 3414, 22047, 205939, 40],
+  ['/carnets', 3252, 19667, 185264, 40],
+  ['/journal-criblage-eor', 2409, 10646, 175294, 40],
+  ['/atlas/', 3268, 19642, 212399, 46],
+  ['/boutique/', 3083, 18896, 161424, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
   // Cette page ne charge pas home-2026.css ; la correction des accueils ne modifie pas cette mesure.
-  ['/ar-societe', 2545, 21958, 103059, 40],
+  ['/ar-societe', 2726, 22260, 123486, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;
