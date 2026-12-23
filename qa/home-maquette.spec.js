@@ -1,11 +1,12 @@
 const {test, expect} = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
+// 23 déc. 2026 (QA de la home, texte validé par le DG) : le bouton principal du héros mène à la distribution, cœur de métier.
 const cases = [
-  ['fr', '/', '/stim/ingenierie#ingenierie', '/boutique/clients#industriels',
+  ['fr', '/', '/aval/', '/boutique/clients#industriels',
     '/gouvernance', '/groupe#modele-integre', ['/amont/', '/intermediaire/', '/petrochimie/', '/aval/', '/stim/'], '/carnets'],
-  ['en', '/index-en', '/stim/ingenierie-en#ingenierie', '/boutique/en/clients#industriels',
+  ['en', '/index-en', '/aval-en', '/boutique/en/clients#industriels',
     '/gouvernance-en', '/groupe-en#modele-integre', ['/amont-en', '/intermediaire-en', '/petrochimie-en', '/aval-en', '/stim-en'], '/carnets-en'], // 21 déc. 2026 : cinquième carte = STIM SA
-  ['ar', '/ar', '/stim/ingenierie#ingenierie', '/ar-aval#industriels',
+  ['ar', '/ar', '/ar-aval', '/ar-aval#industriels',
     '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/stim/ingenierie'], '/carnets']
 ];
 

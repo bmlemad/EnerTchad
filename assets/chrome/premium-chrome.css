@@ -37,9 +37,10 @@
   @media(min-width:481px) and (max-width:760px) {
     #nav.nx #mLang {display:inline-flex!important}
   }
+  /* 23 décembre 2026 (QA de la home) : à 320 px, logo + 3 boutons dépassaient de 2 px ; écarts resserrés sous 481 px. */
   @media(max-width:480px) {
-    #nav.nx .nav-cta {flex:0 0 auto;gap:6px!important}
-    #nav.nx .nav-in.nx-bar {gap:8px!important}
+    #nav.nx .nav-cta {flex:0 0 auto;gap:4px!important}
+    #nav.nx .nav-in.nx-bar {gap:0!important}
     #nav.nx #navSearch,#nav.nx #navTog {flex:0 0 44px!important;width:44px;min-width:44px}
   }
   #nav .nx-resource-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

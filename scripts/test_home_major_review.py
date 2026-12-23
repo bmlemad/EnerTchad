@@ -44,7 +44,7 @@ class HomepageReview(unittest.TestCase):
   self.assertIn('Newly incorporated company · no oil asset in operation' if en else 'Société nouvellement constituée · aucun actif pétrolier en exploitation',main)
   self.assertIn('Target published · not measured' if en else 'Cible publiée · non mesurée',main)
   self.assertGreaterEqual(main.count('im-status-vise'),9)
-  self.assertIn('prix homologué' if not en else 'approved price',main)  # 14 déc. 2026 : prix homologué partout
+  self.assertIn('prix officiel' if not en else 'official price',main)  # 14 déc. 2026 : prix homologué partout ; 23 déc. 2026 : vocabulaire public « prix officiel » (DG, 20 déc.)
   # refonte du 23 novembre 2026 (maquette validée par le DG) : sept sections — les six blocs plus « Actualités » —, dans l'ordre
   self.assertEqual(re.findall(r'<section id="([^"]+)"',main),[x[4:-1] for x in NEW_ORDER])
   # contact : quatre sorties, dont le besoin professionnel et le formulaire
