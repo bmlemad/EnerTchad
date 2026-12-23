@@ -63,12 +63,13 @@ for (const path of ['/', '/transition-energetique/', '/intermediaire/collecte', 
     await page.waitForTimeout(1200);
     const found = await page.locator(ACTIONS).evaluateAll(els => els.filter(e => e.getBoundingClientRect().width).map(e => {
       const s = getComputedStyle(e), r = e.getBoundingClientRect();
-      return { text: e.textContent.trim().slice(0, 40), radius: s.borderTopLeftRadius, height: Math.round(r.height), bg: s.backgroundColor };
+      return { text: e.textContent.trim().slice(0, 40), radius: s.borderTopLeftRadius, height: Math.round(r.height), bg: s.backgroundColor, medium: e.matches('.mod-preview') };
     }));
     expect(found.length, path + ' has action buttons').toBeGreaterThan(0);
     for (const b of found) {
       expect(b.radius, `${path} «${b.text}» radius`).toBe('0px');
-      expect(b.height, `${path} «${b.text}» height`).toBeGreaterThanOrEqual(56);
+      // 22 déc. 2026 : « Aperçu PDF » (.mod-preview) est le bouton de taille moyenne de la fiche Bouton (44 px) ; les autres, 56 px.
+      expect(b.height, `${path} «${b.text}» height`).toBeGreaterThanOrEqual(b.medium ? 44 : 56);
       expect(['rgb(217, 181, 103)', 'rgb(21, 95, 168)', 'rgb(201, 162, 39)', 'rgb(23, 38, 56)'], `${path} «${b.text}» colour`).not.toContain(b.bg);
       expect(b.text, `${path} «${b.text}» arrow`).not.toMatch(/[→]$/);
     }

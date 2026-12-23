@@ -14,7 +14,7 @@ for (const width of [320, 1440]) {
       if (route.startsWith('/technologies/outils')) await page.locator('button[data-app="basins"]').click();
       // Some Atlas maps intentionally live in expandable editorial chapters.
       for (const detail of await page.locator('details:has(.et-map)').all()) {
-        if (!(await detail.getAttribute('open'))) await detail.locator(':scope > summary').click();
+        if (!(await detail.evaluate(d => d.open))) await detail.locator(':scope > summary').click(); // 22 déc. 2026 : le cadastre est ouvert à l'arrivée depuis #763 ; « open » vaut "", qu'un test de vérité prenait pour fermé
       }
       const maps = page.locator('[data-et-map]');
       expect(await maps.count()).toBeGreaterThan(0);
