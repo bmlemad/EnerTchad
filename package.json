@@ -12,7 +12,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "html-react-parser": "5.2.7",
+    "html-react-parser": "6.1.13",
     "next": "16.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
