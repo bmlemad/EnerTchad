@@ -185,32 +185,22 @@
   }
 })();
 
-/* Flux de distribution interactif (EN) : clic etage -> panneau detail */
+/* Flux de distribution interactif (EN) : clic etage -> panneau detail.
+   23 decembre 2026 (epuration du vocabulaire, accord du DG) : le panneau reprend le titre et le texte du bouton,
+   ceux de la page ; les anciens textes du script (stations-hubs, modele DODO, prix ARSAT) sont retires. */
 (function(){
-  const data=[
-    {c:'var(--gold)',cl:'var(--gold-l)',t:'Supply & depot',
-     d:"At launch, supply relies on regional imports of finished products; our modular mini-refineries will take over in time. Fuel is stored in one-hectare hub-depots (N’Djamena, Moundou, Abéché): buy at the right time, smooth out shortages and hold a stable price.",
-     tags:['Regional imports at launch','Mini-refineries in time','Hub-depots','30-day autonomy']},
-    {c:'var(--blue)',cl:'var(--blue-l)',t:'Hub stations & satellites',
-     d:"Each hub-depot supplies a network of satellite stations in its area in bulk. Retail sales (petrol, diesel, LPG, kerosene), services and lubricants, at the same ARSAT-approved price nationwide. A DODO model for capital-light growth.",
-     tags:['ARSAT-approved price','DODO model','LPG & services','Single brand']},
-    {c:'var(--amber)',cl:'var(--amber-l)',t:'Mobile station',
-     d:"Where a fixed station doesn’t exist, or runs dry, the containerised mobile station takes over; mobilisation time to be confirmed. Autonomous site power, IoT remote monitoring, ATEX-certified — it extends the network to mines, worksites, humanitarian camps and rural communities.",
-     tags:['Mobilisation time to be confirmed','Autonomous site power','ATEX Zone 1','Anti-shortage']},
-    {c:'var(--green)',cl:'var(--green-l)',t:'End customer & B2B',
-     d:"The last link: households and professional customers (fleets, mines, construction, NGOs, agribusiness). The relationship is digitalised — the NRJ+ loyalty card, the Mon Espace app, fleet cards, bulk delivery and eBoutique — to build loyalty and simplify purchasing.",
-     tags:['NRJ+ card','Mon Espace app','B2B fleet cards','eBoutique']}
-  ];
+  const colors=['var(--gold)','var(--blue)','var(--amber)','var(--green)'];
   const btns=[...document.querySelectorAll('.dist-btn')];
   const panel=document.getElementById('dist-detail');
   if(!btns.length||!panel)return;
   const ttl=document.getElementById('dd-title'),txt=document.getElementById('dd-text'),tagWrap=document.getElementById('dd-tags');
   function select(i){
-    const d=data[i];
-    panel.style.borderLeftColor=d.c;
-    ttl.textContent=d.t; txt.textContent=d.d;
-    tagWrap.innerHTML=d.tags.map(t=>`<span style="font-family:var(--fm);font-size:.75rem;color:${d.cl};border:1px solid ${d.cl};opacity:.9;padding:4px 10px;border-radius:999px">${t}</span>`).join('');
-    btns.forEach((b,j)=>{b.style.transform=j===i?'translateY(-4px)':'none';b.style.boxShadow=j===i?'0 8px 24px rgba(0,0,0,.3)':'none';});
+    const b=btns[i],t=b.querySelector('strong'),d=b.querySelector('p');
+    panel.style.borderLeftColor=colors[i%colors.length];
+    if(ttl&&t)ttl.textContent=t.textContent;
+    if(txt&&d)txt.textContent=d.textContent;
+    if(tagWrap)tagWrap.textContent='';
+    btns.forEach((x,j)=>{x.style.transform=j===i?'translateY(-4px)':'none';x.style.boxShadow=j===i?'0 8px 24px rgba(0,0,0,.3)':'none';});
   }
   btns.forEach((b,i)=>{b.addEventListener('click',()=>select(i));});
   select(0);

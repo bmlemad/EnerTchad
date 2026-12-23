@@ -445,32 +445,22 @@ Envoyé depuis enertchad.com / EnerTchad`;
   calc();
 })();
 
-/* Flux de distribution interactif : clic étage -> panneau détail */
+/* Flux de distribution interactif : clic etage -> panneau detail.
+   23 decembre 2026 (epuration du vocabulaire, accord du DG) : le panneau reprend le titre et le texte du bouton,
+   ceux de la page ; les anciens textes du script (stations-hubs, modele DODO, prix ARSAT) sont retires. */
 (function(){
-  const data=[
-    {c:'var(--gold)',cl:'var(--gold-l)',t:'Approvisionnement & dépôt',
-     d:"Au lancement, l’approvisionnement repose sur l’import régional de produits finis\u00A0; nos mini-raffineries modulaires prendront le relais à terme. Le carburant est stocké dans des hubs-dépôts d’un hectare (N’Djamena, Moundou, Abéché)\u00A0: acheter au bon moment, lisser les ruptures, tenir un prix stable.",
-     tags:['Import régional au lancement','Mini-raffineries à terme','Hubs-dépôts','Autonomie 30 j']},
-    {c:'var(--blue)',cl:'var(--blue-l)',t:'Stations-hubs & satellites',
-     d:"Chaque hub-dépôt approvisionne en gros un réseau de stations satellites de sa zone. Vente au détail (essence, gasoil, GPL, lampant), services et lubrifiants, au prix homologué ARSAT, selon le barème officiel. Modèle DODO pour une croissance capital-légère.",
-     tags:['Prix ARSAT','Modèle DODO','GPL & services','Marque unique']},
-    {c:'var(--amber)',cl:'var(--amber-l)',t:'Station mobile',
-     d:"Là où une station fixe n’existe pas ou tombe en rupture, la station mobile conteneurisée prend le relais ; délai de mobilisation à confirmer. Énergie de site autonome, télésurveillance IoT, certifiée ATEX — elle prolonge le réseau vers mines, chantiers, camps humanitaires et communautés rurales.",
-     tags:['Délai de mobilisation à confirmer','Énergie de site autonome','ATEX Zone 1','Anti-pénurie']},
-    {c:'var(--green)',cl:'var(--green-l)',t:'Client final & B2B',
-     d:"Le dernier maillon\u00A0: particuliers et clients professionnels (flottes, mines, BTP, ONG, agro-industrie). La relation est digitalisée — carte de fidélité NRJ+, application Mon Espace, cartes flotte, livraison en vrac et eBoutique — pour fidéliser et simplifier l’achat.",
-     tags:['Carte NRJ+','App Mon Espace','Cartes flotte B2B','eBoutique']}
-  ];
+  const colors=['var(--gold)','var(--blue)','var(--amber)','var(--green)'];
   const btns=[...document.querySelectorAll('.dist-btn')];
   const panel=document.getElementById('dist-detail');
   if(!btns.length||!panel)return;
   const ttl=document.getElementById('dd-title'),txt=document.getElementById('dd-text'),tagWrap=document.getElementById('dd-tags');
   function select(i){
-    const d=data[i];
-    panel.style.borderLeftColor=d.c;
-    ttl.textContent=d.t; txt.textContent=d.d;
-    tagWrap.innerHTML=d.tags.map(t=>`<span style="font-family:var(--fm);font-size:.75rem;color:${d.cl};border:1px solid ${d.cl};opacity:.9;padding:4px 10px;border-radius:999px">${t}</span>`).join('');
-    btns.forEach((b,j)=>{b.style.transform=j===i?'translateY(-4px)':'none';b.style.boxShadow=j===i?'0 8px 24px rgba(0,0,0,.3)':'none';});
+    const b=btns[i],t=b.querySelector('strong'),d=b.querySelector('p');
+    panel.style.borderLeftColor=colors[i%colors.length];
+    if(ttl&&t)ttl.textContent=t.textContent;
+    if(txt&&d)txt.textContent=d.textContent;
+    if(tagWrap)tagWrap.textContent='';
+    btns.forEach((x,j)=>{x.style.transform=j===i?'translateY(-4px)':'none';x.style.boxShadow=j===i?'0 8px 24px rgba(0,0,0,.3)':'none';});
   }
   btns.forEach((b,i)=>{b.addEventListener('click',()=>select(i));});
   select(0);
