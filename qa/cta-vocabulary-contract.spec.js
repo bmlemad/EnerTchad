@@ -4,11 +4,11 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 
 const cases = [
   ['/', [
-    ['.et-hero a.et-primary[href="/stim/ingenierie#ingenierie"]', 'Découvrir Ingénierie & Services'],
+    ['.et-hero a.et-primary[href="/aval/"]', 'Découvrir la distribution'], // 23 déc. 2026 : héros recentré sur le cœur de métier (DG)
     ['.et-hero a.et-secondary[href="/groupe#modele-integre"]', 'Découvrir le modèle intégré'],
   ]],
   ['/index-en', [
-    ['.et-hero a.et-primary[href="/stim/ingenierie-en#ingenierie"]', 'Explore Engineering & Services'],
+    ['.et-hero a.et-primary[href="/aval-en"]', 'Explore distribution'],
     ['.et-hero a.et-secondary[href="/groupe-en#modele-integre"]', 'Explore the integrated model'],
   ]],
   ['/societe', [
