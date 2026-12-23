@@ -220,7 +220,8 @@ for (const width of [390, 1440]) for (const theme of ['clair', 'sombre']) {
     const panel = page.locator('#investisseurs-accueil .hm-inv');
     const glass = on => on ? 'rgba(255, 255, 255, 0.5)' : 'rgba(10, 18, 32, 0.86)';
     await expect(panel).toHaveCSS('background-color', glass(light));
-    await expect(panel).toHaveCSS('border-top-left-radius', '28px');
+    // 22 déc. 2026 : rayon des panneaux ramené de 28 à 18 px (ombres et arrondis, aperçu validé par le DG, #780).
+    await expect(panel).toHaveCSS('border-top-left-radius', '18px');
     await expect(panel).toHaveCSS('direction', 'rtl');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
 
