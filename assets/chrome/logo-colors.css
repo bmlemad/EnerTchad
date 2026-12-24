@@ -1,6 +1,6 @@
 /* Couleurs du logo dans l'interface — décision du DG du 1er décembre 2026 (maquette 2, « Oui, tout le site »).
- Le bleu du quadrilobe colore les liens de texte et d'action ; les trois couleurs du logo deviennent le code
- des statuts : or = visé, bleu = en cours, vert = fait.
+ Le bleu du quadrilobe colorait les liens de texte et d'action jusqu'au 24 décembre 2026 (voir plus bas) ; les trois
+ couleurs du logo restent le code des statuts : or = visé, bleu = en cours, vert = fait.
  Chaque teinte prend la clarté qui convient au fond, lue sur le texte qui entoure l'élément (couleur relative
  depuis currentColor, c'est-à-dire la couleur héritée du parent) : texte foncé, donc fond clair → teinte foncée ;
  texte clair, donc fond sombre → teinte claire. Contraste mesuré : bleu #1A5FA8 6,1:1 sur crème, #5AA7F0 7,4:1
@@ -8,16 +8,6 @@
  Hors couche : lib/logo-colors.js préfixe chaque sélecteur d'une chaîne de 30 :not(#lcN) (convention du site),
  qui passe devant les règles !important historiques sans couche. Un navigateur sans couleur relative ignore ces
  déclarations et garde les couleurs actuelles. */
-main :is(p, small, td, dd, figcaption, h2, h3) > a:not([class]),
-main a.pp-link,
-main :is(.pp-chips, .pp-syn) a {
-  color: oklch(from currentColor calc(0.484 + 0.226 * clamp(0, (l - 0.6) * 1000, 1)) 0.133 252 / 1) !important;
-  text-decoration-color: currentColor !important;
-}
-/* Variante claire des liens d'action (posée par le gabarit sur les scènes sombres) : toujours le bleu clair. */
-main a.pp-link.pp-link-l { color: var(--et-c-bleu-clair,#5AA7F0) !important; }
-main a.pp-link > span,
-main :is(.pp-chips, .pp-syn) a > span { color: inherit !important; }
 .im-status.im-status-fait {
   color: oklch(from currentColor calc(0.455 + 0.231 * clamp(0, (l - 0.6) * 1000, 1)) 0.135 146 / 1) !important;
   background: rgb(33 138 44 / .14) !important;
@@ -32,3 +22,25 @@ main :is(.pp-chips, .pp-syn) a > span { color: inherit !important; }
   color: oklch(from currentColor calc(0.489 + 0.3 * clamp(0, (l - 0.6) * 1000, 1)) 0.1 84 / 1) !important;
   border-color: #C2922E !important;
 }
+/* et-liens */
+/* 24 décembre 2026 (revue du design, lot 2, choix du DG « Plus de bleu du tout ») : les liens de texte et d'action
+ prennent l'encre du texte qui les entoure (color: inherit, valeur sRGB que lisent les contrôles de contraste), soulignés ;
+ or au survol et au focus (teinte relative à cette encre). Les cartes-liens (carnets, Atlas) et les pastilles de sujets prennent la couleur de leur
+ bloc ; le pied de page suit la même règle. Le bleu reste le code du statut « en cours ». Ces règles vont dans la couche et-liens, déclarée la première de
+ la page par lib/logo-colors.js : en !important, la première couche passe devant toutes les autres, avec ou sans
+ couche (le bleu venait aussi de règles !important en couche, que la chaîne :not(#lcN) ne pouvait pas battre). */
+:is(main, [role="main"]) :is(:is(p, small, td, dd, figcaption, h2, h3, li, aside, .et-map-foot, .et-inline-links, .et-actions, .et-inner, .sec-next, .atlas-footer-links, .atlas-method, .crumb) > a:not([class]), a.pp-link, :is(.pp-chips, .pp-syn) a, a:is(.et-cp-all, .jn-all, .bback, .quote-return, .inline-voie-link, .go, .pgo467, .rublink, .home)),
+[role="main"] :is(a:not([class]), a:is(.glref, .next, .prev)), nav.pgr a {
+  color: inherit !important;
+  text-decoration-color: currentColor !important;
+}
+:is(main, [role="main"]) :is(:is(p, small, td, dd, figcaption, h2, h3, li, aside, .et-map-foot, .et-inline-links, .et-actions, .et-inner, .sec-next, .atlas-footer-links, .atlas-method, .crumb) > a:not([class]), a.pp-link, :is(.pp-chips, .pp-syn) a, a:is(.et-cp-all, .jn-all, .bback, .quote-return, .inline-voie-link, .go, .pgo467, .rublink, .home)):is(:hover, :focus-visible),
+[role="main"] :is(a:not([class]), a:is(.glref, .next, .prev)):is(:hover, :focus-visible), nav.pgr a:is(:hover, :focus-visible) {
+  color: oklch(from currentColor calc(0.5 + 0.3 * clamp(0, (l - 0.6) * 1000, 1)) 0.1 84 / 1) !important;
+}
+:is(main, [role="main"]) a.pp-link.pp-link-l { color: #F1F3F6 !important; }
+:is(main, [role="main"]) :is(a.pp-link, .pp-chips a, .pp-syn a) > span { color: inherit !important; }
+:is(main, [role="main"]) a:is(.jn-art, .jn-lead, .atlas-card, .topic-chip, .sc, .btn-ghost, .cb-btn, .lie560-c),
+:is(#cta-band a.cb-btn, section.lie560 a.lie560-c, .et-soc-foot > a) { color: inherit !important; }
+/* Pied de page : liens et boutons à l'encre du pied (le logo garde ses couleurs). */
+footer.pft :is(a:not(.brand), button) { color: inherit !important; }
