@@ -31,7 +31,24 @@ def run(browser, route, width, theme, motion, kind):
     ctx.route('**/*',intercept)
     page=ctx.new_page()
     errors=[]
+    failed_resources=[]
+    bad_responses=[]
+    console_errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('requestfailed',lambda req:failed_resources.append({
+        'url':req.url,'resourceType':req.resource_type,'failure':req.failure
+    }) if req.url.startswith(BASE+'/') else None)
+    page.on('response',lambda res:bad_responses.append({
+        'url':res.url,'status':res.status,'resourceType':res.request.resource_type
+    }) if res.url.startswith(BASE+'/') and res.status>=400 else None)
+    page.on('console',lambda msg:console_errors.append(msg.text[:500]) if msg.type=='error' else None)
+    css_state="""() => [...document.querySelectorAll('head link[rel="stylesheet"]')].map(l=>{
+      let count=0,error=null;
+      try {count=l.sheet?.cssRules.length||0}catch(e){error=String(e)}
+      return {href:l.getAttribute('href'),pendingHref:l.getAttribute('data-h'),
+        media:l.media,deferred:l.hasAttribute('data-et-defer'),rules:count,error,
+        ready:!!l.href&&!!l.sheet&&count>0&&(!l.hasAttribute('data-et-defer')||l.media!=='not all')};
+    })"""
     try:
         link=BASE+route+('#contact-accueil' if kind=='home' else '')
         response=page.goto(link,wait_until='load',timeout=45000)
@@ -68,6 +85,14 @@ def run(browser, route, width, theme, motion, kind):
             expect(form.locator('button[type=submit]')).to_be_disabled()
             status.scroll_into_view_if_needed()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), 'horizontal overflow'
+        if kind=='home':
+            # A visible card alone is insufficient: WebKit can render only inline
+            # critical styles while all external CSS is still missing. Preserve
+            # the immediate visibility/overflow check above, then verify the
+            # documented deferred-css loader completes in every browser.
+            result['cssAtInitialCheck']=page.evaluate(css_state)
+            page.wait_for_function("() => {const sheets=("+css_state+")();return sheets.length>0&&sheets.every(x=>x.ready)}",timeout=12000)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), 'horizontal overflow after full CSS'
         assert not posts, posts
         assert not errors, errors
         result['passed']=True
@@ -76,6 +101,27 @@ def run(browser, route, width, theme, motion, kind):
     finally:
         result['attemptedNonReadRequests']=len(posts)
         result['errors']=errors
+        result['failedLocalResources']=failed_resources[:40]
+        result['badLocalResponses']=bad_responses[:40]
+        result['consoleErrors']=console_errors[:20]
+        if kind=='home':
+            try:
+                result['cssFinal']=page.evaluate(css_state)
+                result['layout']=page.evaluate("""() => {
+                    const w=innerWidth, root=document.documentElement;
+                    const overs=[...document.querySelectorAll('body *')].map(n=>{
+                        const r=n.getBoundingClientRect();return {tag:n.tagName,id:n.id,cls:String(n.className).slice(0,100),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}
+                    }).filter(x=>x.width>w+2||x.right>w+2||x.left<-2).sort((a,b)=>b.width-a.width).slice(0,12);
+                    const title=document.querySelector('#contact-accueil h2');
+                    const c=title&&getComputedStyle(title);
+                    return {viewport:w,documentWidth:root.scrollWidth,cssReady:root.hasAttribute('data-et-css'),
+                        fontStatus:document.fonts.status,bodyMargin:getComputedStyle(document.body).margin,
+                        heading:c?{color:c.color,fontFamily:c.fontFamily,fontSize:c.fontSize}:null,overflow:overs};
+                }""")
+                if result['passed'] and (not result['cssFinal'] or not all(x['ready'] for x in result['cssFinal'])):
+                    result['passed']=False;result['error']='stylesheet not fully applied at final capture'
+            except Exception as e:
+                result['diagnosticError']=str(e)
         results.append(result)
         if not result['passed'] or width in (390,768,1440) and motion=='no-preference':
             try:

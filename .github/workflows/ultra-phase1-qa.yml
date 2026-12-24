@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/qa/ultra-phase1.py'
+      - 'scripts/critical/reextract_home.py'
+      - 'scripts/critical/extract.py'
       - '.github/workflows/ultra-phase1-qa.yml'
       - 'scripts/ovh/contact.php'
       - 'assets/chrome/contact-delivery.js'
@@ -54,6 +56,9 @@ jobs:
           python3 -m pip install playwright
           python3 -m playwright install --with-deps "$QA_ENGINE"
       - run: python3 scripts/qa/ultra-phase1.py
+      - name: Re-extract proposed home critical styles (loopback only)
+        if: always() && matrix.engine == 'chromium'
+        run: python3 scripts/critical/reextract_home.py
       - uses: actions/upload-artifact@v7
         if: always()
         with:
