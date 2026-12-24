@@ -5,6 +5,8 @@
 // si l'envoi échoue, la page affiche son message de secours (e-mail, WhatsApp).
 declare(strict_types=1);
 
+// Réouverture uniquement par une nouvelle révision explicitement validée.
+const CONTACT_DELIVERY_ENABLED = false;
 const RECIPIENT = '{{RECIPIENT}}';
 const RECEIPTS = ['fr' => '/contact-received', 'en' => '/contact-received-en', 'ar' => '/contact-received-ar'];
 const FORMS = ['enertchad-contact-fr' => 'fr', 'enertchad-contact-en' => 'en', 'enertchad-contact-ar' => 'ar'];
@@ -35,6 +37,18 @@ function acknowledge(string $lang): void {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     refuse(405);
+}
+// Fermeture avant lecture de $_POST, rate-limit, stockage temporaire ou transport.
+if (!CONTACT_DELIVERY_ENABLED) {
+    http_response_code(503);
+    if (stripos((string)($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json') !== false) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['status' => 'unavailable', 'deliveryConfirmed' => false], JSON_THROW_ON_ERROR);
+    } else {
+        header('Content-Type: text/plain; charset=utf-8');
+        echo 'Messagerie temporairement indisponible / Messaging temporarily unavailable / المراسلة غير متاحة مؤقتًا';
+    }
+    exit;
 }
 // Le formulaire autorise 5 000 caractères de message et 1 600 de précisions. Une fois encodé pour l'envoi, un caractère
 // arabe ou accentué pèse 6 octets (12 au plus) : à 20 000 octets, un long message arabe ou accentué était refusé (413).

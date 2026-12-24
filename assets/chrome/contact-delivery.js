@@ -3,15 +3,22 @@
   'use strict';
   var form = document.getElementById('ctForm');
   if (!form || !/^enertchad-contact-(fr|en|ar)$/.test(form.getAttribute('name') || '')) return;
-  form.setAttribute('data-delivery-ready', 'true');
+  form.setAttribute('data-delivery-ready', form.getAttribute('data-et-delivery') === 'enabled' ? 'true' : 'false');
   var english = document.documentElement.lang === 'en';
   var arabic = document.documentElement.lang === 'ar';
   var status = document.getElementById('ctDeliveryStatus');
   var button = document.getElementById('ctSend');
+  function unavailable() {
+    button.disabled = true;
+    status.hidden = false;
+    status.textContent = arabic ? 'المراسلة غير متاحة مؤقتًا. هذه معاينة فقط: يُرجى عدم إدخال بيانات شخصية أو سرية. لا يمكن إرسال أي نموذج.' : english ? 'Messaging is temporarily inactive. This screen is a preview: do not enter personal or confidential data. No form can be submitted.' : 'Messagerie temporairement inactive. Cet écran est un aperçu : ne saisissez aucune donnée personnelle ou confidentielle. Aucun formulaire ne peut être transmis.';
+  }
+  if (form.getAttribute('data-et-delivery') !== 'enabled') unavailable();
   var sending = false;
   var sent = false;
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
+    if (form.getAttribute('data-et-delivery') !== 'enabled') { unavailable(); return; }
     if (sending || sent || !form.reportValidity()) return;
     var body = new URLSearchParams(new FormData(form));
     if (body.get('website')) return;

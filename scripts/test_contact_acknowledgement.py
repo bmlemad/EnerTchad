@@ -7,10 +7,14 @@ SOURCE=pathlib.Path('scripts/ovh/contact.php').read_text(encoding='utf-8')
 ACK={'status':'accepted','deliveryConfirmed':False}
 
 @contextlib.contextmanager
-def server(exit_code):
+def server(exit_code, enabled=False):
     with tempfile.TemporaryDirectory() as name:
         tmp=pathlib.Path(name)
-        (tmp/'contact.php').write_text(SOURCE.replace('{{RECIPIENT}}','qa@example.invalid'),encoding='utf-8')
+        source=SOURCE.replace('{{RECIPIENT}}','qa@example.invalid')
+        if enabled:
+            assert source.count('const CONTACT_DELIVERY_ENABLED = false;') == 1
+            source=source.replace('const CONTACT_DELIVERY_ENABLED = false;', 'const CONTACT_DELIVERY_ENABLED = true;')
+        (tmp/'contact.php').write_text(source,encoding='utf-8')
         count=tmp/'fake-count'
         transport=tmp/'fake-sendmail'
         transport.write_text(f'#!/bin/sh\ncat >/dev/null\nprintf x >> "{count}"\nexit {exit_code}\n')
@@ -48,6 +52,15 @@ def request(port,method='POST',accept='application/json',lang='fr',**overrides):
 for lang in ('fr','en','ar'):
     with server(0) as (port,count):
         status,headers,data=request(port,lang=lang)
+        assert status==503 and json.loads(data)=={'status':'unavailable','deliveryConfirmed':False},(status,data)
+        assert 'no-store' in headers['cache-control']
+        assert not count.exists(), 'inactive policy touched fake transport'
+        assert not list(count.parent.glob('enertchad-contact-*.json')), 'inactive policy wrote rate data'
+        status,headers,data=request(port,lang=lang,accept='text/html')
+        assert status==503 and 'location' not in headers
+        assert not count.exists()
+    with server(0, enabled=True) as (port,count):
+        status,headers,data=request(port,lang=lang)
         assert status==202,(status,data)
         assert headers['content-type'].startswith('application/json')
         assert json.loads(data)==ACK
@@ -64,8 +77,8 @@ for lang in ('fr','en','ar'):
         assert status==422 and count.read_text()=='xx'
         status,_,_=request(port,method='GET')
         assert status==405 and count.read_text()=='xx'
-with server(1) as (port,count):
+with server(1, enabled=True) as (port,count):
     status,headers,data=request(port)
     assert status==502 and b'accepted' not in data,(status,data)
     assert count.read_text()=='x'
-print('HTTP acknowledgement contract passed (FR/EN/AR; JSON, legacy redirect, honeypot, invalid input, method and fake-mail failure).')
+print('Inactive rejection and isolated enabled HTTP acknowledgement contract passed (FR/EN/AR; JSON, legacy redirect, honeypot, invalid input, method and fake-mail failure).')

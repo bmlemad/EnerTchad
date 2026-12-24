@@ -507,7 +507,7 @@ html.et-jlight:where([data-eh~=eh10]):not(.ehz) #cta-band:not(#_):not(#__):not(#
 <li><span class="ci"><svg fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 7v6h-6"></path></svg></span><a href="mailto:invest@enertchad.com">invest@enertchad.com</a> · investors</li>
 </ul><div style="margin-top:18px;background:rgba(255,255,255,.03);border:1px solid var(--hair);border-radius:18px;padding:16px 18px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span class="ci"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span><strong style="color:#fff">Map &amp; location</strong></div><p style="font-size:.88rem;color:rgba(245,247,250,.8);margin:0 0 10px;line-height:1.55">Head office: <strong style="color:var(--cream)">Radisson Blu, Office 23</strong> — Sabangali district, Cité du 1er Décembre, P.O. Box 6060, N’Djamena, Republic of Chad. Mon–Fri 08:00–17:00 (UTC+1).</p><a href="https://www.openstreetmap.org/search?query=Sabangali%20N%27Djamena" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:var(--gold-l);text-decoration:none" target="_blank">See on the map →</a></div><div class="panel">
 <h2 id="ctFormTitle" style="font-size:var(--ts-8,clamp(1rem,1.8vw,1.25rem));color:#fff;margin:0 0 4px">Write to us</h2>
-<p style="color:rgba(245,247,250,.78);font-size:.9rem;margin:0 0 20px">Describe your need — we will get back to you.</p>
+<p style="color:rgba(245,247,250,.78);font-size:.9rem;margin:0 0 20px">View the information required. Submission is temporarily suspended.</p>
 <style>
 .ct-steps{display:flex;gap:8px;list-style:none;margin:0 0 22px;padding:0}
 .ct-steps li{flex:1;display:flex;align-items:center;gap:8px;font-family:ui-monospace,monospace;font-size:0.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--hair);padding-bottom:9px;transition:color .3s,border-color .3s}
@@ -538,7 +538,7 @@ html.et-jlight:where([data-eh~=eh10]):not(.ehz) #cta-band:not(#_):not(#__):not(#
 .ct-recap dd{margin:0;color:var(--cream);word-break:break-word}
 @media(max-width:560px){.ct-recap div{grid-template-columns:1fr;gap:3px}}
 </style>
-<form id="ctForm" class="et-contact-form" name="enertchad-contact-en" method="POST" action="/contact-received-en" data-netlify="true" netlify-honeypot="website" aria-labelledby="ctFormTitle" tabindex="-1">
+<form id="ctForm" class="et-contact-form" name="enertchad-contact-en" method="POST" action="/contact-received-en" data-netlify="true" netlify-honeypot="website" aria-labelledby="ctFormTitle" tabindex="-1" data-et-delivery="disabled" aria-describedby="ctDeliveryStatus"><p id="ctDeliveryStatus" role="status" aria-live="polite" tabindex="-1" class="et-privacy">Messaging is temporarily inactive. This screen is a preview: do not enter personal or confidential data. No form can be submitted.</p>
 <input type="hidden" name="form-name" value="enertchad-contact-en"><input type="hidden" name="language" value="en">
 <p hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
 <div class="et-form-grid"><label class="et-full">Request type<select id="ctType" name="request_type" required><option value="">Choose a request type</option><option value="Supply / B2B contract">Supply / B2B contract</option><option value="Engineering / upstream services — study / pilot" data-contact-profile="ep">Engineering / upstream services — study / pilot</option><option value="Industrial or technical partnership">Industrial or technical partnership</option><option value="Public contracts / Institutions (B2G)">Public contracts / Institutions (B2G)</option><option value="Investment">Investment</option><option value="Application / Talent">Application / Talent</option><option value="Press">Press</option>
@@ -547,8 +547,8 @@ html.et-jlight:where([data-eh~=eh10]):not(.ehz) #cta-band:not(#_):not(#__):not(#
 <label>Organisation (optional)<input id="ctOrg" name="organization" autocomplete="organization" maxlength="200"></label>
 <label class="et-full">Email<input id="ctMail" name="email" type="email" autocomplete="email" maxlength="254" required></label>
 <label class="et-full">Your message<textarea id="ctMsg" name="message" rows="6" maxlength="5000" required></textarea></label></div>
-<p class="et-privacy">Your details and message are emailed to EnerTchad from its hosting provider OVH to process your request. They are not sent to Analytics. Please do not include confidential documents or sensitive personal information. <a href="/confidentialite-en">Privacy information</a>.</p>
-<button id="ctSend" type="submit">Send my request</button><p id="ctDeliveryStatus" role="status" aria-live="polite" tabindex="-1" hidden></p></form>
+<p class="et-privacy">Messaging is temporarily inactive. Do not enter personal details or confidential information. Submission and file intake are unavailable. <a href="/confidentialite-en">Privacy information</a>.</p>
+<button id="ctSend" type="submit" disabled aria-describedby="ctDeliveryStatus">Submission unavailable</button></form>
 
 </div></div></div></section>
 

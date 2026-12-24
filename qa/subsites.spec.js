@@ -51,7 +51,10 @@ for (const width of [1440, 768, 390]) {
       await expect(page.locator('#modal')).toHaveClass(/on/);
       await expect(page.locator('#msum')).not.toBeEmpty();
       expect(await page.locator('#mWa').getAttribute('href')).toContain('?text=');
-      expect(await page.locator('#mMail').getAttribute('href')).toContain('body=');
+      await expect(page.locator('#mMail')).toBeDisabled();
+      expect(await page.locator('#mMail').getAttribute('href')).toBeNull();
+      await expect(page.locator('#mCopy')).toBeEnabled();
+      expect(await page.evaluate(() => window.__qtxt)).toContain('1 ×');
       await page.keyboard.press('Escape');
       await expect(page.locator('#modal')).not.toHaveClass(/on/);
       await page.close();

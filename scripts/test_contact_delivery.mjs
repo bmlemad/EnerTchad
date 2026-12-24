@@ -4,11 +4,11 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const script = readFileSync('assets/chrome/contact-delivery.js','utf8');
 const accepted = () => ({ok:true,status:202,headers:{get:()=> 'application/json; charset=utf-8'},json:async()=>({status:'accepted',deliveryConfirmed:false})});
-function fixture({lang='en', fetchImpl=async()=>accepted(), valid=true, fields={name:'Test',message:'Enquiry',website:''}}={}) {
+function fixture({lang='en', enabled=true, fetchImpl=async()=>accepted(), valid=true, fields={name:'Test',message:'Enquiry',website:''}}={}) {
   const handlers={};let timer,cleared=false,resets=0,events=0,focused=false,fetches=0,signal;
   const status={hidden:true,textContent:'',focus(){focused=true;}};
   const button={disabled:false};
-  const form={action:'https://enertchad.com/contact-received',getAttribute(){return 'enertchad-contact-'+lang;},setAttribute(){},reportValidity(){return valid;},addEventListener(name,fn){handlers[name]=fn;},dispatchEvent(){events++;},reset(){resets++;}};
+  const form={action:'https://enertchad.com/contact-received',getAttribute(key){return key==='data-et-delivery'?(enabled?'enabled':'disabled'):'enertchad-contact-'+lang;},setAttribute(){},reportValidity(){return valid;},addEventListener(name,fn){handlers[name]=fn;},dispatchEvent(){events++;},reset(){resets++;}};
   class FakeFormData { *[Symbol.iterator](){yield* Object.entries(fields);} }
   runInNewContext(script,{AbortController,URLSearchParams,FormData:FakeFormData,CustomEvent:class{},setTimeout(fn,ms){assert.equal(ms,30000);timer=fn;return 1;},clearTimeout(){cleared=true;},fetch(url,options){fetches++;signal=options.signal;assert.equal(options.headers.Accept,'application/json');assert.equal(options.redirect,'error');return fetchImpl(url,options);},document:{documentElement:{lang},getElementById(id){return id==='ctForm'?form:id==='ctSend'?button:status;}}});
   return {status,button,get resets(){return resets;},get events(){return events;},get fetches(){return fetches;},get focused(){return focused;},get cleared(){return cleared;},get signal(){return signal;},timeout(){timer();},submit(){return handlers.submit({preventDefault(){}});}};
@@ -62,4 +62,8 @@ test('JSON decoded after the timeout is not an acknowledgement',async()=>{
   await started;
   assert.equal(typeof resolve,'function');f.timeout();resolve({status:'accepted',deliveryConfirmed:false});
   await pending;assert.equal(f.resets,0);assert.equal(f.events,0);assert.equal(f.button.disabled,false);
+});
+
+test('inactive messaging blocks synthetic submissions before FormData in FR/EN/AR',async()=>{
+  for(const lang of ['fr','en','ar']){const f=fixture({lang,enabled:false});assert.equal(f.button.disabled,true);await f.submit();assert.equal(f.fetches,0);assert.equal(f.resets,0);assert.equal(f.events,0);assert.equal(f.status.hidden,false);}
 });

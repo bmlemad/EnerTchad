@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const script=readFileSync('assets/chrome/fournisseur-form.js','utf8');
 const accepted=()=>({ok:true,status:202,headers:{get:()=> 'application/json'},json:async()=>({status:'accepted',deliveryConfirmed:false})});
-function fixture({lang='fr',fetchImpl=async()=>accepted(),checked=true}={}){
+function fixture({lang='fr',enabled=true,fetchImpl=async()=>accepted(),checked=true}={}){
   let resets=0,fetches=0,timer,focused=false,validity='';
   const handlers={};
   const fam={checked,value:'Chemicals',setCustomValidity(s){validity=s;},addEventListener(){}};
   const button={disabled:false},status={hidden:true,textContent:'',focus(){focused=true;}};
-  const form={action:'https://enertchad.com/contact-received',addEventListener(n,fn){handlers[n]=fn;},
+  const form={getAttribute(key){return key==='data-et-delivery'?(enabled?'enabled':'disabled'):null;},action:'https://enertchad.com/contact-received',addEventListener(n,fn){handlers[n]=fn;},
     querySelector(selector){if(selector==='button[type=submit]')return button;if(selector==='input[name=sf_famille]')return fam;if(selector==='input[name=sf_code]')return {checked:true};throw Error(selector);},
     querySelectorAll(selector){if(selector==='input[name=sf_famille]')return [fam];if(selector==='fieldset')return [];throw Error(selector);},
     reportValidity(){return !validity;},reset(){resets++;}};
@@ -31,4 +31,8 @@ test('supplier HTML 200, invalid acknowledgement, 502 and 429 keep form enabled'
 test('supplier refuses missing purchasing family and ignores late success',async()=>{
   const invalid=fixture({checked:false});await invalid.submit();assert.equal(invalid.fetches,0);
   let resolve;const f=fixture({fetchImpl:()=>new Promise(r=>{resolve=r;})});const pending=f.submit();await f.submit();assert.equal(f.fetches,1);f.timeout();resolve(accepted());await pending;assert.equal(f.resets,0);assert.equal(f.button.disabled,false);
+});
+
+test('inactive supplier listing blocks all synthetic submissions in FR/EN',async()=>{
+  for(const lang of ['fr','en']){const f=fixture({lang,enabled:false});assert.equal(f.button.disabled,true);await f.submit();assert.equal(f.fetches,0);assert.equal(f.resets,0);assert.equal(f.status.hidden,false);}
 });
