@@ -1,5 +1,5 @@
 """Read-only QA of a loopback export, never the live site. Zero external requests."""
-import json, os, pathlib, re, sys
+import http.client, http.server, json, os, pathlib, re, sys, threading
 from playwright.sync_api import sync_playwright, expect
 
 BASE = 'http://127.0.0.1:4173'
@@ -7,6 +7,17 @@ engine = os.environ.get('QA_ENGINE', 'chromium')
 assert engine in ('chromium','firefox','webkit')
 out = pathlib.Path('artifacts/ultra-phase1') / engine
 out.mkdir(parents=True, exist_ok=True)
+# Reject-only loopback proxy for WebKit. Unlike Playwright route interception,
+# it leaves local stylesheet responses to the browser's native HTTP/CSSOM stack.
+class DenyProxy(http.server.BaseHTTPRequestHandler):
+    def deny(self):
+        self.send_response(403)
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+    do_CONNECT = do_GET = do_HEAD = do_POST = do_PUT = do_PATCH = do_DELETE = do_OPTIONS = do_TRACE = deny
+    def log_message(self, *args):
+        pass
+
 results = []
 widths = [320,360,390,414,768,1024,1440,2560]
 homes = [('/', 'fr'), ('/index-en','en'),('/ar','ar')]
@@ -28,14 +39,13 @@ def run(browser, route, width, theme, motion, kind):
             r.continue_()
         else:
             r.abort()
-    # WebKit must load local assets through its native HTTP stack; routing
-    # every same-origin request can produce incomplete rendered captures.
-    # The loopback static server rejects every non-GET/HEAD with 405.
-    # External requests are still intercepted/aborted, including any sends.
+    # A route handler, even when its matcher excludes local URLs, enables
+    # WebKit's global request interception. Native CSSOM is the test subject:
+    # use no route handlers at all for this engine. The launch proxy rejects
+    # external traffic; local server independently rejects non-GET/HEAD (405).
     if engine=='webkit':
-        ctx.route(re.compile(r'^(?!http://127\.0\.0\.1:4173(?:/|$)).*'),intercept)
         ctx.on('request',lambda q:posts.append(q.method+' '+q.url)
-               if q.url.startswith(BASE+'/') and q.method not in ('GET','HEAD') else None)
+               if q.method not in ('GET','HEAD') else None)
     else:
         ctx.route('**/*',intercept)
     page=ctx.new_page()
@@ -43,6 +53,7 @@ def run(browser, route, width, theme, motion, kind):
     failed_resources=[]
     bad_responses=[]
     console_errors=[]
+    unexpected_external_responses=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('requestfailed',lambda req:failed_resources.append({
         'url':req.url,'resourceType':req.resource_type,'failure':req.failure
@@ -51,6 +62,9 @@ def run(browser, route, width, theme, motion, kind):
         'url':res.url,'status':res.status,'resourceType':res.request.resource_type
     }) if res.url.startswith(BASE+'/') and res.status>=400 else None)
     page.on('console',lambda msg:console_errors.append(msg.text[:500]) if msg.type=='error' else None)
+    if engine=='webkit':
+        page.on('response',lambda res:unexpected_external_responses.append({'url':res.url,'status':res.status})
+                if res.url.startswith(('http://','https://')) and not res.url.startswith(BASE+'/') and 200<=res.status<400 else None)
     css_state="""() => [...document.querySelectorAll('head link[rel="stylesheet"]')].map(l=>{
       let count=0,error=null;
       try {count=l.sheet?.cssRules.length||0}catch(e){error=String(e)}
@@ -109,12 +123,14 @@ def run(browser, route, width, theme, motion, kind):
                 page.screenshot(path=str(out/f"hero-{route.strip('/').replace('/','-') or 'fr'}-{width}-{theme}.png"),animations='disabled')
                 page.locator('#contact-accueil .hm-maquette-routing article').first.scroll_into_view_if_needed()
         assert not posts, posts
+        assert not unexpected_external_responses, unexpected_external_responses
         assert not errors, errors
         result['passed']=True
     except Exception as e:
         result['error']=str(e)
     finally:
         result['attemptedNonReadRequests']=len(posts)
+        result['unexpectedExternalResponses']=unexpected_external_responses
         result['errors']=errors
         result['failedLocalResources']=failed_resources[:40]
         result['badLocalResponses']=bad_responses[:40]
@@ -146,19 +162,56 @@ def run(browser, route, width, theme, motion, kind):
         persist()
         print(json.dumps(result,ensure_ascii=False),flush=True)
         ctx.close()
-with sync_playwright() as p:
-    browser=getattr(p,engine).launch()
-    for route,lang in homes:
-        for w in widths:
-            for theme in ('light','dark'):
-                for motion in ('no-preference','reduce'):
-                    run(browser,route,w,theme,motion,'home')
-    for route,form in forms + [('/boutique/','catalogue'),('/boutique/en/','catalogue')]:
-        for w in (390,1440):
-            for theme in ('light','dark'):
-                run(browser,route,w,theme,'reduce',form)
-    browser.close()
-failed=[r for r in results if not r['passed']]
-print(f'{engine} — {len(results)-len(failed)}/{len(results)} passed; failures={len(failed)}')
-sys.exit(bool(failed))
+def run_all():
+    proxy = None
+    try:
+        launch_args={}
+        if engine=='webkit':
+            proxy = http.server.ThreadingHTTPServer(('127.0.0.1',0),DenyProxy)
+            threading.Thread(target=proxy.serve_forever,daemon=True).start()
+            port=proxy.server_address[1]
+            # Verify that our proxy rejects an absolute-form HTTP target and CONNECT
+            # locally, without issuing any external request.
+            for method,target in [('GET','http://example.invalid/'),('CONNECT','example.invalid:443')]:
+                probe=http.client.HTTPConnection('127.0.0.1',port,timeout=5)
+                probe.request(method,target)
+                resp=probe.getresponse()
+                assert resp.status==403, 'reject-only proxy not operational'
+                resp.read(); probe.close()
+            launch_args['proxy']={'server':f'http://127.0.0.1:{port}','bypass':'127.0.0.1'}
+        with sync_playwright() as p:
+            browser=getattr(p,engine).launch(**launch_args)
+            home_cases=[(route,w,theme,motion,'home') for route,lang in homes
+                        for w in widths for theme in ('light','dark') for motion in ('no-preference','reduce')]
+            # Diagnose the three representative home pages first. A systemic
+            # CSSOM failure is a failed QA (not a skip or acceptance) and avoids
+            # ninety-six repeated 12s timeouts with no new diagnostic evidence.
+            if engine=='webkit':
+                initial=[(route,390,'light','no-preference','home') for route,lang in homes]
+                for case in initial:
+                    run(browser,*case)
+                def cssom_failure(row):
+                    styles=row.get('cssFinal',[])
+                    return not row['passed'] and bool(styles) and all('SecurityError' in str(x.get('error')) for x in styles)
+                if all(cssom_failure(row) for row in results):
+                    browser.close()
+                    print('WebKit: systemic CSSOM SecurityError on all three home languages; full QA NOT validated.',flush=True)
+                    return
+                home_cases=[case for case in home_cases if case not in initial]
+            for case in home_cases:
+                run(browser,*case)
+            for route,form in forms + [('/boutique/','catalogue'),('/boutique/en/','catalogue')]:
+                for w in (390,1440):
+                    for theme in ('light','dark'):
+                        run(browser,route,w,theme,'reduce',form)
+            browser.close()
+    finally:
+        if proxy is not None:
+            proxy.shutdown()
+            proxy.server_close()
 
+run_all()
+failed=[r for r in results if not r['passed']]
+expected=124
+print(f'{engine} — {len(results)-len(failed)}/{expected} passed; failures={len(failed)}; executed={len(results)}')
+sys.exit(bool(failed) or len(results)!=expected)
