@@ -35,7 +35,13 @@ with sync_playwright() as pw:
      anchor=notice.locator('a[href*="profil=surplus"]') if lang=='ar' else p.locator('#surplus-management .gp-contact a[href*="profil=surplus"]')
      expect(anchor).to_have_count(1)
      anchor.click();expect(p.locator('#ctType')).to_have_value('Surplus Management — Galyam Procurement')
-     expect(p.locator('#ctForm .et-privacy')).to_contain_text('إينيرتشاد' if lang=='ar' else 'EnerTchad')
+     privacy=p.locator('#ctForm .et-privacy:not([role=status])')
+     expect(privacy).to_have_count(1)
+     expect(privacy).to_contain_text({'fr':'Aucun envoi ni dépôt de dossier','en':'Submission and file intake are unavailable','ar':'لا يمكن إرسال النموذج أو إيداع ملف'}[lang])
+     expect(privacy.locator('a')).to_have_attribute('href','/confidentialite-en' if lang=='en' else '/confidentialite')
+     expect(p.locator('#ctDeliveryStatus')).to_be_visible()
+     expect(p.locator('#ctForm [type=submit]')).to_be_disabled()
+     expect(p.locator('#ctForm')).to_have_attribute('data-et-delivery','disabled')
      assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
      p.screenshot(path=str(OUT/f'{lang}-{w}-{theme}-contact.png'),animations='disabled')
      assert not errors,errors;assert all(m in ('GET','HEAD') for m in blocked),blocked
@@ -47,3 +53,4 @@ with sync_playwright() as pw:
  browser.close()
 print(f'{sum(r["passed"] for r in rows)}/{len(rows)} Galyam site intent cases passed.')
 raise SystemExit(not all(r['passed'] for r in rows))
+
