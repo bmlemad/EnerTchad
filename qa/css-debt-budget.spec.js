@@ -126,8 +126,10 @@ const budgets = [
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
   // 24 décembre 2026 (épuration, choix du DG) : 35 règles sans effet retirées des copies critiques des accueils FR et EN
   // (scripts/critical/home-fr.json, home-en.json ; 50 !important, ~6,9 Ko par page) ; plafonds réalignés sur la mesure, sans marge.
-  ['/', 2835, 9856, 159231, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
-  ['/index-en', 2835, 9858, 159471, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
+  // 24 décembre 2026, soir (revue du design, lot 1) : mention « Illustration de synthèse » en légende discrète (lib/image-qa.js,
+  // 2 !important et 13 octets de moins par page) ; plafonds des accueils réalignés sur la mesure, sans marge.
+  ['/', 2833, 9856, 159218, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
+  ['/index-en', 2833, 9858, 159458, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
   // Lot 113 (10 novembre 2026, décision du DG) : direction immersive, phase B ; scène « conviction » des pôles posée au build par
   // lib/immersif-poles.js : +7 !important (verre, texte clair, hauteur de la photo ; couche et-verre) et +1 943 octets de CSS en ligne.
   // Lot 145 (17 novembre 2026, décision du DG après mesure, registre 1442) : les 9 pages ci-dessous dépassaient depuis les lots décidés
