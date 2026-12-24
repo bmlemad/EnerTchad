@@ -10,10 +10,43 @@ une règle périmée peinte avant la feuille (pole.json gardait .72rem quand pol
 les jeux arabes portaient un !important absent de premium-chrome.css). Chaque bloc de déclarations du jeu doit
 donc figurer tel quel dans la feuille publiée (out/assets/chrome/) ; le sélecteur n'est pas comparé, Chrome le
 renvoie normalisé à l'extraction."""
+from html.parser import HTMLParser
 import json
 import os
 import re
 import sys
+
+class HeadStylesheets(HTMLParser):
+    """Collect actual stylesheet elements in the head, excluding only the
+    documented independent mobile-bar stylesheet."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_head = False
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'head':
+            self.in_head = True
+        if self.in_head and tag == 'link':
+            a = dict(attrs)
+            if 'stylesheet' in (a.get('rel') or '').lower().split() and a.get('id') != 'nezbar-autonome':
+                self.links.append(a)
+
+    def handle_endtag(self, tag):
+        if tag == 'head':
+            self.in_head = False
+
+
+def blocking_contract(html, expected):
+    parser = HeadStylesheets()
+    parser.feed(html)
+    actual = [a.get('href') for a in parser.links]
+    active = all((a.get('media') or 'all').strip().lower() == 'all'
+                 and 'disabled' not in a and 'data-et-defer' not in a
+                 and 'data-h' not in a for a in parser.links)
+    residual = any(x in html for x in ('data-et-crit', 'data-et-defer', 'id="et-defer-css"'))
+    return actual == expected and active and not residual, actual
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, 'scripts/next/critical.mjs'), encoding='utf-8').read()
@@ -59,15 +92,10 @@ for f in files:
             blocking_pages += 1
             if f not in ('scripts/critical/home-fr.json', 'scripts/critical/home-en.json') or page not in ('index.html', 'index-en.html'):
                 errors.append(f'{f} : {page} variante bloquante non autorisée')
-            head = html.split('</head>', 1)[0]
-            links = re.findall(r'<link\\b[^>]*\\brel="stylesheet"[^>]*>', head)
-            links = [tag for tag in links if 'id="nezbar-autonome"' not in tag]
             expected = [f'/assets/chrome/{name}?v={s["sheets"][name]["v"]}' for name in s['order']]
-            actual = [(re.search(r'\\bhref="([^"]+)"', tag).group(1) if re.search(r'\\bhref="([^"]+)"', tag) else '') for tag in links]
-            if actual != expected or any(re.search(r'\\bmedia="(?!all")[^"]+"', tag) for tag in links):
-                errors.append(f'{f} : {page} feuilles bloquantes absentes, dupliquées, désactivées ou hors ordre')
-            if 'data-et-crit' in html or 'data-et-defer' in html or 'id="et-defer-css"' in html:
-                errors.append(f'{f} : {page} double cascade ou chargeur résiduel')
+            valid, actual = blocking_contract(html, expected)
+            if not valid:
+                errors.append(f'{f} : {page} feuilles bloquantes absentes, dupliquées, désactivées, hors ordre ou chargeur résiduel : attendu {expected}, constaté {actual}')
         elif s.get('delivery') not in (None, 'deferred'):
             errors.append(f'{f} : stratégie CSS inconnue')
         elif 'data-et-crit' not in html:
