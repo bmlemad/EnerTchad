@@ -82,6 +82,11 @@ export function inlineCritical(html, page, versions) {
   if (hrefs.map(nameOf).join(',') !== set.order.join(',')) return html;
   if (!hrefs.every(h => h.startsWith('/assets/chrome/'))) return html;
   for (const name of set.order) if (!set.sheets[name] || versions[name] !== set.sheets[name].v) return html;
+  // Revue 360 Phase 1 : la double cascade mobile des accueils FR/EN a donné 80–83/100
+  // sur trois traces (TBT 522–668 ms). Variante explicite : les huit feuilles sont
+  // demandées/appliquées une seule fois, dans l'ordre, sans chargeur différé.
+  // Le test de recette vérifie exactement ces liens et leurs empreintes.
+  if (set.delivery === 'blocking') return html;
   const hero = set.hero === undefined ? '.pp-hero-img' : set.hero;
   // Démarrage différé des feuilles : seulement si l'image d'en-tête attendue est bien dans la page.
   const delay = typeof hero === 'string' && /^\.[\w-]+$/.test(hero) && new RegExp(`<img\\b[^>]*\\bclass="(?:[^"]*\\s)?${hero.slice(1)}(?:\\s[^"]*)?"`).test(html);

@@ -21,7 +21,7 @@ files = re.findall(r"'(scripts/critical/[^']+\.json)'", src.split('CRITICAL_FILE
 fp = json.load(open(os.path.join(ROOT, '.generated/fingerprints.json'), encoding='utf-8'))
 BLOCK = re.compile(r'\{([^{}]*)\}')
 published, rules = {}, 0
-errors, pages = [], 0
+errors, pages, blocking_pages = [], 0, 0
 for f in files:
     path = os.path.join(ROOT, f)
     if not os.path.exists(path):
@@ -52,9 +52,27 @@ for f in files:
             errors.append(f'{f} : page {page} absente de out/')
             continue
         pages += 1
-        if 'data-et-crit' not in open(out, encoding='utf-8').read():
+        html = open(out, encoding='utf-8').read()
+        if s.get('delivery') == 'blocking':
+            # Exception explicite, réservée aux deux accueils FR/EN.
+            # Ne jamais transformer une régression d'empreinte en succès silencieux.
+            blocking_pages += 1
+            if f not in ('scripts/critical/home-fr.json', 'scripts/critical/home-en.json') or page not in ('index.html', 'index-en.html'):
+                errors.append(f'{f} : {page} variante bloquante non autorisée')
+            head = html.split('</head>', 1)[0]
+            links = re.findall(r'<link\\b[^>]*\\brel="stylesheet"[^>]*>', head)
+            links = [tag for tag in links if 'id="nezbar-autonome"' not in tag]
+            expected = [f'/assets/chrome/{name}?v={s["sheets"][name]["v"]}' for name in s['order']]
+            actual = [(re.search(r'\\bhref="([^"]+)"', tag).group(1) if re.search(r'\\bhref="([^"]+)"', tag) else '') for tag in links]
+            if actual != expected or any(re.search(r'\\bmedia="(?!all")[^"]+"', tag) for tag in links):
+                errors.append(f'{f} : {page} feuilles bloquantes absentes, dupliquées, désactivées ou hors ordre')
+            if 'data-et-crit' in html or 'data-et-defer' in html or 'id="et-defer-css"' in html:
+                errors.append(f'{f} : {page} double cascade ou chargeur résiduel')
+        elif s.get('delivery') not in (None, 'deferred'):
+            errors.append(f'{f} : stratégie CSS inconnue')
+        elif 'data-et-crit' not in html:
             errors.append(f'{f} : {page} sans CSS critique en ligne')
 for e in errors:
     print('KO', e)
-print(f'{len(files)} jeux, {pages} pages, {rules} règles comparées, {len(errors)} défaut(s)')
+print(f'{len(files)} jeux, {pages} pages ({blocking_pages} variantes bloquantes explicites), {rules} règles comparées, {len(errors)} défaut(s)')
 sys.exit(1 if errors or pages < 100 or rules < 5000 else 0)
