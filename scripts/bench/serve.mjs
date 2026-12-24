@@ -110,6 +110,11 @@ function send(req, res, abs, status = 200) {
 }
 
 http.createServer((req, res) => {
+  // Banc local strictement en lecture seule : jamais de traitement de formulaire.
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Method not allowed on the static QA export');
+  }
   const [p, q] = req.url.split('?');
   const r = matchRedirect(p);
   if (r && (r.force || !fileFor(p)) && r.status >= 300 && r.status < 400) {
@@ -124,3 +129,4 @@ http.createServer((req, res) => {
   if (fs.existsSync(nf)) return send(req, res, nf, 404);
   res.writeHead(404); res.end();
 }).listen(PORT, '127.0.0.1', () => console.log(`serve ${ROOT} -> http://127.0.0.1:${PORT}`));
+

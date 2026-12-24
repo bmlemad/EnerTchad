@@ -1,5 +1,5 @@
 """Read-only QA of a loopback export, never the live site. Zero external requests."""
-import json, os, pathlib, sys
+import json, os, pathlib, re, sys
 from playwright.sync_api import sync_playwright, expect
 
 BASE = 'http://127.0.0.1:4173'
@@ -28,7 +28,16 @@ def run(browser, route, width, theme, motion, kind):
             r.continue_()
         else:
             r.abort()
-    ctx.route('**/*',intercept)
+    # WebKit must load local assets through its native HTTP stack; routing
+    # every same-origin request can produce incomplete rendered captures.
+    # The loopback static server rejects every non-GET/HEAD with 405.
+    # External requests are still intercepted/aborted, including any sends.
+    if engine=='webkit':
+        ctx.route(re.compile(r'^(?!http://127\.0\.0\.1:4173(?:/|$)).*'),intercept)
+        ctx.on('request',lambda q:posts.append(q.method+' '+q.url)
+               if q.url.startswith(BASE+'/') and q.method not in ('GET','HEAD') else None)
+    else:
+        ctx.route('**/*',intercept)
     page=ctx.new_page()
     errors=[]
     failed_resources=[]
@@ -93,6 +102,12 @@ def run(browser, route, width, theme, motion, kind):
             result['cssAtInitialCheck']=page.evaluate(css_state)
             page.wait_for_function("() => {const sheets=("+css_state+")();return sheets.length>0&&sheets.every(x=>x.ready)}",timeout=12000)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), 'horizontal overflow after full CSS'
+            assert not [x for x in bad_responses if x['resourceType'] in ('stylesheet','script')], bad_responses
+            if width in (390,768,1440) and motion=='no-preference':
+                page.evaluate('window.scrollTo(0,0)')
+                expect(page.locator('h1').first).to_be_visible()
+                page.screenshot(path=str(out/f"hero-{route.strip('/').replace('/','-') or 'fr'}-{width}-{theme}.png"),animations='disabled')
+                page.locator('#contact-accueil .hm-maquette-routing article').first.scroll_into_view_if_needed()
         assert not posts, posts
         assert not errors, errors
         result['passed']=True
@@ -146,3 +161,4 @@ with sync_playwright() as p:
 failed=[r for r in results if not r['passed']]
 print(f'{engine} — {len(results)-len(failed)}/{len(results)} passed; failures={len(failed)}')
 sys.exit(bool(failed))
+
