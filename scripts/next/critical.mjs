@@ -132,7 +132,11 @@ const FOOTER_CONTROL_CONTRAST = '@layer et-verre{'
   + 'html footer.pft.pft-acc .pft-acc-btn{background:#101D30!important;color:#F1F3F6!important;border-radius:4px!important}'
   + 'html.et-plight footer.pft.pft-acc .pft-acc-btn{background:#ffffff!important;color:#18273A!important}'
   + 'html footer.pft.pft-acc .pft-acc-btn span{color:inherit!important;-webkit-text-fill-color:currentColor!important}}';
-export const VERRE_TAG = '<style data-et-verre>' + VERRE_CSS + FOOTER_CONTROL_CONTRAST + '</style>';
+// 24 décembre 2026 (revue du design, lot 2) : la couche et-liens (couleur des liens, lib/logo-colors.js) est déclarée
+// avant et-verre, en tête de cette feuille : première couche de la page, ses !important passent devant ceux du verre.
+// La déclaration que lib/logo-colors.js pose avant la première feuille devient alors inutile et est retirée.
+export const LIENS_ORDRE = '<style data-et-liens-ordre>@layer et-liens;</style>';
+export const VERRE_TAG = '<style data-et-verre>@layer et-liens;' + VERRE_CSS + FOOTER_CONTROL_CONTRAST + '</style>';
 const VERRE_RX = /<nav\b[^>]*\bid="nav"|<header class="arh|<nav\b[^>]*\bet-space-header\b|id="nezBar"|<nav\b[^>]*\bpp-sub\b/;
 // Lot 102 (choix du DG, 2 novembre 2026) : la feuille assets/chrome/allege-2026.css (chrome allégé : fusion de la
 // barre utilitaire à partir de 1 241 px (1 536 px avant le lot 127), sous-navigation non collante) suit la
@@ -142,6 +146,7 @@ export const ALLEGE_TAG = '<style data-et-allege>' + ALLEGE_CSS + '</style>';
 export function glassChrome(html) {
   if (html.includes('data-et-verre') || !VERRE_RX.test(html)) return html;
   // Une page (Configurateur) n'écrit pas <head> : la feuille suit alors la balise <html> (en-tête implicite).
+  html = html.replace(LIENS_ORDRE, '');
   const m = /<head>|<html\b[^>]*>/.exec(html);
   if (!m) return html;
   const at = m.index + m[0].length;
