@@ -50,6 +50,13 @@ jobs:
             valid=0
             needed=1
             if [ "$mode" = mobile ]; then needed=3; fi
+            # 25 décembre 2026 (choix du DG « Essai de chauffe ») : un essai mobile non compté avant les trois essais mesurés.
+            # Le premier passage paie le démarrage à froid (caches du navigateur et du code) : 83 à 87 contre 93 à 96 ensuite
+            # (#807, #810). La règle « chaque essai mesuré atteint 90 » ne change pas.
+            if [ "$mode" = mobile ]; then
+              echo "Lighthouse mobile warm-up (not scored)"
+              CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output-path=qa-results/lighthouse/attempts/home-mobile-warmup.report.json --quiet >qa-results/lighthouse/attempts/home-mobile-warmup.log 2>&1 || echo "::notice::Warm-up run failed; scored runs continue."
+            fi
             # Collect three valid mobile traces, never select the highest score.
             for attempt in 1 2 3 4 5; do
               target="qa-results/lighthouse/attempts/home-$mode-attempt$attempt"
