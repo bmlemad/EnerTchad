@@ -44,3 +44,7 @@
 :is(#cta-band a.cb-btn, section.lie560 a.lie560-c, .et-soc-foot > a) { color: inherit !important; }
 /* Pied de page : liens et boutons à l'encre du pied (le logo garde ses couleurs). */
 footer.pft :is(a:not(.brand), button) { color: inherit !important; }
+/* 25 décembre 2026 (audit d'accessibilité) : liens pris dans une phrase des notes de l'Atlas (.atlas-note), de sa page
+   Sources (.atlas-method) et des notes des outils (.thr-note) : même couleur que le texte et sans soulignement, rien ne
+   les distinguait (WCAG 1.4.1). Ils reprennent le soulignement des liens de lecture. */
+:is(.atlas-note, .atlas-method, .thr-note) a:not([class]) { text-decoration-line: underline !important; text-underline-offset: .18em; }
