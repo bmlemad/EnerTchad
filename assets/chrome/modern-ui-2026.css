@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--et-line);background:rgba(4,10,18,.62)!importan
 .et-modern-strip-in span{grid-row:1/3;font:600 .65rem/1 var(--fm,monospace);color:var(--et-gold);letter-spacing:.12em;padding-top:3px}
 .et-modern-strip-in b{font-size:var(--et-fs-14,.875rem);letter-spacing:-.01em}
 .et-modern-strip-in small{font-size:var(--et-fs-12,.75rem);color:var(--et-muted);margin-top:3px}
-.et-modern-strip-in>a{margin-left:22px;color:var(--et-gold);font:600 .72rem var(--fm,monospace);text-decoration:none;white-space:nowrap}
+.et-modern-strip-in>a{margin-left:22px;color:var(--et-gold);font:600 .75rem var(--fm,monospace);text-decoration:none;white-space:nowrap}
 .et-modern-strip-in>a strong{font-size:var(--et-fs-16,1rem);margin-left:5px}
 .et-modern-strip-in>a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){
@@ -198,7 +198,7 @@ footer{border-top:1px solid var(--et-line);background:rgba(4,10,18,.62)!importan
 .et-command-card--blue{--ec:#5AA7F0}.et-command-card--green{--ec:#34D399}.et-command-card--rose{--ec:#D177B4}
 .et-command-card::before{content:"";position:absolute;top:0;left:18px;right:18px;height:2px;background:linear-gradient(90deg,transparent,var(--ec),transparent);opacity:.8}
 .et-command-card:focus-visible{outline:2px solid var(--ec);outline-offset:3px}
-.et-command-index{font-family:var(--fm,monospace);font-size:.68rem;letter-spacing:.16em;color:var(--ec);margin-bottom:28px}
+.et-command-index{font-family:var(--fm,monospace);font-size:.75rem;letter-spacing:.16em;color:var(--ec);margin-bottom:28px}
 .et-command-card strong{font-family:var(--fd,Inter,InterRepli,sans-serif);font-size:var(--et-fs-18,1.125rem);letter-spacing:-.015em}
 .et-command-card small{margin-top:8px;line-height:1.5;color:var(--muted-l,#A9B8CC);font-size:var(--et-fs-13,.8125rem)}
 .et-command-card b{margin-top:auto;padding-top:18px;font-family:var(--fm,monospace);font-size:var(--et-fs-12,.75rem);letter-spacing:.04em;color:var(--ec)}
@@ -237,7 +237,7 @@ html.et-plight{
   font-family:var(--fm,ui-monospace,monospace);
   letter-spacing:.14em;
   text-transform:uppercase;
-  font-size:.68rem;
+  font-size:.75rem;
   font-weight:700;
 }
 .hero{

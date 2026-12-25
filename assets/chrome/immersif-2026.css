@@ -154,7 +154,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .hm-figures li{margin:0;padding:36px 40px 32px 0;border:0;border-bottom:1px solid var(--ed-line);border-radius:0;background:none;box-shadow:none}
 #main-content.et-home.hm-review .hm-figures b{display:block;font-family:var(--ed-serif);font-weight:400;font-size:clamp(4.5rem,8vw,7rem);line-height:1;letter-spacing:-.02em;color:var(--ed-fg)}
 #main-content.et-home.hm-review .hm-figures b small{font-size:.5em;margin-left:.08em}
-#main-content.et-home.hm-review .hm-figures .hm-figl{font-family:inherit;text-transform:none;letter-spacing:0;font-weight:600;font-size:var(--et-fs-17,1.0625rem);color:var(--ed-fg);margin:14px 0 8px}
+#main-content.et-home.hm-review .hm-figures .hm-figl{font-family:inherit;text-transform:none;letter-spacing:0;font-weight:600;font-size:var(--et-fs-18,1.125rem);color:var(--ed-fg);margin:14px 0 8px}
 #main-content.et-home.hm-review .hm-figures .hm-fign{color:var(--ed-muted);font-size:var(--et-fs-15,.9375rem);line-height:1.55;margin:0}
 #main-content.et-home.hm-review .hm-figures .hm-fign a{color:var(--ed-accent)}
 
@@ -168,7 +168,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .im-data{padding:0;gap:0;border-top:1px solid var(--ed-rule);font-family:inherit;font-size:var(--et-fs-16,1rem)}
 #main-content.et-home.hm-review .im-data li{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--ed-line);align-items:baseline}
 #main-content.et-home.hm-review .im-data span{font-family:var(--ed-mono);font-size:var(--et-fs-12,.75rem);letter-spacing:.1em;color:var(--ed-muted)}
-#main-content.et-home.hm-review .im-data b{font-size:var(--et-fs-17,1.0625rem);color:var(--ed-fg)}
+#main-content.et-home.hm-review .im-data b{font-size:var(--et-fs-18,1.125rem);color:var(--ed-fg)}
 #main-content.et-home.hm-review .im-feature>a{align-self:flex-start;margin-top:40px;padding:16px 30px;min-height:48px;display:inline-flex;align-items:center;gap:.5em;background:var(--ed-fg);color:var(--ed-paper);font-weight:600;text-decoration:none}
 #main-content.et-home.hm-review .im-feature>a:hover{background:var(--ed-accent);color:var(--ed-paper)}
 
@@ -244,7 +244,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .et-chain a em{grid-column:2;font-style:normal;font-size:var(--et-fs-15,.9375rem);color:#B9C2D0}
 #main-content.et-home.hm-review .et-chain a:hover strong,#main-content.et-home.hm-review .et-chain a:focus-visible strong{text-decoration:underline;text-decoration-color:var(--ed-gold);text-underline-offset:5px;text-decoration-thickness:1px}
 #main-content.et-home.hm-review .et-chain a:focus-visible{outline:2px solid var(--ed-gold);outline-offset:6px}
-#main-content.et-home.hm-review .et-chain-end{display:block;font-family:var(--ed-mono);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:#8E99AB;margin:0 0 14px}
+#main-content.et-home.hm-review .et-chain-end{display:block;font-family:var(--ed-mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#8E99AB;margin:0 0 14px}
 #main-content.et-home.hm-review .et-chain-z{margin:14px 0 0}
 @media (min-width:1241px){
 #main-content.et-home.hm-review .et-hero .et-lead,#main-content.et-home.hm-review .et-hero .hm-note{max-width:min(54ch,44vw)}
@@ -317,7 +317,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .hm-news a{display:flex;flex-direction:column;gap:14px;height:100%;box-sizing:border-box;padding:28px;border:1px solid var(--ed-line);border-radius:18px;background:var(--et-white,#fff)!important;text-decoration:none!important}
 html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review .hm-news a{background:color-mix(in srgb,var(--ed-paper) 95%,var(--et-c-blanc,#fff))!important}
 #main-content.et-home.hm-review .hm-news-k{--et-glass-ink:var(--ed-muted);font-family:var(--ed-mono,"JetBrains Mono",ui-monospace,monospace);font-size:var(--et-fs-12,.75rem);letter-spacing:.06em;text-transform:uppercase}
-#main-content.et-home.hm-review .hm-news b{font-family:var(--ed-serif);font-weight:400;font-size:1.6rem;line-height:1.15}
+#main-content.et-home.hm-review .hm-news b{font-family:var(--ed-serif);font-weight:400;font-size:1.5rem;line-height:1.15}
 #main-content.et-home.hm-review .hm-news-go{--et-glass-ink:var(--ed-accent);margin-top:auto;font-weight:600}
 #main-content.et-home.hm-review section#impact{position:relative;isolation:isolate}
 #main-content.et-home.hm-review section#impact>.im-bg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%;opacity:1;z-index:-2}
