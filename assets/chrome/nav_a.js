@@ -425,7 +425,8 @@ try{(function(){
   bar.addEventListener('focusin',function(){set(false);});
   window.addEventListener('resize',refresh);
   window.addEventListener('pageshow',refresh);
-  refresh();
+  /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */
+  requestAnimationFrame(function(){setTimeout(refresh,0)});
 }catch(e){}})();
 
 /* 15 decembre 2026 (QA des pages lourdes) : arrivee sur une ancre. Le navigateur vise l'ancre pendant le chargement, puis les

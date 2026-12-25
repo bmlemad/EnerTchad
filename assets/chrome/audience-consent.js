@@ -32,7 +32,7 @@ var row=document.createElement('div');row.className='et-choices';[['denied',ar?[
 var settings=document.createElement('button');settings.id='et-consent-settings';settings.type='button';settings.textContent=ar?'تفضيلات قياس الجمهور':en?'Audience measurement preferences':'Préférences de mesure d’audience';settings.addEventListener('click',show);var footer=document.querySelector('footer');(footer||document.body).appendChild(settings);
 function oldNotice(){var n=document.getElementById('ckn');if(n)n.remove()};oldNotice();new MutationObserver(oldNotice).observe(document.body,{childList:true});
 document.addEventListener('click',contactClick);document.addEventListener('et:contact-received',function(){intent('contact_received','web_form')});document.addEventListener('submit',contactDraft);
-var v=state();if(v==='granted')start();else if(v==='denied'){window['ga-disable-'+MID]=true;clearCookies()}else{clearCookies();box.hidden=false;fit();}
+var v=state();if(v==='granted')start();else if(v==='denied'){window['ga-disable-'+MID]=true;clearCookies()}else{clearCookies();box.hidden=false;/* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */requestAnimationFrame(function(){setTimeout(fit,0)});}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 addEventListener('storage',function(e){if(e.key===KEY)location.reload()});
