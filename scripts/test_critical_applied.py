@@ -10,10 +10,43 @@ une règle périmée peinte avant la feuille (pole.json gardait .72rem quand pol
 les jeux arabes portaient un !important absent de premium-chrome.css). Chaque bloc de déclarations du jeu doit
 donc figurer tel quel dans la feuille publiée (out/assets/chrome/) ; le sélecteur n'est pas comparé, Chrome le
 renvoie normalisé à l'extraction."""
+from html.parser import HTMLParser
 import json
 import os
 import re
 import sys
+
+class HeadStylesheets(HTMLParser):
+    """Collect actual stylesheet elements in the head, excluding only the
+    documented independent mobile-bar stylesheet."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_head = False
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'head':
+            self.in_head = True
+        if self.in_head and tag == 'link':
+            a = dict(attrs)
+            if 'stylesheet' in (a.get('rel') or '').lower().split() and a.get('id') != 'nezbar-autonome':
+                self.links.append(a)
+
+    def handle_endtag(self, tag):
+        if tag == 'head':
+            self.in_head = False
+
+
+def blocking_contract(html, expected):
+    parser = HeadStylesheets()
+    parser.feed(html)
+    actual = [a.get('href') for a in parser.links]
+    active = all((a.get('media') or 'all').strip().lower() == 'all'
+                 and 'disabled' not in a and 'data-et-defer' not in a
+                 and 'data-h' not in a for a in parser.links)
+    residual = any(x in html for x in ('data-et-crit', 'data-et-defer', 'id="et-defer-css"'))
+    return actual == expected and active and not residual, actual
+
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, 'scripts/next/critical.mjs'), encoding='utf-8').read()
@@ -21,7 +54,7 @@ files = re.findall(r"'(scripts/critical/[^']+\.json)'", src.split('CRITICAL_FILE
 fp = json.load(open(os.path.join(ROOT, '.generated/fingerprints.json'), encoding='utf-8'))
 BLOCK = re.compile(r'\{([^{}]*)\}')
 published, rules = {}, 0
-errors, pages = [], 0
+errors, pages, blocking_pages = [], 0, 0
 for f in files:
     path = os.path.join(ROOT, f)
     if not os.path.exists(path):
@@ -52,9 +85,22 @@ for f in files:
             errors.append(f'{f} : page {page} absente de out/')
             continue
         pages += 1
-        if 'data-et-crit' not in open(out, encoding='utf-8').read():
+        html = open(out, encoding='utf-8').read()
+        if s.get('delivery') == 'blocking':
+            # Exception explicite, réservée aux deux accueils FR/EN.
+            # Ne jamais transformer une régression d'empreinte en succès silencieux.
+            blocking_pages += 1
+            if f not in ('scripts/critical/home-fr.json', 'scripts/critical/home-en.json') or page not in ('index.html', 'index-en.html'):
+                errors.append(f'{f} : {page} variante bloquante non autorisée')
+            expected = [f'/assets/chrome/{name}?v={s["sheets"][name]["v"]}' for name in s['order']]
+            valid, actual = blocking_contract(html, expected)
+            if not valid:
+                errors.append(f'{f} : {page} feuilles bloquantes absentes, dupliquées, désactivées, hors ordre ou chargeur résiduel : attendu {expected}, constaté {actual}')
+        elif s.get('delivery') not in (None, 'deferred'):
+            errors.append(f'{f} : stratégie CSS inconnue')
+        elif 'data-et-crit' not in html:
             errors.append(f'{f} : {page} sans CSS critique en ligne')
 for e in errors:
     print('KO', e)
-print(f'{len(files)} jeux, {pages} pages, {rules} règles comparées, {len(errors)} défaut(s)')
+print(f'{len(files)} jeux, {pages} pages ({blocking_pages} variantes bloquantes explicites), {rules} règles comparées, {len(errors)} défaut(s)')
 sys.exit(1 if errors or pages < 100 or rules < 5000 else 0)
