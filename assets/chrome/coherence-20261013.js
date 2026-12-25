@@ -179,5 +179,7 @@ function init(){
     function ask(){if(!wait){wait=true;window.requestAnimationFrame(set)}}
     window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask,{passive:true});set();
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */
+  function go(){requestAnimationFrame(function(){setTimeout(init,0)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 }catch(e){}})();

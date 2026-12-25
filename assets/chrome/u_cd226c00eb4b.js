@@ -113,9 +113,9 @@ try{(function(){
     /* Rien si la valeur est deja la bonne (valeur de depart posee en CSS) : ecrire sur la racine fait recalculer toute la page. */
     if(h>0&&now!==h+'px')re.style.setProperty('--nav-h',h+'px');
   }
-  pose();
+  /* 25 déc. 2026 : l'observateur de taille livre une première mesure juste après la mise en page ; l'appel immédiat forçait un recalcul de plus. */
   if(window.ResizeObserver)new ResizeObserver(pose).observe(n);
-  else window.addEventListener('resize',pose);
+  else{pose();window.addEventListener('resize',pose);}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pose);
   window.addEventListener('load',pose);
 })()}catch(e){}
@@ -194,8 +194,10 @@ try{(function(){
   addEventListener('scroll',onS,{passive:true});
   addEventListener('resize',onS,{passive:true});
   addEventListener('load',function(){setTimeout(arme,60)});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arme);
-  else arme();
+  /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */
+  function go(){requestAnimationFrame(function(){setTimeout(arme,0)})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);
+  else go();
 }catch(e){}})();
 
 /* Ch169 : compteurs KPI — les chiffres se comptent a l'apparition. */
