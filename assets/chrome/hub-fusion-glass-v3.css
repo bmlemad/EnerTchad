@@ -225,7 +225,7 @@ a.glm-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):focus-vis
 .foot-news{display:flex;align-items:center;justify-content:space-between;gap:26px;
  flex-wrap:wrap;padding:26px 0 24px;margin-bottom:26px;
  border-bottom:1px solid color-mix(in srgb,currentColor 14%,transparent)}
-.fn-k{font-family:var(--fm,ui-monospace,monospace);font-size:0.6875rem;letter-spacing:.2em;
+.fn-k{font-family:var(--fm,ui-monospace,monospace);font-size:.75rem;letter-spacing:.2em;
  text-transform:uppercase;color:#77530C;margin:0 0 6px;display:inline-flex;align-items:center;gap:9px}
 .fn-k::before{content:"";width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
 html:not(.et-plight) .fn-k{color:var(--gold-l,var(--et-gold-brand,#E8C36A))}
@@ -242,7 +242,7 @@ html:not(.et-plight) .fn-k{color:var(--gold-l,var(--et-gold-brand,#E8C36A))}
  font-family:var(--fm,ui-monospace,monospace);font-weight:700;font-size:var(--et-fs-13,.8125rem);letter-spacing:.03em;
  transition:transform .2s,filter .2s}
 .fn-form button:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.fn-alt{flex-basis:100%;font-family:var(--fm,ui-monospace,monospace);font-size:.7rem;
+.fn-alt{flex-basis:100%;font-family:var(--fm,ui-monospace,monospace);font-size:.75rem;
  letter-spacing:.03em;opacity:.7;margin:0}
 .fn-alt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* ———— ex-bloc: m457css ———— */
@@ -260,11 +260,11 @@ html.et-plight .m457{background:color-mix(in srgb,var(--mja) 8%,rgba(255,255,255
 .m457-a{display:inline-flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 320px;
  text-decoration:none;color:#E9EFF7}
 html.et-plight .m457-a{color:#1E293B}
-.m457-a time{font-family:var(--fm,ui-monospace,monospace);font-size:.68rem;font-weight:700;
+.m457-a time{font-family:var(--fm,ui-monospace,monospace);font-size:.75rem;font-weight:700;
  letter-spacing:.06em;color:var(--mja);white-space:nowrap}
 .m457-a span{font-size:var(--et-fs-14,.875rem);line-height:1.4}
 .m457-a b{color:var(--mja);transition:transform .2s ease}
 .m457-a:hover b{transform:translateX(4px)}
-.m457-all{font-family:var(--fm,ui-monospace,monospace);font-size:.68rem;letter-spacing:.08em;
+.m457-all{font-family:var(--fm,ui-monospace,monospace);font-size:.75rem;letter-spacing:.08em;
  color:var(--mja);text-decoration:none;white-space:nowrap;margin-left:auto}
 .m457-a:focus-visible,.m457-all:focus-visible{outline:2px solid var(--mja);outline-offset:3px;border-radius:6px}
