@@ -39,7 +39,14 @@ def collect(b, base, path, acc):
         for light in ('1', '0'):
             c = b.new_context(viewport={'width': w, 'height': h}, is_mobile=mob, device_scale_factor=2.6 if mob else 1)
             c.add_init_script(INIT % (light, light))
-            p = c.new_page(); p.goto(base + path, wait_until='networkidle'); p.wait_for_timeout(300)
+            if _os.environ.get('EXTRACT_LOOPBACK_ONLY') == '1':
+                # Diagnostic of the exact compiled candidate, never live or external.
+                assert base.startswith('http://127.0.0.1:'), base
+                c.route('**/*', lambda route: route.continue_() if route.request.method in ('GET','HEAD') and route.request.url.startswith(base+'/') else route.abort())
+            p = c.new_page(); p.goto(base + path, wait_until='networkidle')
+            if _os.environ.get('EXTRACT_LOOPBACK_ONLY') == '1':
+                p.wait_for_function("""() => [...document.querySelectorAll('head link[rel="stylesheet"]')].every(l => l.sheet && l.sheet.cssRules.length>0 && (!l.hasAttribute('data-et-defer') || l.media!=='not all'))""", timeout=12000)
+            p.wait_for_timeout(300)
             p.evaluate(MARK)
             cdp = c.new_cdp_session(p)
             sheets = {}
