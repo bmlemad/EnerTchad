@@ -115,7 +115,8 @@ try{
       c.style.strokeDashoffset=(L*(1-p)).toFixed(1);
     }
     addEventListener('scroll',function(){if(!tk){tk=requestAnimationFrame(function(){up();tk=null;});}},{passive:true});
-    up();
+    /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */
+    requestAnimationFrame(function(){setTimeout(up,0)});
   }
 })();
 

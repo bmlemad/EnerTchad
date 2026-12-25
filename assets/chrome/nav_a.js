@@ -255,7 +255,7 @@ try{(function(){
 })()}catch(e){}
 
 
-(function(){if(document.querySelector('script[src*="/assets/chrome/audience-consent.js?v=88671abd8eaa"]'))return;/* lot 104 : déjà mis en tête de page à l'export (earlyConsent) */var s=document.createElement("script");s.src="/assets/chrome/audience-consent.js?v=88671abd8eaa";s.defer=true;document.head.appendChild(s)})();
+(function(){if(document.querySelector('script[src*="/assets/chrome/audience-consent.js?v=a7fe3a361742"]'))return;/* lot 104 : déjà mis en tête de page à l'export (earlyConsent) */var s=document.createElement("script");s.src="/assets/chrome/audience-consent.js?v=a7fe3a361742";s.defer=true;document.head.appendChild(s)})();
 
 
 ;(function(){try{
@@ -425,7 +425,8 @@ try{(function(){
   bar.addEventListener('focusin',function(){set(false);});
   window.addEventListener('resize',refresh);
   window.addEventListener('pageshow',refresh);
-  refresh();
+  /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */
+  requestAnimationFrame(function(){setTimeout(refresh,0)});
 }catch(e){}})();
 
 /* 15 decembre 2026 (QA des pages lourdes) : arrivee sur une ancre. Le navigateur vise l'ancre pendant le chargement, puis les
