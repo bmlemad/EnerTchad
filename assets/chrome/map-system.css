@@ -89,3 +89,23 @@
     .et-map--energy .et-map-picker select{flex:1;min-width:0}
   }
 }
+
+/* 25 décembre 2026, après-midi (revue mobile, choix du DG « Cartes lisibles ») : sur téléphone, les étiquettes des cartes
+   descendaient à 6–9 px affichés (carte énergétique figée en image : 6,4 px). Elles sont agrandies sous 760 px pour
+   atteindre 10 à 11 px à 390 px de large. La carte des oléoducs (872 unités pour 300 px) garde ses tailles : agrandies
+   jusque-là, elles couvriraient le tracé ; ses boutons de zoom restent le moyen de la lire. Les noms de zone en filigrane (SAHARA, SAHEL) de la carte
+   de l'Atlas gardent aussi leur taille. */
+@layer et-verre.et-map-ui {
+  @media (max-width:760px){
+    .et-map--energy svg .tc-lb{font-size:19px!important}
+    .et-map--energy svg .tc-lb-b,.et-map--energy svg .tc-lb.s{font-size:17px!important}
+    .et-map--energy svg .tc-zone{font-size:17px!important}
+    .et-map--operations svg .cops-lb{font-size:18px!important}
+    .et-map--operations svg .cops-lb.s{font-size:17px!important}
+    .et-map--cadastre svg .cdm-bs{font-size:16px!important}
+    .et-map--cadastre svg .cdm-nlab{font-size:15px!important}
+    svg.atc-svg :is(.atc-zsub,.atc-lgs,.atc-lgh){font-size:10.5px!important}
+    svg.atc-svg :is(.atc-corrlab,.atc-caplab,.atc-lgt){font-size:11px!important}
+    svg.atc-svg .atc-flab{font-size:10px!important}
+  }
+}
