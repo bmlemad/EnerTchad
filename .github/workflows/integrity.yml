@@ -2,11 +2,8 @@ name: Intégrité du site
 on:
   push: {branches: [main]}
   pull_request:
-    paths:
-      - 'scripts/audit_i18n_pairs.py'
-      - 'scripts/qa/test_galyam_i18n_fixture.py'
-      - 'scripts/qa/galyam-prototype/**'
-      - '.github/workflows/integrity.yml'
+    branches: [main]
+  merge_group:
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -92,7 +89,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: site-architecture-audit
-          path: reports/site-architecture-2026.md
+          path: |
+            reports/site-architecture-2026.md
+            reports/site-architecture-2026.json
       - name: Publier le benchmark technique
         uses: actions/upload-artifact@v7
         with:

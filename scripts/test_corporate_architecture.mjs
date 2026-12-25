@@ -10,7 +10,9 @@ test('six corporate sections have independent entry points and complete project 
     const sections=corporateSections(en),s=en?'-en':'';
     assert.equal(sections.length,6);assert.equal(new Set(sections.map(x=>x.href)).size,6);
     assert.equal(sections[2].href,'/projets'+s);assert.equal(sections[3].href,'/durabilite'+s); // 1er déc. 2026 : la rubrique Engagements devient Durabilité (portail)assert.equal(sections[5].href,'/investisseurs'+s);
-    assert.deepEqual(sections[1].groups.map(x=>x.links.length),[5,3,5]); // 25 nov. 2026 : cinq segments, trois fonctions techniques, cinq solutions
+    assert.deepEqual(sections[1].groups.map(x=>x.links.length),[4,1,3,5]); // four industrial segments, distinct STIM subsidiary
+    assert.equal(sections[1].groups[1].links[0][0],en?"/stim-en":"/stim/");
+    assert.equal(sections[1].groups[1].links[0][1],"STIM SA");
     assert.equal(sections[2].groups[0].links.length,7);
     for(const section of sections){const links=section.groups.flatMap(g=>g.links.map(x=>x[0]));assert.equal(new Set(links).size,links.length,section.id);}
   }

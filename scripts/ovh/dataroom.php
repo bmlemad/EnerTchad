@@ -13,6 +13,8 @@
 // Le dépôt Git ne contient ni document, ni code, ni empreinte.
 declare(strict_types=1);
 
+// Fermeture explicite : seule une révision validée séparément peut ouvrir la salle.
+const DATAROOM_ENABLED = false;
 const PRIV = __DIR__ . '/../dataroom-private';
 const SESSION_TTL = 7200;            // 2 heures d'inactivité au plus
 const MAX_FAILS = 5;
@@ -170,8 +172,8 @@ function page(string $title, string $body): void {
 function csrf_field(): string { return '<input type="hidden" name="csrf" value="' . h((string)$_SESSION['csrf']) . '">'; }
 
 // ---------- traitement ----------
+if (!DATAROOM_ENABLED || !is_dir(PRIV)) { http_response_code(503); page('Salle de données', '<p class="k">EnerTchad</p><h1>Salle de données</h1><p class="msg">La salle de données n’est pas encore ouverte.</p>'); }
 start_session();
-if (!is_dir(PRIV)) { http_response_code(503); page('Salle de données', '<p class="k">EnerTchad</p><h1>Salle de données</h1><p class="msg">La salle de données n’est pas encore ouverte.</p>'); }
 if (!is_dir(priv('docs'))) @mkdir(priv('docs'), 0700, true);
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';

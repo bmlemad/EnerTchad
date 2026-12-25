@@ -38,7 +38,8 @@ if (await exists('out/sw.js')) {
   const sw = await readFile('out/sw.js', 'utf8');
   const stamped = sw.replace(/const V='([^']+)'/, (_, name) => `const V='${name}-${revision.slice(0, 12)}'`);
   if (stamped === sw) throw new Error('sw.js: cache name not found, cannot stamp the deploy revision');
-  await writeFile('out/sw.js', stamped);
+  const { stampPublicCache } = await import('./public-cache.mjs');
+  await writeFile('out/sw.js', stampPublicCache(stamped, await readFile('out/sitemap.xml', 'utf8')));
 }
 // Lot 26 (m16) : sources remises dans leur etat d'avant le build (scripts/next/sources.mjs).
 const { restoreSources } = await import('./sources.mjs');

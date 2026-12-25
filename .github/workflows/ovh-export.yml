@@ -33,6 +33,7 @@ jobs:
       - run: php -l scripts/ovh/contact.php
       - run: php -l scripts/ovh/dataroom.php
       - run: python3 scripts/ovh/check_apache.py
+      - run: python3 scripts/ovh/check_private_headers.py
       - uses: actions/upload-artifact@v7
         with:
           name: enertchad-ovh-export

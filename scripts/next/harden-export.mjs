@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { publicAliases, withCanonicalLinks } from './canonical-links.mjs';
 import { withEngineeringRoute } from '../../lib/engineering-route.js';
 import { minifyCss, hardenHtml, CSP_MARK } from './harden.mjs';
 import { FINGERPRINTS, rewriteRefs, readChrome, digest } from './fingerprint.mjs';
@@ -20,6 +21,7 @@ export async function hardenExport(root) {
   const generated = Object.entries(await readChrome(root)).filter(([name]) => !versions[name]);
   for (const [name, text] of generated) versions[name] = digest(name.endsWith('.css') ? minifyCss(text) : text);
   if (generated.length) await writeFile(FINGERPRINTS, JSON.stringify(versions, null, 1));
+  const aliases = publicAliases();
   let versioned = 0;
   let css = 0, cssBefore = 0, cssAfter = 0, pages = 0, policies = 0;
   for await (const path of walk(root)) {
@@ -30,7 +32,7 @@ export async function hardenExport(root) {
       css++;
     } else if (path.endsWith('.html')) {
       // Lot 37 : CSS critique en ligne (gabarit de pôle) avant la politique CSP, qui empreinte le chargeur.
-      const text = await readFile(path, 'utf8'), fp = rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(text, relative(root, path)), relative(root, path))))))), versions), out = hardenHtml(withEngineeringRoute(inlineCritical(fp, relative(root, path), versions)));
+      const text = await readFile(path, 'utf8'), fp = rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(text, relative(root, path)), relative(root, path))))))), versions), out = hardenHtml(withCanonicalLinks(withEngineeringRoute(inlineCritical(fp, relative(root, path), versions)), aliases, relative(root, path)));
       if (fp !== text) versioned++;
       if (out !== text) await writeFile(path, out);
       pages++; if (out.includes(CSP_MARK)) policies++;

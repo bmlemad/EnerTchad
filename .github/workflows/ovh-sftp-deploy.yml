@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -150,6 +150,7 @@ jobs:
           SSHPASS: ${{ secrets.OVH_SFTP_PASSWORD }}
           DATAROOM_ADMIN_PASSWORD: ${{ secrets.DATAROOM_ADMIN_PASSWORD }}
         run: |
+          if ! grep -Fxq "const DATAROOM_ENABLED = true;" site/dataroom.php; then echo "Salle de données explicitement fermée : aucune configuration privée."; exit 0; fi
           if [ -z "$DATAROOM_ADMIN_PASSWORD" ]; then echo "Secret DATAROOM_ADMIN_PASSWORD absent : salle de données non configurée."; exit 0; fi
           command -v sshpass >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends sshpass; }
           umask 077

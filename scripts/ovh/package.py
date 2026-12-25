@@ -88,6 +88,22 @@ def headers():
         result.append(f'  Header always set {name} "{value}"{condition}')
     result += ['  <FilesMatch "\\.html$">',
                '    Header always set Cache-Control "public, max-age=0, must-revalidate"',
+               "  </FilesMatch>"]
+    # The always table includes FastCGI/PHP headers; clear both tables first so
+    # neither PHP nor a hosting-wide policy can leave a conflicting duplicate.
+    # FilesMatch uses the resolved PHP filename, including internal rewrites.
+    private = {
+        "Cache-Control": "no-store, private",
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    }
+    result += ['  <FilesMatch "^(?:dataroom|contact-handler)\\.php$">']
+    for name, value in private.items():
+        result += [f"    Header onsuccess unset {name}", f"    Header always unset {name}",
+                   f'    Header always set {name} "{value}"']
+    result += ["    Header onsuccess unset Expires", "    Header always unset Expires",
                "  </FilesMatch>", "</IfModule>"]
     return result
 

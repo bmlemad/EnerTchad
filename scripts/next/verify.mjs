@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { publicAliases, withCanonicalLinks } from './canonical-links.mjs';
 import { PRUNABLE } from './harden-export.mjs';
 import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
@@ -18,6 +19,7 @@ import { FINGERPRINTS, rewriteRefs } from './fingerprint.mjs';
 import { builtSource } from './sources.mjs';
 // Lot 26 : l'export est compare a la source que le build a rendue (transformee, m16) et
 // porte des URL /assets/chrome versionnees par empreinte (m10).
+const aliases = publicAliases();
 const versions = JSON.parse(await readFile(FINGERPRINTS, 'utf8'));
 const manifest = JSON.parse(await readFile('.generated/site.json', 'utf8'));
 const { journalImageBudget } = await import('../../lib/journal-illustrations.js');
@@ -57,7 +59,7 @@ for (const page of manifest.pages) {
     let expected = withGieStudy(withAtlasDirectoryLabels(withEngineeringRoute(withYouTubeBadge(withNewsletterStatus(before.toString())))));
     const atlas = atlasPages.find(p => p.source === page.source);
     if (atlas) expected = renderSubsite(expected, atlas, 'atlas');
-    assert.equal(hash(after),hash(hardenHtml(withEngineeringRoute(inlineCritical(rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(expected, page.source), page.source)))))), versions), page.source, versions)))),page.source); preserved++; continue;
+    assert.equal(hash(after),hash(hardenHtml(withCanonicalLinks(withEngineeringRoute(inlineCritical(rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(expected, page.source), page.source)))))), versions), page.source, versions)), aliases, page.source))),page.source); preserved++; continue;
   }
   native++;
   assert(after.toString().includes('/assets/chrome/audience-consent.js') && after.toString().includes('et-audience-consent'), page.source+' missing consent loader');
@@ -117,7 +119,9 @@ for(const asset of manifest.assets) {
   if (asset === 'sw.js') {
     const built = (await readFile('out/sw.js', 'utf8'));
     assert.match(built, /const V='[^']+-[0-9a-f]{12}'/, 'sw.js cache name must carry the deploy revision');
-    assert.equal(built.replace(/(const V='[^']+)-[0-9a-f]{12}'/, "$1'"), original.toString(), asset);
+    const { stampPublicCache } = await import('./public-cache.mjs');
+    const publicSource = stampPublicCache(original.toString(), await readFile('out/sitemap.xml', 'utf8'));
+    assert.equal(built.replace(/(const V='[^']+)-[0-9a-f]{12}'/, "$1'"), publicSource, asset);
     continue;
   }
   assert.equal(hash(await readFile('out/'+asset)),hash(expected),asset);
