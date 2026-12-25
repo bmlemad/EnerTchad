@@ -73,7 +73,15 @@ for (const [lang, path, engineering, client, governance, model, poles, journal] 
     for (const ratio of contrast) expect(ratio).toBeGreaterThanOrEqual(4.5);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)).toBe(true);
     await home.locator('#contact-accueil').scrollIntoViewIfNeeded();
-    await expect(home.locator('.hm-maquette-routing article').first()).toBeVisible();
+    const routeCard=home.locator('.hm-maquette-routing article').first();
+    await expect(routeCard).toBeVisible();
+    // Playwright visibility does not include opacity. The section must be immediately readable.
+    expect(await routeCard.evaluate(el => {
+      for(let n=el;n;n=n.parentElement) {
+        if(Number(getComputedStyle(n).opacity)<0.99) return false;
+      }
+      return true;
+    })).toBe(true);
     await page.screenshot({path:`artifacts/home-maquette-${lang}-${width}.png`});
   });
 }

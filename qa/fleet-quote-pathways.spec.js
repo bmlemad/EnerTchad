@@ -76,7 +76,8 @@ for (const width of [390, 1440]) {
       }
       await expect(page.locator('#ctMail')).toHaveAttribute('required', '');
       expect(await page.locator('#ctMsg').evaluate(field => field.checkValidity())).toBe(true);
-      await expect(page.locator('#ctSend')).toBeEnabled();
+      await expect(page.locator('#ctForm')).toHaveAttribute('data-et-delivery','disabled');
+      await expect(page.locator('#ctSend')).toBeDisabled();
 
       const target = ar ? locales[1] : locales[2];
       const alternate = page.locator(ar ? 'header.arh .arh-tools a[href^="/contact-en?"]' : '#nav a.nx-langx[href^="/ar-contact?"]').first();
