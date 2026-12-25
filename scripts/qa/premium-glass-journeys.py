@@ -114,7 +114,7 @@ async def main():
                         await page.locator('#oCta').click()
                         c['quotePreview'] = 'on' in (await page.locator('#modal').get_attribute('class')).split()
                         c['quoteSummary'] = bool((await page.locator('#msum').inner_text()).strip())
-                        c['shareLinks'] = '?text=' in (await page.locator('#mWa').get_attribute('href')) and 'body=' in (await page.locator('#mMail').get_attribute('href'))
+                        c['shareLinks'] = '?text=' in (await page.locator('#mWa').get_attribute('href')) and await page.locator('#mMail').is_disabled() and await page.locator('#mMail').get_attribute('href') is None and bool(await page.evaluate('window.__qtxt'))
                         c['dialogFocus'] = await page.evaluate("document.querySelector('#modal').contains(document.activeElement)")
                         c['backgroundInert'] = await page.evaluate("!!document.querySelector('#main-content').closest('[inert]')")
                         await page.keyboard.press('Shift+Tab')
