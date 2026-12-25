@@ -102,6 +102,11 @@ function send(req, res, abs, status = 200) {
   const urlPath = req.url.split('?')[0];
   const h = { 'Content-Type': type, 'Cache-Control': 'public, max-age=0, must-revalidate' };
   for (const r of headerRules) if (r.rx.test(urlPath)) for (const [k, v] of r.h) h[k] = v;
+  // Banc en http sur 127.0.0.1 : les en-têtes réservés au https de production n'ont pas de sens ici. WebKit applique
+  // « upgrade-insecure-requests » même en boucle locale (Chromium l'exempte) : il réclamait les feuilles en https et
+  // n'en chargeait aucune (QA Ultra 360, webkit). La production garde ces en-têtes (_headers inchangé).
+  delete h['Strict-Transport-Security'];
+  for (const k of Object.keys(h)) if (/^content-security-policy$/i.test(k)) h[k] = h[k].replace(/;?\s*upgrade-insecure-requests\b/i, '');
   if (enc) { h['Content-Encoding'] = enc; h['Vary'] = 'Accept-Encoding'; }
   const b = body(abs, enc);
   h['Content-Length'] = b.length;
