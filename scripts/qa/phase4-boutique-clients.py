@@ -67,11 +67,11 @@ def run_case(page, lang, w, h, theme):
     expect(modal).to_be_visible()
     expect(modal.locator('#msum>div')).to_have_count(1)
     expect(modal.locator('#msum')).to_contain_text('2 ×')
-    mail=urlparse(modal.locator('#mMail').get_attribute('href'))
+    expect(modal.locator('#mMail')).to_be_disabled()
+    assert modal.locator('#mMail').get_attribute('href') is None
     wa=urlparse(modal.locator('#mWa').get_attribute('href'))
-    assert mail.scheme=='mailto' and mail.path=='contact@enertchad.com'
     assert wa.scheme=='https' and wa.netloc=='wa.me'
-    assert '2 ×' in parse_qs(mail.query)['body'][0] and '2 ×' in parse_qs(wa.query)['text'][0]
+    assert '2 ×' in page.evaluate('window.__qtxt') and '2 ×' in parse_qs(wa.query)['text'][0]
     # Tab trapping and Escape focus restoration.
     for _ in range(7):
         page.keyboard.press('Tab')

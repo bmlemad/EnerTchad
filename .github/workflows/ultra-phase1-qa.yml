@@ -1,0 +1,66 @@
+name: Ultra 360 — Phase 1 isolated QA (no email, no deployment)
+on:
+  pull_request:
+    paths:
+      - 'scripts/qa/ultra-phase1.py'
+      - 'scripts/critical/reextract_home.py'
+      - 'scripts/critical/extract.py'
+      - '.github/workflows/ultra-phase1-qa.yml'
+      - 'scripts/ovh/contact.php'
+      - 'assets/chrome/contact-delivery.js'
+      - 'assets/chrome/fournisseur-form.js'
+      - 'assets/chrome/home-2026.css'
+      - 'assets/chrome/modern-ui-2026.css'
+      - 'contact*.html'
+      - 'ar-contact.html'
+      - 'achats*.html'
+      - 'aval/boutique*.html'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verify offline transport and catalogue units
+        run: node --test scripts/test_contact_delivery.mjs scripts/test_supplier_delivery.mjs scripts/tests/boutique.test.mjs
+      - name: PHP guard (local fake mail transport)
+        run: |
+          php -l scripts/ovh/contact.php
+          php -m | grep -ix mbstring
+          python3 scripts/test_contact_acknowledgement.py
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:migration
+      - name: Start loopback static export
+        run: |
+          node scripts/bench/serve.mjs out 4173 >/tmp/phase1-serve.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps "$QA_ENGINE"
+      - run: python3 scripts/qa/ultra-phase1.py
+      - name: Re-extract proposed home critical styles (loopback only)
+        if: always() && matrix.engine == 'chromium'
+        run: python3 scripts/critical/reextract_home.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ultra-phase1-${{ matrix.engine }}
+          path: artifacts/ultra-phase1/

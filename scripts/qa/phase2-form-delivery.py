@@ -8,7 +8,7 @@ OUT=pathlib.Path('artifacts/phase2-form-qa')
 OUT.mkdir(parents=True,exist_ok=True)
 forms=[('/contact','fr','ct'),('/contact-en','en','ct'),('/ar-contact','ar','ct'),
        ('/achats','fr','sf'),('/achats-en','en','sf')]
-modes=['accepted','html-200','malformed-json','rate-limit','transport-failure']
+modes=['inactive','accepted','html-200','malformed-json','rate-limit','transport-failure']
 rows=[]
 with sync_playwright() as p:
     browser=p.chromium.launch()
@@ -45,6 +45,20 @@ with sync_playwright() as p:
                     form=page.locator('#'+kind+'Form')
                     status=page.locator('#ctDeliveryStatus' if kind=='ct' else '#sfStatus')
                     button=page.locator('#ctSend') if kind=='ct' else form.locator('button[type=submit]')
+                    expect(form).to_have_attribute('data-et-delivery','disabled')
+                    expect(button).to_be_disabled()
+                    expect(status).to_be_visible()
+                    if mode=='inactive':
+                        # Attempt programmatic submit event; handler must refuse before touching data.
+                        form.evaluate("(el)=>el.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))")
+                        expect(button).to_be_disabled()
+                        assert not sent, sent
+                        assert not errors,errors
+                        row['pass']=True
+                        continue
+                    # Future transport behaviour tested only in this isolated loopback fixture.
+                    # Every POST is mocked above, not forwarded to a receiver.
+                    form.evaluate("(el)=>{el.setAttribute('data-et-delivery','enabled');el.querySelector('button[type=submit]').disabled=false;}")
                     form.locator('[name=name]').fill('Synthetic QA')
                     form.locator('[name=organization]').fill('QA only')
                     form.locator('[name=email]').fill('qa@example.invalid')

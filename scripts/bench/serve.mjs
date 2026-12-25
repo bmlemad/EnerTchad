@@ -102,6 +102,11 @@ function send(req, res, abs, status = 200) {
   const urlPath = req.url.split('?')[0];
   const h = { 'Content-Type': type, 'Cache-Control': 'public, max-age=0, must-revalidate' };
   for (const r of headerRules) if (r.rx.test(urlPath)) for (const [k, v] of r.h) h[k] = v;
+  // Banc en http sur 127.0.0.1 : les en-têtes réservés au https de production n'ont pas de sens ici. WebKit applique
+  // « upgrade-insecure-requests » même en boucle locale (Chromium l'exempte) : il réclamait les feuilles en https et
+  // n'en chargeait aucune (QA Ultra 360, webkit). La production garde ces en-têtes (_headers inchangé).
+  delete h['Strict-Transport-Security'];
+  for (const k of Object.keys(h)) if (/^content-security-policy$/i.test(k)) h[k] = h[k].replace(/;?\s*upgrade-insecure-requests\b/i, '');
   if (enc) { h['Content-Encoding'] = enc; h['Vary'] = 'Accept-Encoding'; }
   const b = body(abs, enc);
   h['Content-Length'] = b.length;
@@ -110,6 +115,11 @@ function send(req, res, abs, status = 200) {
 }
 
 http.createServer((req, res) => {
+  // Banc local strictement en lecture seule : jamais de traitement de formulaire.
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Method not allowed on the static QA export');
+  }
   const [p, q] = req.url.split('?');
   const r = matchRedirect(p);
   if (r && (r.force || !fileFor(p)) && r.status >= 300 && r.status < 400) {
@@ -124,3 +134,4 @@ http.createServer((req, res) => {
   if (fs.existsSync(nf)) return send(req, res, nf, 404);
   res.writeHead(404); res.end();
 }).listen(PORT, '127.0.0.1', () => console.log(`serve ${ROOT} -> http://127.0.0.1:${PORT}`));
+

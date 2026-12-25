@@ -415,7 +415,7 @@ try{(function(){
     document.documentElement.scrollHeight-(window.scrollY||0)-window.innerHeight<=120;};
   var set=function(h){if(h===hid)return;hid=h;bar.classList.toggle('nez-cache',h);};
   var refresh=function(){var y=window.scrollY||0;
-    if(open())set(true);else if(nearFooter()||y<120||y<last-6)set(false);else if(y>last+6)set(true);
+    if(open())set(true);else if(y<120||y<last-6||nearFooter())set(false);else if(y>last+6)set(true);
     last=y;};
   window.addEventListener('scroll',function(){
     if(tick)return;tick=true;

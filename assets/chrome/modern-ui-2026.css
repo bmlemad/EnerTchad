@@ -204,7 +204,7 @@ footer{border-top:1px solid var(--et-line);background:rgba(4,10,18,.62)!importan
 .et-command-card b{margin-top:auto;padding-top:18px;font-family:var(--fm,monospace);font-size:var(--et-fs-12,.75rem);letter-spacing:.04em;color:var(--ec)}
 .et-command-card b i{font-style:normal;display:inline-block;margin-left:5px;transition:transform .2s}
 .et-command-card:hover b i{transform:translateX(4px)}
-[data-et-reveal]{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+[data-et-reveal]{opacity:1;transform:none}
 [data-et-reveal].is-visible{opacity:1;transform:none}
 
 

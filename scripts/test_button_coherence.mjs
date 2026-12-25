@@ -35,6 +35,11 @@ test('button coherence — off-standard colours and shapes join the house button
   assert.equal(withButtonCoherence('<a class="btn btn-p" href="/contact" style="white-space:nowrap">Devenir partenaire ↓</a>'), `<a class="btn btn-p" href="/contact" style="white-space:nowrap;${ATLAS_STYLE}">Devenir partenaire</a>`);
   const form = '<form class="sf" id="sfForm"><input><button type="submit">Envoyer mon dossier</button></form>';
   assert.equal(withButtonCoherence(form), form.replace('<button type="submit">', `<button type="submit" style="${SUPPLIER_SUBMIT_STYLE}">`));
+  // 25 déc. 2026 : envoi suspendu, le bouton porte d'autres attributs ; il reçoit quand même le bouton maison, une seule fois.
+  const off = '<form class="sf" id="sfForm"><input><button type="submit" disabled aria-describedby="sfStatus">Envoi indisponible</button></form>';
+  const offOut = withButtonCoherence(off);
+  assert.equal(offOut, off.replace('<button type="submit" disabled', `<button type="submit" style="${SUPPLIER_SUBMIT_STYLE}" disabled`));
+  assert.equal(withButtonCoherence(offOut), offOut);
 });
 
 test('button coherence — arrows only for external links and downloads', () => {
