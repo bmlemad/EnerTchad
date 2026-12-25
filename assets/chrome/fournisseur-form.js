@@ -11,6 +11,12 @@
   var en = document.documentElement.lang === 'en';
   var status = document.getElementById('sfStatus');
   var button = form.querySelector('button[type=submit]');
+  function unavailable() {
+    button.disabled = true;
+    status.hidden = false;
+    status.textContent = en ? 'Messaging is temporarily inactive. This screen is a preview: do not enter personal or confidential data. No form can be submitted.' : 'Messagerie temporairement inactive. Cet écran est un aperçu : ne saisissez aucune donnée personnelle ou confidentielle. Aucun formulaire ne peut être transmis.';
+  }
+  if (form.getAttribute('data-et-delivery') !== 'enabled') unavailable();
   var sending = false, sent = false;
   var T = en ? {
     sending: 'Sending…',
@@ -35,6 +41,7 @@
   }
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
+    if (form.getAttribute('data-et-delivery') !== 'enabled') { unavailable(); return; }
     if (sending || sent) return;
     var fams = Array.prototype.filter.call(form.querySelectorAll('input[name=sf_famille]'), function (c) { return c.checked; });
     var first = form.querySelector('input[name=sf_famille]');
