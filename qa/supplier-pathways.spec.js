@@ -19,7 +19,8 @@ for (const width of [390, 1440]) {
         ? ['Central purchasing membership', 'Purchasing enquiry']
         : ['Adhésion à la centrale d’achat', 'Demande au service achats'];
       await open(page, '/achats' + suffix);
-      await page.locator('main a[href="#referencement"]').first().click();
+      // 25 déc. 2026 : le sommaire de la page (replié sur téléphone, fixe sur ordinateur) reprend ce lien ; on suit le lien visible.
+      await page.locator('main a[href="#referencement"]:visible').first().click();
       await expect(page.locator('#sfForm')).toBeVisible();
       await expect(page.locator('#sfForm [name="request_type"]')).toHaveValue(en ? 'Supplier listing' : 'Référencement fournisseur');
       const profiles = ['centrale-achat', 'achats'];
