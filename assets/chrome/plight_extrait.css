@@ -1226,7 +1226,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
    Et sur ar.html le bouton de theme se posait sous le variateur de luminosite
    (chevauchement de 42 x 22 px), donc a moitie inatteignable. */
 @media(max-width:480px){
-  .brand-tx small:not(#_):not(#__){font-size:11px!important;letter-spacing:.06em!important}
+  .brand-tx small:not(#_):not(#__){font-size:12px!important;letter-spacing:.06em!important}
 }
 @media(max-width:720px){
   body:where([data-eh~=eh8]):not(.ehz) #plightBtn{bottom:150px}

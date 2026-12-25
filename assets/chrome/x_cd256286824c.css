@@ -1,7 +1,7 @@
 @media(min-width:1400px){#navSearch{width:40px!important;padding:0!important;border-radius:999px!important}}
 @media(max-width:1500px){.nav-cta .btn-p{padding:10px 16px;font-size:var(--et-fs-13,.8125rem)}.nav-links{gap:0}}
 
-.nav-item-mini .nav-trigger{padding:8px 7px;gap:3px;font-size:var(--et-fs-13,.8125rem)}@media(max-width:1460px){.brand-tx{max-width:175px}.brand-tx small{font-size:0.6875rem}}
+.nav-item-mini .nav-trigger{padding:8px 7px;gap:3px;font-size:var(--et-fs-13,.8125rem)}@media(max-width:1460px){.brand-tx{max-width:175px}.brand-tx small{font-size:.75rem}}
 
 /* ultra méga-menus harmonisés */
 .nav-item-mini{position:relative}@media(max-width:1240px) and (min-width:1001px){/* fusionné dans le mode burger ≤1240 */}
@@ -25,7 +25,7 @@ section[id]{scroll-margin-top:96px}
 
 
 #nezBar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;border-top:1px solid var(--hair);padding:6px 4px calc(6px + env(safe-area-inset-bottom));pointer-events:none}#nezBar a{pointer-events:auto}
-#nezBar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(245,247,250,.65);font-family:Inter,InterRepli,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:0.6875rem;letter-spacing:.04em;padding:4px 2px;border-radius:8px}
+#nezBar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(245,247,250,.65);font-family:Inter,InterRepli,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:.75rem;letter-spacing:.04em;padding:4px 2px;border-radius:8px}
 #nezBar a svg{width:19px;height:19px}
 #nezBar a:active,#nezBar a:hover{color:var(--gold-l)}
 @media(max-width:760px){#nezBar{display:flex}}
@@ -43,13 +43,13 @@ html{scrollbar-gutter:stable}
 .foot-col a,.foot-poles a,.foot-legal a,.foot-social a{display:inline-block;padding:6px 3px;margin:-6px -3px}
 .tri-more{padding:9px 12px 9px 0;margin-top:9px}
 .pc-more{padding:9px 10px;margin:-4px -10px}
-.tri-biz-g span{font-size:0.6875rem}
-.biz-clab{font-size:0.6875rem}
-.scrollcue{font-size:0.6875rem}
+.tri-biz-g span{font-size:.75rem}
+.biz-clab{font-size:.75rem}
+.scrollcue{font-size:.75rem}
 }
 
 /* QA mobile : libelles de la barre d onglets un cran plus lisibles */
-#nezBar a{font-size:0.6875rem}
+#nezBar a{font-size:.75rem}
 /* QA mobile : zone tactile du bouton de langue des journaux */
 .jlang{padding:10px 12px;margin:-10px -12px -10px 0;border-radius:10px}
 
@@ -1109,7 +1109,7 @@ input[type=range]:focus-visible{
    Et sur ar.html le bouton de theme se posait sous le variateur de luminosite
    (chevauchement de 42 x 22 px), donc a moitie inatteignable. */
 @media(max-width:480px){
-  .brand-tx small:not(#_):not(#__){font-size:11px!important;letter-spacing:.06em!important}
+  .brand-tx small:not(#_):not(#__){font-size:12px!important;letter-spacing:.06em!important}
 }
 @media(max-width:720px){
   body:where([data-eh~=eh8]):not(.ehz) #plightBtn{bottom:150px}
