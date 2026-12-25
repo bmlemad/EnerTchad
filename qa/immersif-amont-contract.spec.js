@@ -109,7 +109,8 @@ test.describe('immersive amont sub-pages — step 2, six pages with their own te
             const glass = scene && scene.querySelector('.im-glass');
             const h2 = glass && glass.querySelector('h2');
             const labelledBy = scene && document.getElementById(scene.getAttribute('aria-labelledby'));
-            const text = glass && (glass.querySelector('.pp-cell p, .pp-cell span') || glass.querySelector('p:not(.pp-k)'));
+            // 25 déc. 2026 : le texte courant de la cellule (son <p>, sinon son dernier <span>), pas l'étiquette or « Étape 1 » / « 01 » qui la précède.
+            const text = glass && (glass.querySelector('.pp-cell p') || glass.querySelector('.pp-cell span:last-child') || glass.querySelector('p:not(.pp-k)'));
             const link = glass && glass.querySelector('a');
             return {
               scenes: document.querySelectorAll('.im-scene').length,
