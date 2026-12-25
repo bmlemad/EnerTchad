@@ -7,6 +7,9 @@ on:
       - 'assets/chrome/**'
       - 'assets/img/**'
       - 'scripts/qa/browser.mjs'
+      - 'scripts/critical/home-*.json'
+      - 'scripts/next/critical.mjs'
+      - 'scripts/bench/serve.mjs'
       - '.github/workflows/isolated-browser-lighthouse.yml'
 permissions:
   contents: read
@@ -45,23 +48,49 @@ jobs:
             flags=()
             if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
             valid=0
-            for attempt in 1 2 3; do
+            needed=1
+            if [ "$mode" = mobile ]; then needed=3; fi
+            # Collect three valid mobile traces, never select the highest score.
+            for attempt in 1 2 3 4 5; do
               target="qa-results/lighthouse/attempts/home-$mode-attempt$attempt"
               echo "Lighthouse $mode attempt $attempt"
               if CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse http://127.0.0.1:4173/ "${flags[@]}" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output=html --output-path="$target" --quiet >"$target.log" 2>&1 &&
                 node -e 'const d=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); const score=d.categories?.performance?.score; if(d.runtimeError || typeof score!=="number" || !Number.isFinite(score)) process.exit(1); console.log("Performance:",Math.round(score*100));' "$target.report.json" &&
                 test -s "$target.report.html"; then
-                cp "$target.report.json" "qa-results/lighthouse/home-$mode.report.json"
-                cp "$target.report.html" "qa-results/lighthouse/home-$mode.report.html"
-                valid=1
-                break
+                valid=$((valid+1))
+                cp "$target.report.json" "qa-results/lighthouse/home-$mode-sample$valid.report.json"
+                cp "$target.report.html" "qa-results/lighthouse/home-$mode-sample$valid.report.html"
+                if [ "$valid" = 1 ]; then
+                  cp "$target.report.json" "qa-results/lighthouse/home-$mode.report.json"
+                  cp "$target.report.html" "qa-results/lighthouse/home-$mode.report.html"
+                fi
+                if [ "$valid" -ge "$needed" ]; then break; fi
+                continue
               fi
               cat "$target.log"
               echo "::warning::Invalid Lighthouse $mode trace (attempt $attempt); retained."
               sleep 2
             done
-            if [ "$valid" != 1 ]; then echo "::error::No valid Lighthouse $mode report after three attempts"; status=1; fi
+            if [ "$valid" -lt "$needed" ]; then echo "::error::Insufficient valid Lighthouse $mode reports: $valid/$needed"; status=1; fi
           done
+          # Acceptance criterion for EnerTchad: every valid mobile sample
+          # reaches 90/100 and CLS <= 0.10. Retain all reports even on failure.
+          if ! node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const rows = [];
+          for (let i=1; i<=3; i++) {
+            const name = `qa-results/lighthouse/home-mobile-sample${i}.report.json`;
+            if (!fs.existsSync(name)) continue;
+            const d=JSON.parse(fs.readFileSync(name,'utf8'));
+            const performance=Math.round(d.categories.performance.score*100);
+            const metric=id=>d.audits[id].numericValue;
+            rows.push({sample:i,performance,lcpMs:metric('largest-contentful-paint'),tbtMs:metric('total-blocking-time'),cls:metric('cumulative-layout-shift')});
+          }
+          console.log(JSON.stringify(rows,null,2));
+          fs.writeFileSync('qa-results/lighthouse/mobile-acceptance.json',JSON.stringify({target:90,maxCLS:0.1,samples:rows},null,2));
+          if(rows.length!==3 || rows.some(r=>!Number.isFinite(r.performance)||!Number.isFinite(r.cls)||r.performance<90||r.cls>0.1)) process.exitCode=1;
+          JS
+          then echo "::error::Mobile Lighthouse acceptance gate not satisfied"; status=1; fi
           exit "$status"
       - uses: actions/upload-artifact@v7
         if: always()
@@ -70,3 +99,4 @@ jobs:
           path: qa-results/
           retention-days: 14
           if-no-files-found: warn
+

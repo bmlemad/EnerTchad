@@ -27,11 +27,20 @@ jobs:
           register_shutdown_function(static function(){echo http_response_code() ?: 200;});
           require $argv[1];
           """)
-              target = str(Path('scripts/ovh/contact.php').resolve())
-              def request(_):
-                  return subprocess.check_output(['php','-d','sys_temp_dir='+tmp,str(script),target],text=True).strip()
+              target = Path('scripts/ovh/contact.php').resolve()
+              def request(path):
+                  return subprocess.check_output(['php','-d','sys_temp_dir='+tmp,str(script),str(path)],text=True).strip()
               with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-                  results=list(pool.map(request,range(12)))
-              print(results)
+                  closed=list(pool.map(request,[target]*12))
+              assert all(result.endswith('503') for result in closed), closed
+              assert not list(Path(tmp).glob('enertchad-contact-*.json'))
+              # Local honeypot fixture only: retain the active rate-limit concurrency regression test.
+              enabled=Path(tmp)/'enabled.php'
+              source=target.read_text()
+              assert source.count('const CONTACT_DELIVERY_ENABLED = false;') == 1
+              enabled.write_text(source.replace('const CONTACT_DELIVERY_ENABLED = false;', 'const CONTACT_DELIVERY_ENABLED = true;'))
+              with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+                  results=list(pool.map(request,[enabled]*12))
+              print('Inactive:', closed, 'Local honeypot fixture:', results)
               assert results.count('303') == 5 and results.count('429') == 7, results
           PY
