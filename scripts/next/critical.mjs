@@ -153,8 +153,16 @@ const VERRE_RX = /<nav\b[^>]*\bid="nav"|<header class="arh|<nav\b[^>]*\bet-space
 // feuille de verre, en ligne elle aussi : sa couche et-allege est déclarée la deuxième.
 const ALLEGE_CSS = readFileSync(new URL('../../assets/chrome/allege-2026.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n+/g, '\n').trim();
 export const ALLEGE_TAG = '<style data-et-allege>' + ALLEGE_CSS + '</style>';
+// 25 décembre 2026 (pages hors gabarit) : les pages sans chrome commun (accusé de réception arabe, maquettes Rig-Rig)
+// n'ont pas le style du verre ; elles reçoivent la seule inscription aux transitions, sinon la transition vers elles
+// est annulée. Une page sans <head> (fichier de vérification Google) n'est pas touchée.
+const VT_TAG = '<style data-et-vt>' + VIEW_TRANSITION + '</style>';
 export function glassChrome(html) {
-  if (html.includes('data-et-verre') || !VERRE_RX.test(html)) return html;
+  if (html.includes('data-et-verre') || html.includes('data-et-vt')) return html;
+  if (!VERRE_RX.test(html)) {
+    const h = /<head\b[^>]*>/i.exec(html);
+    return h ? html.slice(0, h.index + h[0].length) + VT_TAG + html.slice(h.index + h[0].length) : html;
+  }
   // Une page (Configurateur) n'écrit pas <head> : la feuille suit alors la balise <html> (en-tête implicite).
   html = html.replace(LIENS_ORDRE, '');
   const m = /<head>|<html\b[^>]*>/.exec(html);

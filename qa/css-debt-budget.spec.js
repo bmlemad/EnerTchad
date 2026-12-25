@@ -126,6 +126,9 @@ const budgets = [
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
   // 24 décembre 2026 (épuration, choix du DG) : 35 règles sans effet retirées des copies critiques des accueils FR et EN
   // (scripts/critical/home-fr.json, home-en.json ; 50 !important, ~6,9 Ko par page) ; plafonds réalignés sur la mesure, sans marge.
+  // 25 décembre 2026, soir (audit d'accessibilité) : les liens pris dans une phrase des notes de l'Atlas, de sa page Sources et
+  // des notes des outils reprennent leur soulignement (couche et-liens, lib/logo-colors.js, posée sur chaque page) : +1 !important
+  // et +129 octets en ligne par page, plafonds relevés d'autant.
   // 25 décembre 2026, midi (revue du design, lot 7) : l'inscription aux transitions entre pages (@view-transition, 105 octets)
   // passe dans le style du verre en tête de chaque page (scripts/next/critical.mjs) : chaque plafond d'octets en ligne relevé d'autant.
   // 25 décembre 2026, matin (revue du design, lot 5) : tailles hors échelle des feuilles communes ramenées aux 9 pas et pas de
@@ -138,8 +141,8 @@ const budgets = [
   // sur le gabarit pôle). Plafonds décalés de ces écarts mesurés sur chaque ligne (accueils sur la mesure, sans marge).
   // 24 décembre 2026, soir (revue du design, lot 1) : mention « Illustration de synthèse » en légende discrète (lib/image-qa.js,
   // 2 !important et 13 octets de moins par page) ; plafonds des accueils réalignés sur la mesure, sans marge.
-  ['/', 2836, 9676, 158316, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
-  ['/index-en', 2836, 9678, 158556, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
+  ['/', 2837, 9676, 158445, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
+  ['/index-en', 2837, 9678, 158685, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
   // Lot 113 (10 novembre 2026, décision du DG) : direction immersive, phase B ; scène « conviction » des pôles posée au build par
   // lib/immersif-poles.js : +7 !important (verre, texte clair, hauteur de la photo ; couche et-verre) et +1 943 octets de CSS en ligne.
   // Lot 145 (17 novembre 2026, décision du DG après mesure, registre 1442) : les 9 pages ci-dessous dépassaient depuis les lots décidés
@@ -173,20 +176,20 @@ const budgets = [
   // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
   // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
-  ['/amont/', 3405, 21147, 172026, 40],
-  ['/petrochimie/raffinage', 3650, 22434, 243010, 40],
-  ['/carrieres', 3663, 22500, 252845, 40],
+  ['/amont/', 3406, 21147, 172155, 40],
+  ['/petrochimie/raffinage', 3651, 22434, 243139, 40],
+  ['/carrieres', 3664, 22500, 252974, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3382, 21867, 199374, 40],
-  ['/carnets', 3220, 19487, 184092, 40],
-  ['/journal-criblage-eor', 2376, 10466, 174106, 40],
-  ['/atlas/', 3236, 19462, 211237, 46],
-  ['/boutique/', 3051, 18716, 160288, 40],
+  ['/contact', 3383, 21867, 199503, 40],
+  ['/carnets', 3221, 19487, 184221, 40],
+  ['/journal-criblage-eor', 2377, 10466, 174235, 40],
+  ['/atlas/', 3237, 19462, 211366, 46],
+  ['/boutique/', 3052, 18716, 160417, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
   // Cette page ne charge pas home-2026.css ; la correction des accueils ne modifie pas cette mesure.
-  ['/ar-societe', 2694, 22080, 122328, 40],
+  ['/ar-societe', 2695, 22080, 122457, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;
