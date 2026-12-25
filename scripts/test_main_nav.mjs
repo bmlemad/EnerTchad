@@ -9,7 +9,7 @@ const read=p=>readFileSync(p,'utf8');
 const files=readdirSync('.',{recursive:true}).filter(p=>p.endsWith('.html')&&!/^(?:node_modules|out|public|\.next|\.generated|qa|scripts|docs-sources)\//.test(p));
 const nodes=html=>{const out=[];const walk=n=>{out.push(n);(n.children||[]).forEach(walk);};htmlToDOM(html).forEach(walk);return out;};
 const exists=href=>{const p=href.split('#')[0];return p==='/'||existsSync(p.slice(1)+'.html')||existsSync(p.replace(/\/$/,'').slice(1)+'/index.html')||['/atlas-en','/atlas/','/boutique/clients','/boutique/en/clients'].includes(p);};
-test('five global entries, three audience links and five business segments in both languages',()=>{
+test('five global entries, three audience links, four segments and STIM subsidiary in both languages',()=>{
  assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Projets et implantations','Engagements','Carnets & Documents']);
  assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Projects and locations','Commitments','Journal & Documents']);
  for(const lang of ['fr','en']){
