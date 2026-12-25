@@ -22,11 +22,17 @@ test('logo colours: every selector carries the :not chain, :is() lists stay whol
   assert.match(css, /:not\(#lc29\) body \.im-status\{/);
 });
 
-test('logo colours: blue links, gold / blue / green statuses, link colour follows the background', () => {
+test('logo colours: ink links (24 December 2026), gold / blue / green statuses, link colour follows the background', () => {
   const css = readFileSync('assets/chrome/logo-colors.css', 'utf8');
-  for (const s of ['main a.pp-link', '.im-status.im-status-fait', '.im-status.im-status-cours', '.im-status.im-status-vise'])
+  for (const s of ['a.pp-link', '.im-status.im-status-fait', '.im-status.im-status-cours', '.im-status.im-status-vise', '/* et-liens */'])
     assert.ok(css.includes(s), s);
-  const links = css.slice(css.indexOf('main a.pp-link'), css.indexOf('}', css.indexOf('main a.pp-link')));
-  assert.match(links, /oklch\(from currentColor/);
+  const part = css.slice(css.indexOf('/* et-liens */'));
+  const start = part.indexOf(':is(main, [role="main"]) :is(');
+  const links = part.slice(start, part.indexOf('}', start));
+  assert.match(links, /color: inherit !important/, 'les liens prennent l’encre du texte qui les entoure');
   assert.doesNotMatch(links, /#[0-9a-f]{3,6}/i, 'les liens suivent le fond (couleur relative), pas une couleur fixe');
+  assert.doesNotMatch(links, / 252 \//, 'plus de teinte bleue sur les liens (choix du DG du 24 décembre 2026)');
+  const out = withLogoColors(page);
+  assert.match(out, /<style data-et-logo-colors>[^<]*@layer et-liens\{:is\(main,/, 'liens dans la couche et-liens');
+  assert.ok(out.indexOf('data-et-liens-ordre') < out.indexOf('<link rel="stylesheet"'), 'couche déclarée avant la première feuille');
 });

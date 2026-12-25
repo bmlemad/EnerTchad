@@ -48,7 +48,7 @@ for dirpath, dirs, files in os.walk(os.path.join(ROOT, 'out')):
                 continue
             css = m.group(1)
             missing = [k for k in NEEDED if k not in css]
-            if missing or not css.startswith('@layer et-verre;'):
+            if missing or not css.removeprefix('@layer et-liens;').startswith('@layer et-verre;'):  # et-liens : lot 2 du 24 décembre 2026
                 errors.append(f'{rel} : style du verre incomplet ({", ".join(missing) or "couche absente"})')
             with_glass += 1
         else:
