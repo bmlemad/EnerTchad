@@ -889,7 +889,7 @@ html:is(.et-plight,.et-jlight) body:has(#nav) #nav .nx-util-in{width:max-content
 /* Direction editoriale (11 novembre 2026) : barre a plat, sans pilule ; rubrique survolee ou ouverte soulignee, rubrique courante soulignee d'or. Regles d'origine reecrites sur place, sans surcharge. */
 html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links{background:transparent!important;border-radius:0;padding:4px 6px!important;box-shadow:none;gap:2px}
 html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger{border-radius:0!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}
-html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger:hover,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger[aria-expanded="true"]{background:transparent!important;box-shadow:inset 0 -2px 0 currentColor!important}html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active{box-shadow:inset 0 -2px 0 #E3BC62!important}
+html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger:hover,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger[aria-expanded="true"]{background:transparent!important;box-shadow:inset 0 -2px 0 currentColor!important}html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active{box-shadow:inset 0 -2px 0 #E8C36A!important}
 html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nx-util-in{width:max-content!important;max-width:100%!important;margin-left:auto!important;margin-right:calc(max(0px,(100% - 1240px)/2) + 52px)!important;background:rgba(0,0,0,.18)!important;border-radius:999px!important;padding:2px 4px 2px 12px!important;box-shadow:inset 0 1px 4px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06)!important}
 }
 
@@ -1241,12 +1241,12 @@ html body #nezBar.nez-cache{transform:translateY(calc(100% + 2px))!important;poi
 .jhero nav.crumb:not(#_):not(#__){font-size:var(--et-fs-12,.75rem)}
 /* 30 nov. 2026 (revue design, constat 1) : courbe de trajectoire d’Investisseurs (FR/EN). Ses styles avaient disparu le 1er oct. 2026
    (refonte premium) : libellés en liens noirs soulignés, illisibles en thème sombre. Rendu statique, deux thèmes, libellés ≥ 12 px à l’écran. */
-.tj-svg:not(#_):not(#__) .tj-trait{stroke:#E3BC62;stroke-width:2.6;stroke-linecap:round;fill:none}
-.tj-svg:not(#_):not(#__) .tj-dot{fill:#E3BC62;stroke:var(--et-c-encre,#0B1422);stroke-width:2}
+.tj-svg:not(#_):not(#__) .tj-trait{stroke:#E8C36A;stroke-width:2.6;stroke-linecap:round;fill:none}
+.tj-svg:not(#_):not(#__) .tj-dot{fill:#E8C36A;stroke:var(--et-c-encre,#0B1422);stroke-width:2}
 .tj-svg:not(#_):not(#__) .tj-l1{font-family:var(--fm,ui-monospace,monospace);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;fill:rgba(233,238,245,.72)}
 .tj-svg:not(#_):not(#__) .tj-l2{font-family:var(--fb,Inter,InterRepli,system-ui,sans-serif);font-size:15px;font-weight:700;fill:var(--et-c-blanc,#fff)}
 .tj-svg:not(#_):not(#__) a.tj-a,.tj-svg:not(#_):not(#__) a.tj-a text{text-decoration:none}
-.tj-svg:not(#_):not(#__) a.tj-a:focus-visible{outline:2px solid #E3BC62;outline-offset:3px}
+.tj-svg:not(#_):not(#__) a.tj-a:focus-visible{outline:2px solid #E8C36A;outline-offset:3px}
 html.et-plight .tj-svg:not(#_):not(#__) .tj-trait{stroke:#A8822C}
 html.et-plight .tj-svg:not(#_):not(#__) .tj-dot{fill:#C9A24B;stroke:#F5F1E8}
 html.et-plight .tj-svg:not(#_):not(#__) .tj-l1{fill:rgba(20,32,50,.68)}

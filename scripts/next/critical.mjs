@@ -141,7 +141,12 @@ const FOOTER_CONTROL_CONTRAST = '@layer et-verre{'
 // avant et-verre, en tête de cette feuille : première couche de la page, ses !important passent devant ceux du verre.
 // La déclaration que lib/logo-colors.js pose avant la première feuille devient alors inutile et est retirée.
 export const LIENS_ORDRE = '<style data-et-liens-ordre>@layer et-liens;</style>';
-export const VERRE_TAG = '<style data-et-verre>@layer et-liens;' + VERRE_CSS + FOOTER_CONTROL_CONTRAST + '</style>';
+// 25 décembre 2026 : les transitions entre pages (fondu de 0,3 s, bundle_core_a1.css) exigent que les deux pages s'y
+// inscrivent dès leur premier affichage. Hors accueil, bundle_core_a1.css est différée : l'inscription manquait et
+// Chrome annulait la transition (erreur « ViewTransition opt-in disabled » depuis Chrome 158). Elle est posée ici, dans le
+// style du verre (en tête de page), avec la même exception pour les mouvements réduits.
+const VIEW_TRANSITION = '@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}';
+export const VERRE_TAG = '<style data-et-verre>@layer et-liens;' + VERRE_CSS + FOOTER_CONTROL_CONTRAST + VIEW_TRANSITION + '</style>';
 const VERRE_RX = /<nav\b[^>]*\bid="nav"|<header class="arh|<nav\b[^>]*\bet-space-header\b|id="nezBar"|<nav\b[^>]*\bpp-sub\b/;
 // Lot 102 (choix du DG, 2 novembre 2026) : la feuille assets/chrome/allege-2026.css (chrome allégé : fusion de la
 // barre utilitaire à partir de 1 241 px (1 536 px avant le lot 127), sous-navigation non collante) suit la
