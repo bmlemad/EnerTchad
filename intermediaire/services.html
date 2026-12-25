@@ -198,7 +198,7 @@ html:not(.et-plight):not(.et-jlight) main section section:not(#_){-webkit-backdr
 .tri-more:not(#_):not(#__){min-height:24px!important}
 /* ———— ex-bloc: bandes-uni ———— */
 /* SS134 - harmonisation des bandeaux. 1) Bandeau cookies : le traitement en bande fine ne vivait que dans le bloc home-plus de l accueil (64 px) ; ailleurs il retombait a 112-130 px. 2) Bande d appel final : la regle generique section{padding:var(--sy) 0} s appliquait a #cta-band sur les pages a gabarit complet, doublant le rembourrage deja porte par .cb-in (clamp 38-66 px) -> 380 px contre 237 px ailleurs. */
-#ckn:not(#_):not(#__){left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:none!important;border-radius:0!important;padding:9px 22px!important;align-items:center;gap:16px;flex-wrap:wrap;font-size:.8rem!important;box-shadow:0 -8px 30px rgba(4,8,16,.25)}
+#ckn:not(#_):not(#__){left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;max-width:none!important;border-radius:0!important;padding:9px 22px!important;align-items:center;gap:16px;flex-wrap:wrap;font-size:.8125rem!important;box-shadow:0 -8px 30px rgba(4,8,16,.25)}
 #ckn.show:not(#_):not(#__){display:flex!important}
 #ckn .ck-row:not(#_){margin-left:auto;display:flex;align-items:center;gap:10px}
 #ckn .ck-row a:not(#_){padding:6px 8px!important}
@@ -432,7 +432,7 @@ html.et-plight #offre-rh .svc-head:not(#_){background:rgba(255,255,255,.72)!impo
 .isv-lead{color:var(--muted,#9FB0C3);max-width:70ch;line-height:1.65;margin:0 0 22px}
 .isv-fl{font-family:var(--fm);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#9FB0C3);margin:14px 0 8px}
 .isv-chips{display:flex;flex-wrap:wrap;gap:8px}
-.isv-chip{font-family:var(--fm);font-size:.8rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.03);color:rgba(245,247,250,.82);cursor:pointer;transition:border-color .18s,background .18s,color .18s;min-height:38px}
+.isv-chip{font-family:var(--fm);font-size:.8125rem;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.03);color:rgba(245,247,250,.82);cursor:pointer;transition:border-color .18s,background .18s,color .18s;min-height:38px}
 @media(hover:none) and (pointer:coarse){.isv-chip{min-height:44px}}
 .isv-chip:hover{border-color:var(--blue-l,#5AA7F0)}
 .isv-chip[aria-pressed="true"]{background:var(--blue-l,#5AA7F0);border-color:var(--blue-l,#5AA7F0);color:#121D31}
@@ -446,13 +446,13 @@ html.et-plight #offre-rh .svc-head:not(#_){background:rgba(255,255,255,.72)!impo
 .isv-s[hidden]{display:none}
 .isv-s .no{font-family:var(--fm);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-l,#5AA7F0)}
 .isv-s h3{font-family:var(--fd);font-weight:700;font-size:var(--ts-9,1.05rem);margin:7px 0 9px;color:var(--cream,#F5F7FA)}
-.isv-s p{margin:0 0 10px;color:var(--muted,#9FB0C3);font-size:.89rem;line-height:1.6}
+.isv-s p{margin:0 0 10px;color:var(--muted,#9FB0C3);font-size:.875rem;line-height:1.6}
 .isv-s ul{margin:0 0 14px;padding:0;list-style:none}
-.isv-s li{position:relative;padding-left:15px;margin:6px 0;color:var(--muted,#9FB0C3);font-size:.84rem;line-height:1.5}
+.isv-s li{position:relative;padding-left:15px;margin:6px 0;color:var(--muted,#9FB0C3);font-size:.8125rem;line-height:1.5}
 .isv-s li::before{content:"—";position:absolute;left:0;color:var(--blue-l,#5AA7F0)}
-.isv-s .go{margin-top:auto;font-family:var(--fm);font-size:.78rem;font-weight:600;color:var(--blue-l,#5AA7F0);text-decoration:none}
+.isv-s .go{margin-top:auto;font-family:var(--fm);font-size:.75rem;font-weight:600;color:var(--blue-l,#5AA7F0);text-decoration:none}
 .isv-s .go:hover{text-decoration:underline}
-.isv-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:13px 22px;border-radius:10px;background:var(--blue-l,#5AA7F0);color:#121D31;font-family:var(--fd);font-weight:700;font-size:.9rem;text-decoration:none}
+.isv-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:13px 22px;border-radius:10px;background:var(--blue-l,#5AA7F0);color:#121D31;font-family:var(--fd);font-weight:700;font-size:.875rem;text-decoration:none}
 .isv-cta:hover{filter:none;box-shadow:0 8px 22px rgba(10,26,47,.24);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 /* Lot 29 (B2) : contraste du bouton #isvCta — clair blanc sur #155FA8 (6,2:1), sombre #0A1A2F sur #5AA7F0 (6,8:1). */
 #isvCta.isv-cta:not(#_):not(#__){background:#5AA7F0!important;color:#0A1A2F!important}
