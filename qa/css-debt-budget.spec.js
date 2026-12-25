@@ -183,7 +183,10 @@ const budgets = [
   ['/contact', 3383, 21867, 199503, 40],
   ['/carnets', 3221, 19487, 184221, 40],
   ['/journal-criblage-eor', 2377, 10466, 174235, 40],
-  ['/atlas/', 3237, 19462, 211366, 46],
+  // 25 décembre 2026, nuit (ex-PR #769, choix du DG) : 14 règles de l'accueil de l'Atlas (chiffres du secteur, profils) copiées
+  // dans sa CSS critique (scripts/critical/atlas.json) ; sans elles, la grille des chiffres se formait à l'arrivée de la feuille
+  // et le haut de page sautait (0,149 à 0,228 avec feuilles retardées de 0,9 s). +1 338 octets en ligne, sans !important ni :not(#…).
+  ['/atlas/', 3237, 19462, 212704, 46],
   ['/boutique/', 3052, 18716, 160417, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
