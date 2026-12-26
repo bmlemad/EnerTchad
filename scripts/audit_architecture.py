@@ -4,11 +4,16 @@
 
 Produit reports/site-architecture-2026.md sans modifier les pages.
 """
-import glob, html, os, re
+import html, os, re
+from pathlib import Path
 from collections import Counter, defaultdict
 
-PAGES = sorted(p for p in glob.glob("**/*.html", recursive=True) if not any(x in p.split("/") for x in {"node_modules","public","out",".next",".generated"}))
-EXCLUDED = {"404.html", "google9146d41010c5e702.html"}
+from audit_inventory import ROOT, pages, sitemap_routes, route_for, scope, TECHNICAL
+import json
+
+PAGES = [p.relative_to(ROOT).as_posix() for p in pages()]
+EXCLUDED = TECHNICAL
+ROUTES = sitemap_routes()
 
 def read(path):
     return open(path, encoding="utf-8", errors="replace").read()
@@ -20,44 +25,40 @@ def one(pattern, text):
 def classify(path):
     p=path.lower().replace("\\","/")
     if p in {"index.html","index-en.html","ar.html"}: return "Accueil"
-    if p.startswith("amont/") or p.startswith("pole-amont"): return "01 · Exploration & Production"
-    if p.startswith("intermediaire/") or p.startswith("pole-intermediaire"): return "01 · Transport & Logistique"
-    if p.startswith("aval/") or p.startswith("pole-aval"): return "01 · Raffinage & distribution"
-    if p.startswith("transition-energetique/") or p.startswith("transition-energetique-en"): return "02 · Durabilité"
-    if p.startswith("technologies/") or p.startswith("technologies-en"): return "02 · Technologies"
-    if p.startswith("academie/") or p.startswith("academie-en"): return "02 · Académie"
-    if p.startswith("enerconseils/") or p.startswith("pole-enerconseils"): return "02 · EnerConseils"
-    if p.startswith("petrochimie/") or p.startswith("pole-petrochimie") or p.startswith("pole-enerchimie") or p.startswith("enerchimie"): return "02 · Pétrochimie / support métier"
-    if p.startswith("docs-sources/"): return "10 · Sources documentaires"
-    if p.startswith("nos-activites"): return "01 · Chaîne intégrée"
-    if p.startswith("calculateur_baril_additionnel"): return "08 · Outils"
-    if p.startswith("calculateur-baril-additionnel"): return "08 · Outils"
-    if p.startswith("configurateur_service_integre"): return "08 · Outils"
-    if p.startswith("configurateur-service-integre"): return "08 · Outils"
-    if p.startswith("journal-"): return "06 · Médias & connaissances"
-    if p.startswith("ar-"): return "09 · Informations / arabe"
-    if p.startswith("brochure"): return "03 · Entreprise"
-    if p.startswith("charte"): return "03 · Entreprise"
-    if p.startswith("ethique"): return "03 · Entreprise"
-    if p.startswith("glossaire-petrolier"): return "06 · Médias & connaissances"
-    if p.startswith("innovation"): return "02 · GreenTech & innovation"
-    if p.startswith("mentions-legales"): return "09 · Informations"
-    if p.startswith("plan-du-site"): return "09 · Informations"
-    if p.startswith("recherche"): return "09 · Informations"
-    if p.startswith("projets"): return "03 · Entreprise / projets"
-    names={
-      "societe":"03 · Entreprise","gouvernance":"03 · Entreprise","vision":"03 · Entreprise",
-      "cibles-2030":"03 · Entreprise","engagements":"03 · Entreprise","communautes":"03 · Entreprise",
-      "paiements-etats":"03 · Entreprise","investisseurs":"04 · Investir","solutions":"05 · Clients & fournisseurs",
-      "clients":"05 · Clients & fournisseurs","achats":"05 · Clients & fournisseurs","presse":"06 · Médias & connaissances",
-      "communiques":"06 · Médias & connaissances","carnets":"06 · Médias & connaissances","publications":"06 · Médias & connaissances",
-      "carrieres":"07 · Carrières","configurateur-service-integre":"08 · Outils","contact":"09 · Informations",
-      "faq":"09 · Informations","accessibilite":"09 · Informations","confidentialite":"09 · Informations",
-      "cookies":"09 · Informations","avertissements":"09 · Informations"
+    if p.startswith("docs-sources/"): return "Interne · Sources documentaires"
+    if p.startswith(("scripts/", "qa/")): return "Interne · Prototype / QA"
+    if p.startswith(("communique/", "journal-")): return "Archives éditoriales · Communiqués" if p.startswith("communique/") else "Archives éditoriales · Carnets"
+    if p.startswith(("atlas/", "atlas-en.")): return "Connaissances · Atlas"
+    if p in {"aval/boutique.html","aval/boutique-en.html","clients.html","clients-en.html"}: return "Publics · Boutique & Clients"
+    if p.startswith(("stim/", "stim-en.", "enerconseils/")): return "Filiale · STIM / Ingénierie & Services"
+    if p.startswith(("amont/","amont-en.","pole-amont")): return "01 · Exploration & Production"
+    if p.startswith(("intermediaire/","intermediaire-en.","pole-intermediaire")): return "02 · Transport & Logistique"
+    if p.startswith(("petrochimie/","petrochimie-en.","pole-petrochimie","pole-enerchimie","enerchimie")): return "03 · Raffinage & Pétrochimie"
+    if p.startswith(("aval/","aval-en.","pole-aval")): return "04 · Distribution & Commercialisation"
+    if p.startswith("transition-energetique"): return "Engagements · Durabilité"
+    if p.startswith("technologies"): return "Fonction technique · Technologies"
+    if p.startswith("academie"): return "Fonction technique · Académie"
+    if p.startswith(("calculateur", "configurateur", "maquette-rig-rig")): return "Outils / démonstrateurs"
+    # Arabic is a language, not a business domain.
+    stem=re.sub(r"^ar-|-en$", "", p.rsplit(".",1)[0])
+    categories = {
+        "01 · Exploration & Production": {"amont"},
+        "02 · Transport & Logistique": {"intermediaire"},
+        "03 · Raffinage & Pétrochimie": {"petrochimie","rig-rig"},
+        "04 · Distribution & Commercialisation": {"aval"},
+        "Activités · Chaîne intégrée": {"nos-activites","poles","gaz","services-tiers"},
+        "Entreprise · Groupe": {"groupe","societe","strategie","en-bref","gouvernance","leadership","brochure","tchad","recit","charte","innovation"},
+        "Projets & implantations": {"projets"},
+        "Engagements · Durabilité / conformité": {"cibles-2030","engagements","durabilite","communautes","cadre-hse","paiements-etats","ethique","conformite"},
+        "Publics · Investisseurs": {"investisseurs","marche"},
+        "Publics · Achats / Galyam": {"achats"},
+        "Publics · Carrières": {"carrieres"},
+        "Connaissances · Ressources": {"savoirs","glossaire-petrolier","presse","communiques","carnets","publications","rapports","sources","newsletter","faq"},
+        "Information · Utilitaires": {"contact","contact-received","accessibilite","confidentialite","cookies","avertissements","mentions-legales","plan-du-site","recherche","credits-photos"},
     }
-    stem=os.path.basename(path).rsplit(".",1)[0]
-    stem=re.sub(r"-en$","",stem)
-    return names.get(stem,"À classer")
+    for category, names in categories.items():
+        if stem in names or p.startswith("contact-received"): return category
+    return "À classer"
 
 rows=[]
 canon=defaultdict(list)
@@ -73,9 +74,9 @@ for p in PAGES:
 
 out=["# EnerTchad — cartographie automatique des pages","",
      f"Pages HTML analysées : **{len(rows)}**","",
-     "| Page | Domaine | Langue | Canonical | H1 | Titre |","|---|---|---|---:|---:|---|"]
+     "| Page source | Domaine | Langue | Route cible | Périmètre | Canonical source | H1 | Titre |","|---|---|---|---|---|---|---:|---|"]
 for p,cat,lang,c,title,h1 in rows:
-    out.append(f"| `/{p}` | {cat} | {lang or '—'} | {c or '—'} | {h1} | {title.replace('|','/')} |")
+    out.append(f"| `/{p}` | {cat} | {lang or '—'} | {route_for(p) if not scope(p,ROUTES).startswith(('documentation','prototype')) else '—'} | {scope(p,ROUTES)} | {c or '—'} | {h1} | {title.replace('|','/')} |")
 
 dups=[(c,ps) for c,ps in canon.items() if len(ps)>1]
 out += ["","## Canonical partagées",""]
@@ -89,4 +90,12 @@ out.append("Aucune." if not unc else "\n".join(f"- `/{p}`" for p in unc))
 
 os.makedirs("reports",exist_ok=True)
 open("reports/site-architecture-2026.md","w",encoding="utf-8").write("\n".join(out)+"\n")
+records = [{"source":p, "domain":cat, "language":lang, "route":route_for(p) if scope(p,ROUTES).startswith("public") else None,
+            "scope":scope(p,ROUTES), "source_canonical":c} for p,cat,lang,c,*_ in rows]
+covered = {r["route"] for r in records if r["scope"] == "public canonique"}
+missing = sorted(ROUTES-covered)
+Path("reports/site-architecture-2026.json").write_text(json.dumps({"pages":records,"unclassified":unc,"unmapped_sitemap":missing},ensure_ascii=False,indent=2)+"\n")
 print(f"Architecture audit: {len(rows)} pages; {len(dups)} canonical partagées; {len(unc)} pages à classer")
+
+if unc or missing:
+    raise SystemExit(f"Unclassified sources: {unc}; unmapped sitemap routes: {missing}")

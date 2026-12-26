@@ -41,6 +41,10 @@ def entries(name):
     page = {'u': route, 't': title, 'd': clip(html.unescape(desc.group(1)) if desc else ''), 's': 'صفحة'}
     if h1:
         page['k'] = clip(text(h1.group(1)), 120)
+    # Index salient terms verified in existing visible source, not invented translations.
+    visible = text(src)
+    if 'الوقود' in visible:
+        page['k'] = (page.get('k', '') + ' الوقود المحروقات').strip()
     out = [page]
     seen = set()
     for m in re.finditer(r'<section\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</section>', src, re.S):

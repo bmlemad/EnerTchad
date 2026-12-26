@@ -3,6 +3,12 @@ on:
   pull_request:
     branches: [main]
     paths:
+      # Régression transversale : cache public/privé et navigation partagée.
+      - 'sw.js'
+      - 'assets/data/navigation.json'
+      - 'lib/ar-nav.js'
+      - 'scripts/next/public-cache.mjs'
+      - 'scripts/next/canonical-links.mjs'
       - 'index.html'
       - 'assets/chrome/**'
       - 'assets/img/**'

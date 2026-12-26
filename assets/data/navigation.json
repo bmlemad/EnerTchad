@@ -1,5 +1,5 @@
 {
- "note": "Navigation revue le 27 novembre 2026 : Groupe, Activités, Solutions clients, Impact, Investisseurs, Ressources ; Contact permanent. Adresses existantes conservées. Les cinq segments relèvent des Activités. Les ressources restent accessibles depuis le menu global. 1er décembre 2026 (décision du DG) : « Impact » devient « Durabilité » et mène au portail /durabilite (cinq piliers) ; la page Impact reste en ligne comme pilier contenu local. 12 décembre 2026 (décision du DG, architecture « opérateur intégré mono-pays ») : en-tête à six entrées — Le Groupe, Activités (pôles 01 à 05), Projets et implantations, Engagements, Investisseurs, Carnets & Documents ; l’entrée « Ingénierie & Services » quitte l’en-tête (pôle 05 sous Activités), les segments et les projets ne sont plus répétés sous Le Groupe, Cibles 2030 relève des seuls Engagements. 13 décembre 2026 : accès directs Fournisseurs, Investisseurs et Presse dans une zone dédiée. Projets et implantations reste une entrée principale. Le Groupe présente l’organisation, Activités présente les cinq pôles.",
+ "note": "Référentiel au 26 décembre 2026 : cinq entrées principales dans l’en-tête ; accès directs Investisseurs, Fournisseurs, Presse et Espace clients selon le contexte. Les activités réunissent quatre segments industriels et la filiale STIM SA, distincte des segments. Les chemins publics, les responsabilités et les contenus datés restent préservés.",
  "header": {
   "fr": {
    "links": [
@@ -543,7 +543,12 @@
        "Distribution & Commercialisation",
        "Distribuer, vendre",
        "/aval/"
-      ],
+      ]
+     ]
+    },
+    {
+     "title": "Filiale de services industriels",
+     "links": [
       [
        "STIM SA",
        "Filiale · services pétroliers intégrés",
@@ -998,7 +1003,12 @@
        "Distribution & Marketing",
        "Distribute, sell",
        "/aval-en"
-      ],
+      ]
+     ]
+    },
+    {
+     "title": "Industrial services subsidiary",
+     "links": [
       [
        "STIM SA",
        "Subsidiary · integrated oilfield services",
@@ -1062,7 +1072,7 @@
   {
    "id": "c",
    "label": "Projects and locations",
-   "description": "Eight proposed projects: published status, prerequisites and evidence.",
+   "description": "Seven proposed projects: published status, prerequisites and evidence.",
    "overview": [
     "Overview",
     "Projects and locations",

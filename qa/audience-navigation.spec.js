@@ -65,8 +65,12 @@ for (const [lang, language] of Object.entries(languages)) {
       const activityPaths = await paths(activities);
       expect(groupPaths.filter(href => activityPaths.includes(href))).toEqual([]);
       // 14 décembre 2026 (audit des menus, décision du DG) : en français et en anglais, trois appuis s'ajoutent sous les segments
-      // (Académie EnerTchad, Technologies, Durabilité). Le menu arabe garde ses six entrées.
-      expect(activityPaths).toHaveLength(ar ? 6 : 9);
+      // (Académie EnerTchad, Technologies, Durabilité). Le menu arabe distingue quatre segments et six accès filiale/ressources.
+      expect(activityPaths).toHaveLength(ar ? 10 : 9);
+      if (ar) {
+        for (const href of ["/ar-societe#stim", "/ar-societe#galyam", "/atlas/", "/boutique/clients"]) expect(activityPaths).toContain(href);
+        for (const href of ["/atlas/", "/boutique/clients", "/stim/ingenierie"]) await expect(activities.locator(`a[href="${href}"]`)).toHaveAttribute("hreflang", "fr");
+      }
       expect([...groupPaths, ...activityPaths]).not.toContain(language.projects);
       await projects.click();
       await expect(page).toHaveURL(new URL(language.projects, base).href);

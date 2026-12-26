@@ -1,0 +1,47 @@
+name: Architecture — isolated browser QA (no deploy)
+on:
+  pull_request:
+    paths:
+      - 'sw.js'
+      - 'assets/data/navigation.json'
+      - 'assets/data/recherche-ar.json'
+      - 'lib/ar-nav.js'
+      - 'scripts/next/**'
+      - 'scripts/qa/architecture*'
+      - 'scripts/ovh/**'
+      - '.github/workflows/architecture-isolated-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: architecture-isolated-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npm run check:migration
+      - run: python3 scripts/qa/architecture_export.py
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - run: node scripts/qa/architecture-browser.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: architecture-browser-qa
+          path: |
+            artifacts/architecture-browser/
+            reports/architecture-export-qa.json
+          if-no-files-found: warn

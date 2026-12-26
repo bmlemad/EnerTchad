@@ -3,6 +3,7 @@ on:
   push:
     branches: [main, migration/nextjs-netlify]
   pull_request:
+  merge_group:
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +17,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: node --test scripts/next/prepare.test.mjs
+      - run: node --test scripts/next/public-cache.test.mjs scripts/next/canonical-links.test.mjs
       - run: npm ci
       - run: node --test scripts/next/subsites.test.mjs
       - run: node --test scripts/test_page_share.mjs
@@ -57,6 +59,7 @@ jobs:
       - name: Check audited bilingual journeys
         run: python3 scripts/test_site_audit.py
       - run: npm run check:migration
+      - run: python3 scripts/qa/architecture_export.py
       - name: Check that every critical CSS set is still applied
         run: python3 scripts/test_critical_applied.py
       - name: Check that repeated figures agree across surfaces (lot 98)
