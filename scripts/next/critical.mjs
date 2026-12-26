@@ -66,6 +66,31 @@ function load() {
 
 const nameOf = href => href.split('?')[0].split('/').pop();
 
+// Accueils Signature FR/EN : découvrir les mêmes feuilles bloquantes versionnées
+// immédiatement après le hint du héros, avant les scripts qui bloquent le parseur.
+// Précharger n'applique pas les styles : ordre, media, IDs et repli inchangés.
+// L'arabe garde sa stratégie critique/différée, sans précharger ces feuilles.
+export function preloadBlockingHomeCss(html, page, versions) {
+  if (!['index.html', 'index-en.html'].includes(page) || !html.includes('data-et-signature="2027"')) return html;
+  const end = html.indexOf('</head>');
+  if (end < 0) return html;
+  const head = html.slice(0, end);
+  const hero = head.match(/<link\b[^>]*id="et-bg-hero-preload"[^>]*>/);
+  const viewport = head.indexOf('name="viewport"');
+  const styles = [...head.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)];
+  if (!hero || viewport < 0 || viewport > hero.index || !styles.length || hero.index > styles[0].index ||
+      head.includes('data-et-home-css-preload') || head.includes('as="style"') ||
+      styles.some(([tag]) => /\b(?:disabled|data-et-defer|data-h|crossorigin|integrity)(?:[=\s>])/.test(tag) || (/\bmedia="/.test(tag) && !/\bmedia="all"/.test(tag)))) return html;
+  const hrefs = styles.map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]);
+  if (hrefs.length !== new Set(hrefs).size || !hrefs.every(href => {
+    const m = href?.match(/^\/assets\/chrome\/([A-Za-z0-9_.-]+\.css)\?v=([a-f0-9]{12})$/);
+    return m && versions[m[1]] === m[2];
+  })) return html;
+  const hints = hrefs.map(href => '<link rel="preload" as="style" data-et-home-css-preload href="' + href + '">').join('');
+  const at = hero.index + hero[0].length;
+  return html.slice(0, at) + hints + html.slice(at);
+}
+
 // html : page exportée (URL déjà versionnées) ; page : chemin relatif (ex. « stim/eau.html ») ;
 // versions : table des empreintes (.generated/fingerprints.json).
 export function inlineCritical(html, page, versions) {
@@ -87,7 +112,7 @@ export function inlineCritical(html, page, versions) {
   // sur trois traces (TBT 522–668 ms). Variante explicite : les huit feuilles sont
   // demandées/appliquées une seule fois, dans l'ordre, sans chargeur différé.
   // Le test de recette vérifie exactement ces liens et leurs empreintes.
-  if (set.delivery === 'blocking') return html;
+  if (set.delivery === 'blocking') return preloadBlockingHomeCss(html, page, versions);
   const hero = set.hero === undefined ? '.pp-hero-img' : set.hero;
   // Démarrage différé des feuilles : seulement si l'image d'en-tête attendue est bien dans la page.
   const delay = typeof hero === 'string' && /^\.[\w-]+$/.test(hero) && new RegExp(`<img\\b[^>]*\\bclass="(?:[^"]*\\s)?${hero.slice(1)}(?:\\s[^"]*)?"`).test(html);

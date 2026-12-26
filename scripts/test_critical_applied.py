@@ -23,6 +23,7 @@ class HeadStylesheets(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.in_head = False
         self.links = []
+        self.preloads = []
 
     def handle_starttag(self, tag, attrs):
         if tag == 'head':
@@ -31,6 +32,8 @@ class HeadStylesheets(HTMLParser):
             a = dict(attrs)
             if 'stylesheet' in (a.get('rel') or '').lower().split() and a.get('id') != 'nezbar-autonome':
                 self.links.append(a)
+            if a.get('rel') == 'preload' and a.get('as') == 'style':
+                self.preloads.append(a)
 
     def handle_endtag(self, tag):
         if tag == 'head':
@@ -45,7 +48,12 @@ def blocking_contract(html, expected):
                  and 'disabled' not in a and 'data-et-defer' not in a
                  and 'data-h' not in a for a in parser.links)
     residual = any(x in html for x in ('data-et-crit', 'data-et-defer', 'id="et-defer-css"'))
-    return actual == expected and active and not residual, actual
+    hints = [a.get('href') for a in parser.preloads]
+    exact_hints = hints == expected and all('data-et-home-css-preload' in a and 'media' not in a for a in parser.preloads)
+    ordered = ('data-et-home-css-preload' in html and
+               html.index('id="et-bg-hero-preload"') < html.index('data-et-home-css-preload') <
+               html.index('rel="stylesheet"'))
+    return actual == expected and active and not residual and exact_hints and ordered, actual
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,7 +111,7 @@ for f in files:
                     expected.append(f'/assets/chrome/{signature}?v={fp[signature]}')
             valid, actual = blocking_contract(html, expected)
             if not valid:
-                errors.append(f'{f} : {page} feuilles bloquantes absentes, dupliquées, désactivées, hors ordre ou chargeur résiduel : attendu {expected}, constaté {actual}')
+                errors.append(f'{f} : {page} feuilles bloquantes/préchargements absents, dupliqués, désactivés, hors ordre ou chargeur résiduel : attendu {expected}, constaté {actual}')
         elif s.get('delivery') not in (None, 'deferred'):
             errors.append(f'{f} : stratégie CSS inconnue')
         elif 'data-et-crit' not in html:

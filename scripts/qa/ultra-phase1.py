@@ -173,6 +173,20 @@ def run(browser, route, width, theme, motion, kind):
                 assert priority['viewportBeforeHint'], priority
                 assert priority['src'].startswith(BASE+'/assets/img/collection-20261117/refining-'), priority
                 assert not [r for r in priority['timing'] if r['transferBytes']>0 and r['url']!=priority['src']], priority
+                result['cssPreload'] = page.evaluate("""() => {
+                  const hints=[...document.querySelectorAll('head link[data-et-home-css-preload]')];
+                  const sheets=[...document.querySelectorAll('head link[rel="stylesheet"]')];
+                  const hero=document.querySelector('#et-bg-hero-preload');
+                  return {hints:hints.map(h=>h.href),sheets:sheets.map(s=>s.href),
+                    ordered:hints.every(h=>!!(hero.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING)&&sheets.every(s=>!!(h.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))),
+                    duplicates:hints.filter(h=>performance.getEntriesByName(h.href,'resource').filter(e=>e.transferSize>0).length>1).map(h=>h.href)};
+                }""")
+                css_preload=result['cssPreload']
+                if route=='/ar':
+                    assert not css_preload['hints'],css_preload
+                else:
+                    assert len(css_preload['hints'])==9 and css_preload['hints']==css_preload['sheets'] and css_preload['ordered'] and not css_preload['duplicates'],css_preload
+
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();
                   const hero=document.querySelector('main.et-home > header.et-hero'), panel=hero.querySelector('.hm-verre'),

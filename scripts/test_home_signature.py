@@ -20,9 +20,15 @@ class Home(HTMLParser):
         self.ids, self.sections, self.cards, self.images, self.poles = [], [], [], [], []
         self.h1 = 0
         self.preloads, self.avif_sources = [], []
+        self.css_preloads, self.stylesheets = [], []
+        self.in_head = False
         self.feed(text)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "head": self.in_head = True
+        if self.in_head and tag == "link":
+            if a.get("rel") == "stylesheet": self.stylesheets.append(a)
+            if a.get("rel") == "preload" and a.get("as") == "style": self.css_preloads.append(a)
         if tag == "link" and a.get("id") == "et-bg-hero-preload":
             self.preloads.append(a)
         if tag == "main":
@@ -39,6 +45,7 @@ class Home(HTMLParser):
         if tag == "article" and "data-pole-card" in a: self.poles.append(a["data-pole-card"])
     def handle_endtag(self, tag):
         if tag == "main": self.in_main = False
+        if tag == "head": self.in_head = False
 
 class SignatureTest(unittest.TestCase):
     def test_pages(self):
@@ -77,6 +84,22 @@ class SignatureTest(unittest.TestCase):
                 self.assertLess(text.index('name="viewport"'), hint_at)
                 self.assertLess(hint_at, text.index('</head>'))
                 self.assertLess(hint_at, text.index('rel="stylesheet"'))
+                if lang == "ar":
+                    self.assertFalse(home.css_preloads)
+                    self.assertNotIn("data-et-home-css-preload", text)
+                else:
+                    hrefs = [a["href"] for a in home.stylesheets]
+                    self.assertEqual(len(hrefs), 9)
+                    self.assertEqual([a["href"] for a in home.css_preloads], hrefs)
+                    self.assertEqual(len(set(hrefs)), len(hrefs))
+                    self.assertEqual(text.count("data-et-home-css-preload"), 9)
+                    for a in home.css_preloads:
+                        self.assertIn("data-et-home-css-preload", a)
+                        self.assertNotIn("media", a)
+                        self.assertRegex(a["href"], r"\?v=[a-f0-9]{12}$")
+                        self.assertTrue((ROOT / a["href"].split("?")[0].lstrip("/")).is_file())
+                    self.assertLess(hint_at, text.index("data-et-home-css-preload"))
+                    self.assertLess(text.rindex("data-et-home-css-preload"), text.index('rel="stylesheet"'))
                 for srcset in (source["srcset"], home.images[0]["srcset"]):
                     for candidate in srcset.split(","):
                         self.assertTrue((ROOT / candidate.strip().split()[0].lstrip("/")).is_file(), candidate)
@@ -104,7 +127,9 @@ class SignatureTest(unittest.TestCase):
     def test_other_pages_untouched(self):
         for file in ROOT.rglob("*.html"):
             if file.parent == ROOT and file.name in [x[0] for x in CASES]: continue
-            self.assertNotIn('data-et-signature="2027"', file.read_text(), str(file))
+            text = file.read_text()
+            self.assertNotIn('data-et-signature="2027"', text, str(file))
+            self.assertNotIn('data-et-home-css-preload', text, str(file))
 
 if __name__ == "__main__":
     unittest.main()

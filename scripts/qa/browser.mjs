@@ -34,24 +34,29 @@ try {
  // resized to 390px would not catch the wrong 1400w + 800w double download.
  for (const route of ['/', '/index-en', '/ar']) {
   const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:1.75,isMobile:true,hasTouch:true,serviceWorkers:'block'});
-  const images=[],errors=[];
+  const images=[],styles=[],errors=[];
   await context.route('**/*',r=>{
    const q=r.request(),u=new URL(q.url());
    return (u.origin===base&&['GET','HEAD'].includes(q.method()))||['data:','blob:'].includes(u.protocol) ? r.continue() : r.abort();
   });
   const page=await context.newPage();
-  page.on('request',r=>{if(/\/refining-(320|480|800|1400)\.(avif|webp)$/.test(r.url())) images.push(r.url());});
+  page.on('request',r=>{if(/\/refining-(320|480|800|1400)\.(avif|webp)$/.test(r.url())) images.push(r.url());if(/\.css(?:\?|$)/.test(r.url()))styles.push(r.url());});
   page.on('pageerror',e=>errors.push(e.message));
   try {
    await page.goto(base+route,{waitUntil:'load',timeout:45000});
    await page.waitForFunction(()=>{const i=document.querySelector('img.et-hero-bg');return i?.complete&&i.naturalWidth>0;});
    const m=await page.evaluate(()=>{
     const i=document.querySelector('img.et-hero-bg'), link=document.querySelector('#et-bg-hero-preload'), viewport=document.querySelector('meta[name="viewport"]');
-    return {width:innerWidth,dpr:devicePixelRatio,src:i.currentSrc,loading:i.loading,priority:i.fetchPriority,
+    const hints=[...document.querySelectorAll('head link[data-et-home-css-preload]')];
+    const sheets=[...document.querySelectorAll('head link[rel="stylesheet"]')];
+    const cssPreload=hints.map(h=>({href:h.href,applies:sheets.some(s=>s.href===h.href&&!!s.sheet),afterHero:!!(link.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING),beforeStyles:sheets.every(s=>!!(h.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING)),
+     timings:performance.getEntriesByName(h.href,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))}));
+    return {width:innerWidth,dpr:devicePixelRatio,src:i.currentSrc,loading:i.loading,priority:i.fetchPriority,cssPreload,
       viewportBeforeHint:!!(viewport.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING),
       timings:performance.getEntriesByName(i.currentSrc,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))};
    });
-   heroPriority.push({route,...m,requests:images,errors,passed:m.width===412&&m.loading==='eager'&&m.priority==='high'&&m.viewportBeforeHint&&images.length===1&&images[0]===m.src&&!errors.length});
+   const cssPass=route==='/ar'?m.cssPreload.length===0:m.cssPreload.length===9&&new Set(m.cssPreload.map(h=>h.href)).size===9&&m.cssPreload.every(h=>h.applies&&h.afterHero&&h.beforeStyles&&styles.filter(u=>u===h.href).length===1&&h.timings.filter(t=>t.bytes>0).length===1);
+   heroPriority.push({route,...m,requests:images,cssRequests:styles,cssPass,errors,passed:cssPass&&m.width===412&&m.loading==='eager'&&m.priority==='high'&&m.viewportBeforeHint&&images.length===1&&images[0]===m.src&&!errors.length});
   } catch(e){heroPriority.push({route,requests:images,errors:[...errors,e.message],passed:false});}
   finally{await context.close();}
  }
