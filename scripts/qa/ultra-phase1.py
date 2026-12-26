@@ -128,7 +128,7 @@ def run(browser, route, width, theme, motion, kind):
                     expect(page.locator('html')).to_have_attribute('dir','rtl')
                 cards=page.locator('.sig-card')
                 cards.first.scroll_into_view_if_needed()
-                result['signature']=cards.evaluate_all("""els=>{
+                result['signature']=cards.evaluate_all(r"""els=>{
                   const lum=c=>{const rgb=c.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255);
                     return rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)};
                   return els.map(a=>{const c=getComputedStyle(a),r=a.getBoundingClientRect();
@@ -142,11 +142,14 @@ def run(browser, route, width, theme, motion, kind):
                 assert all(c['contrast']>=4.5 and c['height']>=44 and c['inBounds'] and c['scrollWidth']<=c['clientWidth']+2 for c in result['signature']), result['signature']
                 page.locator('#signature-hub .sig-card').first.focus()
                 assert page.locator('#signature-hub .sig-card').first.evaluate("el=>el===document.activeElement")
-                page.locator('#top').scroll_into_view_if_needed()
-                image=page.locator('#top img.et-hero-bg')
+                hero=page.locator('main.et-home > header.et-hero')
+                assert hero.count()==1
+                assert page.locator('#top').count()==1, 'duplicate top anchor'
+                hero.scroll_into_view_if_needed()
+                image=hero.locator('img.et-hero-bg')
                 assert image.count()==1
                 image.scroll_into_view_if_needed()
-                page.wait_for_function("()=>{const i=document.querySelector('#top img.et-hero-bg');return i.complete&&i.naturalWidth>0}",timeout=10000)
+                page.wait_for_function("()=>{const i=document.querySelector('main.et-home > header.et-hero img.et-hero-bg');return i.complete&&i.naturalWidth>0}",timeout=10000)
                 if width in (390,768,1440) and motion=='no-preference':
                     page.locator('#signature-hub').scroll_into_view_if_needed()
                     page.screenshot(path=str(out/f"signature-hub-{route.strip('/') or 'fr'}-{width}-{theme}.png"),animations='disabled')

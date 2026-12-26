@@ -46,6 +46,8 @@ class SignatureTest(unittest.TestCase):
                 self.assertIn(title + "</h1>", text)
                 self.assertEqual(home.sections, ORDER)
                 self.assertEqual(len(home.ids), len(set(home.ids)))
+                self.assertEqual(text.count('id="top"'), 1)
+                if lang == "ar": self.assertIn('id="signature-hero"', text)
                 self.assertEqual(home.poles, ["produire","transporter","raffiner","distribuer","developper"])
                 self.assertIn('href="' + primary + '"', text)
                 self.assertIn('data-et-featured-pole', text)
