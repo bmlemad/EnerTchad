@@ -93,6 +93,14 @@ for f in files:
             if f not in ('scripts/critical/home-fr.json', 'scripts/critical/home-en.json') or page not in ('index.html', 'index-en.html'):
                 errors.append(f'{f} : {page} variante bloquante non autorisée')
             expected = [f'/assets/chrome/{name}?v={s["sheets"][name]["v"]}' for name in s['order']]
+            # Signature 2027 : la nouvelle feuille propre à l'accueil doit être
+            # bloquante, unique, versionnée, et chargée en dernier. Ne pas l'ignorer.
+            signature = 'home-signature-2027.css'
+            if 'data-et-signature="2027"' in html:
+                if not fp.get(signature) or not os.path.isfile(os.path.join(ROOT, 'out/assets/chrome', signature)):
+                    errors.append(f'{f} : {page} feuille Signature absente du registre ou export')
+                else:
+                    expected.append(f'/assets/chrome/{signature}?v={fp[signature]}')
             valid, actual = blocking_contract(html, expected)
             if not valid:
                 errors.append(f'{f} : {page} feuilles bloquantes absentes, dupliquées, désactivées, hors ordre ou chargeur résiduel : attendu {expected}, constaté {actual}')
