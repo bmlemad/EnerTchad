@@ -40,11 +40,42 @@
 }
 :is(main, [role="main"]) a.pp-link.pp-link-l { color: #F1F3F6 !important; }
 :is(main, [role="main"]) :is(a.pp-link, .pp-chips a, .pp-syn a) > span { color: inherit !important; }
-:is(main, [role="main"]) a:is(.jn-art, .jn-lead, .atlas-card, .topic-chip, .sc, .btn-ghost, .cb-btn, .lie560-c),
-:is(#cta-band a.cb-btn, section.lie560 a.lie560-c, .et-soc-foot > a) { color: inherit !important; }
+:is(main, [role="main"]) a:is(.jn-art, .jn-lead, .atlas-card, .topic-chip, .sc, .btn-ghost, .cb-btn:not(.cb-p), .lie560-c),
+:is(#cta-band a.cb-btn:not(.cb-p), section.lie560 a.lie560-c, .et-soc-foot > a) { color: inherit !important; }
 /* Pied de page : liens et boutons à l'encre du pied (le logo garde ses couleurs). */
 footer.pft :is(a:not(.brand), button) { color: inherit !important; }
 /* 25 décembre 2026 (audit d'accessibilité) : liens pris dans une phrase des notes de l'Atlas (.atlas-note), de sa page
    Sources (.atlas-method) et des notes des outils (.thr-note) : même couleur que le texte et sans soulignement, rien ne
    les distinguait (WCAG 1.4.1). Ils reprennent le soulignement des liens de lecture. */
 :is(.atlas-note, .atlas-method, .thr-note) a:not([class]) { text-decoration-line: underline !important; text-underline-offset: .18em; }
+
+/* 26 décembre 2026 (audit des couleurs, choix du DG « Contrastes ») : textes mesurés sous le seuil WCAG AA au pixel, écran
+   par écran, dans les deux thèmes (1 440 et 390 px), puis vérifiés à l'œil. Valeur avant → après :
+   - bouton or plein du bandeau d'appel (Journal, calculateur) : il prenait l'encre du bandeau, blanc sur or en thème
+     sombre (1,8:1) → encre (exclu de la règle ci-dessus) ;
+   - configurateur de service (pastille et bouton or, 1,7:1) : corrigé dans scripts/configurator-visual.css, sa feuille ;
+   - lien « Consulter le tableau de bord Cibles 2030 » posé dans une scène toujours sombre (Communautés) : encre ardoise
+     du thème clair, sombre sur sombre (1,3:1) → texte clair des scènes ;
+   - fil d'Ariane de l'Atlas, séparateur « › » ardoise sur le bandeau bleu nuit (1,4:1) → blanc du fil ;
+   - carte « intrants » (Chimie EOR) en thème clair : étiquette et pied blancs sur l'en-tête clair (1,05:1) ;
+   - bannière des cookies en thème clair : lien bleu sur verre blanc (4,2:1) → encre du texte, souligné ;
+   - pied de page arabe, « haut de page » gris sur blanc (2,2:1) ; légendes des cartes Tchad et Projets (1,5 et 2,1:1) ;
+   - calculateur baril (archive) : chapeau bronze sur héros sombre en thème clair (2,4:1) ;
+   - sommaire de page, numéros (3,7:1) ; flèches du bouton vert des Achats (2,5:1) ; séparateurs du Journal (2,1:1),
+     des dernières publications (2,8:1) et des fils d'Ariane des outils (2,4 à 3,6:1). */
+html a.cb-btn.cb-p { color: #0B1422 !important; -webkit-text-fill-color: #0B1422 !important; }
+nav.atlas-crumb span { color: rgba(255, 255, 255, .86) !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight .et-map .et-map-tag { color: #2A3648 !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight .et-map .et-map-foot span { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight #et-consent a { color: inherit !important; -webkit-text-fill-color: currentColor !important; text-decoration-line: underline !important; }
+html.et-plight footer.pft a.pft-top { color: #4A5668 !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight :is(.tp-map, .cops-map) figcaption { color: #4A5668 !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight section.thero p.sub { color: #93A1B8 !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight section.thero p.sub a { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+nav.et-page-toc a > span { opacity: .85 !important; }
+a.gp-button > span { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+span.crumb-sep { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
+/* Sélecteur sans le mot « hm-latest » : scripts/next/critical.mjs n’ajoute le bandeau des dernières publications que si la
+   page ne le contient pas encore. */
+:is(span[class*="-latest-sep"], span.bcrumb-sep) { opacity: .85 !important; }
+.im-scene :is(.pp-wrap, .et-inner) > p > a.pp-link[href*="#donnees-esg"] { color: #F1F3F6 !important; -webkit-text-fill-color: currentColor !important; }
