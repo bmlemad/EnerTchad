@@ -156,19 +156,23 @@ def run(browser, route, width, theme, motion, kind):
                 result['heroPriority'] = image.evaluate(r"""img=>{
                   const link=document.querySelector('link#et-bg-hero-preload');
                   const source=img.parentElement.querySelector('source[type="image/avif"]');
-                  const timing=performance.getEntriesByName(img.currentSrc,'resource').map(e=>({
-                    initiator:e.initiatorType,startMs:e.startTime,endMs:e.responseEnd,transferBytes:e.transferSize
+                  const viewport=document.querySelector('meta[name="viewport"]');
+                  const timing=performance.getEntriesByType('resource').filter(e=>/\/refining-(320|480|800|1400)\.(avif|webp)$/.test(e.name)).map(e=>({
+                    url:e.name,initiator:e.initiatorType,startMs:e.startTime,endMs:e.responseEnd,transferBytes:e.transferSize
                   }));
                   return {loading:img.getAttribute('loading'),priority:img.getAttribute('fetchpriority'),
                     src:img.currentSrc,preloadCount:document.querySelectorAll('link#et-bg-hero-preload').length,
                     preloadPriority:link?.getAttribute('fetchpriority'),preloadMedia:link?.getAttribute('media'),
+                    viewportBeforeHint:!!viewport&&!!link&&!!(viewport.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING),
                     responsiveMatch:!!link&&!!source&&link.getAttribute('imagesrcset')===source.getAttribute('srcset')
                       &&link.getAttribute('imagesizes')===source.getAttribute('sizes'),timing};
                 }""")
                 priority=result['heroPriority']
                 assert priority['loading']=='eager' and priority['priority']=='high' and priority['preloadCount']==1, priority
                 assert priority['preloadPriority']=='high' and priority['preloadMedia'] is None and priority['responsiveMatch'], priority
+                assert priority['viewportBeforeHint'], priority
                 assert priority['src'].startswith(BASE+'/assets/img/collection-20261117/refining-'), priority
+                assert not [r for r in priority['timing'] if r['transferBytes']>0 and r['url']!=priority['src']], priority
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();
                   const hero=document.querySelector('main.et-home > header.et-hero'), panel=hero.querySelector('.hm-verre'),

@@ -73,6 +73,8 @@ class SignatureTest(unittest.TestCase):
                 self.assertEqual(preload["imagesrcset"], source["srcset"])
                 self.assertEqual(preload["imagesizes"], source["sizes"])
                 hint_at = text.index('id="et-bg-hero-preload"')
+                self.assertEqual(len(re.findall(r'<meta\b[^>]*\bname="viewport"[^>]*>', text, re.I)), 1)
+                self.assertLess(text.index('name="viewport"'), hint_at)
                 self.assertLess(hint_at, text.index('</head>'))
                 self.assertLess(hint_at, text.index('rel="stylesheet"'))
                 for srcset in (source["srcset"], home.images[0]["srcset"]):

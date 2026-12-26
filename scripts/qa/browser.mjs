@@ -7,6 +7,7 @@ await mkdir('qa-results/screenshots',{recursive:true});
 const browser=await chromium.launch({headless:true});
 const results=[];
 const coverage=[];
+const heroPriority=[];
 try {
  for(const route of routes) for(const [width,height] of sizes){
   const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});
@@ -28,5 +29,31 @@ try {
   }catch(e){results.push({route,width,errors:[...errors,e.message]});}
   finally{await context.close();}
  }
-}finally{await browser.close();await writeFile('qa-results/browser.json',JSON.stringify(results,null,2));await writeFile('qa-results/css-coverage.json',JSON.stringify(coverage,null,2));}
-if(results.some(r=>r.status!==200||r.overflow||r.errors.length||!r.title))process.exitCode=1;
+ // True mobile emulation matters: the preload scanner must see the viewport
+ // meta before selecting the responsive image. A desktop viewport merely
+ // resized to 390px would not catch the wrong 1400w + 800w double download.
+ for (const route of ['/', '/index-en', '/ar']) {
+  const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:1.75,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+  const images=[],errors=[];
+  await context.route('**/*',r=>{
+   const q=r.request(),u=new URL(q.url());
+   return (u.origin===base&&['GET','HEAD'].includes(q.method()))||['data:','blob:'].includes(u.protocol) ? r.continue() : r.abort();
+  });
+  const page=await context.newPage();
+  page.on('request',r=>{if(/\/refining-(320|480|800|1400)\.(avif|webp)$/.test(r.url())) images.push(r.url());});
+  page.on('pageerror',e=>errors.push(e.message));
+  try {
+   await page.goto(base+route,{waitUntil:'load',timeout:45000});
+   await page.waitForFunction(()=>{const i=document.querySelector('img.et-hero-bg');return i?.complete&&i.naturalWidth>0;});
+   const m=await page.evaluate(()=>{
+    const i=document.querySelector('img.et-hero-bg'), link=document.querySelector('#et-bg-hero-preload'), viewport=document.querySelector('meta[name="viewport"]');
+    return {width:innerWidth,dpr:devicePixelRatio,src:i.currentSrc,loading:i.loading,priority:i.fetchPriority,
+      viewportBeforeHint:!!(viewport.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING),
+      timings:performance.getEntriesByName(i.currentSrc,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))};
+   });
+   heroPriority.push({route,...m,requests:images,errors,passed:m.width===412&&m.loading==='eager'&&m.priority==='high'&&m.viewportBeforeHint&&images.length===1&&images[0]===m.src&&!errors.length});
+  } catch(e){heroPriority.push({route,requests:images,errors:[...errors,e.message],passed:false});}
+  finally{await context.close();}
+ }
+}finally{await browser.close();await writeFile('qa-results/browser.json',JSON.stringify(results,null,2));await writeFile('qa-results/css-coverage.json',JSON.stringify(coverage,null,2));await writeFile('qa-results/hero-priority-mobile.json',JSON.stringify(heroPriority,null,2));}
+if(results.some(r=>r.status!==200||r.overflow||r.errors.length||!r.title)||heroPriority.length!==3||heroPriority.some(r=>!r.passed))process.exitCode=1;
