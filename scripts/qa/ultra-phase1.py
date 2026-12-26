@@ -150,6 +150,25 @@ def run(browser, route, width, theme, motion, kind):
                 assert image.count()==1
                 image.scroll_into_view_if_needed()
                 page.wait_for_function("()=>{const i=document.querySelector('main.et-home > header.et-hero img.et-hero-bg');return i.complete&&i.naturalWidth>0}",timeout=10000)
+                # Verify the selected responsive candidate and priority at runtime.
+                # Resource timings are diagnostic: a browser may expose the reused
+                # preload as the link entry, the image entry, or both.
+                result['heroPriority'] = image.evaluate(r"""img=>{
+                  const link=document.querySelector('link#et-bg-hero-preload');
+                  const source=img.parentElement.querySelector('source[type="image/avif"]');
+                  const timing=performance.getEntriesByName(img.currentSrc,'resource').map(e=>({
+                    initiator:e.initiatorType,startMs:e.startTime,endMs:e.responseEnd,transferBytes:e.transferSize
+                  }));
+                  return {loading:img.getAttribute('loading'),priority:img.getAttribute('fetchpriority'),
+                    src:img.currentSrc,preloadCount:document.querySelectorAll('link#et-bg-hero-preload').length,
+                    preloadPriority:link?.getAttribute('fetchpriority'),preloadMedia:link?.getAttribute('media'),
+                    responsiveMatch:!!link&&!!source&&link.getAttribute('imagesrcset')===source.getAttribute('srcset')
+                      &&link.getAttribute('imagesizes')===source.getAttribute('sizes'),timing};
+                }""")
+                priority=result['heroPriority']
+                assert priority['loading']=='eager' and priority['priority']=='high' and priority['preloadCount']==1, priority
+                assert priority['preloadPriority']=='high' and priority['preloadMedia'] is None and priority['responsiveMatch'], priority
+                assert priority['src'].startswith(BASE+'/assets/img/collection-20261117/refining-'), priority
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();
                   const hero=document.querySelector('main.et-home > header.et-hero'), panel=hero.querySelector('.hm-verre'),

@@ -19,9 +19,12 @@ class Home(HTMLParser):
         self.in_main = False
         self.ids, self.sections, self.cards, self.images, self.poles = [], [], [], [], []
         self.h1 = 0
+        self.preloads, self.avif_sources = [], []
         self.feed(text)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "link" and a.get("id") == "et-bg-hero-preload":
+            self.preloads.append(a)
         if tag == "main":
             self.in_main = True
         if not self.in_main:
@@ -31,6 +34,8 @@ class Home(HTMLParser):
         if tag == "h1": self.h1 += 1
         if tag == "a" and "sig-card" in a.get("class", "").split(): self.cards.append(a)
         if tag == "img" and "et-hero-bg" in a.get("class", "").split(): self.images.append(a)
+        if tag == "source" and a.get("type") == "image/avif" and "refining-" in a.get("srcset", ""):
+            self.avif_sources.append(a)
         if tag == "article" and "data-pole-card" in a: self.poles.append(a["data-pole-card"])
     def handle_endtag(self, tag):
         if tag == "main": self.in_main = False
@@ -55,6 +60,24 @@ class SignatureTest(unittest.TestCase):
                 self.assertEqual(home.images[0]["alt"], "")
                 self.assertEqual(home.images[0]["aria-hidden"], "true")
                 self.assertTrue((ROOT / home.images[0]["src"].lstrip("/")).is_file())
+                # LCP must be discoverable and eager on mobile as well as desktop.
+                self.assertEqual(home.images[0]["loading"], "eager")
+                self.assertEqual(home.images[0]["fetchpriority"], "high")
+                self.assertEqual(len(home.preloads), 1)
+                self.assertEqual(len(home.avif_sources), 1)
+                preload, source = home.preloads[0], home.avif_sources[0]
+                self.assertEqual((preload["rel"], preload["as"], preload["type"], preload["fetchpriority"]),
+                                 ("preload", "image", "image/avif", "high"))
+                self.assertNotIn("media", preload)
+                self.assertNotIn("href", preload)  # no incorrect-size legacy fallback
+                self.assertEqual(preload["imagesrcset"], source["srcset"])
+                self.assertEqual(preload["imagesizes"], source["sizes"])
+                hint_at = text.index('id="et-bg-hero-preload"')
+                self.assertLess(hint_at, text.index('</head>'))
+                self.assertLess(hint_at, text.index('rel="stylesheet"'))
+                for srcset in (source["srcset"], home.images[0]["srcset"]):
+                    for candidate in srcset.split(","):
+                        self.assertTrue((ROOT / candidate.strip().split()[0].lstrip("/")).is_file(), candidate)
                 self.assertIn("sig-photo-credit", text)
                 self.assertRegex(text, r'home-signature-2027\.css\?v=[a-f0-9]{12}')
                 self.assertEqual(len(home.cards), 8 if lang == "ar" else 7)
