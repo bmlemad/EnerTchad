@@ -30,8 +30,8 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] {
   background:var(--sig-surface);color:var(--sig-link);text-decoration:none;
   text-align:start;overflow-wrap:anywhere;box-sizing:border-box;
 }
-#main-content[data-et-signature="2027"] .sig-card-title {font-weight:700;font-size:1.13rem;line-height:1.35;color:var(--sig-link);text-decoration:underline;text-underline-offset:.2em}
-#main-content[data-et-signature="2027"] .sig-card-description {font-size:.9375rem;line-height:1.5;color:var(--sig-muted)}
+#main-content[data-et-signature="2027"] .sig-title {font-weight:700;font-size:1.13rem;line-height:1.35;color:var(--sig-link);text-decoration:underline;text-underline-offset:.2em}
+#main-content[data-et-signature="2027"] .sig-description {font-size:.9375rem;line-height:1.5;color:var(--sig-muted)}
 #main-content[data-et-signature="2027"] .sig-card small {font-weight:400;font-size:.875rem}
 #main-content[data-et-signature="2027"] .sig-arrow {
   position:absolute;inset-inline-end:16px;inset-block-start:21px;width:10px;height:10px;
@@ -64,12 +64,12 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] {
     position:absolute;inset-inline:0;inset-block-end:0;z-index:2;
     color:#f5f1e9!important;-webkit-text-fill-color:#f5f1e9!important;
   }
-  #main-content[data-et-signature="2027"] :is(.sig-card,.sig-card-title,.sig-card-description) {
+  #main-content[data-et-signature="2027"] :is(.sig-card,.sig-title,.sig-description) {
     -webkit-text-fill-color:currentColor!important;
   }
   #main-content[data-et-signature="2027"] .sig-card {background:var(--sig-surface)!important;color:var(--sig-link)!important}
-  #main-content[data-et-signature="2027"] .sig-card-title {color:var(--sig-link)!important}
-  #main-content[data-et-signature="2027"] .sig-card-description {color:var(--sig-muted)!important}
+  #main-content[data-et-signature="2027"] .sig-title {color:var(--sig-link)!important}
+  #main-content[data-et-signature="2027"] .sig-description {color:var(--sig-muted)!important}
   #main-content[data-et-signature="2027"] .sig-section h2 {color:var(--sig-ink)!important;-webkit-text-fill-color:currentColor!important}
   #main-content[data-et-signature="2027"] .sig-intro {color:var(--sig-muted)!important;-webkit-text-fill-color:currentColor!important}
   @media(max-width:900px) {
@@ -117,4 +117,85 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] #signatur
   #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero .hm-verre {color:#f5f1e9!important}
   #main-content[dir="rtl"][data-et-signature="2027"] :is(#top,#signature-hero) h1 {letter-spacing:normal!important;line-height:1.3!important}
   #main-content[data-et-signature="2027"] .sig-news :is(b,a) {color:#f5f1e9!important;-webkit-text-fill-color:#f5f1e9!important}
+}
+
+/* Visual reception: guard Signature against inherited generic Home/glass rules.
+   One glass surface per card, a regular gutter and a caption attached to the image. */
+@layer et-verre {
+  #main-content[data-et-signature="2027"] .sig-section.sig-section {
+    padding:clamp(32px,4.5vw,64px) max(16px,4vw)!important;
+    background:var(--sig-surface)!important;
+  }
+  #main-content[data-et-signature="2027"] #signature-hub.sig-section {background:#143c38!important}
+  html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] #signature-hub.sig-section {background:#f5f1e9!important}
+  #main-content[data-et-signature="2027"] .sig-section.sig-section h2 {
+    max-width:none!important;margin:0 0 24px!important;
+    font-size:clamp(1.65rem,3vw,2.6rem)!important;line-height:1.22!important;
+    text-wrap:balance;
+  }
+  #main-content[data-et-signature="2027"] .sig-section .sig-card {
+    border:1px solid var(--sig-line)!important;border-radius:18px!important;
+    box-shadow:none!important;background:var(--sig-surface)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  #main-content[data-et-signature="2027"] .sig-card :is(.sig-title,.sig-description,small) {
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero>.et-inner {
+    box-sizing:border-box!important;
+    max-width:1340px!important;width:100%!important;
+    padding-inline:clamp(20px,4vw,56px)!important;margin-inline:auto!important;
+  }
+  #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero>.sig-photo-credit {
+    position:absolute!important;inset:auto!important;inset-inline-end:clamp(16px,4vw,56px)!important;
+    inset-block-end:12px!important;width:max-content!important;max-width:min(38ch,42%)!important;
+    margin:0!important;padding:8px 12px!important;border:0!important;border-radius:6px!important;
+    background:#0b192c!important;box-shadow:none!important;text-align:center!important;
+  }
+  #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero.et-hero {
+    padding:0!important;min-height:0!important;align-items:stretch!important;
+  }
+  #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero.et-hero>.et-inner {
+    padding-block:clamp(26px,4vw,56px) 72px!important;
+  }
+  #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero .hm-verre {
+    padding:clamp(24px,3vw,40px)!important;
+  }
+  #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero h1 {
+    font-size:clamp(2.5rem,4.4vw,4.25rem)!important;line-height:1.25!important;
+    margin-block:16px 18px!important;
+  }
+  #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero .hm-note {
+    margin:18px 0 0!important;padding-top:14px!important;border-top:1px solid rgba(245,241,233,.20)!important;
+    font-size:.875rem!important;line-height:1.7!important;
+  }
+  @media(max-width:900px) {
+    #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero>.sig-photo-credit {
+      position:relative!important;inset:auto!important;order:2;
+      width:100%!important;max-width:none!important;border-radius:0!important;
+    }
+    #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero>.et-inner {padding-inline:20px!important}
+    #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero .hm-verre {
+      background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;
+      -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    }
+    #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero.et-hero>.et-inner {padding-block:28px 32px!important}
+    #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero #ph-h1 {
+      font-size:clamp(2.5rem,6vw,3.5rem)!important;max-width:none!important;max-inline-size:none!important;
+      margin-block:14px 18px!important;
+    }
+    #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero .mod-signature {margin-block:12px!important}
+    #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero .et-actions {margin-top:24px!important}
+    #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero .et-actions>a {min-width:0;white-space:normal!important;text-align:center}
+  }
+  @media(max-width:540px) {
+    #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero #ph-h1 {
+      font-size:clamp(2.25rem,10vw,2.8rem)!important;
+    }
+    #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero .et-actions {
+      display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+    }
+    #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero .et-actions>a {width:100%!important;justify-content:center}
+  }
 }

@@ -63,6 +63,8 @@ class SignatureTest(unittest.TestCase):
                     self.assertRegex(text, r'<html\b[^>]*dir="rtl"')
                     self.assertIn("STIM SA · شركتنا التابعة", text)
                     self.assertIn("لا توجد أصول نفطية قيد التشغيل", text)
+                    self.assertIn('class="hm-note hm-statut"', text)
+                    self.assertIn('href="/avertissements" hreflang="fr"', text)
                 for card in home.cards:
                     route, _, fragment = card["href"].partition("#")
                     self.assertTrue(route.startswith("/") and not route.startswith("//"))
