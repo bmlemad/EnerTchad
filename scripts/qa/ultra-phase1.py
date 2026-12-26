@@ -117,6 +117,39 @@ def run(browser, route, width, theme, motion, kind):
             page.wait_for_function("() => {const sheets=("+css_state+")();return sheets.length>0&&sheets.every(x=>x.ready)}",timeout=12000)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), 'horizontal overflow after full CSS'
             assert not [x for x in bad_responses if x['resourceType'] in ('stylesheet','script')], bad_responses
+            # Signature 2027: verify the rendered cards, image and language-specific layout.
+            if page.locator('main[data-et-signature="2027"]').count():
+                assert page.locator('main h1').count()==1
+                assert page.locator('#signature-hub .sig-card').count()==4
+                assert page.locator('#signature-projects .sig-card').count()==3
+                assert page.locator('#chaine article[data-pole-card]').count()==5
+                assert page.locator('#tchad').count()==1
+                if route=='/ar':
+                    expect(page.locator('html')).to_have_attribute('dir','rtl')
+                cards=page.locator('.sig-card')
+                cards.first.scroll_into_view_if_needed()
+                result['signature']=cards.evaluate_all("""els=>{
+                  const lum=c=>{const rgb=c.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255);
+                    return rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)};
+                  return els.map(a=>{const c=getComputedStyle(a),r=a.getBoundingClientRect();
+                    const ratios=[...a.querySelectorAll('.sig-card-title,.sig-card-description')].map(n=>{
+                      const t=getComputedStyle(n), l=lum(t.webkitTextFillColor||t.color), b=lum(c.backgroundColor);
+                      return (Math.max(l,b)+.05)/(Math.min(l,b)+.05)});
+                    return {href:a.getAttribute('href'),width:r.width,height:r.height,contrast:Math.min(...ratios), background:c.backgroundColor,
+                      inBounds:r.left>=-2&&r.right<=innerWidth+2,scrollWidth:a.scrollWidth,clientWidth:a.clientWidth};
+                  });
+                }""")
+                assert all(c['contrast']>=4.5 and c['height']>=44 and c['inBounds'] and c['scrollWidth']<=c['clientWidth']+2 for c in result['signature']), result['signature']
+                page.locator('#signature-hub .sig-card').first.focus()
+                assert page.locator('#signature-hub .sig-card').first.evaluate("el=>el===document.activeElement")
+                page.locator('#top').scroll_into_view_if_needed()
+                image=page.locator('#top img.et-hero-bg')
+                assert image.count()==1
+                image.scroll_into_view_if_needed()
+                page.wait_for_function("()=>{const i=document.querySelector('#top img.et-hero-bg');return i.complete&&i.naturalWidth>0}",timeout=10000)
+                if width in (390,768,1440) and motion=='no-preference':
+                    page.locator('#signature-hub').scroll_into_view_if_needed()
+                    page.screenshot(path=str(out/f"signature-hub-{route.strip('/') or 'fr'}-{width}-{theme}.png"),animations='disabled')
             if width in (390,768,1440) and motion=='no-preference':
                 page.evaluate('window.scrollTo(0,0)')
                 expect(page.locator('h1').first).to_be_visible()

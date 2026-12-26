@@ -1,0 +1,81 @@
+"""Signature 2027 — offline assertions on the actual Next export."""
+from pathlib import Path
+from html.parser import HTMLParser
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1] / "out"
+ORDER = ["signature-hub", "vision", "chaine", "tchad", "signature-projects",
+         "impact", "gouvernance-accueil", "investisseurs-accueil", "contact-accueil"]
+CASES = [
+    ("index.html", "fr", "L’énergie du Tchad. Intégrée.", "/aval/", "/achats#galyam"),
+    ("index-en.html", "en", "Chad’s energy. Integrated.", "/aval-en", "/achats-en#galyam"),
+    ("ar.html", "ar", "طاقة تشاد. برؤية متكاملة.", "/ar-aval", "/ar-societe#galyam"),
+]
+
+class Home(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.in_main = False
+        self.ids, self.sections, self.cards, self.images, self.poles = [], [], [], [], []
+        self.h1 = 0
+        self.feed(text)
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "main":
+            self.in_main = True
+        if not self.in_main:
+            return
+        if "id" in a: self.ids.append(a["id"])
+        if tag == "section" and "id" in a: self.sections.append(a["id"])
+        if tag == "h1": self.h1 += 1
+        if tag == "a" and "sig-card" in a.get("class", "").split(): self.cards.append(a)
+        if tag == "img" and "et-hero-bg" in a.get("class", "").split(): self.images.append(a)
+        if tag == "article" and "data-pole-card" in a: self.poles.append(a["data-pole-card"])
+    def handle_endtag(self, tag):
+        if tag == "main": self.in_main = False
+
+class SignatureTest(unittest.TestCase):
+    def test_pages(self):
+        for filename, lang, title, primary, galyam in CASES:
+            with self.subTest(lang=lang):
+                text = (ROOT / filename).read_text()
+                home = Home(text)
+                self.assertEqual(text.count('data-et-signature="2027"'), 1)
+                self.assertEqual(home.h1, 1)
+                self.assertIn(title + "</h1>", text)
+                self.assertEqual(home.sections, ORDER)
+                self.assertEqual(len(home.ids), len(set(home.ids)))
+                self.assertEqual(home.poles, ["produire","transporter","raffiner","distribuer","developper"])
+                self.assertIn('href="' + primary + '"', text)
+                self.assertIn('data-et-featured-pole', text)
+                self.assertEqual(len(home.images), 1)
+                self.assertEqual(home.images[0]["alt"], "")
+                self.assertEqual(home.images[0]["aria-hidden"], "true")
+                self.assertTrue((ROOT / home.images[0]["src"].lstrip("/")).is_file())
+                self.assertIn("sig-photo-credit", text)
+                self.assertRegex(text, r'home-signature-2027\.css\?v=[a-f0-9]{12}')
+                self.assertEqual(len(home.cards), 8 if lang == "ar" else 7)
+                self.assertIn(galyam, [c["href"] for c in home.cards])
+                if lang == "ar":
+                    self.assertRegex(text, r'<html\b[^>]*dir="rtl"')
+                    self.assertIn("STIM SA · شركتنا التابعة", text)
+                    self.assertIn("لا توجد أصول نفطية قيد التشغيل", text)
+                for card in home.cards:
+                    route, _, fragment = card["href"].partition("#")
+                    self.assertTrue(route.startswith("/") and not route.startswith("//"))
+                    target = ROOT / (route.lstrip("/") + ("index.html" if route.endswith("/") else ".html"))
+                    self.assertTrue(target.is_file(), route)
+                    page = target.read_text()
+                    dest = re.search(r'<html\b[^>]*lang="([^"]+)"', page)[1]
+                    self.assertEqual(dest, card.get("hreflang",lang), route)
+                    if fragment: self.assertIn(f'id="{fragment}"', page, route)
+        self.assertTrue((ROOT / "assets/chrome/home-signature-2027.css").is_file())
+
+    def test_other_pages_untouched(self):
+        for file in ROOT.rglob("*.html"):
+            if file.parent == ROOT and file.name in [x[0] for x in CASES]: continue
+            self.assertNotIn('data-et-signature="2027"', file.read_text(), str(file))
+
+if __name__ == "__main__":
+    unittest.main()
