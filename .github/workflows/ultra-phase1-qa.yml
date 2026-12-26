@@ -2,6 +2,12 @@ name: Ultra 360 — Phase 1 isolated QA (no email, no deployment)
 on:
   pull_request:
     paths:
+      # Régression transversale : cache public/privé et navigation partagée.
+      - 'sw.js'
+      - 'assets/data/navigation.json'
+      - 'lib/ar-nav.js'
+      - 'scripts/next/public-cache.mjs'
+      - 'scripts/next/canonical-links.mjs'
       - 'scripts/qa/ultra-phase1.py'
       - 'scripts/critical/reextract_home.py'
       - 'scripts/critical/extract.py'

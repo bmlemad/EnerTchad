@@ -2,6 +2,12 @@
 Base publique auditée : 751f1d6a5c350ca33701414ee02e755a712fd8a4 ; export
 ovh-static d276208bafcff69914c9e7c41c805f466fdb4924. Pas de fusion ni publication.
 
+Synchronisation de la branche de PR #816 sur main `b69fe75224477c61c74d0fea733a38ecd99be8d5`
+(#817 et #818). Le nouveau sitemap, les deux communiqués FR/EN et les nouveaux
+libellés Konguil Technologies sont conservés. Le commit de synchronisation
+n’intègre main que dans la branche corrective et ne publie rien. Les chiffres
+de réception sont recalculés pour cette nouvelle base.
+
 ## 01 — Frontière privée
 Le SW ne met en cache que des documents canoniques publics du sitemap et des
 ressources statiques autorisées, avec réponse explicitement publique. Les
@@ -67,7 +73,7 @@ approuvé (filiale, non numérotée). Sept projets sont décrits dans les deux
 langues. L'arabe distingue filiale et segments et propose des accès explicites
 vers les ressources FR non traduites. L'index AR réintègre les termes
 الوقود et المحروقات pour les pages qui traitent effectivement du carburant.
-Ne pas inventer une traduction complète des 322 URL : prioriser la relecture
+Ne pas inventer une traduction complète des URL canoniques : prioriser la relecture
 native des parcours manquants et préserver les relations hreflang actuelles.
 
 ## QA de réception sur branche
@@ -76,3 +82,7 @@ Apache local avec fixtures inertes, PHP fermé sans mail, build Next.js,
 contrat migration, graphe sitemap et alias, QA navigateur en boucle locale.
 Toutes les opérations opérationnelles restent fermées ; les preuves et
 éventuels échecs conditionnent la prochaine décision, non une fusion.
+
+Les contrôles Lighthouse isolés et Ultra Phase 1 multi-navigateurs sont
+également déclenchés par les changements transversaux de cache et de navigation
+(ci-dessus) : export loopback, aucune publication, aucun envoi réel.
