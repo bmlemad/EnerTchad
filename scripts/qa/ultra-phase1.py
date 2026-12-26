@@ -117,6 +117,76 @@ def run(browser, route, width, theme, motion, kind):
             page.wait_for_function("() => {const sheets=("+css_state+")();return sheets.length>0&&sheets.every(x=>x.ready)}",timeout=12000)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2'), 'horizontal overflow after full CSS'
             assert not [x for x in bad_responses if x['resourceType'] in ('stylesheet','script')], bad_responses
+            # Signature 2027: verify the rendered cards, image and language-specific layout.
+            if page.locator('main[data-et-signature="2027"]').count():
+                assert page.locator('main h1').count()==1
+                assert page.locator('#signature-hub .sig-card').count()==4
+                assert page.locator('#signature-projects .sig-card').count()==3
+                assert page.locator('#chaine article[data-pole-card]').count()==5
+                assert page.locator('#tchad').count()==1
+                if route=='/ar':
+                    expect(page.locator('html')).to_have_attribute('dir','rtl')
+                cards=page.locator('.sig-card')
+                cards.first.scroll_into_view_if_needed()
+                result['signature']=cards.evaluate_all(r"""els=>{
+                  const lum=c=>{const rgb=c.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255);
+                    return rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)};
+                  return els.map(a=>{const c=getComputedStyle(a),r=a.getBoundingClientRect();
+                    const ratios=[...a.querySelectorAll('.sig-title,.sig-description')].map(n=>{
+                      const t=getComputedStyle(n), l=lum(t.webkitTextFillColor||t.color), b=lum(c.backgroundColor);
+                      return (Math.max(l,b)+.05)/(Math.min(l,b)+.05)});
+                    return {href:a.getAttribute('href'),width:r.width,height:r.height,contrast:Math.min(...ratios), background:c.backgroundColor,
+                      inBounds:r.left>=-2&&r.right<=innerWidth+2,scrollWidth:a.scrollWidth,clientWidth:a.clientWidth};
+                  });
+                }""")
+                assert all(c['contrast']>=4.5 and c['height']>=44 and c['inBounds'] and c['scrollWidth']<=c['clientWidth']+2 for c in result['signature']), result['signature']
+                page.locator('#signature-hub .sig-card').first.focus()
+                assert page.locator('#signature-hub .sig-card').first.evaluate("el=>el===document.activeElement")
+                hero=page.locator('main.et-home > header.et-hero')
+                assert hero.count()==1
+                assert page.locator('#top').count()==1, 'duplicate top anchor'
+                hero.scroll_into_view_if_needed()
+                image=hero.locator('img.et-hero-bg')
+                assert image.count()==1
+                image.scroll_into_view_if_needed()
+                page.wait_for_function("()=>{const i=document.querySelector('main.et-home > header.et-hero img.et-hero-bg');return i.complete&&i.naturalWidth>0}",timeout=10000)
+                result['visualSignature']=page.evaluate(r"""()=>{
+                  const rect=n=>n.getBoundingClientRect();
+                  const hero=document.querySelector('main.et-home > header.et-hero'), panel=hero.querySelector('.hm-verre'),
+                    credit=hero.querySelector('.sig-photo-credit'), pic=hero.querySelector('img.et-hero-bg'),
+                    hub=document.querySelector('#signature-hub'), title=hub.querySelector('h2'), grid=hub.querySelector('.sig-grid');
+                  const H=rect(hero), P=rect(panel), C=rect(credit), I=rect(pic), T=rect(title), G=rect(grid);
+                  const nested=[...document.querySelectorAll('.sig-card :is(.sig-title,.sig-description)')].map(n=>{
+                    const s=getComputedStyle(n);return {background:s.backgroundColor,image:s.backgroundImage,shadow:s.boxShadow,border:s.borderTopWidth}
+                  });
+                  return {headingGap:G.top-T.bottom, panelTop:P.top-H.top, panelLeft:P.left-H.left,
+                    panelRight:H.right-P.right, captionGap:C.top-I.bottom, captionToBottom:H.bottom-C.bottom,
+                    creditOverlapsPanel:P.left<C.right&&P.right>C.left&&P.top<C.bottom&&P.bottom>C.top,
+                    creditInHero:C.left>=H.left-2&&C.right<=H.right+2&&C.bottom<=H.bottom+2,
+                    nestedGlass:nested.filter(s=>s.background!=='rgba(0, 0, 0, 0)'||s.image!=='none'||s.shadow!=='none'||s.border!=='0px')};
+                }""")
+                visual=result['visualSignature']
+                assert visual['headingGap']>=12 and visual['creditInHero'] and not visual['nestedGlass'] and not visual['creditOverlapsPanel'], visual
+                if width<=900:
+                    assert abs(visual['captionGap'])<=4, visual
+                else:
+                    assert 0<=visual['captionToBottom']<=24, visual
+                    assert visual['panelLeft']>=16 and visual['panelRight']>=16, visual
+                if route=='/ar':
+                    assert visual['panelTop']<=100, visual
+                if width in (390,768,1440) and motion=='no-preference':
+                    label=route.strip('/') or 'fr'
+                    page.evaluate('window.scrollTo(0,0)')
+                    page.screenshot(path=str(out/f"hero-consent-{label}-{width}-{theme}.png"),animations='disabled')
+                    consent=page.locator('#et-consent button').first
+                    if consent.is_visible():
+                        consent.click()  # Refuse optional measurement on the isolated QA origin.
+                        expect(page.locator('#et-consent')).not_to_be_visible()
+                    page.evaluate('document.activeElement?.blur()')
+                    page.locator('#signature-hub').scroll_into_view_if_needed()
+                    page.screenshot(path=str(out/f"signature-hub-{label}-{width}-{theme}.png"),animations='disabled')
+                    page.locator('#signature-projects').scroll_into_view_if_needed()
+                    page.screenshot(path=str(out/f"signature-projects-{label}-{width}-{theme}.png"),animations='disabled')
             if width in (390,768,1440) and motion=='no-preference':
                 page.evaluate('window.scrollTo(0,0)')
                 expect(page.locator('h1').first).to_be_visible()

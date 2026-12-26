@@ -77,7 +77,8 @@ export function inlineCritical(html, page, versions) {
   if (end < 0 || close < end) return html;
   // 13 décembre 2026 : la feuille de la barre du bas posée par lib/mobile-bar.js (1,5 Ko) reste bloquante et hors jeu :
   // elle ne change pas la liste des feuilles qu'un jeu critique compare.
-  const links = [...html.slice(0, end).matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)].filter(m => !m[0].includes('id="nezbar-autonome"'));
+  // Signature 2027 : feuille spécifique à la Home, petite et bloquante ; conserve les jeux critiques existants.
+  const links = [...html.slice(0, end).matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)].filter(m => !m[0].includes('id="nezbar-autonome"') && !m[0].includes('id="et-home-signature"'));
   const hrefs = links.map(m => (m[0].match(/\bhref="([^"]+)"/) || [])[1] || '');
   if (hrefs.map(nameOf).join(',') !== set.order.join(',')) return html;
   if (!hrefs.every(h => h.startsWith('/assets/chrome/'))) return html;
