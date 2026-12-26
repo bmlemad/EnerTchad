@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "catalog_updated": "2026-12-25",
+  "catalog_updated": "2026-12-26",
   "publisher": "EnerTchad S.A.",
   "company_status": "registered",
   "source_registry": "/assets/data/document-registry.json",
@@ -34,8 +34,8 @@
       "evidence_status": "published",
       "document_date": "2026-11",
       "document_updated": "2026-12",
-      "bytes": 13312,
-      "git_blob_sha": "317170a6d099b2259d93d08b054af3ccabb8fe22"
+      "bytes": 13366,
+      "git_blob_sha": "8e426757a23895cf7e89a76a35108dfb781ed7f0"
     },
     {
       "id": "progress-2026",
@@ -184,8 +184,8 @@
       "evidence_status": "published",
       "document_date": "2026-12",
       "document_updated": "2026-12",
-      "bytes": 66504,
-      "git_blob_sha": "05b2afb0bd044e7d31a1b217eca7bc61602674d3"
+      "bytes": 66863,
+      "git_blob_sha": "aac3c340c98c3c9655ce314fddc69283815d2f34"
     },
     {
       "id": "technical-midstream-en",
@@ -200,8 +200,8 @@
       "evidence_status": "published",
       "document_date": "2026-12",
       "document_updated": "2026-12",
-      "bytes": 66188,
-      "git_blob_sha": "5517864f7ad5ad3c2e604d57e59e7bd62626d6d1"
+      "bytes": 66571,
+      "git_blob_sha": "e2f4f7d0566072271c2c0e0510a7f61078ad3ae9"
     },
     {
       "id": "technical-downstream",
@@ -248,8 +248,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 94263,
-      "git_blob_sha": "b9187e459d2202ca1ee3ffe573fd79de2bff5eda"
+      "bytes": 94448,
+      "git_blob_sha": "15fd8c4c1f57c41eccf686ff52fac9b7d51cf817"
     },
     {
       "id": "brochure-en",
@@ -264,8 +264,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 91508,
-      "git_blob_sha": "0ae0173c15ef98f20dab1be1c373fdbf2d06565e"
+      "bytes": 91695,
+      "git_blob_sha": "ca11ce34aa830151596ef48ef741519ab5ca0304"
     },
     {
       "id": "factsheet-ar",
