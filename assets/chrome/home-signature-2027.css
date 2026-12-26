@@ -199,3 +199,9 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] #signatur
     #main-content[dir="rtl"][data-et-signature="2027"] #signature-hero .et-actions>a {width:100%!important;justify-content:center}
   }
 }
+/* The desktop caption needs its own vertical clearance at compact desktop widths. */
+@layer et-verre {
+  @media (min-width:901px) and (max-width:1200px) {
+    #main-content[data-et-signature="2027"] #top.et-hero>.et-inner {padding-block-end:80px!important}
+  }
+}

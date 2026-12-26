@@ -161,11 +161,12 @@ def run(browser, route, width, theme, motion, kind):
                   });
                   return {headingGap:G.top-T.bottom, panelTop:P.top-H.top, panelLeft:P.left-H.left,
                     panelRight:H.right-P.right, captionGap:C.top-I.bottom, captionToBottom:H.bottom-C.bottom,
+                    creditOverlapsPanel:P.left<C.right&&P.right>C.left&&P.top<C.bottom&&P.bottom>C.top,
                     creditInHero:C.left>=H.left-2&&C.right<=H.right+2&&C.bottom<=H.bottom+2,
                     nestedGlass:nested.filter(s=>s.background!=='rgba(0, 0, 0, 0)'||s.image!=='none'||s.shadow!=='none'||s.border!=='0px')};
                 }""")
                 visual=result['visualSignature']
-                assert visual['headingGap']>=12 and visual['creditInHero'] and not visual['nestedGlass'], visual
+                assert visual['headingGap']>=12 and visual['creditInHero'] and not visual['nestedGlass'] and not visual['creditOverlapsPanel'], visual
                 if width<=900:
                     assert abs(visual['captionGap'])<=4, visual
                 else:
