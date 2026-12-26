@@ -19,12 +19,14 @@ class Home(HTMLParser):
         self.in_main = False
         self.ids, self.sections, self.cards, self.images, self.poles = [], [], [], [], []
         self.h1 = 0
+        self.signature_markers = []
         self.preloads, self.avif_sources = [], []
         self.css_preloads, self.stylesheets = [], []
         self.in_head = False
         self.feed(text)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if "data-et-signature" in a: self.signature_markers.append((tag,a["data-et-signature"]))
         if tag == "head": self.in_head = True
         if self.in_head and tag == "link":
             if a.get("rel") == "stylesheet": self.stylesheets.append(a)
@@ -53,7 +55,7 @@ class SignatureTest(unittest.TestCase):
             with self.subTest(lang=lang):
                 text = (ROOT / filename).read_text()
                 home = Home(text)
-                self.assertEqual(text.count('data-et-signature="2027"'), 1)
+                self.assertEqual(home.signature_markers, [('main','2027')])
                 self.assertEqual(home.h1, 1)
                 self.assertIn(title + "</h1>", text)
                 self.assertEqual(home.sections, ORDER)
@@ -84,33 +86,30 @@ class SignatureTest(unittest.TestCase):
                 self.assertLess(text.index('name="viewport"'), hint_at)
                 self.assertLess(hint_at, text.index('</head>'))
                 self.assertLess(hint_at, text.index('rel="stylesheet"'))
+                self.assertFalse(home.css_preloads)
+                self.assertNotIn("data-et-home-css-preload", text)
+                signature = ROOT / "assets/chrome/home-signature-2027.css"
                 if lang == "ar":
-                    self.assertFalse(home.css_preloads)
-                    self.assertNotIn("data-et-home-css-preload", text)
+                    self.assertNotIn("data-et-home-css-inline", text)
+                    self.assertRegex(text, r'home-signature-2027\.css\?v=[a-f0-9]{12}')
                 else:
-                    hrefs = [a["href"] for a in home.stylesheets]
-                    self.assertEqual(len(hrefs), 9)
-                    heavy = {"bundle_head_b2.css", "bundle_core_a1.css", "premium-chrome.css"}
-                    early = [href for href in hrefs if href.split("?")[0].rsplit("/", 1)[-1] not in heavy]
-                    self.assertEqual(len(early), 6)
-                    self.assertEqual([a["href"] for a in home.css_preloads], early)
-                    self.assertEqual(len(set(hrefs)), len(hrefs))
-                    self.assertEqual(text.count("data-et-home-css-preload"), 6)
-                    for a in home.css_preloads:
-                        self.assertIn("data-et-home-css-preload", a)
-                        self.assertNotIn("media", a)
-                        self.assertRegex(a["href"], r"\?v=[a-f0-9]{12}$")
-                        self.assertTrue((ROOT / a["href"].split("?")[0].lstrip("/")).is_file())
-                    self.assertLess(hint_at, text.index("data-et-home-css-preload"))
-                    self.assertLess(text.rindex("data-et-home-css-preload"), text.index('rel="stylesheet"'))
-                    self.assertLess(text.index('<meta charset="utf-8"'), 1024)
-                    self.assertLess(text.index("<head>"), text.index("<style"))
-                    self.assertLess(text.rindex("data-et-home-css-preload"), text.index("<style"))
+                    import hashlib
+                    css=signature.read_text()
+                    digest=hashlib.sha256(signature.read_bytes()).hexdigest()[:12]
+                    inline=re.findall(r'<style id="et-home-signature" data-et-home-css-inline="([a-f0-9]{12})">([\s\S]*?)</style>',text)
+                    self.assertEqual(inline, [(digest, css)])
+                    hrefs=[a["href"] for a in home.stylesheets]
+                    self.assertEqual(len(hrefs), 8)
+                    self.assertEqual(len(set(hrefs)), 8)
+                    self.assertNotIn("home-signature-2027.css?v=", text)
+                    self.assertLess(text.index('<meta charset="utf-8"'),1024)
+                    self.assertLess(text.index("<head>"),text.index("<style"))
+                    self.assertLess(hint_at,text.index("<style"))
+                    self.assertLess(text.rindex('rel="stylesheet"'),text.index('data-et-home-css-inline'))
                 for srcset in (source["srcset"], home.images[0]["srcset"]):
                     for candidate in srcset.split(","):
                         self.assertTrue((ROOT / candidate.strip().split()[0].lstrip("/")).is_file(), candidate)
                 self.assertIn("sig-photo-credit", text)
-                self.assertRegex(text, r'home-signature-2027\.css\?v=[a-f0-9]{12}')
                 self.assertEqual(len(home.cards), 8 if lang == "ar" else 7)
                 self.assertIn(galyam, [c["href"] for c in home.cards])
                 if lang == "ar":
@@ -136,6 +135,7 @@ class SignatureTest(unittest.TestCase):
             text = file.read_text()
             self.assertNotIn('data-et-signature="2027"', text, str(file))
             self.assertNotIn('data-et-home-css-preload', text, str(file))
+            self.assertNotIn('data-et-home-css-inline', text, str(file))
 
 if __name__ == "__main__":
     unittest.main()

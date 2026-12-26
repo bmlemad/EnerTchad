@@ -173,21 +173,19 @@ def run(browser, route, width, theme, motion, kind):
                 assert priority['viewportBeforeHint'], priority
                 assert priority['src'].startswith(BASE+'/assets/img/collection-20261117/refining-'), priority
                 assert not [r for r in priority['timing'] if r['transferBytes']>0 and r['url']!=priority['src']], priority
-                result['cssPreload'] = page.evaluate("""() => {
+                result['cssInline'] = page.evaluate("""() => {
                   const hints=[...document.querySelectorAll('head link[data-et-home-css-preload]')];
                   const sheets=[...document.querySelectorAll('head link[rel="stylesheet"]')];
-                  const hero=document.querySelector('#et-bg-hero-preload');
-                  return {hints:hints.map(h=>h.href),sheets:sheets.map(s=>s.href),
-                    ordered:hints.every(h=>!!(hero.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING)&&sheets.every(s=>!!(h.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))),
-                    duplicates:hints.filter(h=>performance.getEntriesByName(h.href,'resource').filter(e=>e.transferSize>0).length>1).map(h=>h.href)};
+                  const inline=document.querySelector('head style[data-et-home-css-inline]');
+                  return {hints:hints.length,sheets:sheets.map(s=>s.href),inline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,ordered:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
+                    duplicateSignature:performance.getEntriesByType('resource').some(e=>e.name.includes('home-signature-2027.css'))};
                 }""")
-                css_preload=result['cssPreload']
+                css_inline=result['cssInline']
+                assert css_inline['hints']==0,css_inline
                 if route=='/ar':
-                    assert not css_preload['hints'],css_preload
+                    assert css_inline['inline'] is None,css_inline
                 else:
-                    heavy = {'bundle_head_b2.css','bundle_core_a1.css','premium-chrome.css'}
-                    early = [href for href in css_preload['sheets'] if href.split('?')[0].rsplit('/',1)[-1] not in heavy]
-                    assert len(css_preload['sheets'])==9 and len(css_preload['hints'])==6 and css_preload['hints']==early and css_preload['ordered'] and not css_preload['duplicates'],css_preload
+                    assert len(css_inline['sheets'])==8 and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
 
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();

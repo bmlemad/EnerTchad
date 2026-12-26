@@ -5,7 +5,9 @@ sous-navigation .pp-sub). Contrôle après « npm run build » :
  - assets/chrome/verre-2026.css commence par la déclaration de couche « @layer et-verre; » (l'ordre des
    couches fait l'effet, pas la spécificité) et ne contient qu'une couche ;
  - chaque page concernée de out/ a <style data-et-verre> comme PREMIER enfant de <head>, une seule fois,
-   avec les huit sélecteurs de chrome et les trois jetons ;
+   avec les huit sélecteurs de chrome et les trois jetons ; pour les deux Home Signature FR/EN seulement,
+   seuls le charset, le viewport et le preload responsive du héros peuvent
+   précéder le verre : aucune feuille appliquée, aucun style ni script ne peut le précéder ;
  - aucune page sans surface ne le porte.
 Les styles calculés (teinte 80 %, flou 16/10 px, replis) sont vérifiés dans le navigateur par
 qa/glass-chrome-contract.spec.js. Exit 1 au premier défaut."""
@@ -43,8 +45,16 @@ for dirpath, dirs, files in os.walk(os.path.join(ROOT, 'out')):
                 errors.append(f'{rel} : <style data-et-verre> présent {n} fois (1 attendu)')
                 continue
             m = re.search(r'(?:<head>|<html\b[^>]*>)\s*<style data-et-verre>(.*?)</style>', html, re.S)
+            # Signature 2027 : les hints ne participent pas à la cascade. Tolérer
+            # uniquement cette séquence fermée sur les deux pages concernées.
+            # Toute autre balise, y compris un <style> ou stylesheet, échoue.
+            if not m and rel in ('out/index.html', 'out/index-en.html') and 'data-et-signature="2027"' in html:
+                prefix = (r'\A\s*<!doctype html>\s*<html\b[^>]*>\s*<head><meta charset="utf-8">\s*'
+                          r'<meta name="viewport"[^>]*>\s*'
+                          r'<link id="et-bg-hero-preload" rel="preload" as="image"[^>]*>\s*')
+                m = re.search(prefix + r'<style data-et-verre>(.*?)</style>', html, re.S)
             if not m:
-                errors.append(f'{rel} : le style du verre n’est pas le premier enfant de <head>')
+                errors.append(f'{rel} : le style du verre n’est pas la première feuille appliquée (préfixe strict)')
                 continue
             css = m.group(1)
             missing = [k for k in NEEDED if k not in css]

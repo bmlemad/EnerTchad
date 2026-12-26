@@ -10,6 +10,8 @@
 // reste inchangée (feuilles bloquantes, comme avant). Extraction : scripts/critical/extract.py.
 // Mesure au prototype (/amont/, profil mobile Slow 4G, CPU ×4) : FCP 3,2 → 1,0 s, CLS 0,01.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { minifyCss } from './harden.mjs';
 
 // Contact a longtemps gardé ses feuilles bloquantes : le chrome différé déplaçait le titre et le bouton après la première
 // peinture. Remis en service le 13 décembre 2026 après réextraction : 16 chargements bridés (téléphone et bureau, FR et EN)
@@ -66,11 +68,11 @@ function load() {
 
 const nameOf = href => href.split('?')[0].split('/').pop();
 
-// Accueils Signature FR/EN : découvrir l’image LCP avant les feuilles lourdes.
-// L’essai de préchargement intégral a créé de la concurrence réseau pour l’image.
-// Précharger seulement les six feuilles découvertes plus tard, sans modifier les
-// vrais liens stylesheet, leur ordre, leurs médias ni le CSS. L’AR garde sa stratégie.
-export function preloadBlockingHomeCss(html, page, versions) {
+// Accueils Signature FR/EN : l’image LCP est découverte en tête, sans
+// concurrence anticipée des CSS lourdes (deux essais Lighthouse rejetés).
+// La petite feuille propre à Signature est intégrée EXACTEMENT à la position de
+// son lien d'origine : un aller-retour bloquant évité, aucune règle supprimée.
+export function optimizeBlockingHomeCss(html, page, versions) {
   if (!['index.html', 'index-en.html'].includes(page) || !html.includes('data-et-signature="2027"')) return html;
   const end = html.indexOf('</head>');
   if (end < 0) return html;
@@ -82,27 +84,27 @@ export function preloadBlockingHomeCss(html, page, versions) {
   const headTag = head.match(/<head\b[^>]*>/i);
   const styles = [...head.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)];
   if (!hero || !viewport || !charset || !htmlTag || !headTag || viewport.index > hero.index ||
-      styles.length !== 9 || hero.index > styles[0].index || head.includes('data-et-home-css-preload') ||
-      head.includes('as="style"') ||
+      styles.length !== 9 || hero.index > styles[0].index || head.includes('as="style"') ||
+      head.includes('data-et-home-css-inline') ||
       styles.some(([tag]) => /\b(?:disabled|data-et-defer|data-h|crossorigin|integrity)(?:[=\s>])/.test(tag) || (/\bmedia="/.test(tag) && !/\bmedia="all"/.test(tag)))) return html;
   const hrefs = styles.map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]);
   if (hrefs.length !== new Set(hrefs).size || !hrefs.every(href => {
     const m = href?.match(/^\/assets\/chrome\/([A-Za-z0-9_.-]+\.css)\?v=([a-f0-9]{12})$/);
     return m && versions[m[1]] === m[2];
   })) return html;
-  const heavy = new Set(['bundle_head_b2.css', 'bundle_core_a1.css', 'premium-chrome.css']);
-  const early = hrefs.filter(href => !heavy.has(nameOf(href)));
-  if (early.length !== 6) return html;
+  const signature = 'home-signature-2027.css';
+  if (nameOf(hrefs.at(-1)) !== signature || !styles.at(-1)[0].includes('id="et-home-signature"')) return html;
+  const css = minifyCss(readFileSync(`assets/chrome/${signature}`, 'utf8'));
+  const hash = createHash('sha256').update(css).digest('hex').slice(0,12);
+  // URL relative, @import, @charset ou contenu de balise : aucune intégration.
+  if (hash !== versions[signature] || /url\s*\(|@(?:import|charset|namespace)\b|<\/?style\b/i.test(css)) return html;
   const at = htmlTag.index + htmlTag[0].length;
-  // glassChrome places its two leading inline styles just before the explicit
-  // head (the browser creates an implicit head). Move the explicit head before
-  // these styles without moving any CSS relative to any other CSS.
   const beforeHead = head.slice(at, headTag.index);
   if (beforeHead.replace(/<style\b[^>]*data-et-(?:verre|allege)[^>]*>[\s\S]*?<\/style>/g, '').trim()) return html;
-  const hints = early.map(href => '<link rel="preload" as="style" data-et-home-css-preload href="' + href + '">').join('');
   let rest = head.slice(at);
   for (const tag of [headTag[0], charset[0], viewport[0], hero[0]]) rest = rest.replace(tag, '');
-  return head.slice(0, at) + headTag[0] + charset[0] + viewport[0] + hero[0] + hints + rest + html.slice(end);
+  rest = rest.replace(styles.at(-1)[0], '<style id="et-home-signature" data-et-home-css-inline="' + hash + '">' + css + '</style>');
+  return head.slice(0, at) + headTag[0] + charset[0] + viewport[0] + hero[0] + rest + html.slice(end);
 }
 
 // html : page exportée (URL déjà versionnées) ; page : chemin relatif (ex. « stim/eau.html ») ;
@@ -126,7 +128,7 @@ export function inlineCritical(html, page, versions) {
   // sur trois traces (TBT 522–668 ms). Variante explicite : les huit feuilles sont
   // demandées/appliquées une seule fois, dans l'ordre, sans chargeur différé.
   // Le test de recette vérifie exactement ces liens et leurs empreintes.
-  if (set.delivery === 'blocking') return preloadBlockingHomeCss(html, page, versions);
+  if (set.delivery === 'blocking') return optimizeBlockingHomeCss(html, page, versions);
   const hero = set.hero === undefined ? '.pp-hero-img' : set.hero;
   // Démarrage différé des feuilles : seulement si l'image d'en-tête attendue est bien dans la page.
   const delay = typeof hero === 'string' && /^\.[\w-]+$/.test(hero) && new RegExp(`<img\\b[^>]*\\bclass="(?:[^"]*\\s)?${hero.slice(1)}(?:\\s[^"]*)?"`).test(html);
