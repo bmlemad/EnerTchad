@@ -66,29 +66,43 @@ function load() {
 
 const nameOf = href => href.split('?')[0].split('/').pop();
 
-// Accueils Signature FR/EN : découvrir les mêmes feuilles bloquantes versionnées
-// immédiatement après le hint du héros, avant les scripts qui bloquent le parseur.
-// Précharger n'applique pas les styles : ordre, media, IDs et repli inchangés.
-// L'arabe garde sa stratégie critique/différée, sans précharger ces feuilles.
+// Accueils Signature FR/EN : découvrir l’image LCP avant les feuilles lourdes.
+// L’essai de préchargement intégral a créé de la concurrence réseau pour l’image.
+// Précharger seulement les six feuilles découvertes plus tard, sans modifier les
+// vrais liens stylesheet, leur ordre, leurs médias ni le CSS. L’AR garde sa stratégie.
 export function preloadBlockingHomeCss(html, page, versions) {
   if (!['index.html', 'index-en.html'].includes(page) || !html.includes('data-et-signature="2027"')) return html;
   const end = html.indexOf('</head>');
   if (end < 0) return html;
   const head = html.slice(0, end);
   const hero = head.match(/<link\b[^>]*id="et-bg-hero-preload"[^>]*>/);
-  const viewport = head.indexOf('name="viewport"');
+  const viewport = head.match(/<meta\b[^>]*name="viewport"[^>]*>/);
+  const charset = head.match(/<meta\s+charset="utf-8"[^>]*>/i);
+  const htmlTag = head.match(/<html\b[^>]*>/i);
+  const headTag = head.match(/<head\b[^>]*>/i);
   const styles = [...head.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)];
-  if (!hero || viewport < 0 || viewport > hero.index || !styles.length || hero.index > styles[0].index ||
-      head.includes('data-et-home-css-preload') || head.includes('as="style"') ||
+  if (!hero || !viewport || !charset || !htmlTag || !headTag || viewport.index > hero.index ||
+      styles.length !== 9 || hero.index > styles[0].index || head.includes('data-et-home-css-preload') ||
+      head.includes('as="style"') ||
       styles.some(([tag]) => /\b(?:disabled|data-et-defer|data-h|crossorigin|integrity)(?:[=\s>])/.test(tag) || (/\bmedia="/.test(tag) && !/\bmedia="all"/.test(tag)))) return html;
   const hrefs = styles.map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]);
   if (hrefs.length !== new Set(hrefs).size || !hrefs.every(href => {
     const m = href?.match(/^\/assets\/chrome\/([A-Za-z0-9_.-]+\.css)\?v=([a-f0-9]{12})$/);
     return m && versions[m[1]] === m[2];
   })) return html;
-  const hints = hrefs.map(href => '<link rel="preload" as="style" data-et-home-css-preload href="' + href + '">').join('');
-  const at = hero.index + hero[0].length;
-  return html.slice(0, at) + hints + html.slice(at);
+  const heavy = new Set(['bundle_head_b2.css', 'bundle_core_a1.css', 'premium-chrome.css']);
+  const early = hrefs.filter(href => !heavy.has(nameOf(href)));
+  if (early.length !== 6) return html;
+  const at = htmlTag.index + htmlTag[0].length;
+  // glassChrome places its two leading inline styles just before the explicit
+  // head (the browser creates an implicit head). Move the explicit head before
+  // these styles without moving any CSS relative to any other CSS.
+  const beforeHead = head.slice(at, headTag.index);
+  if (beforeHead.replace(/<style\b[^>]*data-et-(?:verre|allege)[^>]*>[\s\S]*?<\/style>/g, '').trim()) return html;
+  const hints = early.map(href => '<link rel="preload" as="style" data-et-home-css-preload href="' + href + '">').join('');
+  let rest = head.slice(at);
+  for (const tag of [headTag[0], charset[0], viewport[0], hero[0]]) rest = rest.replace(tag, '');
+  return head.slice(0, at) + headTag[0] + charset[0] + viewport[0] + hero[0] + hints + rest + html.slice(end);
 }
 
 // html : page exportée (URL déjà versionnées) ; page : chemin relatif (ex. « stim/eau.html ») ;

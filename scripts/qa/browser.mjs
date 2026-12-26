@@ -52,10 +52,11 @@ try {
     const cssPreload=hints.map(h=>({href:h.href,applies:sheets.some(s=>s.href===h.href&&!!s.sheet),afterHero:!!(link.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING),beforeStyles:sheets.every(s=>!!(h.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING)),
      timings:performance.getEntriesByName(h.href,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))}));
     return {width:innerWidth,dpr:devicePixelRatio,src:i.currentSrc,loading:i.loading,priority:i.fetchPriority,cssPreload,
+      cssStyles:sheets.map(s=>({href:s.href,applies:!!s.sheet,timings:performance.getEntriesByName(s.href,'resource').map(e=>({bytes:e.transferSize}))})),
       viewportBeforeHint:!!(viewport.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING),
       timings:performance.getEntriesByName(i.currentSrc,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))};
    });
-   const cssPass=route==='/ar'?m.cssPreload.length===0:m.cssPreload.length===9&&new Set(m.cssPreload.map(h=>h.href)).size===9&&m.cssPreload.every(h=>h.applies&&h.afterHero&&h.beforeStyles&&styles.filter(u=>u===h.href).length===1&&h.timings.filter(t=>t.bytes>0).length===1);
+   const cssPass=route==='/ar'?m.cssPreload.length===0:m.cssPreload.length===6&&new Set(m.cssPreload.map(h=>h.href)).size===6&&m.cssStyles.length===9&&m.cssStyles.every(s=>s.applies&&styles.filter(u=>u===s.href).length===1&&s.timings.filter(t=>t.bytes>0).length===1)&&m.cssPreload.every(h=>h.applies&&h.afterHero&&h.beforeStyles&&styles.filter(u=>u===h.href).length===1&&h.timings.filter(t=>t.bytes>0).length===1);
    heroPriority.push({route,...m,requests:images,cssRequests:styles,cssPass,errors,passed:cssPass&&m.width===412&&m.loading==='eager'&&m.priority==='high'&&m.viewportBeforeHint&&images.length===1&&images[0]===m.src&&!errors.length});
   } catch(e){heroPriority.push({route,requests:images,errors:[...errors,e.message],passed:false});}
   finally{await context.close();}

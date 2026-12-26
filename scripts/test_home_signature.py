@@ -90,9 +90,12 @@ class SignatureTest(unittest.TestCase):
                 else:
                     hrefs = [a["href"] for a in home.stylesheets]
                     self.assertEqual(len(hrefs), 9)
-                    self.assertEqual([a["href"] for a in home.css_preloads], hrefs)
+                    heavy = {"bundle_head_b2.css", "bundle_core_a1.css", "premium-chrome.css"}
+                    early = [href for href in hrefs if href.split("?")[0].rsplit("/", 1)[-1] not in heavy]
+                    self.assertEqual(len(early), 6)
+                    self.assertEqual([a["href"] for a in home.css_preloads], early)
                     self.assertEqual(len(set(hrefs)), len(hrefs))
-                    self.assertEqual(text.count("data-et-home-css-preload"), 9)
+                    self.assertEqual(text.count("data-et-home-css-preload"), 6)
                     for a in home.css_preloads:
                         self.assertIn("data-et-home-css-preload", a)
                         self.assertNotIn("media", a)
@@ -100,6 +103,9 @@ class SignatureTest(unittest.TestCase):
                         self.assertTrue((ROOT / a["href"].split("?")[0].lstrip("/")).is_file())
                     self.assertLess(hint_at, text.index("data-et-home-css-preload"))
                     self.assertLess(text.rindex("data-et-home-css-preload"), text.index('rel="stylesheet"'))
+                    self.assertLess(text.index('<meta charset="utf-8"'), 1024)
+                    self.assertLess(text.index("<head>"), text.index("<style"))
+                    self.assertLess(text.rindex("data-et-home-css-preload"), text.index("<style"))
                 for srcset in (source["srcset"], home.images[0]["srcset"]):
                     for candidate in srcset.split(","):
                         self.assertTrue((ROOT / candidate.strip().split()[0].lstrip("/")).is_file(), candidate)

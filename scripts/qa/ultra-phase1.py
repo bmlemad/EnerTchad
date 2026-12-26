@@ -185,7 +185,9 @@ def run(browser, route, width, theme, motion, kind):
                 if route=='/ar':
                     assert not css_preload['hints'],css_preload
                 else:
-                    assert len(css_preload['hints'])==9 and css_preload['hints']==css_preload['sheets'] and css_preload['ordered'] and not css_preload['duplicates'],css_preload
+                    heavy = {'bundle_head_b2.css','bundle_core_a1.css','premium-chrome.css'}
+                    early = [href for href in css_preload['sheets'] if href.split('?')[0].rsplit('/',1)[-1] not in heavy]
+                    assert len(css_preload['sheets'])==9 and len(css_preload['hints'])==6 and css_preload['hints']==early and css_preload['ordered'] and not css_preload['duplicates'],css_preload
 
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();

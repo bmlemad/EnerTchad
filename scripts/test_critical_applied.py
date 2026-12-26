@@ -49,10 +49,12 @@ def blocking_contract(html, expected):
                  and 'data-h' not in a for a in parser.links)
     residual = any(x in html for x in ('data-et-crit', 'data-et-defer', 'id="et-defer-css"'))
     hints = [a.get('href') for a in parser.preloads]
-    exact_hints = hints == expected and all('data-et-home-css-preload' in a and 'media' not in a for a in parser.preloads)
+    heavy = ('bundle_head_b2.css?', 'bundle_core_a1.css?', 'premium-chrome.css?')
+    early = [href for href in expected if not any(x in href for x in heavy)]
+    exact_hints = len(hints) == 6 and hints == early and all('data-et-home-css-preload' in a and 'media' not in a for a in parser.preloads)
     ordered = ('data-et-home-css-preload' in html and
                html.index('id="et-bg-hero-preload"') < html.index('data-et-home-css-preload') <
-               html.index('rel="stylesheet"'))
+               html.index('rel="stylesheet"') and html.index('data-et-home-css-preload') < html.index('<style'))
     return actual == expected and active and not residual and exact_hints and ordered, actual
 
 
