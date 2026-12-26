@@ -43,8 +43,9 @@
      et les surfaces opaques. */
 @layer et-verre;
 @layer et-verre{
-html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-menu:#ffffff;--et-verre-filet:rgba(16,42,42,.18)}
-html:not(.et-plight){--et-verre:rgba(16,42,42,.95);--et-verre-plein:rgba(16,42,42,.96);--et-verre-menu:#102a2a;--et-verre-filet:rgba(212,166,74,.25)}
+html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-tete:rgba(255,255,255,.96);--et-verre-menu:#ffffff;--et-verre-filet:rgba(16,42,42,.18)}
+/* 26 décembre 2026 (audit des couleurs, choix du DG « En-tête sombre bleu nuit ») : en thème sombre, l'en-tête, ses boutons et le méga-menu passent du vert pétrole #102A2A au bleu nuit #0A1A2F des bandeaux (décision du 20 décembre : une seule teinte sombre). --et-verre-tete sert aux replis opaques de l'en-tête ; --et-verre-plein (cartes de l'accueil) ne change pas. */
+html:not(.et-plight){--et-verre:rgba(10,26,47,.95);--et-verre-plein:rgba(16,42,42,.96);--et-verre-tete:rgba(10,26,47,.96);--et-verre-menu:#0a1a2f;--et-verre-filet:rgba(212,166,74,.25)}
 html{--et-verre-heros:rgba(16,42,42,.96)}
 #nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)!important;border-bottom:1px solid var(--et-verre-filet)!important;box-shadow:none!important}
 #main-content.et-home .et-segments>*,#main-content.et-home .et-paths>*{background:var(--et-verre-plein);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -52,8 +53,8 @@ html{--et-verre-heros:rgba(16,42,42,.96)}
 .pp-figs{background:rgba(16,42,42,.96)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (min-width:761px){.pp-figs{background:rgba(16,42,42,.88)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)!important}}
 @media (max-width:760px){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)!important}}
-@media (prefers-reduced-transparency:reduce){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-plein)!important}}
+@media (prefers-reduced-transparency:reduce){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-tete)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-tete)!important}}
 /*
    Fond épuré (13 décembre 2026, demande « améliore et modernise le background du site », piste A retenue sur aperçus) :
    les trois halos colorés (or, bleu, vert) répétés tous les 1 800 px sont remplacés par une surface unie, à peine
@@ -240,7 +241,7 @@ html {
   --et-premium-sand:#f5f1e8;
   --et-premium-ink:#1e293b;
   --et-premium-link:#74ddc7;
-  --et-premium-control:rgba(16,42,42,.94);
+  --et-premium-control:rgba(10,26,47,.94);
   --et-premium-control-text:#fff;
 }
 html.et-plight {
@@ -293,11 +294,11 @@ html:not(.et-plight) footer.pft {background-color:var(--et-premium-petrol)!impor
 html.et-plight footer.pft a:not(.lum-panel *) {color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor}
 @media(prefers-reduced-transparency:reduce) {
   /* Unlayered legacy tokens override normal layered declarations. */
-  html:not(.et-plight) {--et-verre:#102a2a!important;--et-verre-plein:#102a2a!important;--et-premium-control:#102a2a!important;--vc-verre:#102a2a!important;--vc-bande:#102a2a!important}
-  html.et-plight {--et-verre:#ffffff!important;--et-verre-plein:#ffffff!important;--et-premium-control:#fff!important;--vc-verre:#fff!important;--vc-bande:#102a2a!important}
+  html:not(.et-plight) {--et-verre:#0a1a2f!important;--et-verre-plein:#102a2a!important;--et-verre-tete:#0a1a2f!important;--et-premium-control:#0a1a2f!important;--vc-verre:#102a2a!important;--vc-bande:#102a2a!important}
+  html.et-plight {--et-verre:#ffffff!important;--et-verre-plein:#ffffff!important;--et-verre-tete:#ffffff!important;--et-premium-control:#fff!important;--vc-verre:#fff!important;--vc-bande:#102a2a!important}
   #main-content .pp-figs {background:#102a2a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html #nav:is(.nx,.et-space-header),html #nav.nx.scrolled,html #nav.nx .et-utility-bar,
-  html #nezBar,html header.arh {background-color:var(--et-verre-plein)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html #nezBar,html header.arh {background-color:var(--et-verre-tete)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html #main-content :is(.gp-panel,.gp-value,.gp-trust,.atlas-card,.ec-offer,.ec-status) {
     background-color:var(--vc-verre)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important
   }

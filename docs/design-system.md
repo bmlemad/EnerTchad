@@ -588,6 +588,31 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 - **21 décembre 2026, suite** : `verre-2026.css` (en tête de toutes les pages, 51 emplois), `plight_extrait.css` (Nos activités FR/EN et deux outils, 30, avec sa copie de CSS critique), `hub-nav-lisible-a.css` et `-b.css` (pages de segments, 34 chacune). Styles calculés identiques sur 47 000 éléments (toutes propriétés de couleur, ::before et ::after compris, 10 pages, clair/sombre, 1440/1241/390).
 - **21 décembre 2026, fin de la palette** : les 26 dernières feuilles (136 emplois : home-2026, immersif-2026, premium-chrome, pole-premium, nav_a…) et leurs copies dans les 33 jeux de CSS critique. Plus aucune couleur de la palette n'est écrite en dur hors `var()` dans `assets/chrome/`. Styles calculés identiques (toutes propriétés de couleur) sur 80 000 éléments, 18 pages.
 
+## Audit des couleurs (26 décembre 2026, choix du DG « Contrastes » et « En-tête sombre bleu nuit »)
+
+Mesure : 324 URL du plan du site, thème clair et sombre à 1 440 px, thème clair à 390 px. axe (color-contrast) : 0 échec AA,
+mais 43 000 à 53 000 éléments par configuration qu'il ne sait pas évaluer (verre, dégradés, photos). Mesure au pixel : texte
+rendu transparent, fond capturé écran par écran avec l'en-tête en place, contraste calculé par pixel (médiane), élément retenu
+seulement s'il est au premier plan (elementFromPoint) ; chaque cas vérifié à l'œil. Avant : 12 défauts réels (texte blanc sur
+le bouton or du bandeau d'appel en thème sombre, 73 pages, 1,8:1 ; configurateur, 1,7:1 ; lien vers Cibles 2030 sombre sur
+sombre, 1,3:1 ; étiquettes de la carte des intrants, 1,05:1 ; séparateur du fil d'Ariane de l'Atlas, 1,4:1 ; lien de la
+bannière des cookies, 4,2:1 ; « haut de page » du pied arabe, 2,2:1 ; légendes de carte, 1,5 et 2,1:1 ; chapeau du
+calculateur baril, 2,4:1 ; numéros du sommaire, 3,7:1 ; flèches du bouton vert des Achats, 2,5:1 ; séparateurs, 2,1 à 3,6:1).
+Après : plus aucun texte sous le seuil, hormis les boutons désactivés (« Envoi indisponible », zoom de carte), exemptés par
+WCAG 1.4.3.
+
+- Correctifs dans la couche `et-liens` (`assets/chrome/logo-colors.css`, bloc daté), première couche de chaque page ; le bouton
+  or plein (`.cb-btn.cb-p`) sort de la règle qui fait prendre aux liens l'encre du texte voisin. Configurateur (application
+  compilée à part, sans cette couche) : `scripts/configurator-visual.css` et sa copie dans la page.
+- Deux sélecteurs évitent des mots que testent les générateurs (`data-esg-backlink` dans `lib/sustainability-dashboard.js`,
+  `hm-latest` dans `scripts/next/critical.mjs`) : la feuille étant posée dans la page, ces mots y feraient croire le bloc déjà
+  écrit. Contrôle : export comparé à main, pages identiques hors feuilles injectées.
+- En-tête du thème sombre : barre, boutons et replis opaques passent du vert pétrole #102A2A au bleu nuit #0A1A2F
+  (`--et-verre`, `--et-verre-tete`, `--et-premium-control` dans `verre-2026.css`), comme les bandeaux et le méga-menu.
+  `--et-verre-plein` (cartes de l'accueil), le fond `--vc-*` et le pied restent dans leur teinte.
+- Relevé sans correction dans ce lot : 294 couleurs distinctes encore écrites en dur hors palette, dont 36 groupes de
+  quasi-doublons (ΔE < 4 : 27 bleus nuit, 22 crèmes, 17 gris clairs…) ; trois verts d'interface en plus du vert du logo.
+
 ## Une teinte de bandeau, des angles droits (20 décembre 2026, QA du design, choix du DG sur aperçus)
 
 - **Bandeaux de tête** : une seule teinte sombre, le bleu nuit de l'accueil `--et-c-encre-nuit` (#0a1a2f). Avant : vert pétrole

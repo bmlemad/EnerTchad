@@ -7,6 +7,9 @@
   html[data-et-visual="config"] #root :is(section.rounded-2xl,div.rounded-2xl,button.rounded-2xl,[role="tablist"],[role="combobox"]) {background:var(--cfg-card)!important;border-color:var(--cfg-line)!important}
   html[data-et-visual="config"] #root button.rounded-2xl[aria-pressed="true"] {background:var(--cfg-selected)!important;border-color:#b18b36!important}
   html[data-et-visual="config"] #root [role="tab"][aria-selected="true"] {background:#e2c06a!important;color:#142138!important;-webkit-text-fill-color:#142138!important}
+  /* 26 décembre 2026 (audit des couleurs) : pastille « E » et bouton « Recevoir une proposition », sur fond or, gardent l’encre de leur classe text-[#121D31] (la règle ci-dessus les passait en clair en thème sombre, 1,7:1). */
+  html[data-et-visual="config"] #root [class~="text-[#121D31]"] {color:#121D31!important;-webkit-text-fill-color:#121D31!important}
+  html[data-et-visual="config"] #root nav > span.opacity-40 {opacity:.85!important}
   html[data-et-visual="config"] #root em {background:none!important}
   html[data-et-visual="config"] #root :is(.text-emerald-400,[class*="text-[#E8C36A]"],[class*="text-[#5AA7F0]"]) {color:var(--cfg-ink)!important}
   html[data-et-visual="config"] [data-radix-popper-content-wrapper] [role] {background:var(--cfg-card)!important;color:var(--cfg-ink)!important}
