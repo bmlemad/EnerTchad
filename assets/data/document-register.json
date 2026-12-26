@@ -248,8 +248,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 94448,
-      "git_blob_sha": "15fd8c4c1f57c41eccf686ff52fac9b7d51cf817"
+      "bytes": 94468,
+      "git_blob_sha": "200c32700027c598f875ad15ec969570b92613dd"
     },
     {
       "id": "brochure-en",
@@ -264,8 +264,8 @@
       "evidence_status": "published",
       "document_date": "2026-09",
       "document_updated": "2026-12",
-      "bytes": 91695,
-      "git_blob_sha": "ca11ce34aa830151596ef48ef741519ab5ca0304"
+      "bytes": 91706,
+      "git_blob_sha": "ca8c4397c7e1e34e59201bbcf464ff2c65f65b2f"
     },
     {
       "id": "factsheet-ar",
