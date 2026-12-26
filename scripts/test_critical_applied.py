@@ -40,18 +40,42 @@ class HeadStylesheets(HTMLParser):
             self.in_head = False
 
 
-def blocking_contract(html, expected):
+def home_contract(html, expected, sheetset):
     parser = HeadStylesheets()
     parser.feed(html)
-    actual = [a.get('href') for a in parser.links]
-    active = all((a.get('media') or 'all').strip().lower() == 'all'
-                 and 'disabled' not in a and 'data-et-defer' not in a
-                 and 'data-h' not in a for a in parser.links)
-    residual = any(x in html for x in ('data-et-crit', 'data-et-defer', 'id="et-defer-css"'))
-    inline = re.findall(r'<style id="et-home-signature" data-et-home-css-inline="([a-f0-9]{12})">([\s\S]*?)</style>',html)
+    actual = [a.get('href') or a.get('data-h') for a in parser.links]
+    selective = sheetset.get('delivery') == 'selective'
+    defer = ['bundle_head_b2.css','bundle_core_a1.css','premium-chrome.css'] if selective else []
+    if selective and sheetset.get('defer') != defer:
+        return False, actual
+    active = True
+    for a, href in zip(parser.links, actual):
+        name = (href or '').split('?')[0].rsplit('/',1)[-1]
+        if name in defer:
+            active &= a.get('media')=='not all' and 'data-et-defer' in a and a.get('data-h')==href and 'href' not in a and 'disabled' not in a
+        else:
+            active &= (a.get('media') or 'all').strip().lower()=='all' and not any(k in a for k in ('disabled','data-et-defer','data-h'))
+    head = html.split('</head>',1)[0]
+    inline = re.findall(r'<style id="et-home-signature" data-et-home-css-inline="([a-f0-9]{12})">([\s\S]*?)</style>',head)
     inline_ok = len(inline)==1 and inline[0][0]==fp['home-signature-2027.css'] and inline[0][1]==open(os.path.join(ROOT,'out/assets/chrome/home-signature-2027.css'),encoding='utf-8').read()
-    ordered = inline_ok and html.index('id="et-bg-hero-preload"') < html.index('<style') and html.index('data-et-home-css-inline') > html.rindex('rel="stylesheet"')
-    return actual == expected and active and not residual and not parser.preloads and inline_ok and ordered, actual
+    ordered = inline_ok and head.index('id="et-bg-hero-preload"') < head.index('<style') and head.index('data-et-home-css-inline') > head.rindex('rel="stylesheet"')
+    critical = re.findall(r'<style data-et-crit="([^"]+)">([\s\S]*?)</style>',head)
+    fallback = re.findall(r'<noscript>((?:<link[^>]+rel="stylesheet"[^>]*>)+)</noscript>',html)
+    valid_defer = [name for name,_ in critical]==defer
+    if selective:
+        valid_defer &= html.count('id="et-defer-css"')==1 and len(fallback)==1
+        valid_defer &= [a.get('href') for a in parser.links if a.get('data-h')] == [None]*len(defer)
+        # Every extracted declaration is still in the critical style and in the
+        # original full sheet, at the adjacent original stylesheet position.
+        for name, css in critical:
+            fullurl = next((url for url in expected if '/'+name+'?' in url),'')
+            tag = re.search(r'<style data-et-crit="'+re.escape(name)+r'">[\s\S]*?</style><link[^>]*data-et-defer[^>]*data-h="'+re.escape(fullurl)+r'"[^>]*>', head)
+            valid_defer &= bool(tag) and all(body.strip() in css for body in BLOCK.findall(sheetset['sheets'][name]['css']) if body.strip())
+        urls = re.findall(r'href="([^"]+)"',fallback[0]) if len(fallback)==1 else []
+        valid_defer &= urls==[u for u in expected if u.split('?')[0].rsplit('/',1)[-1] in defer]
+    else:
+        valid_defer &= not any(x in html for x in ('data-et-crit','data-et-defer','id="et-defer-css"'))
+    return actual==expected and active and valid_defer and not parser.preloads and inline_ok and ordered, actual
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -92,7 +116,7 @@ for f in files:
             continue
         pages += 1
         html = open(out, encoding='utf-8').read()
-        if s.get('delivery') == 'blocking':
+        if s.get('delivery') in ('blocking', 'selective'):
             # Exception explicite, réservée aux deux accueils FR/EN.
             # Ne jamais transformer une régression d'empreinte en succès silencieux.
             blocking_pages += 1
@@ -106,14 +130,14 @@ for f in files:
                 if not fp.get(signature) or not os.path.isfile(os.path.join(ROOT, 'out/assets/chrome', signature)):
                     errors.append(f'{f} : {page} feuille Signature absente du registre ou export')
 
-            valid, actual = blocking_contract(html, expected)
+            valid, actual = home_contract(html, expected, s)
             if not valid:
-                errors.append(f'{f} : {page} feuilles bloquantes/préchargements absents, dupliqués, désactivés, hors ordre ou chargeur résiduel : attendu {expected}, constaté {actual}')
+                errors.append(f'{f} : {page} contrat CSS des accueils non conforme (feuilles, empreintes, ordre, différé et repli) : attendu {expected}, constaté {actual}')
         elif s.get('delivery') not in (None, 'deferred'):
             errors.append(f'{f} : stratégie CSS inconnue')
         elif 'data-et-crit' not in html:
             errors.append(f'{f} : {page} sans CSS critique en ligne')
 for e in errors:
     print('KO', e)
-print(f'{len(files)} jeux, {pages} pages ({blocking_pages} variantes bloquantes explicites), {rules} règles comparées, {len(errors)} défaut(s)')
+print(f'{len(files)} jeux, {pages} pages ({blocking_pages} variantes Home explicites), {rules} règles comparées, {len(errors)} défaut(s)')
 sys.exit(1 if errors or pages < 100 or rules < 5000 else 0)
