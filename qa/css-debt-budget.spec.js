@@ -126,6 +126,9 @@ const budgets = [
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
   // 24 décembre 2026 (épuration, choix du DG) : 35 règles sans effet retirées des copies critiques des accueils FR et EN
   // (scripts/critical/home-fr.json, home-en.json ; 50 !important, ~6,9 Ko par page) ; plafonds réalignés sur la mesure, sans marge.
+  // 27 décembre 2026, soir (jetons de forme) : les tailles de texte en rem égales à un pas de l'échelle --et-fs-* et les
+  // arrondis de 999px s'écrivent var(--et-fs-…,valeur) et var(--et-radius-pill,999px), rendu identique. Mesure contre l'export
+  // de main f6c66b3 : !important, :not(#…) et chaînes inchangés ; octets écrits dans la page +114 à +275. Plafonds relevés d'autant.
   // 27 décembre 2026, suite (décisions de palette du DG : fond sombre bleu nuit, gris du texte rattachés, liens du Journal
   // à l'encre) : mesure contre l'export de main f51a48a : !important, :not(#…) et chaînes inchangés ; octets écrits dans la
   // page +322 (accueils) à +424, les teintes rattachées s'écrivant var(--et-c-…,#valeur). Plafonds d'octets relevés d'autant.
@@ -187,18 +190,18 @@ const budgets = [
   // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
   // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
-  ['/amont/', 3435, 21147, 176001, 40],
-  ['/petrochimie/raffinage', 3680, 22434, 247106, 40],
-  ['/carrieres', 3693, 22500, 256941, 40],
+  ['/amont/', 3435, 21147, 176163, 40],
+  ['/petrochimie/raffinage', 3680, 22434, 247342, 40],
+  ['/carrieres', 3693, 22500, 257177, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3412, 21867, 203215, 40],
-  ['/carnets', 3250, 19487, 187994, 40],
-  ['/journal-criblage-eor', 2406, 10466, 178030, 40],
+  ['/contact', 3412, 21867, 203329, 40],
+  ['/carnets', 3250, 19487, 188262, 40],
+  ['/journal-criblage-eor', 2406, 10466, 178305, 40],
   // 25 décembre 2026, nuit (ex-PR #769, choix du DG) : 14 règles de l'accueil de l'Atlas (chiffres du secteur, profils) copiées
   // dans sa CSS critique (scripts/critical/atlas.json) ; sans elles, la grille des chiffres se formait à l'arrivée de la feuille
   // et le haut de page sautait (0,149 à 0,228 avec feuilles retardées de 0,9 s). +1 338 octets en ligne, sans !important ni :not(#…).
-  ['/atlas/', 3266, 19462, 216362, 46],
-  ['/boutique/', 3081, 18716, 164015, 40],
+  ['/atlas/', 3266, 19462, 216586, 46],
+  ['/boutique/', 3081, 18716, 164203, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
