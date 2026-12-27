@@ -12,7 +12,7 @@
 /* Calmer les décors (sobriété) */
 .field{opacity:.6}
 /* Lisibilité corps */
-body{font-size:16px}
+body{font-size:var(--et-fs-16,1rem)}
 @media (prefers-reduced-motion:reduce){.divc:hover,.site:hover,.card-m:hover{transform:none!important}}
 
 

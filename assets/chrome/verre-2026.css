@@ -398,7 +398,7 @@ html.et-plight #cmdk-results :is(a[href$="stim/services"],a[href$="stim/services
    Hors composant : les panneaux (contact et impact de l'accueil, manifeste des pôles) et les cadres de catégorie de
    la Boutique, qui gardent leur couleur (seul leur retrait s'aligne). */
 #main-content#main-content#main-content :is(.pp-k,.hm-eyebrow,.pv-category,.jn-kick,.atlas-kicker,.hm-seg-k,.mod-eyebrow,.seg-topics-k,.et-map-kicker,.ec-kicker,.hz .hk,.pp-cell>span:has(+:is(h2,h3,h4))) {
-  font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:12px!important;font-weight:600!important;
+  font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:var(--et-fs-12,.75rem)!important;font-weight:600!important;
   text-transform:uppercase!important;letter-spacing:.2em!important;
   color:var(--et-c-or-sable,#D9B567)!important;-webkit-text-fill-color:currentColor!important;
 }

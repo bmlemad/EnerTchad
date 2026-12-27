@@ -743,7 +743,7 @@ ul.bx292 li,
 ul.bx36 li,
 ul.bx49 li,
 ul.bx531 li,
-ul.ce-li li{font-size:15px;line-height:1.6}
+ul.ce-li li{font-size:var(--et-fs-15,.9375rem);line-height:1.6}
 a.fid-card span,
 a.ttg-t span,
 button.dist-step p,
@@ -778,7 +778,7 @@ div.sfam-i span,
 div.tech-future-grid p,
 span.fx2-b p,
 span.fx2-f p,
-span.pmore-body span{font-size:14px;line-height:1.6}
+span.pmore-body span{font-size:var(--et-fs-14,.875rem);line-height:1.6}
 a.adx:not(#_):not(#__) p,
 a.pubc:not(#_):not(#__) p,
 div.bx389:not(#_):not(#__) p,
@@ -794,10 +794,10 @@ div.pj:not(#_):not(#__) p,
 div.term:not(#_):not(#__) dd,
 div.tri-biz:not(#_):not(#__) p,
 div.tri-c:not(#_):not(#__) p,
-table.esg-t:not(#_):not(#__) td{font-size:15px!important;line-height:1.6!important}
-div.hp p{font-size:15px;line-height:1.7}
-div.acq-card p{font-size:15px;line-height:1.64}
-div.expand-grid p{font-size:15px;line-height:1.65}
+table.esg-t:not(#_):not(#__) td{font-size:var(--et-fs-15,.9375rem)!important;line-height:1.6!important}
+div.hp p{font-size:var(--et-fs-15,.9375rem);line-height:1.7}
+div.acq-card p{font-size:var(--et-fs-15,.9375rem);line-height:1.64}
+div.expand-grid p{font-size:var(--et-fs-15,.9375rem);line-height:1.65}
 }
 /* ============================================================
    TUILES UNIFIEES (2026-08)
@@ -971,7 +971,7 @@ main .mseg{
  width:auto!important;
  padding:3px 10px;
  border-radius:var(--et-radius-pill,999px);
- font-size:12px;
+ font-size:var(--et-fs-12,.75rem);
  line-height:1.5;
  font-weight:700;
  letter-spacing:.07em;
@@ -1109,7 +1109,7 @@ input[type=range]:focus-visible{
    Et sur ar.html le bouton de theme se posait sous le variateur de luminosite
    (chevauchement de 42 x 22 px), donc a moitie inatteignable. */
 @media(max-width:480px){
-  .brand-tx small:not(#_):not(#__){font-size:12px!important;letter-spacing:.06em!important}
+  .brand-tx small:not(#_):not(#__){font-size:var(--et-fs-12,.75rem)!important;letter-spacing:.06em!important}
 }
 @media(max-width:720px){
   body:where([data-eh~=eh8]):not(.ehz) #plightBtn{bottom:150px}
