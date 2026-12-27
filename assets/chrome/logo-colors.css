@@ -38,7 +38,7 @@
 [role="main"] :is(a:not([class]), a:is(.glref, .next, .prev)):is(:hover, :focus-visible), nav.pgr a:is(:hover, :focus-visible) {
   color: oklch(from currentColor calc(0.5 + 0.3 * clamp(0, (l - 0.6) * 1000, 1)) 0.1 84 / 1) !important;
 }
-:is(main, [role="main"]) a.pp-link.pp-link-l { color: #F1F3F6 !important; }
+:is(main, [role="main"]) a.pp-link.pp-link-l { color: var(--et-c-brume,#F5F7FA) !important; }
 :is(main, [role="main"]) :is(a.pp-link, .pp-chips a, .pp-syn a) > span { color: inherit !important; }
 :is(main, [role="main"]) a:is(.jn-art, .jn-lead, .atlas-card, .topic-chip, .sc, .btn-ghost, .cb-btn:not(.cb-p), .lie560-c),
 :is(#cta-band a.cb-btn:not(.cb-p), section.lie560 a.lie560-c, .et-soc-foot > a) { color: inherit !important; }
@@ -63,13 +63,13 @@ footer.pft :is(a:not(.brand), button) { color: inherit !important; }
    - calculateur baril (archive) : chapeau bronze sur héros sombre en thème clair (2,4:1) ;
    - sommaire de page, numéros (3,7:1) ; flèches du bouton vert des Achats (2,5:1) ; séparateurs du Journal (2,1:1),
      des dernières publications (2,8:1) et des fils d'Ariane des outils (2,4 à 3,6:1). */
-html a.cb-btn.cb-p { color: #0B1422 !important; -webkit-text-fill-color: #0B1422 !important; }
+html a.cb-btn.cb-p { color: var(--et-c-encre,#0B1422) !important; -webkit-text-fill-color: var(--et-c-encre,#0B1422) !important; }
 nav.atlas-crumb span { color: rgba(255, 255, 255, .86) !important; -webkit-text-fill-color: currentColor !important; }
-html.et-plight .et-map .et-map-tag { color: #2A3648 !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight .et-map .et-map-tag { color: var(--et-c-ardoise,#2A3648) !important; -webkit-text-fill-color: currentColor !important; }
 html.et-plight .et-map .et-map-foot span { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
 html.et-plight #et-consent a { color: inherit !important; -webkit-text-fill-color: currentColor !important; text-decoration-line: underline !important; }
-html.et-plight footer.pft a.pft-top { color: #4A5668 !important; -webkit-text-fill-color: currentColor !important; }
-html.et-plight :is(.tp-map, .cops-map) figcaption { color: #4A5668 !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight footer.pft a.pft-top { color: var(--et-c-gris-bleu,#4A5668) !important; -webkit-text-fill-color: currentColor !important; }
+html.et-plight :is(.tp-map, .cops-map) figcaption { color: var(--et-c-gris-bleu,#4A5668) !important; -webkit-text-fill-color: currentColor !important; }
 html.et-plight section.thero p.sub { color: #93A1B8 !important; -webkit-text-fill-color: currentColor !important; }
 html.et-plight section.thero p.sub a { color: inherit !important; -webkit-text-fill-color: currentColor !important; }
 nav.et-page-toc a > span { opacity: .85 !important; }
@@ -78,4 +78,4 @@ span.crumb-sep { color: inherit !important; -webkit-text-fill-color: currentColo
 /* Sélecteur sans le mot « hm-latest » : scripts/next/critical.mjs n’ajoute le bandeau des dernières publications que si la
    page ne le contient pas encore. */
 :is(span[class*="-latest-sep"], span.bcrumb-sep) { opacity: .85 !important; }
-.im-scene :is(.pp-wrap, .et-inner) > p > a.pp-link[href*="#donnees-esg"] { color: #F1F3F6 !important; -webkit-text-fill-color: currentColor !important; }
+.im-scene :is(.pp-wrap, .et-inner) > p > a.pp-link[href*="#donnees-esg"] { color: var(--et-c-brume,#F5F7FA) !important; -webkit-text-fill-color: currentColor !important; }

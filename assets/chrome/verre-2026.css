@@ -43,9 +43,9 @@
      et les surfaces opaques. */
 @layer et-verre;
 @layer et-verre{
-html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-tete:rgba(255,255,255,.96);--et-verre-menu:#ffffff;--et-verre-filet:rgba(16,42,42,.18)}
+html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-tete:rgba(255,255,255,.96);--et-verre-menu:var(--et-c-blanc,#FFFFFF);--et-verre-filet:rgba(16,42,42,.18)}
 /* 26 décembre 2026 (audit des couleurs, choix du DG « En-tête sombre bleu nuit ») : en thème sombre, l'en-tête, ses boutons et le méga-menu passent du vert pétrole #102A2A au bleu nuit #0A1A2F des bandeaux (décision du 20 décembre : une seule teinte sombre). --et-verre-tete sert aux replis opaques de l'en-tête ; --et-verre-plein (cartes de l'accueil) ne change pas. */
-html:not(.et-plight){--et-verre:rgba(10,26,47,.95);--et-verre-plein:rgba(16,42,42,.96);--et-verre-tete:rgba(10,26,47,.96);--et-verre-menu:#0a1a2f;--et-verre-filet:rgba(212,166,74,.25)}
+html:not(.et-plight){--et-verre:rgba(10,26,47,.95);--et-verre-plein:rgba(16,42,42,.96);--et-verre-tete:rgba(10,26,47,.96);--et-verre-menu:var(--et-c-encre-nuit,#0A1A2F);--et-verre-filet:rgba(212,166,74,.25)}
 html{--et-verre-heros:rgba(16,42,42,.96)}
 #nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)!important;border-bottom:1px solid var(--et-verre-filet)!important;box-shadow:none!important}
 #main-content.et-home .et-segments>*,#main-content.et-home .et-paths>*{background:var(--et-verre-plein);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -63,7 +63,7 @@ html{--et-verre-heros:rgba(16,42,42,.96)}
    body::after) ne sont plus dessinés : recensement sur les 326 pages construites, aucun ne porte d'image de contenu.
    Le tracé du Tchad (motif-tchad.svg) reste. Le Configurateur et la maquette Rig-Rig gardent leur propre fond. */
 /* 19 décembre 2026 (audit visuel, R1, « applique » du DG) : retour au fond blanc institutionnel décidé le 14 décembre ; le sable reste un jeton d'accent (--et-premium-sand). */
-html.et-plight{--vc-fond:#ffffff;--vc-haut:#ffffff;--vc-bas:#ffffff;--vc-verre:rgba(255,255,255,.65);--vc-reflet:rgba(255,255,255,.88);--vc-filet:rgba(16,42,42,.18);--vc-ombre:0 12px 32px -16px rgba(16,42,42,.24);--vc-bande:rgba(16,42,42,.9)}
+html.et-plight{--vc-fond:var(--et-c-blanc,#FFFFFF);--vc-haut:var(--et-c-blanc,#FFFFFF);--vc-bas:var(--et-c-blanc,#FFFFFF);--vc-verre:rgba(255,255,255,.65);--vc-reflet:rgba(255,255,255,.88);--vc-filet:rgba(16,42,42,.18);--vc-ombre:0 12px 32px -16px rgba(16,42,42,.24);--vc-bande:rgba(16,42,42,.9)}
 html:not(.et-plight){--vc-fond:#081918;--vc-haut:#0b1c1b;--vc-bas:#061412;--vc-verre:rgba(11,29,27,.70);--vc-reflet:rgba(255,255,255,.12);--vc-filet:rgba(212,166,74,.22);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.55);--vc-bande:rgba(16,42,42,.6)}
 html{background-color:var(--vc-fond)!important;background-image:linear-gradient(180deg,var(--vc-haut) 0,var(--vc-fond) 600px,var(--vc-fond) 60%,var(--vc-bas) 100%)!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
 html::before,body::before,body::after{content:none!important}
@@ -88,7 +88,7 @@ body{background-color:transparent!important;background-image:none!important}
 #main-content .atc-map{border-radius:18px!important}
 #main-content :is(.atlas-note,summary.atl-h){background-color:var(--vc-verre)!important;background-image:none;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 #main-content .atlas-note{border-width:1px!important;border-style:solid;border-radius:18px}
-@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:#fff;--vc-fond:#ffffff}html:not(.et-plight){--vc-verre:#102a2a;--vc-fond:#081918}}
+@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:var(--et-c-blanc,#FFFFFF);--vc-fond:var(--et-c-blanc,#FFFFFF)}html:not(.et-plight){--vc-verre:#102a2a;--vc-fond:#081918}}
 @media print{html{background:var(--et-c-blanc,#fff)!important}}
 @media (forced-colors:active){html{background-image:none!important}}
 /*
@@ -205,8 +205,8 @@ body{isolation:auto!important}
 #uni544 path,#uni544 circle{vector-effect:non-scaling-stroke}
 #uni544 .mt-iso,#uni544 .mt-td,#uni544 .mt-cm,#uni544 .mt-co{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #uni544 .mt-iso{stroke:#9FB3C8;stroke-width:1;opacity:.16}
-#uni544 .mt-td{stroke:#C9D4E0;stroke-width:1.3;opacity:.28}
-#uni544 .mt-cm{stroke:#C9D4E0;stroke-width:1;stroke-dasharray:2 6;opacity:.14}
+#uni544 .mt-td{stroke:var(--et-c-perle,#CBD5E3);stroke-width:1.3;opacity:.28}
+#uni544 .mt-cm{stroke:var(--et-c-perle,#CBD5E3);stroke-width:1;stroke-dasharray:2 6;opacity:.14}
 #uni544 .mt-co{stroke:#6FB7E8;stroke-width:1.5;stroke-dasharray:4 10;opacity:.32}
 #uni544 .mt-pt{fill:var(--et-c-or,#E8C36A);opacity:.7}
 #uni544 .mt-bas{fill:none;stroke-width:1;stroke-dasharray:3 5;opacity:.3}#uni544 .mt-b1{stroke:var(--et-c-or,#E8C36A)}#uni544 .mt-b2{stroke:var(--et-c-bleu-clair,#5AA7F0)}#uni544 .mt-b3{stroke:#34D399}
@@ -238,11 +238,11 @@ html {
   --et-premium-petrol:#102a2a;
   --et-premium-emerald:#007f73;
   --et-premium-gold:#d4a64a;
-  --et-premium-sand:#f5f1e8;
+  --et-premium-sand:var(--et-c-creme,#FAF7F1);
   --et-premium-ink:#1e293b;
   --et-premium-link:#74ddc7;
   --et-premium-control:rgba(10,26,47,.94);
-  --et-premium-control-text:#fff;
+  --et-premium-control-text:var(--et-c-blanc,#FFFFFF);
 }
 html.et-plight {
   --et-premium-link:#00665c;
@@ -294,8 +294,8 @@ html:not(.et-plight) footer.pft {background-color:var(--et-premium-petrol)!impor
 html.et-plight footer.pft a:not(.lum-panel *) {color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor}
 @media(prefers-reduced-transparency:reduce) {
   /* Unlayered legacy tokens override normal layered declarations. */
-  html:not(.et-plight) {--et-verre:#0a1a2f!important;--et-verre-plein:#102a2a!important;--et-verre-tete:#0a1a2f!important;--et-premium-control:#0a1a2f!important;--vc-verre:#102a2a!important;--vc-bande:#102a2a!important}
-  html.et-plight {--et-verre:#ffffff!important;--et-verre-plein:#ffffff!important;--et-verre-tete:#ffffff!important;--et-premium-control:#fff!important;--vc-verre:#fff!important;--vc-bande:#102a2a!important}
+  html:not(.et-plight) {--et-verre:var(--et-c-encre-nuit,#0A1A2F)!important;--et-verre-plein:#102a2a!important;--et-verre-tete:var(--et-c-encre-nuit,#0A1A2F)!important;--et-premium-control:var(--et-c-encre-nuit,#0A1A2F)!important;--vc-verre:#102a2a!important;--vc-bande:#102a2a!important}
+  html.et-plight {--et-verre:var(--et-c-blanc,#FFFFFF)!important;--et-verre-plein:var(--et-c-blanc,#FFFFFF)!important;--et-verre-tete:var(--et-c-blanc,#FFFFFF)!important;--et-premium-control:var(--et-c-blanc,#FFFFFF)!important;--vc-verre:var(--et-c-blanc,#FFFFFF)!important;--vc-bande:#102a2a!important}
   #main-content .pp-figs {background:#102a2a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html #nav:is(.nx,.et-space-header),html #nav.nx.scrolled,html #nav.nx .et-utility-bar,
   html #nezBar,html header.arh {background-color:var(--et-verre-tete)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

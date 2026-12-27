@@ -8,7 +8,7 @@ main:not(#_),section:not(#_),article:not(#_),footer:not(#_),header:not(#_){backg
 .reveal{opacity:1!important;transform:none!important;transition:none}
 h1:not(#_),h2:not(#_),h3:not(#_),h4:not(#_),h5:not(#_),b:not(#_),strong:not(#_),dt:not(#_){color:var(--et-c-noir,#000)!important;text-shadow:none!important;-webkit-text-fill-color:var(--et-c-noir,#000)!important;background:none!important}
 p:not(#_),li:not(#_),span:not(#_),td:not(#_),th:not(#_),i:not(#_),em:not(#_),small:not(#_),dd:not(#_),figcaption:not(#_),blockquote:not(#_),caption:not(#_),label:not(#_),div:not(#_){color:#222!important;text-shadow:none!important}
-h1 em:not(#_),h2 em:not(#_),h3 em:not(#_){color:#7a5c14!important}
+h1 em:not(#_),h2 em:not(#_),h3 em:not(#_){color:var(--et-c-bronze,#7A5A12)!important}
 a:not(#_){color:#1B4E8C!important;text-decoration:underline}
 main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#666}
 .card:not(#_),[class*="card"]:not(#_),[class*="panel"]:not(#_),.pgh-kpi:not(#_){background:var(--et-white,#fff)!important;border:1px solid #bbb!important;box-shadow:none!important}
@@ -175,7 +175,7 @@ html:is(.et-plight,.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-
    litteralement invisible. En theme clair les chiffres reprennent une encre pleine. */
 html:is(.et-plight,.et-jlight) .bx233{
   background-image:none;-webkit-background-clip:border-box;background-clip:border-box;
-  color:#7A570E;-webkit-text-fill-color:#7A570E}
+  color:var(--et-c-bronze,#7A5A12);-webkit-text-fill-color:var(--et-c-bronze,#7A5A12)}
 
 /* 239.6 — Renforcements poses dans une bande sombre. La regle generale du theme clair
    (b,strong,h1,h2,h3 en #10161F) frappait aussi le texte des bandeaux restes nuit :
@@ -209,7 +209,7 @@ html:not(.et-plight):not(.et-jlight) .sk{color:#9CC7F6;text-shadow:0 1px 2px rgb
   backdrop-filter:blur(10px) saturate(1.2) brightness(.42)}
 #chantiers-nav .cn-lbl{color:#DCE6F4;-webkit-text-fill-color:#DCE6F4;
   text-shadow:0 1px 2px rgba(4,8,16,.95),0 0 10px rgba(4,8,16,.8)}
-#chantiers-nav a{color:#F2F6FC;-webkit-text-fill-color:#F2F6FC;
+#chantiers-nav a{color:var(--et-c-brume,#F5F7FA);-webkit-text-fill-color:var(--et-c-brume,#F5F7FA);
   text-shadow:0 1px 2px rgba(4,8,16,.9)}
 
 /* 239.10 — Le lien du chapeau de la FAQ, or fonce sur une texture de sable : 1,10 avant
@@ -247,7 +247,7 @@ html:not(.et-plight):not(.et-jlight) .esg-note a,
 html:not(.et-plight):not(.et-jlight) .epw a{color:#9CC7F6}
 
 /* 241.5 — intitules des cartes ESG en theme sombre (3,82) */
-html:not(.et-plight):not(.et-jlight) .esg-card .k{color:#A7B4C8}
+html:not(.et-plight):not(.et-jlight) .esg-card .k{color:var(--et-c-gris-clair,#A9B4C4)}
 
 /* 241.6 — vert des etiquettes de norme en theme sombre (3,70) */
 html:not(.et-plight):not(.et-jlight) .tag b{color:#8FE9C4}
@@ -274,14 +274,14 @@ html:not(.et-plight):not(.et-jlight) :is(.pmore-k,.share-k,caption,.esg-sub){col
 /* 241.11 — derniers ecarts de la bande, releves un a un : lien d'alerte des carrieres,
    sous-titre HSE, liens bleus de paragraphe et vert des etiquettes, tous entre 3,89 et
    4,29 — sous le seuil pour du petit texte, jamais illisibles. */
-html:is(.et-plight,.et-jlight) .b111-note a{color:#4F3A08}
-html:not(.et-plight):not(.et-jlight) .esg-hse .esg-sub{color:#C6D2E4}
+html:is(.et-plight,.et-jlight) .b111-note a{color:var(--et-c-bronze-fonce,#4C380B)}
+html:not(.et-plight):not(.et-jlight) .esg-hse .esg-sub{color:var(--et-c-perle,#CBD5E3)}
 html:not(.et-plight):not(.et-jlight) main p a:not(#_):not(#__):not(#___){color:#9CC7F6!important}
 html:not(.et-plight):not(.et-jlight) .tag b{color:#B4F2D8}
 
 /* 241.12 — deux reliquats qui resistaient a une specificite de trois : le lien d'alerte
    des carrieres, servi par une regle de page, et les mentions en petit du theme clair. */
-html:is(.et-plight,.et-jlight) .b111-note a{color:#4F3A08}
+html:is(.et-plight,.et-jlight) .b111-note a{color:var(--et-c-bronze-fonce,#4C380B)}
 html:is(.et-plight,.et-jlight) small:not(#_):not(#__):not(#___):not(#____){color:#454F62!important}
 
 /* ————————————————————————————————————————————————————————————
@@ -298,7 +298,7 @@ html .rootland:not(#_):not(#__):not(#___){
     radial-gradient(56% 58% at 82% 88%, rgba(31,164,150,.36), transparent 64%),
     radial-gradient(50% 54% at 18% 92%, rgba(224,162,78,.30), transparent 62%),
     radial-gradient(34% 38% at 52% 50%, rgba(120,90,220,.16), transparent 64%),
-    #0A1220 !important;
+    var(--et-c-encre,#0B1422) !important;
 }
 /* le mini-site arabe se declare dark-only (supported-color-schemes: dark) :
    son champ reste sombre dans les deux themes, sans quoi le blanc du titre
@@ -370,7 +370,7 @@ html body div.hero > .hero-cap{display:none}
     radial-gradient(50% 54% at 18% 92%, rgba(224,162,78,.36), transparent 62%),
     radial-gradient(48% 50% at 64% 40%, rgba(120,90,220,.34), transparent 66%),
     radial-gradient(44% 46% at 30% 62%, rgba(46,134,222,.28), transparent 66%),
-    #0A1220 !important;
+    var(--et-c-encre,#0B1422) !important;
 }
 html.et-plight:not([lang="ar"]) .rootland:not(#_):not(#__):not(#___),
 html.et-jlight:not([lang="ar"]) .rootland:not(#_):not(#__):not(#___){
@@ -390,8 +390,8 @@ html.et-plight:not([lang="ar"]) .b111-lead,
 html.et-jlight:not([lang="ar"]) .b111-lead,
 html.et-plight:not([lang="ar"]) .b111-c p,
 html.et-jlight:not([lang="ar"]) .b111-c p{
-  color:#4A5568;
-  -webkit-text-fill-color:#4A5568;
+  color:var(--et-c-gris-bleu,#4A5668);
+  -webkit-text-fill-color:var(--et-c-gris-bleu,#4A5668);
 }
 
 /* 591 : la note des cartes .exp-c tombait a 4,26 en theme sombre — mesure
@@ -399,8 +399,8 @@ html.et-jlight:not([lang="ar"]) .b111-c p{
 html:not(.et-plight):not(.et-jlight) .exp-c p,
 html:not(.et-plight):not(.et-jlight) .exp-items span,
 html:not(.et-plight):not(.et-jlight) .exp-note{
-  color:#ACB8CC;
-  -webkit-text-fill-color:#ACB8CC;
+  color:var(--et-c-gris-clair,#A9B4C4);
+  -webkit-text-fill-color:var(--et-c-gris-clair,#A9B4C4);
 }
 
 /* 591 : quatre notes en petit corps heritent de --muted #7C8AA2 en theme
@@ -447,6 +447,6 @@ html.et-jlight:not([lang="ar"]) .pe-st p:not(#_):not(#__):not(#___):not(#____):n
 html.et-jlight:not([lang="ar"]) table.pet td.pe-n:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______),
 html.et-jlight:not([lang="ar"]) .pe-cap:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______),
 html.et-jlight:not([lang="ar"]) .bcrumb a:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){
-  color:#4A5568 !important;
-  -webkit-text-fill-color:#4A5568 !important;
+  color:var(--et-c-gris-bleu,#4A5668) !important;
+  -webkit-text-fill-color:var(--et-c-gris-bleu,#4A5668) !important;
 }

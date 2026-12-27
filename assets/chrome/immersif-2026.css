@@ -50,9 +50,9 @@
 .im-table thead th{border-top:0;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:var(--et-fs-12,.75rem);letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .im-table tbody th{font-weight:600}
 .im-statusboard .im-note{margin:0;font-size:var(--et-fs-14,.875rem)}
-html:not(.et-plight) .im-tablebox{background:#0F1B2C}
-html:not(.et-plight) .im-table{color:#F1F3F6}
-html:not(.et-plight) .im-table td{color:#C9D2DE}
+html:not(.et-plight) .im-tablebox{background:var(--et-c-nuit-claire,#142033)}
+html:not(.et-plight) .im-table{color:var(--et-c-brume,#F5F7FA)}
+html:not(.et-plight) .im-table td{color:var(--et-c-perle,#CBD5E3)}
 html:not(.et-plight) .im-table thead th{color:#9AA7BA}
 html:not(.et-plight) .im-table a{color:#E0BD70}
 html:not(.et-plight) .im-statusboard :is(.im-lede,.im-note){color:#B5C0D0}
@@ -66,14 +66,14 @@ html:not(.et-plight) .im-statusboard :is(.im-lede,.im-note){color:#B5C0D0}
 
 /* Palette : bandes sombres identiques dans les deux themes ; bandes « papier » selon le theme. */
 #main-content.et-home.hm-review{
-  --ed-ink:#0A1220;--ed-ink-fg:#EEF1F6;--ed-ink-muted:#C9D2E0;--ed-ink-line:rgba(255,255,255,.16);--ed-ink-rule:rgba(255,255,255,.34);--ed-gold:#E8C36A;
+  --ed-ink:var(--et-c-encre,#0B1422);--ed-ink-fg:var(--et-c-brume,#F5F7FA);--ed-ink-muted:var(--et-c-perle,#CBD5E3);--ed-ink-line:rgba(255,255,255,.16);--ed-ink-rule:rgba(255,255,255,.34);--ed-gold:var(--et-c-or,#E8C36A);
   --ed-serif:'Instrument Serif',"Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D",Georgia,'Times New Roman',serif;
   --ed-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --ed-gutter:clamp(20px,4vw,40px);--ed-pad:max(var(--ed-gutter),calc((100vw - 1280px)/2));--ed-band:clamp(72px,9vw,120px)}
 html:is(.et-plight,.et-jlight) #main-content.et-home.hm-review{
-  --ed-paper:#ffffff;--ed-paper-fg:#0A1220;--ed-paper-muted:#3F4A5C;--ed-paper-accent:#76550F;--ed-paper-line:rgba(10,18,32,.18);--ed-paper-rule:#0A1220}
+  --ed-paper:var(--et-c-blanc,#FFFFFF);--ed-paper-fg:var(--et-c-encre,#0B1422);--ed-paper-muted:#3F4A5C;--ed-paper-accent:var(--et-c-bronze,#7A5A12);--ed-paper-line:rgba(10,18,32,.18);--ed-paper-rule:var(--et-c-encre,#0B1422)}
 html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
-  --ed-paper:#101B2E;--ed-paper-fg:#EEF1F6;--ed-paper-muted:#C9D2E0;--ed-paper-accent:#E8C36A;--ed-paper-line:rgba(255,255,255,.16);--ed-paper-rule:rgba(255,255,255,.34)}
+  --ed-paper:var(--et-c-encre-nuit,#0A1A2F);--ed-paper-fg:var(--et-c-brume,#F5F7FA);--ed-paper-muted:var(--et-c-perle,#CBD5E3);--ed-paper-accent:var(--et-c-or,#E8C36A);--ed-paper-line:rgba(255,255,255,.16);--ed-paper-rule:rgba(255,255,255,.34)}
 
 /* Bandes : fond plein, plus de photo de fond ni de voile. */
 #main-content.et-home.hm-review section{padding:var(--ed-band) var(--ed-pad);border-radius:0;box-shadow:none}
@@ -120,7 +120,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .hm-exits a span{color:var(--ed-gold)!important}
 #main-content.et-home.hm-review #aller-plus-loin :is(h2,.hm-exits a){color:var(--ed-ink-fg)!important;-webkit-text-fill-color:currentColor!important}
 #main-content.et-home.hm-review #gouvernance-accueil .mod-grid{border:0!important;border-top:1px solid var(--ed-rule)!important;padding:0!important;background:none!important}
-#main-content.et-home.hm-review .hm-band#chaine .hm-footnote{color:#A9B6C8!important}
+#main-content.et-home.hm-review .hm-band#chaine .hm-footnote{color:var(--et-c-gris-clair,#A9B4C4)!important}
 }
 #main-content.et-home.hm-review .im-glass{border:0;border-radius:0;box-shadow:none}
 
@@ -182,7 +182,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .et-segments .hm-cible{order:3;margin:0;padding:16px 0 0;border-top:1px solid var(--ed-line);color:var(--ed-muted);font-size:var(--et-fs-15,.9375rem);line-height:1.55}
 #main-content.et-home.hm-review .et-segments .hm-cible b{display:block;color:var(--et-c-blanc,#fff);font-weight:600;font-size:var(--et-fs-16,1rem)}
 #main-content.et-home.hm-review .et-segments article>a{order:4;margin:8px 0 0;padding:12px 0;min-height:44px;display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:var(--et-fs-15,.9375rem);color:var(--et-c-blanc,#fff)}
-#main-content.et-home.hm-review #chaine .hm-footnote{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--ed-line);max-width:76ch;font-size:var(--et-fs-14,.875rem);color:#A9B6C8}
+#main-content.et-home.hm-review #chaine .hm-footnote{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--ed-line);max-width:76ch;font-size:var(--et-fs-14,.875rem);color:var(--et-c-gris-clair,#A9B4C4)}
 
 /* 5. Gouvernance : noms en serif sur filets, tableau d'etat a droite. */
 #main-content.et-home.hm-review #gouvernance-accueil>.et-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(40px,5vw,72px);align-items:start}

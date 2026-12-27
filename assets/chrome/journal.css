@@ -153,7 +153,7 @@ html.et-jlight .jbody>p:first-of-type::first-letter{color:var(--pal,#8A6210)}
 /* ——— les dates en theme clair : --muted vaut #7C8AA2, soit 3,1:1 sur creme ——— */
 html.et-plight .jn-fil time,html.et-jlight .jn-fil time,
 html.et-plight .jn-river time,html.et-jlight .jn-river time,
-html.et-plight .jn-date,html.et-jlight .jn-date{color:#4A5568;opacity:1}
+html.et-plight .jn-date,html.et-jlight .jn-date{color:var(--et-c-gris-bleu,#4A5668);opacity:1}
 html.et-plight .jn-fil li,html.et-jlight .jn-fil li,
 html.et-plight .jn-river li,html.et-jlight .jn-river li{border-bottom-color:var(--et-hair-ink,rgba(26,35,48,.16))}
 html.et-plight .jn-dep-h,html.et-jlight .jn-dep-h,
