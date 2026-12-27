@@ -447,7 +447,7 @@ html:not(.et-plight){--vc-ombre-2:0 24px 48px -24px rgba(0,0,0,.6)}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.hm-seg,.hm-verre,.hm-head,.hm-verre-tete,.hm-inv,.tc-map,figure.vcx,aside.et-status,#catalogue-filters.seg,#filters.filters) ,
 :root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#gouvernance-accueil>.et-inner,:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#contact-accueil>.et-inner>div {border-radius:18px!important}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-pack,.et-map-picker select,.mod-filters input,.esg-filter-fields select,.esg-export-actions>a,.cb-btn,#oCta) {border-radius:0!important}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) .esg-status {border-radius:999px!important}
+:root:not(#z1):not(#z2):not(#z3):not(#z4) .esg-status {border-radius:var(--et-radius-pill,999px)!important}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.kpi,.lie560-c,.jkey,figure.vcx,.et-sector-brief,.pp-box,.jfoot .more>a,.pgr>a,.pp-figs,div.pp-docs>a>span:first-child,.hm-inv,aside.et-status,.et-readiness,.ec-offer-path,#communiques>article,.hm-brief>div) {box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.hm-verre,.hm-head,.hm-verre-tete,.im-amont-card,.im-glass:not(.pp-cell),.lum-btn,.pp-island>div.panel,.esg-cards,.atlas-cards,#maptip),
 :root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#gouvernance-accueil>.et-inner,:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#contact-accueil>.et-inner>div {box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre-2)!important}

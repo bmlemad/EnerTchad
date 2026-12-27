@@ -10,7 +10,7 @@
 .pgh-kpi{min-height:86px;padding:16px 18px;border-radius:16px;border:1px solid color-mix(in srgb,currentColor 14%,transparent);background:color-mix(in srgb,var(--et-white,#fff) 7%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .pgh-kpi b,.pgh-kpi i{display:block}.pgh-kpi b{font-size:clamp(1.05rem,1.8vw,1.35rem);letter-spacing:-.02em}.pgh-kpi i{margin-top:6px;font-size:var(--et-fs-12,.75rem);line-height:1.4;opacity:.72;font-style:normal}
 .pgh-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.pgh-btn,.pgh-btn2{min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:11px 18px}
+.pgh-btn,.pgh-btn2{min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--et-radius-pill,999px);padding:11px 18px}
 .pgh-btn{font-weight:700}.pgh-btn2{border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
 .pmani-q{max-width:24ch;text-wrap:balance}
 .pmani-sub{max-width:68ch;line-height:1.65}
