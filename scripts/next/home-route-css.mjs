@@ -1,9 +1,10 @@
 // Strict static Home route partition. Keep all original stylesheets for other
 // routes and never defer or reorder styles. Only remove selectors requiring a
 // page-specific class/id from a reviewed namespace, absent from the actual HTML
-// elements and inline scripts of both Home documents AND every shipped JS/JSON. Contextual
-// or functional selectors, escapes, nested rules, keyframes and all ambiguous
-// selectors stay. A positive proof of absence is required; no coverage-only purge.
+// elements and inline scripts of both Home documents AND every shipped JS/JSON.
+// Functional and attribute arguments, escapes, nested rules, keyframes and
+// all ambiguous selectors stay; only positive top-level class/id requirements
+// may prove a selector absent. No coverage-only purge.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,7 +23,7 @@ export const GROUPS = [
   ['immersif-2026.css']
 ];
 export const homeRouteName = group => 'home-route-' + group[0];
-const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-)/;
+const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|pp-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-|fl-|tool-|seg-topics(?:-|$)|mod-filters(?:-|$)|mod-status(?:-|$)|chantiers-nav(?:-|$)|inline-voie-link|inline-gold-badge|map-(?:info|stat|stage|grid)|im-(?:scene|glass|status-fait))/;
 const explicit = new Set('bcrumb rootland subland cmpt secc slac docl dc-zo pe-lead pe-c pe-st pet pe-n pe-cap hero-halo foot-news foot-pole foot-poles pn-intro equipes-accueil flip2 coeurs eq-list ttf-card biz-card oeco-card sb-card ec-tier ec-tiers svc-head fn-form projet-phare aller-plus-loin home-publications commercial-scope mod-service-fields prod-grid client-grid sites-grid tech-future-grid besoin-client'.split(' '));
 const eligible = name => family.test(name) || explicit.has(name);
 const tokens = text => text.match(/[\w-]+/g) || [];
@@ -56,6 +57,26 @@ async function* walk(dir) {
 // Check exact token and any explicitly present dynamic namespace prefix.
 const present = (name, live, dynamic) => live.has(name) ||
   [...name.matchAll(/-/g)].some(m => dynamic.has(name.slice(0,m.index+1)));
+// Ignore all functional/attribute arguments, including :not() and :is()
+// alternatives. Only a class/id on the outer compound/complex selector
+// can be mandatory. Reject escapes, comments and nesting; any unbalanced
+// or ambiguous syntax yields no proof.
+export function mandatoryHomeTokens(selector) {
+  if (/[\\&]|\/\*|[^\x00-\x7f]/.test(selector)) return [];
+  let depth=0, bracket=0, quote='', outer='';
+  for(const c of selector) {
+    if(quote) { if(c===quote)quote=''; continue; }
+    if(c==='\"'||c==="'") { if(!depth&&!bracket)return []; quote=c; continue; }
+    if(c==='[') { if(bracket)return []; bracket++; outer+=' '; continue; }
+    if(c===']') { if(!bracket)return []; bracket--; outer+=' '; continue; }
+    if(bracket)continue;
+    if(c==='(') { depth++; outer+=' '; continue; }
+    if(c===')') { if(!depth)return []; depth--; outer+=' '; continue; }
+    if(!depth)outer+=c;
+  }
+  if(depth||bracket||quote)return [];
+  return [...outer.matchAll(/[.#]([A-Za-z_][\w-]*)/g)].map(m=>m[1]);
+}
 export function pruneHomeCSS(text, absent) {
   const root=postcss.parse(text), removed=[];
   root.walkRules(rule => {
@@ -64,10 +85,8 @@ export function pruneHomeCSS(text, absent) {
     if(!selectors?.length)return;
     const keep=[];
     for(const selector of selectors) {
-      // Functional and attribute selectors, nested syntax and escaped tokens
-      // are not analyzed. A simple mandatory class/id must prove absence.
-      const proof=!/[\\&()[\]]/.test(selector) && [...selector.matchAll(/[.#]([A-Za-z_][\w-]*)/g)].find(m=>absent.has(m[1]));
-      if(proof)removed.push({selector,token:proof[1]});
+      const proof=mandatoryHomeTokens(selector).find(t=>absent.has(t));
+      if(proof)removed.push({selector,token:proof});
       else keep.push(selector);
     }
     if(keep.length===selectors.length)return;
