@@ -17,7 +17,7 @@
    posées par thème (sans !important) et appliquées par des règles communes aux deux thèmes.
    Clair : fond blanc et bande var(--et-mist,#F4F5F7) de la palette commune. Sombre : vrai thème sombre (fond var(--et-night,#0A1422), bande var(--et-night-2,#0F1B2C), texte var(--et-snow,#F1F3F6)),
    au lieu du contenu resté clair. Les valeurs viennent des jetons --et-* (premium-chrome.css), avec repli. */
-html.et-plight #main-content.et-home{--hm-surface:var(--et-white,#FFFFFF);--hm-tint:var(--et-mist,#F4F5F7);--hm-ink:#142033;--hm-seg-bg:rgba(255,255,255,.52);--hm-path-bg:rgba(255,255,255,.6);--hm-card-solid:var(--et-white,#fff);--hm-seg-line:rgba(255,255,255,.85);--hm-path-line:rgba(255,255,255,.9);--hm-seg-hi:rgba(255,255,255,.9);--hm-path-hi:var(--et-white,#fff);--hm-seg-shadow:rgba(16,26,44,.45);--hm-path-shadow:rgba(16,26,44,.4)}
+html.et-plight #main-content.et-home{--hm-surface:var(--et-white,#FFFFFF);--hm-tint:var(--et-mist,#F4F5F7);--hm-ink:var(--et-c-nuit-claire,#142033);--hm-seg-bg:rgba(255,255,255,.52);--hm-path-bg:rgba(255,255,255,.6);--hm-card-solid:var(--et-white,#fff);--hm-seg-line:rgba(255,255,255,.85);--hm-path-line:rgba(255,255,255,.9);--hm-seg-hi:rgba(255,255,255,.9);--hm-path-hi:var(--et-white,#fff);--hm-seg-shadow:rgba(16,26,44,.45);--hm-path-shadow:rgba(16,26,44,.4)}
 html:not(.et-plight) #main-content.et-home{--hm-surface:var(--et-night,#0A1422);--hm-tint:var(--et-night-2,#0F1B2C);--hm-ink:var(--et-snow,#F1F3F6);--hm-seg-bg:var(--et-night-2,#0F1B2C);--hm-path-bg:var(--et-night-2,#0F1B2C);--hm-card-solid:var(--et-night-2,#0F1B2C);--hm-seg-line:var(--et-line-dark,#22314A);--hm-path-line:var(--et-line-dark,#22314A);--hm-seg-hi:rgba(255,255,255,.06);--hm-path-hi:rgba(255,255,255,.06);--hm-seg-shadow:rgba(0,0,0,.6);--hm-path-shadow:rgba(0,0,0,.55)}
 
 /* Verre givré sobre (variante A, choisie le 11 octobre 2026), thème clair des accueils FR/EN.
@@ -64,10 +64,10 @@ html:is(.et-plight,:not(.et-plight)) #main-content.et-home .et-hero .et-metrics{
 @layer verre{
 html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(.nx-util-in,.nav-search,.nav-tog){
   background:rgba(243,241,236,.08)!important;box-shadow:inset 0 0 0 1px rgba(243,241,236,.16)!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(a,button,span,small,strong,b,svg):not(.nx-invest):not(.nx-invest *):not(.nx-mega *){color:#F3F1EC!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) span.bz{background:#F3F1EC!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(#mLang,#mLang b){-webkit-text-fill-color:#F3F1EC!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) .brand .s{background-image:linear-gradient(110deg,#F3F1EC 0%,#E9C77A 60%,var(--et-gold-300,#D9B567) 100%)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(a,button,span,small,strong,b,svg):not(.nx-invest):not(.nx-invest *):not(.nx-mega *){color:var(--et-c-creme,#FAF7F1)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) span.bz{background:var(--et-c-creme,#FAF7F1)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(#mLang,#mLang b){-webkit-text-fill-color:var(--et-c-creme,#FAF7F1)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) .brand .s{background-image:linear-gradient(110deg,var(--et-c-creme,#FAF7F1) 0%,var(--et-c-or-clair,#F0CE82) 60%,var(--et-gold-300,#D9B567) 100%)!important}
 }
 
 /* Home review: task-first journeys, source-backed status and compact mobile hero. */
@@ -106,7 +106,7 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 
 /* Corporate readiness — 13 October 2026 */
 /* Corporate-readiness content: shared, responsive and independent of scripts. */
-body .et-readiness{max-width:1120px;box-sizing:border-box;margin:32px auto;padding:28px clamp(20px,4vw,40px);border:1px solid #b8c2ce;border-radius:16px;background:#f4f6f8;color:#142033;line-height:1.65;overflow-wrap:anywhere}
+body .et-readiness{max-width:1120px;box-sizing:border-box;margin:32px auto;padding:28px clamp(20px,4vw,40px);border:1px solid #b8c2ce;border-radius:16px;background:var(--et-c-brume,#F5F7FA);color:var(--et-c-nuit-claire,#142033);line-height:1.65;overflow-wrap:anywhere}
 body .et-readiness :is(h2,h3,p,dt,dd,th,td,b,span){color:inherit!important;-webkit-text-fill-color:currentColor!important}
 body .et-readiness h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;margin:0 0 16px}
 body .et-readiness p{margin:12px 0}
@@ -118,7 +118,7 @@ body .et-readiness-scroll{overflow-x:auto;margin:20px 0;max-width:100%}
 body .et-readiness table{width:100%;border-collapse:collapse;text-align:left;font-size:var(--et-fs-15,.9375rem)}
 body .et-readiness caption{text-align:left;font-weight:700;padding-bottom:12px}
 body .et-readiness :is(th,td){padding:14px;vertical-align:top;border:1px solid #b8c2ce;min-width:150px}
-body .et-readiness thead{background:#e5eaf0}
+body .et-readiness thead{background:var(--et-c-ciel,#EAF0F8)}
 body .et-readiness-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 body .et-readiness-routes a{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid #b8c2ce;border-radius:18px;background:var(--et-white,#fff);min-height:44px;text-decoration:none}
 body .et-readiness-routes span{font-size:var(--et-fs-15,.9375rem)}

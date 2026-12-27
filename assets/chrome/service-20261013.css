@@ -35,8 +35,8 @@ html:not(.et-plight) main.et-web .svc-links a{color:var(--et-snow,#F1F3F6);text-
 /* et-lot29-logo:start */
 /* Lot 29 (B3) : logotype SVG dans l'en-tete de service. */
 .svc-top .svc-brand{min-width:0}
-.svc-top .et-logo{display:block;height:36px;width:auto;color:inherit;--et-logo-or:#7A5A12}
-html:not(.et-plight) .svc-top .et-logo{--et-logo-or:#E8C36A}
+.svc-top .et-logo{display:block;height:36px;width:auto;color:inherit;--et-logo-or:var(--et-c-bronze,#7A5A12)}
+html:not(.et-plight) .svc-top .et-logo{--et-logo-or:var(--et-c-or,#E8C36A)}
 /* et-lot29-logo:end */
 
 /* et-lot29-focus:start */
@@ -49,7 +49,7 @@ html.et-plight :is(a,button,input,select,textarea,summary,[tabindex]:not([tabind
 /* Lot 29 (A) : en-tete de service en coque niveau 1 opaque (fond plein, lisere, ombre douce, sans flou :
    fond uni derriere). Ces pages ne chargent pas premium-chrome.css. */
 .svc-top{position:sticky;top:0;z-index:60;background:var(--et-paper,#ffffff);border-bottom:1px solid rgba(16,26,44,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 30px -18px rgba(10,20,34,.45)}
-html:not(.et-plight) .svc-top{background:#0c1626;border-color:var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 30px -18px rgba(0,0,0,.6)}
-@media(prefers-reduced-transparency:reduce){.svc-top{background:var(--et-paper,#ffffff);box-shadow:none}html:not(.et-plight) .svc-top{background:#0c1626}}
+html:not(.et-plight) .svc-top{background:var(--et-c-encre,#0B1422);border-color:var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 30px -18px rgba(0,0,0,.6)}
+@media(prefers-reduced-transparency:reduce){.svc-top{background:var(--et-paper,#ffffff);box-shadow:none}html:not(.et-plight) .svc-top{background:var(--et-c-encre,#0B1422)}}
 @media print{.svc-top{position:static;box-shadow:none}}
 /* et-lot29-verre:end */

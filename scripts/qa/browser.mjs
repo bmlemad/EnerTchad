@@ -20,7 +20,6 @@ try {
   const name=(route.replaceAll('/','-').replace(/^-|-$/g,'')||'home')+'-'+width;
   try{
    const response=await page.goto(base+route,{waitUntil:'load',timeout:45000});
-   if(route==='/') await page.waitForFunction(()=>[...document.querySelectorAll('head link[rel="stylesheet"]')].every(s=>s.sheet&&s.media!=='not all'),null,{timeout:15000});
    await page.evaluate(()=>document.fonts.ready);
    const metrics=await page.evaluate(()=>({title:document.title,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,canonical:document.querySelector('link[rel=canonical]')?.href||null,overflow:document.documentElement.scrollWidth>innerWidth+2}));
    await page.screenshot({path:'qa-results/screenshots/'+name+'.png',fullPage:true,animations:'disabled',timeout:30000});
@@ -46,7 +45,6 @@ try {
   try {
    await page.goto(base+route,{waitUntil:'load',timeout:45000});
    await page.waitForFunction(()=>{const i=document.querySelector('img.et-hero-bg');return i?.complete&&i.naturalWidth>0;});
-   if(route!=='/ar') await page.waitForFunction(()=>[...document.querySelectorAll('head link[rel="stylesheet"]')].every(s=>s.sheet&&s.media!=='not all'),null,{timeout:15000});
    const m=await page.evaluate(()=>{
     const i=document.querySelector('img.et-hero-bg'), link=document.querySelector('#et-bg-hero-preload'), viewport=document.querySelector('meta[name="viewport"]');
     const hints=[...document.querySelectorAll('head link[data-et-home-css-preload]')];
@@ -54,13 +52,12 @@ try {
     const inline=document.querySelector('head style[data-et-home-css-inline]');
     return {width:innerWidth,dpr:devicePixelRatio,src:i.currentSrc,loading:i.loading,priority:i.fetchPriority,cssPreload:hints.length,
       cssInline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,afterSheets:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
-      cssStyles:sheets.map(s=>({href:s.href,deferred:s.hasAttribute('data-et-defer'),media:s.media,applies:!!s.sheet&&s.media!=='not all',timings:performance.getEntriesByName(s.href,'resource').map(e=>({bytes:e.transferSize}))})),
+      cssStyles:sheets.map(s=>({href:s.href,group:s.getAttribute('data-et-home-route-css'),applies:!!s.sheet,timings:performance.getEntriesByName(s.href,'resource').map(e=>({bytes:e.transferSize}))})),
       viewportBeforeHint:!!(viewport.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING),
       timings:performance.getEntriesByName(i.currentSrc,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))};
    });
    const cssPass=m.cssPreload===0&&(route==='/ar'?m.cssInline===null:
-      !!m.cssInline?.applied&&m.cssInline.afterSheets&&/^[a-f0-9]{12}$/.test(m.cssInline.hash)&&m.cssStyles.length===8&&
-      m.cssStyles.filter(s=>s.deferred).map(s=>new URL(s.href).pathname.split('/').at(-1)).join(',')==='bundle_head_b2.css,bundle_core_a1.css,premium-chrome.css'&&
+      !!m.cssInline?.applied&&m.cssInline.afterSheets&&/^[a-f0-9]{12}$/.test(m.cssInline.hash)&&m.cssStyles.length===6&&m.cssStyles.map(s=>s.group).join('|')==='bundle_head_b2.css,bundle_core_a1.css|x_917896c622c8.css|nav_a.css|premium-chrome.css,clarity-20261005.css|home-2026.css|immersif-2026.css'&&
       !styles.some(u=>u.includes('home-signature-2027.css'))&&m.cssStyles.every(s=>s.applies&&styles.filter(u=>u===s.href).length===1&&s.timings.filter(t=>t.bytes>0).length===1));
    heroPriority.push({route,...m,requests:images,cssRequests:styles,cssPass,errors,passed:cssPass&&m.width===412&&m.loading==='eager'&&m.priority==='high'&&m.viewportBeforeHint&&images.length===1&&images[0]===m.src&&!errors.length});
   } catch(e){heroPriority.push({route,requests:images,errors:[...errors,e.message],passed:false});}

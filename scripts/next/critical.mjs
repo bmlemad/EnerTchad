@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { minifyCss } from './harden.mjs';
+import { partitionHomeLinks } from './home-route-css.mjs';
 
 // Contact a longtemps gardé ses feuilles bloquantes : le chrome différé déplaçait le titre et le bouton après la première
 // peinture. Remis en service le 13 décembre 2026 après réextraction : 16 chargements bridés (téléphone et bureau, FR et EN)
@@ -107,36 +108,6 @@ export function optimizeBlockingHomeCss(html, page, versions) {
   return head.slice(0, at) + headTag[0] + charset[0] + viewport[0] + hero[0] + rest + html.slice(end);
 }
 
-// Signature 2027 : différer uniquement les trois grandes feuilles de socle,
-// après l’image de héros. Navigation, mouvement et thème restent sur le chemin
-// bloquant ; les règles extraites sont insérées à leur position de cascade exacte,
-// les feuilles complètes et le repli noscript restent intacts. Les huit liens
-// versionnés sont vérifiés par inlineCritical avant toute transformation.
-const HOME_DEFER = ['bundle_head_b2.css', 'bundle_core_a1.css', 'premium-chrome.css'];
-export function selectiveHomeCss(html, page, versions, set) {
-  const home = optimizeBlockingHomeCss(html, page, versions);
-  if (home === html || !home.includes('data-et-home-css-inline=') ||
-      JSON.stringify(set.defer) !== JSON.stringify(HOME_DEFER) ||
-      !set.defer.every(n => set.sheets[n]?.css && versions[n] === set.sheets[n].v)) return home;
-  const end = home.indexOf('</head>');
-  const links = [...home.slice(0, end).matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g)]
-    .filter(m => HOME_DEFER.includes(nameOf(m[1])));
-  if (links.length !== HOME_DEFER.length ||
-      links.map(m => nameOf(m[1])).join(',') !== HOME_DEFER.join(',')) return home;
-  let out = home;
-  for (let i = links.length - 1; i >= 0; i--) {
-    const [tag, href] = links[i], name = nameOf(href);
-    const css = set.sheets[name].css;
-    const repl = '<style data-et-crit="' + name + '">' + (i === 0 ? FOOT_GUARD : '') + css + '</style>'
-      + tag.replace('href=', 'media="not all" data-et-defer data-h=');
-    out = out.slice(0, links[i].index) + repl + out.slice(links[i].index + tag.length);
-  }
-  const at = out.lastIndexOf('</body>');
-  const tail = '<noscript>' + links.map(m => m[0]).join('') + '</noscript>'
-    + '<script id="et-defer-css">' + loader('.et-hero-bg', true) + '</script>';
-  return out.slice(0, at) + tail + out.slice(at);
-}
-
 // html : page exportée (URL déjà versionnées) ; page : chemin relatif (ex. « stim/eau.html ») ;
 // versions : table des empreintes (.generated/fingerprints.json).
 export function inlineCritical(html, page, versions) {
@@ -158,8 +129,7 @@ export function inlineCritical(html, page, versions) {
   // sur trois traces (TBT 522–668 ms). Variante explicite : les huit feuilles sont
   // demandées/appliquées une seule fois, dans l'ordre, sans chargeur différé.
   // Le test de recette vérifie exactement ces liens et leurs empreintes.
-  if (set.delivery === 'blocking') return optimizeBlockingHomeCss(html, page, versions);
-  if (set.delivery === 'selective') return selectiveHomeCss(html, page, versions, set);
+  if (set.delivery === 'blocking') return partitionHomeLinks(optimizeBlockingHomeCss(html, page, versions), versions);
   const hero = set.hero === undefined ? '.pp-hero-img' : set.hero;
   // Démarrage différé des feuilles : seulement si l'image d'en-tête attendue est bien dans la page.
   const delay = typeof hero === 'string' && /^\.[\w-]+$/.test(hero) && new RegExp(`<img\\b[^>]*\\bclass="(?:[^"]*\\s)?${hero.slice(1)}(?:\\s[^"]*)?"`).test(html);

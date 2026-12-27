@@ -588,6 +588,27 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 - **21 décembre 2026, suite** : `verre-2026.css` (en tête de toutes les pages, 51 emplois), `plight_extrait.css` (Nos activités FR/EN et deux outils, 30, avec sa copie de CSS critique), `hub-nav-lisible-a.css` et `-b.css` (pages de segments, 34 chacune). Styles calculés identiques sur 47 000 éléments (toutes propriétés de couleur, ::before et ::after compris, 10 pages, clair/sombre, 1440/1241/390).
 - **21 décembre 2026, fin de la palette** : les 26 dernières feuilles (136 emplois : home-2026, immersif-2026, premium-chrome, pole-premium, nav_a…) et leurs copies dans les 33 jeux de CSS critique. Plus aucune couleur de la palette n'est écrite en dur hors `var()` dans `assets/chrome/`. Styles calculés identiques (toutes propriétés de couleur) sur 80 000 éléments, 18 pages.
 
+## Doublons de teintes (27 décembre 2026, lot suivant l'audit des couleurs)
+
+Les couleurs écrites en dur à ΔE2000 ≤ 2 d'un jeton (sous le seuil de perception, 2,3) sont rattachées à ce jeton, dans
+les feuilles de `assets/chrome/` (451 emplois, 48 feuilles) et dans les 33 jeux de CSS critique (1 958 emplois, empreintes
+recalées) ; la forme est celle de la palette, `var(--et-c-…,#VALEUR)`. Quatre familles hors palette, les plus employées,
+prennent un jeton (dans `premium-chrome.css`, bloc des jetons) :
+
+| Jeton | Valeur | Rôle | Emplois rattachés |
+| --- | --- | --- | --- |
+| `--et-c-gris-clair` | #A9B4C4 | texte atténué en thème sombre | 35 |
+| `--et-c-encre-ardoise` | #1A2330 | encre des en-têtes de page | 37 |
+| `--et-c-nuit-claire` | #142033 | panneaux sombres | 40 |
+| `--et-c-perle` | #CBD5E3 | texte secondaire sur fond sombre | 26 |
+
+Contrôle : styles calculés de tous les éléments comparés entre main et le lot sur les 324 URL, thèmes clair et sombre
+(1 440 px), animations figées dès le chargement : seules des couleurs changent, ΔE2000 ≤ 2,0 ; aucune autre propriété,
+mise en page identique. axe : contrastes inchangés. Hors champ : les définitions `--et-ui-*` du contrat
+(`design-system.css`, plafond d'octets), la configuration du configurateur, les couleurs avec transparence (rgba, #rrggbbaa)
+et les teintes sans jeton à ΔE ≤ 2 (bleus des liens, vert pétrole du fond sombre, ors foncés) : environ 500 emplois, qui
+demandent une décision de palette plutôt qu'un rattachement.
+
 ## Audit des couleurs (26 décembre 2026, choix du DG « Contrastes » et « En-tête sombre bleu nuit »)
 
 Mesure : 324 URL du plan du site, thème clair et sombre à 1 440 px, thème clair à 390 px. axe (color-contrast) : 0 échec AA,

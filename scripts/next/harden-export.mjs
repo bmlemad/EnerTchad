@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { withEngineeringRoute } from '../../lib/engineering-route.js';
 import { minifyCss, hardenHtml, CSP_MARK } from './harden.mjs';
+import { compileHomeRouteCss } from './home-route-css.mjs';
 import { FINGERPRINTS, rewriteRefs, readChrome, digest } from './fingerprint.mjs';
 import { inlineCritical, earlyConsent, deferScripts, navCapabilities, glassChrome, pressRoom, decorativeIcons, latestPublication } from './critical.mjs';
 // Dessins au trait retirables de l'export quand plus rien ne les cite (voir la fin de hardenExport et verify.mjs).
@@ -16,6 +17,7 @@ async function* walk(dir) {
 export async function hardenExport(root) {
   // Lot 26 (m10) : URL versionnees par empreinte, posees avant la politique CSP de page.
   const versions = JSON.parse(await readFile(FINGERPRINTS, 'utf8'));
+  await compileHomeRouteCss(root);
   // Ressources creees apres prepare (subsites-core.js de subsites.mjs) : empreinte ajoutee ici.
   const generated = Object.entries(await readChrome(root)).filter(([name]) => !versions[name]);
   for (const [name, text] of generated) versions[name] = digest(name.endsWith('.css') ? minifyCss(text) : text);

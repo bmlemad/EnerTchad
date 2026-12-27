@@ -39,6 +39,11 @@ def ratio(a, b):
 
 def color(v):
     v = v.strip()
+    # 27 décembre 2026 (lot « doublons de teintes ») : une teinte rattachée à un jeton s'écrit var(--et-c-…,#valeur) ;
+    # la valeur de secours est celle du jeton.
+    m = re.fullmatch(r'var\(\s*--et-c-[\w-]+\s*,\s*(#[0-9A-Fa-f]{6})\s*\)', v)
+    if m:
+        v = m.group(1)
     if v.startswith('#'):
         h = v[1:]
         return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)), 1.0

@@ -27,6 +27,12 @@
     --et-c-brume:#f5f7fa;
     --et-c-ciel:#eaf0f8;
     --et-c-creme:#faf7f1;
+    /* 27 décembre 2026 (lot « doublons de teintes ») : quatre familles hors palette, les plus employées, prennent un jeton ;
+       les teintes à ΔE2000 ≤ 2 d’un jeton y sont rattachées (feuilles et CSS critique). */
+    --et-c-gris-clair:#a9b4c4;
+    --et-c-perle:#cbd5e3;
+    --et-c-encre-ardoise:#1a2330;
+    --et-c-nuit-claire:#142033;
 }
 /* design-tokens:end */
 
@@ -68,26 +74,26 @@
 
 /* et-tokens:start */
 :root{
-  --et-white:#FFFFFF;
-  --et-paper:#ffffff;
-  --et-mist:#F4F5F7;
-  --et-night:#0A1422;
-  --et-night-2:#0F1B2C;
-  --et-abyss:#07111F;
-  --et-ink-900:#0A1A2F;
+  --et-white:var(--et-c-blanc,#FFFFFF);
+  --et-paper:var(--et-c-blanc,#FFFFFF);
+  --et-mist:var(--et-c-brume,#F5F7FA);
+  --et-night:var(--et-c-encre,#0B1422);
+  --et-night-2:var(--et-c-nuit-claire,#142033);
+  --et-abyss:var(--et-c-encre,#0B1422);
+  --et-ink-900:var(--et-c-encre-nuit,#0A1A2F);
   --et-ink-600:#4B5870;
-  --et-snow:#F1F3F6;
-  --et-slate-300:#A9B4C4;
+  --et-snow:var(--et-c-brume,#F5F7FA);
+  --et-slate-300:var(--et-c-gris-clair,#A9B4C4);
   --et-line-light:#E3E6EB;
   --et-line-dark:#22314A;
-  --et-gold-200:#F0CE82;
-  --et-gold-300:#D9B567;
+  --et-gold-200:var(--et-c-or-clair,#F0CE82);
+  --et-gold-300:var(--et-c-or-sable,#D9B567);
   --et-gold-500:#B8913A;
-  --et-gold-700:#7A5A12;
-  --et-gold-800:#6B500F;
-  --et-gold-brand:#E8C36A;
-  --et-ink-800:#2A3648;
-  --et-slate-200:#C3D0E0;
+  --et-gold-700:var(--et-c-bronze,#7A5A12);
+  --et-gold-800:var(--et-c-or-fonce,#6B500F);
+  --et-gold-brand:var(--et-c-or,#E8C36A);
+  --et-ink-800:var(--et-c-ardoise,#2A3648);
+  --et-slate-200:var(--et-c-perle,#CBD5E3);
   --et-scrim:rgba(0,0,0,.25);
   --et-blue-500:#2E86DE;
   --et-blue-300:#7FB8F5;
@@ -224,7 +230,7 @@ html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not
 }
 
 
-html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft{--pf-bg:var(--et-abyss,#07111F);--pf-ink:#F3F1EC;--pf-ink2:#A7B1C2;--pf-line:rgba(255,255,255,.14);--pf-gold:var(--et-gold-300,#D9B567);
+html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft{--pf-bg:var(--et-abyss,#07111F);--pf-ink:var(--et-c-creme,#FAF7F1);--pf-ink2:var(--et-c-gris-clair,#A9B4C4);--pf-line:rgba(255,255,255,.14);--pf-gold:var(--et-gold-300,#D9B567);
   background:var(--pf-bg)!important;color:var(--pf-ink2);border:0;box-shadow:none!important;padding:0!important;margin-top:0}
 html footer.pft::before,html footer.pft::after{display:none}
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) footer.pft .wrap{padding-top:88px;padding-bottom:36px}
@@ -289,7 +295,7 @@ html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not
   --et-ico-gold:#C9A24A;
   --et-ico-blue:#1769AA;
   --et-ico-line:rgba(20,32,46,.12);
-  --et-ico-ink:#172337;
+  --et-ico-ink:var(--et-c-nuit-claire,#142033);
   --et-ico-well:linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,242,232,.78));
   --et-ico-shadow:0 1px 0 rgba(255,255,255,.92) inset,0 12px 30px -22px rgba(19,29,43,.44);
 }
@@ -590,7 +596,7 @@ html:not(.et-plight):not(.et-jlight) .et-proj-legend span,html:not(.et-plight):n
 .et-evidence-strip b{display:block;font-size:var(--et-fs-15,.9375rem);letter-spacing:-.01em}
 .et-evidence-strip span{display:block;margin-top:6px;color:#667184;font-size:var(--et-fs-12,.75rem);line-height:1.45}
 html:not(.et-plight):not(.et-jlight) .et-evidence-strip{background:rgba(255,255,255,.025)}
-html:not(.et-plight):not(.et-jlight) .et-evidence-strip span{color:#AEB9C9}
+html:not(.et-plight):not(.et-jlight) .et-evidence-strip span{color:var(--et-c-gris-clair,#A9B4C4)}
 
 
 .pp-actions .pp-btn,.pp-actions .pp-link,.pp-prose .pp-link,.et-quick-entry a{
@@ -625,7 +631,7 @@ html:not(.et-plight):not(.et-jlight) .et-evidence-strip span{color:#AEB9C9}
 .et-product-specs b{display:block;font-size:var(--et-fs-14,.875rem)}
 .et-product-specs span{display:block;margin-top:4px;color:#667184;font-size:var(--et-fs-12,.75rem)}
 html:not(.et-plight):not(.et-jlight) .et-product-proof{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
-html:not(.et-plight):not(.et-jlight) .et-product-proof p,html:not(.et-plight):not(.et-jlight) .et-product-specs span{color:#AEB9C9}
+html:not(.et-plight):not(.et-jlight) .et-product-proof p,html:not(.et-plight):not(.et-jlight) .et-product-specs span{color:var(--et-c-gris-clair,#A9B4C4)}
 html:not(.et-plight):not(.et-jlight) .et-product-specs div{background:rgba(8,17,29,.72)}
 html:not(.et-plight):not(.et-jlight) .et-product-proof>div+div{border-left-color:rgba(255,255,255,.11)}
 
@@ -681,7 +687,7 @@ html:not(.et-plight):not(.et-jlight) .et-target-note{color:#DCCB9A;border-color:
 html:not(.et-plight):not(.et-jlight) .et-dr-card{background:rgba(255,255,255,.025)}
 html:not(.et-plight):not(.et-jlight) .et-dr-card p,
 html:not(.et-plight):not(.et-jlight) .et-dr-note,
-html:not(.et-plight):not(.et-jlight) .et-dr-meta span{color:#AAB5C6}
+html:not(.et-plight):not(.et-jlight) .et-dr-meta span{color:var(--et-c-gris-clair,#A9B4C4)}
 @media(max-width:1000px){.et-data-room{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.et-data-room{grid-template-columns:1fr}}
 
@@ -693,14 +699,14 @@ html:not(.et-plight):not(.et-jlight) .et-dr-meta span{color:#AAB5C6}
 .et-dr-explorer-h p{margin:4px 0 0;color:#667184;font-size:var(--et-fs-13,.8125rem);line-height:1.5}
 .et-dr-filters{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 14px}
 .et-dr-filters button{appearance:none;border:1px solid var(--et-ico-line,rgba(20,32,46,.14));background:rgba(255,255,255,.65);color:inherit;border-radius:999px;padding:8px 11px;font:700 .75rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer}
-.et-dr-filters button[aria-pressed="true"]{background:#14202E;color:var(--et-white,#fff);border-color:#14202E}
+.et-dr-filters button[aria-pressed="true"]{background:var(--et-c-encre-ardoise,#1A2330);color:var(--et-white,#fff);border-color:var(--et-c-encre-ardoise,#1A2330)}
 .et-dr-filters button:focus-visible{outline:2px solid var(--pn-gold,var(--et-gold-500,#B8913A));outline-offset:2px}
 .et-data-room-full{grid-template-columns:repeat(3,minmax(0,1fr))}
 .et-data-room-full .et-dr-card{min-height:165px}
 .et-dr-empty{grid-column:1/-1;color:#667184}
-html:not(.et-plight):not(.et-jlight) .et-dr-explorer-h p{color:#AAB5C6}
+html:not(.et-plight):not(.et-jlight) .et-dr-explorer-h p{color:var(--et-c-gris-clair,#A9B4C4)}
 html:not(.et-plight):not(.et-jlight) .et-dr-filters button{background:rgba(255,255,255,.025)}
-html:not(.et-plight):not(.et-jlight) .et-dr-filters button[aria-pressed="true"]{background:var(--et-gold-brand,#E8C36A);color:#111D33;border-color:var(--et-gold-brand,#E8C36A)}
+html:not(.et-plight):not(.et-jlight) .et-dr-filters button[aria-pressed="true"]{background:var(--et-gold-brand,#E8C36A);color:var(--et-c-encre-nuit,#0A1A2F);border-color:var(--et-gold-brand,#E8C36A)}
 @media(max-width:900px){.et-data-room-full{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.et-data-room-full{grid-template-columns:1fr}}
 
@@ -716,7 +722,7 @@ html[lang="en"] .et-proofline::before{content:"Evidence"}
 .et-proofline a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(138,104,31,.28)}
 .et-proofline a:hover{color:#8A681F;border-bottom-color:currentColor}
 .et-proofline .et-proof-status{display:inline-flex;align-items:center;border:1px solid rgba(128,128,128,.16);border-radius:999px;padding:4px 7px;font:750 .875rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;letter-spacing:.04em}
-html:not(.et-plight):not(.et-jlight) .et-proofline{color:#AAB5C6}
+html:not(.et-plight):not(.et-jlight) .et-proofline{color:var(--et-c-gris-clair,#A9B4C4)}
 html:not(.et-plight):not(.et-jlight) .et-proofline::before{color:#E6C978}
 
 
@@ -742,16 +748,16 @@ html:not(.et-plight):not(.et-jlight) .et-proofline::before{color:#E6C978}
 .et-topic-index>summary span{display:block;margin-top:3px;color:#6A7585;font-size:var(--et-fs-12,.75rem)}
 .et-topic-index>.pp-grid{padding:0 18px 18px}
 html:not(.et-plight):not(.et-jlight) .et-topic-index{background:rgba(255,255,255,.025)}
-html:not(.et-plight):not(.et-jlight) .et-topic-index>summary span{color:#AAB5C6}
+html:not(.et-plight):not(.et-jlight) .et-topic-index>summary span{color:var(--et-c-gris-clair,#A9B4C4)}
 
 
-html:not(.et-plight):not(.et-jlight) .et-chain a b{color:#132033}
+html:not(.et-plight):not(.et-jlight) .et-chain a b{color:var(--et-c-nuit-claire,#142033)}
 html:is(.et-plight,.et-jlight) main .et-dr-filters button[aria-pressed="true"]{color:var(--et-white,#fff)}
 html:is(.et-plight,.et-jlight):not(#c1):not(#c2) main [class*="hero"] .et-proofline .et-proof-status{color:rgba(245,247,250,.92)!important;border-color:rgba(245,247,250,.34)}
 
 
 html body{--fab-bg:var(--et-white,#FFFFFF);--fab-ink:var(--et-ink-900,#0A1A2F);--fab-line:var(--et-line-light,#E3E6EB);--fab-gold:var(--et-gold-500,#B8913A);--fab-ring:var(--et-line-light,#E3E6EB);--fab-shadow:0 1px 2px rgba(10,26,47,.06),0 10px 24px -8px rgba(10,26,47,.22)}
-html:not(.et-plight):not(.et-jlight):not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) body{--fab-bg:#0F1E33;--fab-ink:#F3F1EC;--fab-line:rgba(243,241,236,.16);--fab-gold:var(--et-gold-300,#D9B567);--fab-ring:rgba(243,241,236,.14);--fab-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -8px rgba(0,0,0,.65)}
+html:not(.et-plight):not(.et-jlight):not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) body{--fab-bg:var(--et-c-nuit-claire,#142033);--fab-ink:var(--et-c-creme,#FAF7F1);--fab-line:rgba(243,241,236,.16);--fab-gold:var(--et-gold-300,#D9B567);--fab-ring:rgba(243,241,236,.14);--fab-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -8px rgba(0,0,0,.65)}
 html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) .lum-ctl{background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
 /* 7 décembre 2026 : « right:20px;bottom:76px » forcés retirés : le bouton est toujours rangé dans le pied (.et-display-footer, relevé sur les gabarits), placé par corporate-architecture.css. */
 html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) .lum-btn,html:not(#f0):not(#f1):not(#f2):not(#f3):not(#f4) #toTop{width:44px;height:44px;padding:0;border-radius:50%;background:var(--fab-bg)!important;color:var(--fab-ink);border:1px solid var(--fab-line)!important;box-shadow:var(--fab-shadow);-webkit-backdrop-filter:none;backdrop-filter:none;display:grid;place-items:center;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,color .2s ease,opacity .3s ease,visibility .3s ease!important}
@@ -874,8 +880,8 @@ html:not(#ps0):not(#ps1):not(#ps2):not(#ps3):not(#ps4):not(#ps5):not(#ps6):not(#
 
 
 @layer verre{
-body:has(#nav) a.et-skip,body:has(#nav) a.skip-link{position:fixed!important;z-index:10000!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;display:inline-block;margin:0;padding:10px 16px!important;border-radius:10px!important;background:var(--et-gold-brand,#E8C36A)!important;color:#101B2E!important;font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none!important;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transform:translateY(calc(-100% - 24px))!important}
-body:has(#nav) a.et-skip:focus,body:has(#nav) a.et-skip:focus-visible,body:has(#nav) a.skip-link:focus,body:has(#nav) a.skip-link:focus-visible{transform:none!important;outline:3px solid #101B2E!important;outline-offset:2px!important;opacity:1!important}
+body:has(#nav) a.et-skip,body:has(#nav) a.skip-link{position:fixed!important;z-index:10000!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;display:inline-block;margin:0;padding:10px 16px!important;border-radius:10px!important;background:var(--et-gold-brand,#E8C36A)!important;color:var(--et-c-encre-nuit,#0A1A2F)!important;font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none!important;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transform:translateY(calc(-100% - 24px))!important}
+body:has(#nav) a.et-skip:focus,body:has(#nav) a.et-skip:focus-visible,body:has(#nav) a.skip-link:focus,body:has(#nav) a.skip-link:focus-visible{transform:none!important;outline:3px solid var(--et-c-encre-nuit,#0A1A2F)!important;outline-offset:2px!important;opacity:1!important}
 }
 
 
@@ -889,7 +895,7 @@ html:is(.et-plight,.et-jlight) body:has(#nav) #nav .nx-util-in{width:max-content
 /* Direction editoriale (11 novembre 2026) : barre a plat, sans pilule ; rubrique survolee ou ouverte soulignee, rubrique courante soulignee d'or. Regles d'origine reecrites sur place, sans surcharge. */
 html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links{background:transparent!important;border-radius:0;padding:4px 6px!important;box-shadow:none;gap:2px}
 html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger{border-radius:0!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}
-html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger:hover,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger[aria-expanded="true"]{background:transparent!important;box-shadow:inset 0 -2px 0 currentColor!important}html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active{box-shadow:inset 0 -2px 0 #E8C36A!important}
+html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger:hover,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active,html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger[aria-expanded="true"]{background:transparent!important;box-shadow:inset 0 -2px 0 currentColor!important}html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links .nav-trigger.is-active{box-shadow:inset 0 -2px 0 var(--et-c-or,#E8C36A)!important}
 html:not(.et-plight,.et-jlight) body:has(#nav) #nav .nx-util-in{width:max-content!important;max-width:100%!important;margin-left:auto!important;margin-right:calc(max(0px,(100% - 1240px)/2) + 52px)!important;background:rgba(0,0,0,.18)!important;border-radius:999px!important;padding:2px 4px 2px 12px!important;box-shadow:inset 0 1px 4px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06)!important}
 }
 
@@ -960,7 +966,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   :root {
     --et-glass-light:rgba(12,22,38,.82);
     --et-glass-dense:rgba(12,22,38,.96);
-    --et-glass-solid:#0c1626;
+    --et-glass-solid:var(--et-c-encre,#0B1422);
     --et-glass-ink:#f8f5ea;
     --et-glass-line:rgba(255,255,255,.14)!important;
     --et-glass-reflect:rgba(255,255,255,.10);
@@ -968,8 +974,8 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
   html:is(.et-plight,.et-jlight),html:not(.sp-dark):has(.sp-top) {
     --et-glass-light:rgba(255,255,255,.82);
     --et-glass-dense:rgba(255,255,255,.96);
-    --et-glass-solid:#ffffff;
-    --et-glass-ink:#0a1a2f;
+    --et-glass-solid:var(--et-c-blanc,#FFFFFF);
+    --et-glass-ink:var(--et-c-encre-nuit,#0A1A2F);
     --et-glass-line:rgba(16,26,44,.14)!important;
     --et-glass-reflect:rgba(255,255,255,.65);
   }
@@ -1142,8 +1148,8 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 /* Lot 29 (B3) : logotype SVG (scripts/gen_logo.py). « Ener » en currentColor, « Tchad » en or du
    theme (--et-logo-or). L'accroche reste en HTML (.brand-tx.et-tag) sous le mot. */
 @layer et-glass{
-:root{--et-logo-or:#E8C36A}
-html:is(.et-plight,.et-jlight),html:not(.sp-dark):has(.sp-top){--et-logo-or:#7A5A12}
+:root{--et-logo-or:var(--et-c-or,#E8C36A)}
+html:is(.et-plight,.et-jlight),html:not(.sp-dark):has(.sp-top){--et-logo-or:var(--et-c-bronze,#7A5A12)}
 .et-logo{display:block;height:44px!important;width:auto!important;flex:none}
 #nav .brand .et-logo{color:var(--et-glass-ink)!important}
 img.et-logo{height:44px!important;width:auto!important}
@@ -1186,7 +1192,7 @@ html[lang=ar] #main-content h3{font-family:"Noto Sans Arabic",Inter,InterRepli,s
 #nav.nx .nx-bar,#nav.nx .nav-in{-webkit-backdrop-filter:none;backdrop-filter:none!important;background:transparent;box-shadow:none}
 /* contraste mesure sans flou (voile compose sur noir) : langue active « EN/FR » et libelles de .pp-sub en clair */
 html:is(.et-plight,.et-jlight) #nav .nx-util a.nx-lang,html:is(.et-plight,.et-jlight) #nav .nx-util a.nx-lang b{color:var(--et-glass-ink)!important}
-html:is(.et-plight,.et-jlight) .pp-sub a:not([aria-current]){color:#2B3446!important}
+html:is(.et-plight,.et-jlight) .pp-sub a:not([aria-current]){color:var(--et-c-ardoise,#2A3648)!important}
 /* en-tete arabe : coque collante, voile nuit 78 % sur le heros */
 html[lang=ar] .arh{position:sticky!important;top:0;z-index:60!important;color:var(--et-white,#fff)}
 html[lang=ar] .arh .arh-in{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -1197,8 +1203,8 @@ html[lang=ar] .arh .arh-in{background:transparent;-webkit-backdrop-filter:none;b
 /* Lot 33 (R4) : tokens de champ et d'encart par theme. Les formulaires de contact (regle en
    ligne .et-contact-form), le formulaire fournisseur (.sf) et l'encart .atlas-note les lisent ;
    sans premium-chrome (repli var()) ils gardent leurs valeurs claires d'origine. */
-:root{--field-bg:var(--et-white,#FFFFFF);--field-fg:#142033;--field-bd:#9DA7B4;--field-scheme:light;--note-bg:#EFF1F4;--note-fg:#172638;--status-bd:#8B9EAE}
-html:not(.et-plight,.et-jlight){--field-bg:rgba(8,14,26,.55);--field-fg:#F5F7FA;--field-bd:rgba(255,255,255,.22);--field-scheme:dark;--note-bg:rgba(255,255,255,.06);--note-fg:#E8EEF6;--status-bd:rgba(255,255,255,.28)}
+:root{--field-bg:var(--et-white,#FFFFFF);--field-fg:var(--et-c-nuit-claire,#142033);--field-bd:#9DA7B4;--field-scheme:light;--note-bg:var(--et-c-brume,#F5F7FA);--note-fg:#172638;--status-bd:#8B9EAE}
+html:not(.et-plight,.et-jlight){--field-bg:rgba(8,14,26,.55);--field-fg:var(--et-c-brume,#F5F7FA);--field-bd:rgba(255,255,255,.22);--field-scheme:dark;--note-bg:rgba(255,255,255,.06);--note-fg:var(--et-c-ciel,#EAF0F8);--status-bd:rgba(255,255,255,.28)}
 /* et-lot33-champs:end */
 
 /* Lot 50 : focus lisible sur le fond marine des héros (contraste ≥ 3:1). */
@@ -1215,7 +1221,7 @@ footer.pft:not(.pft-ar) .pft-motto{font-family:'Instrument Serif',"Instrument Se
 footer.pft :is(.foot-news,.foot-col,.foot-brand){background:transparent;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none}
 footer.pft .foot-news{border:0!important;border-top:1px solid rgba(255,255,255,.34)!important;border-bottom:1px solid rgba(255,255,255,.16)!important;padding:28px 0!important}
 footer.pft .foot-col{border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;padding:20px 0 0!important}
-footer.pft .foot-col h3{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace!important;font-weight:400!important;font-size:var(--et-fs-12,.75rem)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#A9B6C8!important}
+footer.pft .foot-col h3{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace!important;font-weight:400!important;font-size:var(--et-fs-12,.75rem)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--et-c-gris-clair,#A9B4C4)!important}
 footer.pft .fn-form :is(input,button),footer.pft .foot-social a{border-radius:0!important}
 }
 /* Pages arabes : elles ne chargent pas bundle_head_b2.css, donc @layer verre y est declaree avant et-glass et ses
@@ -1242,16 +1248,16 @@ html body #nezBar.nez-cache{transform:translateY(calc(100% + 2px))!important;poi
 .jhero nav.crumb:not(#_):not(#__){font-size:var(--et-fs-12,.75rem)}
 /* 30 nov. 2026 (revue design, constat 1) : courbe de trajectoire d’Investisseurs (FR/EN). Ses styles avaient disparu le 1er oct. 2026
    (refonte premium) : libellés en liens noirs soulignés, illisibles en thème sombre. Rendu statique, deux thèmes, libellés ≥ 12 px à l’écran. */
-.tj-svg:not(#_):not(#__) .tj-trait{stroke:#E8C36A;stroke-width:2.6;stroke-linecap:round;fill:none}
-.tj-svg:not(#_):not(#__) .tj-dot{fill:#E8C36A;stroke:var(--et-c-encre,#0B1422);stroke-width:2}
+.tj-svg:not(#_):not(#__) .tj-trait{stroke:var(--et-c-or,#E8C36A);stroke-width:2.6;stroke-linecap:round;fill:none}
+.tj-svg:not(#_):not(#__) .tj-dot{fill:var(--et-c-or,#E8C36A);stroke:var(--et-c-encre,#0B1422);stroke-width:2}
 .tj-svg:not(#_):not(#__) .tj-l1{font-family:var(--fm,ui-monospace,monospace);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;fill:rgba(233,238,245,.72)}
 .tj-svg:not(#_):not(#__) .tj-l2{font-family:var(--fb,Inter,InterRepli,system-ui,sans-serif);font-size:15px;font-weight:700;fill:var(--et-c-blanc,#fff)}
 .tj-svg:not(#_):not(#__) a.tj-a,.tj-svg:not(#_):not(#__) a.tj-a text{text-decoration:none}
-.tj-svg:not(#_):not(#__) a.tj-a:focus-visible{outline:2px solid #E8C36A;outline-offset:3px}
+.tj-svg:not(#_):not(#__) a.tj-a:focus-visible{outline:2px solid var(--et-c-or,#E8C36A);outline-offset:3px}
 html.et-plight .tj-svg:not(#_):not(#__) .tj-trait{stroke:#A8822C}
-html.et-plight .tj-svg:not(#_):not(#__) .tj-dot{fill:#C9A24B;stroke:#F5F1E8}
+html.et-plight .tj-svg:not(#_):not(#__) .tj-dot{fill:#C9A24B;stroke:var(--et-c-creme,#FAF7F1)}
 html.et-plight .tj-svg:not(#_):not(#__) .tj-l1{fill:rgba(20,32,50,.68)}
-html.et-plight .tj-svg:not(#_):not(#__) .tj-l2{fill:#14202E}
+html.et-plight .tj-svg:not(#_):not(#__) .tj-l2{fill:var(--et-c-encre-ardoise,#1A2330)}
 /* Le soulignement des liens de .pp-prose (pole-premium, 24 identifiants, !important) touchait les libellés : neutralisé pour la seule courbe. */
 html:not(#t0):not(#t1):not(#t2):not(#t3):not(#t4):not(#t5):not(#t6):not(#t7):not(#t8):not(#t9):not(#t10):not(#t11):not(#t12):not(#t13):not(#t14):not(#t15):not(#t16):not(#t17):not(#t18):not(#t19):not(#t20):not(#t21):not(#t22):not(#t23):not(#t24) body main.ppl .tj-svg a.tj-a{text-decoration:none!important}
 /* 30 nov. 2026 (revue design, constat 13) : la ligne de crédit « Illustration de synthèse » est un lien autonome de 15 px de haut ;

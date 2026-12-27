@@ -126,6 +126,10 @@ const budgets = [
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
   // 24 décembre 2026 (épuration, choix du DG) : 35 règles sans effet retirées des copies critiques des accueils FR et EN
   // (scripts/critical/home-fr.json, home-en.json ; 50 !important, ~6,9 Ko par page) ; plafonds réalignés sur la mesure, sans marge.
+  // 27 décembre 2026 (lot « doublons de teintes ») : 451 couleurs écrites en dur dans 48 feuilles et 1 958 dans les 33 jeux
+  // de CSS critique passent en var(--et-c-…,#valeur) (ΔE2000 ≤ 2 du jeton). Mesure contre l'export de main 52e744b :
+  // !important, :not(#…) et chaînes inchangés ; octets écrits dans la page +765 (accueils) à +1 928, la valeur de secours
+  // allongeant chaque couleur. Plafonds d'octets relevés d'autant.
   // 26 décembre 2026 (audit des couleurs, choix du DG « Contrastes » et « En-tête sombre bleu nuit ») : correctifs de contraste
   // dans la couche et-liens (lib/logo-colors.js, posée sur chaque page) et repli opaque de l'en-tête (--et-verre-tete, verre du
   // haut de chaque page). Mesure contre l'export de main b69fe75 : +29 !important et +1 655 octets en ligne par page sur les
@@ -145,8 +149,8 @@ const budgets = [
   // sur le gabarit pôle). Plafonds décalés de ces écarts mesurés sur chaque ligne (accueils sur la mesure, sans marge).
   // 24 décembre 2026, soir (revue du design, lot 1) : mention « Illustration de synthèse » en légende discrète (lib/image-qa.js,
   // 2 !important et 13 octets de moins par page) ; plafonds des accueils réalignés sur la mesure, sans marge.
-  ['/', 2866, 9676, 160100, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
-  ['/index-en', 2866, 9678, 160340, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
+  ['/', 2866, 9676, 160865, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
+  ['/index-en', 2866, 9678, 161105, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
   // Lot 113 (10 novembre 2026, décision du DG) : direction immersive, phase B ; scène « conviction » des pôles posée au build par
   // lib/immersif-poles.js : +7 !important (verre, texte clair, hauteur de la photo ; couche et-verre) et +1 943 octets de CSS en ligne.
   // Lot 145 (17 novembre 2026, décision du DG après mesure, registre 1442) : les 9 pages ci-dessous dépassaient depuis les lots décidés
@@ -180,23 +184,23 @@ const budgets = [
   // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
   // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
-  ['/amont/', 3435, 21147, 173810, 40],
-  ['/petrochimie/raffinage', 3680, 22434, 244794, 40],
-  ['/carrieres', 3693, 22500, 254629, 40],
+  ['/amont/', 3435, 21147, 175617, 40],
+  ['/petrochimie/raffinage', 3680, 22434, 246722, 40],
+  ['/carrieres', 3693, 22500, 256557, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3412, 21867, 201158, 40],
-  ['/carnets', 3250, 19487, 185876, 40],
-  ['/journal-criblage-eor', 2406, 10466, 175890, 40],
+  ['/contact', 3412, 21867, 202831, 40],
+  ['/carnets', 3250, 19487, 187610, 40],
+  ['/journal-criblage-eor', 2406, 10466, 177606, 40],
   // 25 décembre 2026, nuit (ex-PR #769, choix du DG) : 14 règles de l'accueil de l'Atlas (chiffres du secteur, profils) copiées
   // dans sa CSS critique (scripts/critical/atlas.json) ; sans elles, la grille des chiffres se formait à l'arrivée de la feuille
   // et le haut de page sautait (0,149 à 0,228 avec feuilles retardées de 0,9 s). +1 338 octets en ligne, sans !important ni :not(#…).
-  ['/atlas/', 3266, 19462, 214359, 46],
-  ['/boutique/', 3081, 18716, 162072, 40],
+  ['/atlas/', 3266, 19462, 215998, 46],
+  ['/boutique/', 3081, 18716, 163651, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
   // Cette page ne charge pas home-2026.css ; la correction des accueils ne modifie pas cette mesure.
-  ['/ar-societe', 2724, 22080, 124112, 40],
+  ['/ar-societe', 2724, 22080, 125294, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;

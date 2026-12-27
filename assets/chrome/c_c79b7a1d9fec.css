@@ -1,4 +1,4 @@
-:root{--ease:cubic-bezier(.22,.61,.36,1);--ink:#0B1422;--mw:1200px;--gut:clamp(20px,5vw,56px);--nav-h:72px;--max:1240px}
+:root{--ease:cubic-bezier(.22,.61,.36,1);--ink:var(--et-c-encre,#0B1422);--mw:1200px;--gut:clamp(20px,5vw,56px);--nav-h:72px;--max:1240px}
 .pl-logo{width:96px;height:96px;border-radius:22px;display:grid;place-items:center;padding:14px;background:linear-gradient(145deg,rgba(46,134,222,.16),rgba(217,168,79,.12));border:1px solid rgba(217,168,79,.28);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);animation:plPulse 2.4s var(--ease) infinite}
 /* lien actif nav (scroll-spy) */
 .nav-links a.active{color:var(--et-white,#fff)}
@@ -133,7 +133,7 @@
 }@media(prefers-reduced-motion:reduce){#aurora::after{animation:none;opacity:0}.pl-logo{animation:none}.pl-logo::after{animation:none;opacity:0}}.nav-search svg{transition:transform .3s var(--ease)}.nav-search:hover svg{transform:rotate(-12deg) scale(1.08)}.nav-search:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold-l) 16%,transparent)}.nav-cta .btn-p{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}.nav-cta .btn-p svg{transition:transform .3s var(--ease)}.nav-cta .btn-p:hover svg{transform:scale(1.12)}@media(prefers-reduced-motion:reduce){.nav-search svg,.nav-cta .btn-p svg{transition:none}.nav-search:hover svg,.nav-cta .btn-p:hover svg{transform:none}}
 .cmdk-panel{animation:ckIn .2s cubic-bezier(.2,.7,.2,1)}
 @keyframes ckIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
-.ck-k{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;padding:0 5px;margin-right:3px;border:1px solid var(--hair);border-radius:5px;background:rgba(255,255,255,.04);font-size:.75rem;color:#C4D0E2}
+.ck-k{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;padding:0 5px;margin-right:3px;border:1px solid var(--hair);border-radius:5px;background:rgba(255,255,255,.04);font-size:.75rem;color:var(--et-c-perle,#CBD5E3)}
 .cmdk-group{font-family:var(--fm);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#8EA0BC;padding:12px 14px 5px}
 .cmdk-item{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:11px;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s}
 .cmdk-item .ci-ic{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(90,167,240,.10);color:var(--blue-l)}

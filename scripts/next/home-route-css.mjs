@@ -1,0 +1,153 @@
+// Strict static Home route partition. Keep all original stylesheets for other
+// routes and never defer or reorder styles. Only remove selectors requiring a
+// page-specific class/id from a reviewed namespace, absent from the actual HTML
+// elements and inline scripts of both Home documents AND every shipped JS/JSON. Contextual
+// or functional selectors, escapes, nested rules, keyframes and all ambiguous
+// selectors stay. A positive proof of absence is required; no coverage-only purge.
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Parser } from 'htmlparser2';
+import postcss from 'postcss';
+import { minifyCss } from './harden.mjs';
+import { digest } from './fingerprint.mjs';
+
+export const HOME_ROUTE_MANIFEST = '.generated/home-route-css.json';
+export const GROUPS = [
+  ['bundle_head_b2.css','bundle_core_a1.css'],
+  ['x_917896c622c8.css'],
+  ['nav_a.css'],
+  ['premium-chrome.css','clarity-20261005.css'],
+  ['home-2026.css'],
+  ['immersif-2026.css']
+];
+export const homeRouteName = group => 'home-route-' + group[0];
+const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-)/;
+const explicit = new Set('bcrumb rootland subland cmpt secc slac docl dc-zo pe-lead pe-c pe-st pet pe-n pe-cap hero-halo foot-news foot-pole foot-poles pn-intro equipes-accueil flip2 coeurs eq-list ttf-card biz-card oeco-card sb-card ec-tier ec-tiers svc-head fn-form projet-phare aller-plus-loin home-publications commercial-scope mod-service-fields prod-grid client-grid sites-grid tech-future-grid besoin-client'.split(' '));
+const eligible = name => family.test(name) || explicit.has(name);
+const tokens = text => text.match(/[\w-]+/g) || [];
+function addTokens(set, text) { for (const t of tokens(text)) set.add(t); }
+function addDynamicPrefixes(set,text) {
+  for(const m of text.matchAll(/["']([A-Za-z_][\w-]*-)["']|`([A-Za-z_][\w-]*-)\$\{/g))set.add(m[1]||m[2]);
+}
+function homeTokens(text,live,dynamic) {
+  let style=false,script=false;
+  const parser=new Parser({
+    onopentag(tag,a){if(tag==='style')style=true;if(tag==='script')script=true;
+      for(const value of Object.values(a))addTokens(live,value||'');},
+    ontext(value){if(!style){addTokens(live,value);if(script)addDynamicPrefixes(dynamic,value)}},
+    onclosetag(tag){if(tag==='style')style=false;if(tag==='script')script=false;}
+  });parser.end(text);
+}
+function pageNames(text, names) {
+  const parser = new Parser({onopentag(_tag,a) {
+    for (const token of (a.class || '').split(/\s+/)) if (eligible(token)) names.add(token);
+    if (a.id && eligible(a.id)) names.add(a.id);
+  }});
+  parser.end(text);
+}
+async function* walk(dir) {
+  for (const e of await readdir(dir,{withFileTypes:true})) {
+    const path=join(dir,e.name);
+    if(e.isDirectory()){if(e.name!=='_next')yield* walk(path)}
+    else yield path;
+  }
+}
+// Check exact token and any explicitly present dynamic namespace prefix.
+const present = (name, live, dynamic) => live.has(name) ||
+  [...name.matchAll(/-/g)].some(m => dynamic.has(name.slice(0,m.index+1)));
+export function pruneHomeCSS(text, absent) {
+  const root=postcss.parse(text), removed=[];
+  root.walkRules(rule => {
+    for(let p=rule.parent;p;p=p.parent) if(p.type==='rule'||(p.type==='atrule'&&/keyframes/i.test(p.name)))return;
+    const selectors=rule.selectors;
+    if(!selectors?.length)return;
+    const keep=[];
+    for(const selector of selectors) {
+      // Functional and attribute selectors, nested syntax and escaped tokens
+      // are not analyzed. A simple mandatory class/id must prove absence.
+      const proof=!/[\\&()[\]]/.test(selector) && [...selector.matchAll(/[.#]([A-Za-z_][\w-]*)/g)].find(m=>absent.has(m[1]));
+      if(proof)removed.push({selector,token:proof[1]});
+      else keep.push(selector);
+    }
+    if(keep.length===selectors.length)return;
+    if(keep.length===0)rule.remove();
+    else rule.selectors=keep;
+  });
+  return {css:minifyCss(root.toString()),removed};
+}
+export async function compileHomeRouteCss(root) {
+  const pages=[join(root,'index.html'),join(root,'index-en.html')];
+  const home=(await Promise.all(pages.map(p=>readFile(p,'utf8')))).join('\n');
+  if(!home.includes('data-et-signature="2027"')) return null;
+  const live=new Set(), dynamic=new Set(), seenElsewhere=new Set();
+  homeTokens(home,live,dynamic);
+  for await(const p of walk(root)) {
+    if(/\.(?:js|mjs|json)$/.test(p)){const text=await readFile(p,'utf8');addTokens(live,text);if(!p.endsWith('.json'))addDynamicPrefixes(dynamic,text);}
+    else if(p.endsWith('.html')&&!pages.includes(p)) pageNames(await readFile(p,'utf8'),seenElsewhere);
+  }
+  // The families are reviewed route/component namespaces; include dead
+  // selectors from those namespaces even if no current page uses them.
+  for(const name of GROUPS.flat()){
+    const css=await readFile(join(root,'assets/chrome',name),'utf8');
+    for(const m of css.matchAll(/[.#]([A-Za-z_][\w-]*)/g))if(eligible(m[1]))seenElsewhere.add(m[1]);
+  }
+  const absent=new Set([...seenElsewhere].filter(t=>!present(t,live,dynamic)));
+  const info={order:GROUPS.map(homeRouteName),groups:[],absent:[...absent].sort()};
+  for(const group of GROUPS) {
+    const parts=[],sources=[];
+    for(const name of group) {
+      const original=minifyCss(await readFile(join(root,'assets/chrome',name),'utf8'));
+      if(/@(?:import|charset|namespace)\b/i.test(original))throw Error('Unsafe CSS grouping: '+name);
+      const {css,removed}=pruneHomeCSS(original,absent);
+      parts.push(css);sources.push({name,originalHash:digest(original),originalBytes:Buffer.byteLength(original),prunedBytes:Buffer.byteLength(css),removed});
+    }
+    const name=homeRouteName(group),css=minifyCss(parts.join('\n'));
+    await writeFile(join(root,'assets/chrome',name),css);
+    info.groups.push({name,hash:digest(css),bytes:Buffer.byteLength(css),sources});
+  }
+  await writeFile(HOME_ROUTE_MANIFEST,JSON.stringify(info,null,2)+'\n');
+  console.log('Home route CSS: '+info.groups.reduce((n,g)=>n+g.sources.reduce((m,s)=>m+s.removed.length,0),0)+' absent selectors removed, '+GROUPS.length+' blocking groups.');
+  return info;
+}
+export function partitionHomeLinks(html,versions) {
+  if(!html.includes('data-et-home-css-inline=')||html.includes('data-et-home-route-css='))return html;
+  let manifest;try{manifest=JSON.parse(readFileSync(HOME_ROUTE_MANIFEST,'utf8'));}catch{return html;}
+  const end=html.indexOf('</head>'), links=[...html.slice(0,end).matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g)];
+  const nameOf=u=>u.split('?')[0].split('/').pop();
+  if(links.map(m=>nameOf(m[1])).join(',')!==GROUPS.flat().join(',')||manifest.order.join(',')!==GROUPS.map(homeRouteName).join(',')) return html;
+  const edits=[];
+  for(const group of GROUPS) {
+    const matches=links.filter(m=>group.includes(nameOf(m[1]))),name=homeRouteName(group);
+    const meta=manifest.groups.find(g=>g.name===name);
+    if(matches.length!==group.length||!meta||versions[name]!==meta.hash||meta.sources.some(s=>versions[s.name]!==s.originalHash))return html;
+    if(matches.slice(1).some((m,i)=>html.slice(matches[i].index+matches[i][0].length,m.index).trim()||/\bid=|\bmedia=/.test(m[0])))return html;
+    const first=matches[0], last=matches.at(-1);
+    edits.push({start:first.index,end:last.index+last[0].length,text:first[0].replace(/href="[^"]+"/,'data-et-home-route-css="'+group.join(',')+'" href="/assets/chrome/'+name+'?v='+versions[name]+'"')});
+  }
+  for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
+  return html;
+}
+export async function verifyHomeRouteCss(root,versions) {
+  const info=JSON.parse(await readFile(HOME_ROUTE_MANIFEST,'utf8'));
+  const absent=new Set(info.absent), live=new Set(),dynamic=new Set();
+  for(const page of ['index.html','index-en.html'])homeTokens(await readFile(join(root,page),'utf8'),live,dynamic);
+  // The exported home is the final authority before accepting any removal.
+  // Every proof must still be absent in its body and scripts; generated style
+  // mapping and CSS URLs do not create class/id tokens.
+  for await(const p of walk(root))if(/\.(?:js|mjs|json)$/.test(p)){const text=await readFile(p,'utf8');addTokens(live,text);if(!p.endsWith('.json'))addDynamicPrefixes(dynamic,text);}
+  for(const g of info.groups) {
+    const parts=[];
+    for(const s of g.sources) {
+      const original=await readFile(join(root,'assets/chrome',s.name),'utf8');
+      if(digest(original)!==s.originalHash)throw Error('Source CSS changed: '+s.name);
+      const actual=pruneHomeCSS(original,absent);
+      if(JSON.stringify(actual.removed)!==JSON.stringify(s.removed))throw Error('Nondeterministic partition: '+s.name);
+      if(actual.removed.some(x=>present(x.token,live,dynamic)))throw Error('Removed selector can match Home: '+s.name+' '+actual.removed.find(x=>present(x.token,live,dynamic)).token);
+      parts.push(actual.css);
+    }
+    const css=minifyCss(parts.join('\n')), file=await readFile(join(root,'assets/chrome',g.name),'utf8');
+    if(css!==file||digest(file)!==versions[g.name]||digest(file)!==g.hash)throw Error('Partition integrity '+g.name);
+  }
+  return info;
+}

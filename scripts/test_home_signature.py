@@ -98,18 +98,17 @@ class SignatureTest(unittest.TestCase):
                     digest=hashlib.sha256(signature.read_bytes()).hexdigest()[:12]
                     inline=re.findall(r'<style id="et-home-signature" data-et-home-css-inline="([a-f0-9]{12})">([\s\S]*?)</style>',text)
                     self.assertEqual(inline, [(digest, css)])
-                    hrefs=[a.get("href") or a.get("data-h") for a in home.stylesheets]
-                    selected=[a for a in home.stylesheets if "data-et-defer" in a]
-                    self.assertEqual([a["data-h"].split("?")[0].rsplit("/",1)[-1] for a in selected],["bundle_head_b2.css","bundle_core_a1.css","premium-chrome.css"])
-                    self.assertTrue(all(a.get("media")=="not all" and "href" not in a for a in selected))
-                    self.assertEqual(text.count('id="et-defer-css"'),1)
-                    self.assertEqual(len(hrefs), 8)
-                    self.assertEqual(len(set(hrefs)), 8)
+                    hrefs=[a["href"] for a in home.stylesheets]
+                    groups=['bundle_head_b2.css,bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css']
+                    self.assertEqual([a.get('data-et-home-route-css') for a in home.stylesheets],groups)
+                    self.assertEqual(len(hrefs), 6)
+                    self.assertEqual(len(set(hrefs)), 6)
+                    self.assertTrue(all(h.startswith('/assets/chrome/home-route-') for h in hrefs))
                     self.assertNotIn("home-signature-2027.css?v=", text)
                     self.assertLess(text.index('<meta charset="utf-8"'),1024)
                     self.assertLess(text.index("<head>"),text.index("<style"))
                     self.assertLess(hint_at,text.index("<style"))
-                    self.assertLess(text.split('</head>',1)[0].rindex('rel="stylesheet"'),text.index('data-et-home-css-inline'))
+                    self.assertLess(text.rindex('rel="stylesheet"'),text.index('data-et-home-css-inline'))
                 for srcset in (source["srcset"], home.images[0]["srcset"]):
                     for candidate in srcset.split(","):
                         self.assertTrue((ROOT / candidate.strip().split()[0].lstrip("/")).is_file(), candidate)

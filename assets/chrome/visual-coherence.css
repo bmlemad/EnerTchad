@@ -16,11 +16,11 @@
   [data-et-visual-coherence="brand"] .pp-figs {margin-top:28px!important}
   [data-et-visual-coherence="brand"] .pp-figs b {font-size:32px!important}
   [data-et-visual-coherence="clients"] .ec-hero {padding-block:48px!important}
-  html.et-plight [data-et-visual-coherence="clients"] .ec-hero {background:#f4f6f8!important}
+  html.et-plight [data-et-visual-coherence="clients"] .ec-hero {background:var(--et-c-brume,#F5F7FA)!important}
   html.et-plight [data-et-visual-coherence] #nav {background:rgba(255,255,255,.96)!important}
   [data-et-visual-coherence="clients"] .ec-offer-path {display:flex;flex-direction:column}
   [data-et-visual-coherence="clients"] .ec-offer-path .ec-offer {flex:1}
-  html.et-plight [data-et-visual-coherence="clients"] {--ec-bg:#f4f6f8;--ec-card:#fff}
+  html.et-plight [data-et-visual-coherence="clients"] {--ec-bg:var(--et-c-brume,#F5F7FA);--ec-card:var(--et-c-blanc,#FFFFFF)}
   @media(min-width:901px) {
     [data-et-visual-coherence="clients"] .et-al-bar {height:80px!important;min-height:80px!important;padding-block:8px!important;box-sizing:border-box!important}
     [data-et-visual-coherence="clients"] .et-al-links {border-radius:8px!important;box-shadow:none!important}

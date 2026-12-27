@@ -1,5 +1,5 @@
 /* Regles et-plight/et-jlight extraites de bundle_core_a1.css - pages sans le bundle complet. */
-html.et-jlight { --bg: #FAF7F1; --bg2: var(--et-white,#FFFFFF); --ink: #1A2330; --mut: rgba(26,35,48,.64); --hair: var(--et-hair-ink,rgba(26,35,48,.16)); --gold: #8A6A1E; --gold-l: #7A5C14; --blue-l: #155FA8; }
+html.et-jlight { --bg: var(--et-c-creme,#FAF7F1); --bg2: var(--et-white,#FFFFFF); --ink: var(--et-c-encre-ardoise,#1A2330); --mut: rgba(26,35,48,.64); --hair: var(--et-hair-ink,rgba(26,35,48,.16)); --gold: #8A6A1E; --gold-l: var(--et-c-bronze,#7A5A12); --blue-l: var(--et-c-bleu,#155FA8); }
 html.et-jlight body { background: var(--bg) !important; color: var(--ink) !important; }
 html.et-jlight body::before, html.et-jlight body::after { display: none; }
 html.et-jlight #jlightBtn { border-color: rgba(26, 35, 48, 0.3); }
@@ -151,7 +151,7 @@ html.et-jlight .jtop, html.et-plight .jtop { background: linear-gradient(rgba(8,
 html.et-plight footer:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight footer:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .jfoot:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  background:linear-gradient(180deg,#F7F3EC 0%,#EFE9DE 100%)!important;
+  background:linear-gradient(180deg,var(--et-c-creme,#FAF7F1) 0%,#EFE9DE 100%)!important;
   background-color:#F3EEE5!important;
   color:var(--et-c-ardoise,#2A3648)!important;
   border-top:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
@@ -255,7 +255,7 @@ html.et-jlight footer .brand-mk{
   box-shadow:0 4px 16px rgba(26,35,48,.22),inset 0 1px 0 rgba(255,255,255,.08)!important}
 html.et-plight footer .brand-tx .s,
 html.et-jlight footer .brand-tx .s{
-  background:linear-gradient(110deg,#12558F,#7A5C14)!important;
+  background:linear-gradient(110deg,#12558F,var(--et-c-bronze,#7A5A12))!important;
   -webkit-background-clip:text;background-clip:text!important;
   -webkit-text-fill-color:transparent}
 html.et-plight footer .brand-tx small:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
@@ -309,7 +309,7 @@ html.et-jlight .nav .brand-tx:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   color:var(--et-c-encre-profonde,#10161F)!important;text-shadow:none}
 html.et-plight .nav .brand-tx .s,
 html.et-jlight .nav .brand-tx .s{
-  background:linear-gradient(110deg,#12558F,#7A5C14)!important;
+  background:linear-gradient(110deg,#12558F,var(--et-c-bronze,#7A5A12))!important;
   -webkit-background-clip:text;background-clip:text!important;
   -webkit-text-fill-color:transparent}
 html.et-plight .nav .brand-tx small:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
@@ -414,7 +414,7 @@ html.et-plight #nav .nav-links:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nav-links:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   /* Panneau modal : fond plein. A .985 le titre blanc du hero transparaissait
      en filigrane derriere les libelles du tiroir. */
-  background:linear-gradient(180deg,var(--et-c-creme,#FAF7F1),#F3EFE7)!important;
+  background:linear-gradient(180deg,var(--et-c-creme,#FAF7F1),var(--et-c-creme,#FAF7F1))!important;
   -webkit-backdrop-filter:blur(24px) saturate(155%);
   backdrop-filter:blur(24px) saturate(155%)!important;
   box-shadow:0 34px 70px -22px rgba(26,35,48,.28)!important;
@@ -1046,7 +1046,7 @@ html:is(.et-plight,.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-
    litteralement invisible. En theme clair les chiffres reprennent une encre pleine. */
 html:is(.et-plight,.et-jlight) .bx233{
   background-image:none;-webkit-background-clip:border-box;background-clip:border-box;
-  color:#7A570E;-webkit-text-fill-color:#7A570E}
+  color:var(--et-c-bronze,#7A5A12);-webkit-text-fill-color:var(--et-c-bronze,#7A5A12)}
 
 /* 239.6 — Renforcements poses dans une bande sombre. La regle generale du theme clair
    (b,strong,h1,h2,h3 en #10161F) frappait aussi le texte des bandeaux restes nuit :
@@ -1080,7 +1080,7 @@ html:not(.et-plight):not(.et-jlight) .sk{color:#9CC7F6;text-shadow:0 1px 2px rgb
   backdrop-filter:blur(10px) saturate(1.2) brightness(.42)}
 #chantiers-nav .cn-lbl{color:#DCE6F4;-webkit-text-fill-color:#DCE6F4;
   text-shadow:0 1px 2px rgba(4,8,16,.95),0 0 10px rgba(4,8,16,.8)}
-#chantiers-nav a{color:#F2F6FC;-webkit-text-fill-color:#F2F6FC;
+#chantiers-nav a{color:var(--et-c-brume,#F5F7FA);-webkit-text-fill-color:var(--et-c-brume,#F5F7FA);
   text-shadow:0 1px 2px rgba(4,8,16,.9)}
 
 /* 239.10 — Le lien du chapeau de la FAQ, or fonce sur une texture de sable : 1,10 avant
@@ -1118,7 +1118,7 @@ html:not(.et-plight):not(.et-jlight) .esg-note a,
 html:not(.et-plight):not(.et-jlight) .epw a{color:#9CC7F6}
 
 /* 241.5 — intitules des cartes ESG en theme sombre (3,82) */
-html:not(.et-plight):not(.et-jlight) .esg-card .k{color:#A7B4C8}
+html:not(.et-plight):not(.et-jlight) .esg-card .k{color:var(--et-c-gris-clair,#A9B4C4)}
 
 /* 241.6 — vert des etiquettes de norme en theme sombre (3,70) */
 html:not(.et-plight):not(.et-jlight) .tag b{color:#8FE9C4}
@@ -1145,21 +1145,21 @@ html:not(.et-plight):not(.et-jlight) :is(.pmore-k,.share-k,caption,.esg-sub){col
 /* 241.11 — derniers ecarts de la bande, releves un a un : lien d'alerte des carrieres,
    sous-titre HSE, liens bleus de paragraphe et vert des etiquettes, tous entre 3,89 et
    4,29 — sous le seuil pour du petit texte, jamais illisibles. */
-html:is(.et-plight,.et-jlight) .b111-note a{color:#4F3A08}
-html:not(.et-plight):not(.et-jlight) .esg-hse .esg-sub{color:#C6D2E4}
+html:is(.et-plight,.et-jlight) .b111-note a{color:var(--et-c-bronze-fonce,#4C380B)}
+html:not(.et-plight):not(.et-jlight) .esg-hse .esg-sub{color:var(--et-c-perle,#CBD5E3)}
 html:not(.et-plight):not(.et-jlight) main p a:not(#_):not(#__):not(#___){color:#9CC7F6!important}
 html:not(.et-plight):not(.et-jlight) .tag b{color:#B4F2D8}
 
 /* 241.12 — deux reliquats qui resistaient a une specificite de trois : le lien d'alerte
    des carrieres, servi par une regle de page, et les mentions en petit du theme clair. */
-html:is(.et-plight,.et-jlight) .b111-note a{color:#4F3A08}
+html:is(.et-plight,.et-jlight) .b111-note a{color:var(--et-c-bronze-fonce,#4C380B)}
 html:is(.et-plight,.et-jlight) small:not(#_):not(#__):not(#___):not(#____){color:#454F62!important}
 
 /* 247 — signature de la barre en sombre : #A8B4C7 (voir feuille commune). */
-html:not(.et-plight):not(.et-jlight) .brand-tx small:not(#_):not(#__):not(#___) { color: #A8B4C7 !important; }
+html:not(.et-plight):not(.et-jlight) .brand-tx small:not(#_):not(#__):not(#___) { color: var(--et-c-gris-clair,#A9B4C4) !important; }
 
 /* Ch257 - anneau de focus par defaut, specificite nulle */
-:where(a,button,[role="button"],[tabindex],select,summary):focus-visible{outline:2px solid var(--etfv,var(--et-gold-brand,#E8C36A));outline-offset:2px}html.et-plight{--etfv:#74570B}html.et-jlight{--etfv:#74570B}
+:where(a,button,[role="button"],[tabindex],select,summary):focus-visible{outline:2px solid var(--etfv,var(--et-gold-brand,#E8C36A));outline-offset:2px}html.et-plight{--etfv:var(--et-c-bronze,#7A5A12)}html.et-jlight{--etfv:var(--et-c-bronze,#7A5A12)}
 
 /* Ch321 (theme clair) - le pied de page aplatit TOUS ses liens en !important
    (regle "html.et-plight footer a" heritee), ce qui defait aussi le souligne
@@ -1259,7 +1259,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
    style en ligne dans le gabarit). Pastille decorative : memes valeurs dans
    les deux themes. */
 footer .foot-pole[href^="/amont"],footer .foot-pole[href^="/pole-amont"]{--pc:var(--et-gold-brand,#E8C36A)}
-footer .foot-pole[href^="/intermediaire"],footer .foot-pole[href^="/pole-intermediaire"]{--pc:#5AA7F0}
+footer .foot-pole[href^="/intermediaire"],footer .foot-pole[href^="/pole-intermediaire"]{--pc:var(--et-c-bleu-clair,#5AA7F0)}
 footer .foot-pole[href^="/aval"],footer .foot-pole[href^="/pole-aval"]{--pc:#F09A4A}
 footer .foot-pole[href^="/petrochimie"],footer .foot-pole[href^="/pole-enerchimie"]{--pc:#D177B4}
 footer .foot-pole[href^="/transition-energetique"],footer .foot-pole[href^="/pole-greentech"]{--pc:#34D399}

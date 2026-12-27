@@ -177,7 +177,7 @@ def run(browser, route, width, theme, motion, kind):
                   const hints=[...document.querySelectorAll('head link[data-et-home-css-preload]')];
                   const sheets=[...document.querySelectorAll('head link[rel="stylesheet"]')];
                   const inline=document.querySelector('head style[data-et-home-css-inline]');
-                  return {hints:hints.length,sheets:sheets.map(s=>s.href),deferred:sheets.filter(s=>s.hasAttribute('data-et-defer')).map(s=>new URL(s.href).pathname.split('/').pop()),inline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,ordered:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
+                  return {hints:hints.length,sheets:sheets.map(s=>s.href),groups:sheets.map(s=>s.getAttribute('data-et-home-route-css')),inline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,ordered:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
                     duplicateSignature:performance.getEntriesByType('resource').some(e=>e.name.includes('home-signature-2027.css'))};
                 }""")
                 css_inline=result['cssInline']
@@ -185,8 +185,8 @@ def run(browser, route, width, theme, motion, kind):
                 if route=='/ar':
                     assert css_inline['inline'] is None,css_inline
                 else:
-                    assert css_inline['deferred']==['bundle_head_b2.css','bundle_core_a1.css','premium-chrome.css'],css_inline
-                    assert len(css_inline['sheets'])==8 and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
+                    assert css_inline['groups']==['bundle_head_b2.css,bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css'],css_inline
+                    assert len(css_inline['sheets'])==6 and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
 
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();
