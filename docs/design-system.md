@@ -814,6 +814,17 @@ jeton : le rendu ne change pas.
 - **Contrôle** : styles calculés (taille, interligne, quatre rayons, largeur et hauteur de chaque élément et de ses
   pseudo-éléments) et position de chaque élément, main contre le lot, 323 URL en clair à 1 440 px et en sombre à 390 px.
 
+### Suite : tailles en px passées en rem (27 décembre 2026)
+
+Mesure : sur les 324 pages, la racine vaut 16 px à 390 et 1 440 px et aucune règle ne la fixe ; elle suit donc le réglage
+de taille du navigateur. Les 105 `font-size` écrits en px dans 21 feuilles de `assets/chrome/` (et leurs 181 copies dans les
+33 jeux de CSS critique, empreintes recalées) passent en rem : `var(--et-fs-N,valeur)` sur un pas de l'échelle (92), la valeur
+rem exacte sinon (10, 10,5, 11, 17, 19 et 42 px : 13). À la taille par défaut, rendu identique ; quand le lecteur agrandit le
+texte du navigateur, ces textes grandissent avec le reste (WCAG 1.4.4).
+
+- **Gardés en px** : tailles dans la propriété raccourcie `font:`, bornes px des `clamp()`, CSS écrit dans les pages et
+  attributs `style`, `design-system.css`, `modern-ui-2026.css` (chargé par aucune page).
+
 ## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
 
 L'audit du 20 décembre les présentait comme « trois noms pour la même couche ». Mesure faite, c'est faux : fusionner `verre`
