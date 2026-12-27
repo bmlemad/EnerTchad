@@ -57,6 +57,11 @@ lib = read('lib/tchadium-positioning.js')
 if re.search(r'filiale dédiée|filiale à part entière|dedicated subsidiary|subsidiary in its own right', lib):
     gaps.append('lib/tchadium-positioning.js : « filiale dédiée » aux stations')
 
+# Stratégie et index de recherche : pas de filiale dédiée aux stations (décision du DG du 27 décembre 2026).
+for path in ('strategie.html', 'strategie-en.html', 'assets/data/recherche-fr.json', 'assets/data/recherche-en.json'):
+    if re.search(r'filiale dédiée|dedicated subsidiary', read(path)):
+        gaps.append(f'{path} : « filiale dédiée » aux stations')
+
 if gaps:
     print('Modèle de distribution : écarts')
     for g in gaps:
