@@ -836,6 +836,18 @@ moins hautes) n'a pas été retenue.
   des `var()` (`var(--nav-h,77px)`) ; CSS écrit dans les pages et attributs `style` ; `design-system.css` ; `modern-ui-2026.css`.
 - Une échelle de jetons d'espacement (`--et-sp-*`) reste à décider : l'écrire partout en `var()` alourdirait chaque page.
 
+## Jetons d'espacement : pour le CSS nouveau (27 décembre 2026, choix du DG : « Jetons pour le neuf »)
+
+Échelle `--et-sp-N` (valeur en px) définie dans le bloc des jetons de `assets/chrome/premium-chrome.css`, à côté de
+`--et-c-*` et `--et-fs-*` : 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48 et 64 px.
+
+- **Règle** : tout `margin`, `padding` ou `gap` nouveau s'écrit avec ces jetons (`padding:var(--et-sp-16) var(--et-sp-24)`).
+- **L'existant n'est pas réécrit** : l'écrire partout en jetons coûterait 2 à 6 Ko de CSS de plus par page (3,9 Ko en
+  médiane) et 43 Ko dans les feuilles partagées, sans changement visible.
+- **Garde-fou** : `qa/spacing-tokens.spec.js` vérifie l'échelle et plafonne à 2 051 (mesure du 27 décembre) le nombre
+  d'espacements écrits en px (3 à 64 px, hors `var()`) dans les 37 feuilles partagées que chargent 12 pages représentatives.
+  Le plafond se baisse quand un lot remplace des valeurs par des jetons ; il ne se relève pas.
+
 ## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
 
 L'audit du 20 décembre les présentait comme « trois noms pour la même couche ». Mesure faite, c'est faux : fusionner `verre`
