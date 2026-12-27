@@ -99,11 +99,19 @@ class SignatureTest(unittest.TestCase):
                     inline=re.findall(r'<style id="et-home-signature" data-et-home-css-inline="([a-f0-9]{12})">([\s\S]*?)</style>',text)
                     self.assertEqual(inline, [(digest, css)])
                     hrefs=[a["href"] for a in home.stylesheets]
-                    groups=['bundle_head_b2.css,bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css']
+                    groups=['bundle_head_b2.css','bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css,clarity-20261005.css']
                     self.assertEqual([a.get('data-et-home-route-css') for a in home.stylesheets],groups)
-                    self.assertEqual(len(hrefs), 6)
-                    self.assertEqual(len(set(hrefs)), 6)
+                    self.assertEqual(len(hrefs), 5)
+                    self.assertEqual(len(set(hrefs)), 5)
                     self.assertTrue(all(h.startswith('/assets/chrome/home-route-') for h in hrefs))
+                    for name in ('home-2026.css','immersif-2026.css'):
+                        content=(ROOT/'assets/chrome'/('home-route-'+name)).read_text()
+                        h=hashlib.sha256(content.encode()).hexdigest()[:12]
+                        tag=f'<style id="{name[:-4]}" data-et-home-route-css="{name}" data-et-home-route-inline="{h}">{content}</style>'
+                        self.assertEqual(text.count(tag),1)
+                        self.assertNotIn('home-route-'+name+'?v=',text)
+                        self.assertLess(text.rindex('rel="stylesheet"'), text.index(tag))
+                        self.assertLess(text.index(tag),text.index('data-et-home-css-inline'))
                     self.assertNotIn("home-signature-2027.css?v=", text)
                     self.assertLess(text.index('<meta charset="utf-8"'),1024)
                     self.assertLess(text.index("<head>"),text.index("<style"))

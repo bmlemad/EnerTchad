@@ -21,14 +21,20 @@ with sync_playwright() as pw:
         collect(browser, BASE, route, acc)
         css = emit(acc)
         order=partition['order']
-        assert all(name in css for name in order), (lang, list(css), order)
+        external=[g['name'] for g in partition['groups'] if g['delivery']=='link']
+        assert all(name in css for name in external), (lang, list(css), external)
+        # Inline groups already contain exact CSS and have independently been
+        # verified against the browser's applied styles and file fingerprints.
+        for g in partition['groups']:
+            if g['delivery']=='inline':
+                css[g['name']]=Path('out/assets/chrome',g['name']).read_text()
         for g in partition['groups']:
             assert fingerprints[g['name']] == g['hash'], (lang,g['name'])
         proposal = dict(original)
         proposal['order']=order
         proposal['sheets'] = {name: {'v':fingerprints[name],'css':css[name]} for name in order}
         proposal['delivery'] = 'blocking-route-partition'
-        proposal['groups'] = {g['name']:[s['name'] for s in g['sources']] for g in partition['groups']}
+        proposal['groups'] = {g['name']:{'sources':[s['name'] for s in g['sources']],'delivery':g['delivery']} for g in partition['groups']}
         proposal['source'] = 'scripts/critical/reextract_home.py, CDP loopback, 360×800 / 412×915 / 1440×900, clair/sombre'
         (OUT/path.name).write_text(json.dumps(proposal, ensure_ascii=False)+'\n')
         print(lang, 'critical sheets re-extracted:',len(proposal['sheets']), flush=True)

@@ -52,8 +52,12 @@ def blocking_contract(html, expected, groups):
     inline_ok = len(inline)==1 and inline[0][0]==fp['home-signature-2027.css'] and inline[0][1]==open(os.path.join(ROOT,'out/assets/chrome/home-signature-2027.css'),encoding='utf-8').read()
     ordered = inline_ok and html.index('id="et-bg-hero-preload"') < html.index('<style') and html.index('data-et-home-css-inline') > html.rindex('rel="stylesheet"')
     partition = [a.get('data-et-home-route-css') for a in parser.links]
-    grouped = [','.join(s['name'] for s in g['sources']) for g in groups]
-    return actual == expected and partition == grouped and active and not residual and not parser.preloads and inline_ok and ordered, actual
+    grouped = [','.join(s['name'] for s in g['sources']) for g in groups if g['delivery']=='link']
+    inline_groups = [g for g in groups if g['delivery']=='inline']
+    bodies = re.findall(r'<style id="([\w-]+)" data-et-home-route-css="([^"]+)" data-et-home-route-inline="([a-f0-9]{12})">([\s\S]*?)</style>',html)
+    expected_bodies=[(g['sources'][0]['name'][:-4],g['sources'][0]['name'],g['hash'],open(os.path.join(ROOT,'out/assets/chrome',g['name']),encoding='utf-8').read()) for g in inline_groups]
+    route_inline_ok=bodies==expected_bodies and len(bodies)==2 and all(html.rindex('rel="stylesheet"')<html.index('data-et-home-route-inline="'+g['hash']+'"')<html.index('data-et-home-css-inline') for g in inline_groups)
+    return route_inline_ok and actual == expected and partition == grouped and active and not residual and not parser.preloads and inline_ok and ordered, actual
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,7 +65,7 @@ src = open(os.path.join(ROOT, 'scripts/next/critical.mjs'), encoding='utf-8').re
 files = re.findall(r"'(scripts/critical/[^']+\.json)'", src.split('CRITICAL_FILES')[1].split(';')[0])
 fp = json.load(open(os.path.join(ROOT, '.generated/fingerprints.json'), encoding='utf-8'))
 home_partition = json.load(open(os.path.join(ROOT,'.generated/home-route-css.json'),encoding='utf-8'))
-assert len(home_partition['groups']) == 6
+assert len(home_partition['groups']) == 7
 BLOCK = re.compile(r'\{([^{}]*)\}')
 published, rules = {}, 0
 errors, pages, blocking_pages = [], 0, 0
@@ -103,7 +107,7 @@ for f in files:
             if f not in ('scripts/critical/home-fr.json', 'scripts/critical/home-en.json') or page not in ('index.html', 'index-en.html'):
                 errors.append(f'{f} : {page} variante bloquante non autorisée')
             assert [source['name'] for g in home_partition['groups'] for source in g['sources']]==s['order']
-            expected = [f'/assets/chrome/{g["name"]}?v={g["hash"]}' for g in home_partition['groups']]
+            expected = [f'/assets/chrome/{g["name"]}?v={g["hash"]}' for g in home_partition['groups'] if g['delivery']=='link']
             # Signature 2027 : la nouvelle feuille propre à l'accueil doit être
             # bloquante, unique, versionnée, et appliquée en dernier (intégrée exactement).
             signature = 'home-signature-2027.css'

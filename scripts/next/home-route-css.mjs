@@ -15,7 +15,7 @@ import { digest } from './fingerprint.mjs';
 
 export const HOME_ROUTE_MANIFEST = '.generated/home-route-css.json';
 export const GROUPS = [
-  ['bundle_head_b2.css','bundle_core_a1.css'],
+  ['bundle_head_b2.css'],['bundle_core_a1.css'],
   ['x_917896c622c8.css'],
   ['nav_a.css'],
   ['premium-chrome.css','clarity-20261005.css'],
@@ -23,6 +23,7 @@ export const GROUPS = [
   ['immersif-2026.css']
 ];
 export const homeRouteName = group => 'home-route-' + group[0];
+const inlineGroup = new Set(['home-route-home-2026.css','home-route-immersif-2026.css']);
 const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|pp-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-|fl-|tool-|seg-topics(?:-|$)|mod-filters(?:-|$)|mod-status(?:-|$)|chantiers-nav(?:-|$)|inline-voie-link|inline-gold-badge|map-(?:info|stat|stage|grid)|im-(?:scene|glass|status-fait))/;
 const explicit = new Set('bcrumb rootland subland cmpt secc slac docl dc-zo pe-lead pe-c pe-st pet pe-n pe-cap hero-halo foot-news foot-pole foot-poles pn-intro equipes-accueil flip2 coeurs eq-list ttf-card biz-card oeco-card sb-card ec-tier ec-tiers svc-head fn-form projet-phare aller-plus-loin home-publications commercial-scope mod-service-fields prod-grid client-grid sites-grid tech-future-grid besoin-client'.split(' '));
 const eligible = name => family.test(name) || explicit.has(name);
@@ -123,7 +124,7 @@ export async function compileHomeRouteCss(root) {
     }
     const name=homeRouteName(group),css=minifyCss(parts.join('\n'));
     await writeFile(join(root,'assets/chrome',name),css);
-    info.groups.push({name,hash:digest(css),bytes:Buffer.byteLength(css),sources});
+    info.groups.push({name,hash:digest(css),bytes:Buffer.byteLength(css),delivery:inlineGroup.has(name)?'inline':'link',sources});
   }
   await writeFile(HOME_ROUTE_MANIFEST,JSON.stringify(info,null,2)+'\n');
   console.log('Home route CSS: '+info.groups.reduce((n,g)=>n+g.sources.reduce((m,s)=>m+s.removed.length,0),0)+' absent selectors removed, '+GROUPS.length+' blocking groups.');
@@ -142,7 +143,17 @@ export function partitionHomeLinks(html,versions) {
     if(matches.length!==group.length||!meta||versions[name]!==meta.hash||meta.sources.some(s=>versions[s.name]!==s.originalHash))return html;
     if(matches.slice(1).some((m,i)=>html.slice(matches[i].index+matches[i][0].length,m.index).trim()||/\bid=|\bmedia=/.test(m[0])))return html;
     const first=matches[0], last=matches.at(-1);
-    edits.push({start:first.index,end:last.index+last[0].length,text:first[0].replace(/href="[^"]+"/,'data-et-home-route-css="'+group.join(',')+'" href="/assets/chrome/'+name+'?v='+versions[name]+'"')});
+    let replacement=first[0].replace(/href="[^"]+"/,'data-et-home-route-css="'+group.join(',')+'" href="/assets/chrome/'+name+'?v='+versions[name]+'"');
+    // Exact inline replacement of the two small final groups. Their content
+    // cannot contain URLs (including fragments), import or style escapes.
+    // Keep the original ID and position; every other group stays external.
+    if(inlineGroup.has(name)) {
+      const id=first[0].match(/\bid="([\w-]+)"/)?.[1];
+      const css=readFileSync('out/assets/chrome/'+name,'utf8');
+      if(group.length!==1||!id||meta.delivery!=='inline'||digest(css)!==meta.hash||/url\s*\(|@(?:import|namespace|charset)\b|<\/?style\b/i.test(css))return html;
+      replacement='<style id="'+id+'" data-et-home-route-css="'+group[0]+'" data-et-home-route-inline="'+meta.hash+'">'+css+'</style>';
+    }
+    edits.push({start:first.index,end:last.index+last[0].length,text:replacement});
   }
   for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
   return html;
@@ -167,6 +178,14 @@ export async function verifyHomeRouteCss(root,versions) {
     }
     const css=minifyCss(parts.join('\n')), file=await readFile(join(root,'assets/chrome',g.name),'utf8');
     if(css!==file||digest(file)!==versions[g.name]||digest(file)!==g.hash)throw Error('Partition integrity '+g.name);
+    if(inlineGroup.has(g.name)){
+      if(g.delivery!=='inline')throw Error('Inline manifest integrity '+g.name);
+      for(const page of ['index.html','index-en.html']){
+        const html=await readFile(join(root,page),'utf8');
+        const matches=[...html.matchAll(/<style\b[^>]*data-et-home-route-inline="([a-f0-9]{12})"[^>]*>([\s\S]*?)<\/style>/g)].filter(m=>m[1]===g.hash);
+        if(matches.length!==1||matches[0][2]!==file||html.includes('/assets/chrome/'+g.name+'?v='))throw Error('Inline partition integrity '+page+' '+g.name);
+      }
+    }
   }
   return info;
 }

@@ -49,15 +49,17 @@ try {
     const i=document.querySelector('img.et-hero-bg'), link=document.querySelector('#et-bg-hero-preload'), viewport=document.querySelector('meta[name="viewport"]');
     const hints=[...document.querySelectorAll('head link[data-et-home-css-preload]')];
     const sheets=[...document.querySelectorAll('head link[rel="stylesheet"]')];
+    const routeInline=[...document.querySelectorAll('head style[data-et-home-route-inline]')];
     const inline=document.querySelector('head style[data-et-home-css-inline]');
     return {width:innerWidth,dpr:devicePixelRatio,src:i.currentSrc,loading:i.loading,priority:i.fetchPriority,cssPreload:hints.length,
       cssInline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,afterSheets:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
+      routeInline:routeInline.map(s=>({group:s.dataset.etHomeRouteCss,hash:s.dataset.etHomeRouteInline,applied:!!s.sheet&&s.sheet.cssRules.length>0,ordered:sheets.every(x=>!!(x.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))&&!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING)})),
       cssStyles:sheets.map(s=>({href:s.href,group:s.getAttribute('data-et-home-route-css'),applies:!!s.sheet,timings:performance.getEntriesByName(s.href,'resource').map(e=>({bytes:e.transferSize}))})),
       viewportBeforeHint:!!(viewport.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING),
       timings:performance.getEntriesByName(i.currentSrc,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))};
    });
    const cssPass=m.cssPreload===0&&(route==='/ar'?m.cssInline===null:
-      !!m.cssInline?.applied&&m.cssInline.afterSheets&&/^[a-f0-9]{12}$/.test(m.cssInline.hash)&&m.cssStyles.length===6&&m.cssStyles.map(s=>s.group).join('|')==='bundle_head_b2.css,bundle_core_a1.css|x_917896c622c8.css|nav_a.css|premium-chrome.css,clarity-20261005.css|home-2026.css|immersif-2026.css'&&
+      !!m.cssInline?.applied&&m.cssInline.afterSheets&&/^[a-f0-9]{12}$/.test(m.cssInline.hash)&&m.cssStyles.length===5&&m.cssStyles.map(s=>s.group).join('|')==='bundle_head_b2.css|bundle_core_a1.css|x_917896c622c8.css|nav_a.css|premium-chrome.css,clarity-20261005.css'&&m.routeInline.map(s=>s.group).join('|')==='home-2026.css|immersif-2026.css'&&m.routeInline.every(s=>s.applied&&s.ordered&&/^[a-f0-9]{12}$/.test(s.hash))&&!styles.some(u=>/home-route-(?:home-2026|immersif-2026)\.css/.test(u))&&
       !styles.some(u=>u.includes('home-signature-2027.css'))&&m.cssStyles.every(s=>s.applies&&styles.filter(u=>u===s.href).length===1&&s.timings.filter(t=>t.bytes>0).length===1));
    heroPriority.push({route,...m,requests:images,cssRequests:styles,cssPass,errors,passed:cssPass&&m.width===412&&m.loading==='eager'&&m.priority==='high'&&m.viewportBeforeHint&&images.length===1&&images[0]===m.src&&!errors.length});
   } catch(e){heroPriority.push({route,requests:images,errors:[...errors,e.message],passed:false});}

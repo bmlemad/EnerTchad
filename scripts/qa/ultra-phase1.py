@@ -176,8 +176,9 @@ def run(browser, route, width, theme, motion, kind):
                 result['cssInline'] = page.evaluate("""() => {
                   const hints=[...document.querySelectorAll('head link[data-et-home-css-preload]')];
                   const sheets=[...document.querySelectorAll('head link[rel="stylesheet"]')];
+                  const routeInline=[...document.querySelectorAll('head style[data-et-home-route-inline]')];
                   const inline=document.querySelector('head style[data-et-home-css-inline]');
-                  return {hints:hints.length,sheets:sheets.map(s=>s.href),groups:sheets.map(s=>s.getAttribute('data-et-home-route-css')),inline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,ordered:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
+                  return {hints:hints.length,sheets:sheets.map(s=>s.href),groups:sheets.map(s=>s.getAttribute('data-et-home-route-css')),routeInline:routeInline.map(s=>({group:s.dataset.etHomeRouteCss,applied:!!s.sheet&&s.sheet.cssRules.length>0,hash:s.dataset.etHomeRouteInline,ordered:sheets.every(x=>!!(x.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))&&!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING)})),inline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,ordered:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
                     duplicateSignature:performance.getEntriesByType('resource').some(e=>e.name.includes('home-signature-2027.css'))};
                 }""")
                 css_inline=result['cssInline']
@@ -185,8 +186,9 @@ def run(browser, route, width, theme, motion, kind):
                 if route=='/ar':
                     assert css_inline['inline'] is None,css_inline
                 else:
-                    assert css_inline['groups']==['bundle_head_b2.css,bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css'],css_inline
-                    assert len(css_inline['sheets'])==6 and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
+                    assert css_inline['groups']==['bundle_head_b2.css','bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css,clarity-20261005.css'],css_inline
+                    assert [s['group'] for s in css_inline['routeInline']]==['home-2026.css','immersif-2026.css'] and all(s['applied'] and s['ordered'] and len(s['hash'])==12 for s in css_inline['routeInline']),css_inline
+                    assert len(css_inline['sheets'])==5 and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
 
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();
