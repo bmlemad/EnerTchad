@@ -57,6 +57,8 @@ jobs:
       - name: Check audited bilingual journeys
         run: python3 scripts/test_site_audit.py
       - run: npm run check:migration
+      - name: Verify delivered mobile quick navigation and exact CSS rule boundaries
+        run: python3 scripts/audit_mobile_quick_nav.py
       - name: Check that every critical CSS set is still applied
         run: python3 scripts/test_critical_applied.py
       - name: Check that repeated figures agree across surfaces (lot 98)
