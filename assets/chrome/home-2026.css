@@ -422,7 +422,7 @@ body.hm #tchad#tchad .tc-grid{display:grid;grid-template-columns:minmax(320px,54
 body.hm #tchad#tchad .tc-map{margin:0;position:relative;isolation:isolate;border-radius:28px;padding:20px 16px 14px;border:1px solid rgba(255,255,255,.14)}
 body.hm #tchad#tchad .tc-map::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
 body.hm #tchad#tchad .tc-svg{display:block;width:100%;height:auto}
-body.hm #tchad#tchad .tc-legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:12px}
+body.hm #tchad#tchad .tc-legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:var(--et-fs-12,.75rem)}
 body.hm #tchad#tchad .tc-legend li{display:inline-flex;align-items:center;gap:7px}
 body.hm #tchad#tchad .tc-legend li::before{content:"";width:12px;height:12px;border-radius:50%}
 body.hm #tchad#tchad .tc-legend .tc-k0::before{background:rgba(226,194,113,.35);border:1px dashed var(--et-c-or,#E8C36A)}
@@ -468,7 +468,7 @@ html:not(.et-plight) body.hm #vision#vision .hm-brief dt{color:var(--et-c-ciel,#
    (règle x_cd « main div {background-image:none!important} ») et son flou par nav_a : texte posé à nu sur la photo.
    Voile dense restauré dans les deux thèmes, panneaux de même hauteur (sur-titres alignés), liens en pied, sur-titre à 12,5 px. */
 body.hm #chaine#chaine .hm-seg .hm-seg-body{background-image:linear-gradient(180deg,rgba(8,14,26,.76),rgba(8,14,26,.9))!important}
-body.hm #chaine#chaine .hm-groupe .hm-seg-k{font-size:12px;letter-spacing:.1em;line-height:1.5;text-wrap:balance}
+body.hm #chaine#chaine .hm-groupe .hm-seg-k{font-size:var(--et-fs-12,.75rem);letter-spacing:.1em;line-height:1.5;text-wrap:balance}
 body.hm #chaine#chaine .hm-groupe .hm-seg-body>a{margin-top:auto}
 @media (min-width:821px) and (max-width:1180px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:345px}}
 @media (min-width:821px) and (max-width:900px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:370px}}
@@ -543,7 +543,7 @@ body.hm #chaine#chaine .et-segments.hm-groupe>.hm-seg{scroll-snap-align:start;mi
    signature à 22,4 px. Mesure avant : 13 tailles de paragraphe (12 à 22,4 px), dont 12,5 · 12,8 · 13 · 14 · 15 · 15,2 · 17 px hors échelle. */
 /* Dans @layer et-verre (première couche déclarée) : ses !important l'emportent sur ceux des couches suivantes (visual-coherence, etc.). */
 @layer et-verre.et-home-scale{
-body.hm main :is(.hm-seg-k,.hm-maquette-tag):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:12px!important}
+body.hm main :is(.hm-seg-k,.hm-maquette-tag):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-12,.75rem)!important}
 body.hm main .hm-flag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-14,.875rem)!important}
 body.hm main :is(.hm-cible,.hm-seg-description):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-15,.9375rem)!important}
 body.hm .et-lead:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-18,1.125rem)!important}
@@ -557,7 +557,7 @@ body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):is(:hover,:
 body.hm main section a.et-secondary:is(:hover,:focus-visible):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){border-color:currentColor!important;text-decoration:underline!important;text-underline-offset:4px}
 /* 21 décembre 2026 (bouton unifié, choix du DG) : ces liens prennent la taille moyenne du bouton maison, 44 px et 14 px,
    comme les actions secondaires du reste du site. Le bouton secondaire du héros garde la grande taille (56 px, 16 px). */
-body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):not(.et-secondary):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){min-height:44px!important;font-size:14px!important}
+body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):not(.et-secondary):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){min-height:44px!important;font-size:var(--et-fs-14,.875rem)!important}
 }
 
 /* 20 décembre 2026 (revue de design, accord du DG) : sur téléphone, la liste des cinq repères de la section Tchad montre

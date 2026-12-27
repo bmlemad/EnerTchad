@@ -15,7 +15,7 @@ html:not(#_):not(#__){-webkit-tap-highlight-color:transparent}
 @media(pointer:coarse){
   input:not([type=range]):not([type=checkbox]):not([type=radio]):not(#_):not(#__),
   select:not(#_):not(#__),
-  textarea:not(#_):not(#__){font-size:16px!important}
+  textarea:not(#_):not(#__){font-size:var(--et-fs-16,1rem)!important}
 
   a:not(#_):not(#__),button:not(#_):not(#__),
   [role=button]:not(#_):not(#__),summary:not(#_):not(#__){-webkit-tap-highlight-color:transparent}
