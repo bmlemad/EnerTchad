@@ -899,6 +899,15 @@ Un panneau posé sur un fond sombre garde, en thème clair, l'ombre du thème so
 
 Vérification : diff des styles calculés contre la version en ligne, avec témoin négatif (version en ligne contre elle-même) ; seuls le rayon et l'ombre changent, le reste relève du bruit déjà présent dans le témoin.
 
+### Ombres proches des niveaux (27 décembre 2026, aperçu validé par le DG : « Appliquer »)
+
+Recensement des ombres rendues sur les 324 pages, deux thèmes : 85 % des éléments portent déjà un des trois niveaux. Cinq cas
+proches sont ramenés aux jetons par deux règles en fin de couche `et-verre` (`verre-2026.css`) : encadré « Pour aller plus
+loin » du Journal (`.jfoot`), cartes des services de l'Intermédiaire (`.isv-s`, `.svc-head`), tuiles et cartes de navigation
+(`.ppl-tile`, `.pp-navcards`) → niveau 1 ; bouton « Haut de page » (`#toTop`, flottant) → niveau 2. Restent hors niveaux,
+comme convenu le 21 décembre : filets intérieurs des contrôles, soulignement du menu actif, halos de la chaîne de valeur et
+du fil des articles, ombre du bandeau de consentement (posé en bas, ombre vers le haut).
+
 ### Derniers rayons hors échelle (27 décembre 2026, aperçu validé par le DG : « Appliquer »)
 
 Recensement des rayons rendus sur les 324 pages (1 440 px, éléments visibles avec fond, bordure ou ombre) : 327 éléments
