@@ -870,7 +870,7 @@ main .mseg{
  align-self:flex-start;
  width:auto!important;
  padding:3px 10px;
- border-radius:999px;
+ border-radius:var(--et-radius-pill,999px);
  font-size:12px;
  line-height:1.5;
  font-weight:700;

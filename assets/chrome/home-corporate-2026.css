@@ -45,7 +45,7 @@
   .et-proof-card{min-height:170px}
   .et-proof-foot{display:grid;gap:8px}
   .et-intents{padding:12px 16px 4px}.et-intents-grid{grid-template-columns:1fr}.et-intent:last-child{grid-column:auto}
-  .nh-proof{font-size:.75rem}
+  .nh-proof{font-size:var(--et-fs-12,.75rem)}
 }
 @media(max-width:520px){.et-proof-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.et-proof-card,.et-intent,.et-proof-card b i{transition:none}.et-proof-card:hover,.et-intent:hover{transform:none}}
@@ -68,7 +68,7 @@
 .nx-search::before{content:"";width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%;display:inline-block;box-shadow:3px 3px 0 -2px currentColor;transform:translateY(-1px) rotate(-45deg)}
 .nx-search:hover{color:var(--et-gold-brand,#E8C36A)}
 @media(max-width:760px){
-  .nx-search{width:30px;height:30px;padding:0;justify-content:center;font-size:0;border:1px solid var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));border-radius:999px}
+  .nx-search{width:30px;height:30px;padding:0;justify-content:center;font-size:0;border:1px solid var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));border-radius:var(--et-radius-pill,999px)}
   .nx-search::before{margin:0;width:9px;height:9px}
 }
 @media(forced-colors:active){.nx-search{color:CanvasText;border-color:CanvasText}}
@@ -108,7 +108,7 @@
 }
 .hpcard-top,.hpcard-body{position:relative;z-index:1}
 .hpcard-tag{
-  border-radius:999px!important;
+  border-radius:var(--et-radius-pill,999px)!important;
   letter-spacing:.08em!important;
 }
 .hubwrap{transition:transform .2s cubic-bezier(.2,.7,.2,1)!important}
@@ -206,7 +206,7 @@ html.et-plight .et-intent{background:rgba(255,255,255,.82)!important}
  .et-command-head h2,.et-proof-head h2{font-size:clamp(1.7rem,8vw,2.25rem)!important}
  .et-command-card strong,.et-proof-card strong{font-size:var(--et-fs-16,1rem)!important}
  .et-command-card small,.et-proof-card>span:nth-of-type(2){font-size:var(--et-fs-13,.8125rem)!important}
- .et-proof-foot{font-size:.75rem!important}
+ .et-proof-foot{font-size:var(--et-fs-12,.75rem)!important}
 }
 @media(prefers-reduced-transparency:reduce){
  .hpcard,.hxi-card,.sc-card,.hncard,.et-command-card,.et-proof-card,.et-intent,.hubwrap .hubdrawer{background:var(--et-c-encre-nuit,#0A1A2F)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 10px 24px rgba(0,0,0,.22)!important}
