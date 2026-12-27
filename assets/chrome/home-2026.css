@@ -20,7 +20,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
   --hm-muted:var(--et-ui-muted,#b5c0d0);--hm-line:var(--et-line-dark,#22314A);--hm-card:var(--et-night-2,#0F1B2C);
   --hm-card-line:var(--et-line-dark,#22314A);--hm-accent:var(--et-ui-action,#e0bd70);
   --hm-band:var(--et-abyss,#07111F);--hm-band-ink:var(--et-snow,#F1F3F6);--hm-band-muted:rgba(241,243,246,.72);
-  --hm-band-line:rgba(241,243,246,.16);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:#0F1B2C;
+  --hm-band-line:rgba(241,243,246,.16);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:var(--et-c-nuit-claire,#142033);
   --hm-hero-veil:rgba(7,17,31,.82)}
 
 #main-content.et-home.hm-review{background:var(--hm-surface);color:var(--hm-ink)}
@@ -233,10 +233,10 @@ html.et-plight #nav .nav-in,html.et-plight #nav .nx-bar{background:transparent!i
 html.et-plight #nav .nav-links>.nav-item,html.et-plight #nav .nav-links>.nav-item>a,html.et-plight #nav .nav-links>.nav-item>button{background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:not(.et-plight) #nav .nav-in,html:not(.et-plight) #nav .nx-bar{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:not(.et-plight) #nav .nav-links>.nav-item,html:not(.et-plight) #nav .nav-links>.nav-item>a,html:not(.et-plight) #nav .nav-links>.nav-item>button{background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(a,button,span,small,strong,b,svg):not(.nx-invest):not(.nx-invest *):not(.nx-mega *){color:#F3F1EC!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) span.bz{background:#F3F1EC!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(#mLang,#mLang b){-webkit-text-fill-color:#F3F1EC!important}
-html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) .brand .s{background-image:linear-gradient(110deg,#F3F1EC 0%,#E9C77A 60%,var(--et-gold-300,#D9B567) 100%)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(a,button,span,small,strong,b,svg):not(.nx-invest):not(.nx-invest *):not(.nx-mega *){color:var(--et-c-creme,#FAF7F1)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) span.bz{background:var(--et-c-creme,#FAF7F1)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(#mLang,#mLang b){-webkit-text-fill-color:var(--et-c-creme,#FAF7F1)!important}
+html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) .brand .s{background-image:linear-gradient(110deg,var(--et-c-creme,#FAF7F1) 0%,var(--et-c-or-clair,#F0CE82) 60%,var(--et-gold-300,#D9B567) 100%)!important}
 html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(.nx-util-in,.nav-search,.nav-tog){ background:rgba(243,241,236,.08)!important;box-shadow:inset 0 0 0 1px rgba(243,241,236,.16)!important}
 }
 
@@ -338,7 +338,7 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 /* ===== Verre institutionnel (24 novembre 2026, maquette validée par le DG) =====
    Grandes scènes plein cadre sous des cartes de verre flottantes ; six blocs. Les scènes restent sombres dans les deux thèmes
    (texte clair imposé) ; Vision, Leadership et Investisseurs prennent un verre clair en thème clair. */
-body.hm{--hv-ink:#070d18;--hv-gold:#e2c271;--hv-txt:#f2efe8;--hv-soft:#d6dde8;--hv-mute:#b9c4d4}
+body.hm{--hv-ink:#070d18;--hv-gold:var(--et-c-or,#E8C36A);--hv-txt:var(--et-c-creme,#FAF7F1);--hv-soft:#d6dde8;--hv-mute:#b9c4d4}
 body.hm #nav .nx-bar{max-width:1240px;margin:14px auto 0;border-radius:18px;background-image:linear-gradient(rgba(8,14,26,.46),rgba(8,14,26,.46));-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
 /* Héros : la raffinerie plein cadre, le texte dans une carte de verre sombre */
 body.hm #top#top.et-hero{background-image:linear-gradient(var(--hv-ink),var(--hv-ink));min-height:min(940px,100svh);display:flex;align-items:flex-end;color:var(--hv-txt)}
@@ -392,7 +392,7 @@ body.hm #chaine#chaine .hm-seg .hm-seg-body{flex:0 0 auto}
 /* Thème clair : la Vision passe en verre clair (le thème impose déjà un texte sombre) ; or assombri pour le contraste */
 html.et-plight body.hm #vision#vision .hm-head,html.et-plight body.hm #vision#vision .hm-brief>div{background-image:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72));border-color:rgba(10,18,32,.1);box-shadow:0 30px 80px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.9)}
 html.et-plight body.hm #vision#vision .hm-eyebrow,html.et-plight body.hm #vision#vision .hm-brief dd{color:var(--et-c-bronze,#7a5a12)}
-html.et-plight body.hm #vision#vision .hm-brief dt{color:#2a3446}
+html.et-plight body.hm #vision#vision .hm-brief dt{color:var(--et-c-ardoise,#2A3648)}
 /* Thème clair : le lien « La Société et sa vision » est posé sur la photo de nuit, hors du verre ; le thème lui impose l’encre sombre (clarity-20261005.css). Il reçoit donc le même verre clair que les cartes, par un pseudo-élément (25 novembre 2026 : contraste mesuré 1,1:1 avant). */
 html.et-plight body.hm #vision#vision>.et-inner>.et-actions a{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px}
 html.et-plight body.hm #vision#vision>.et-inner>.et-actions a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(10,18,32,.1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -425,9 +425,9 @@ body.hm #tchad#tchad .tc-svg{display:block;width:100%;height:auto}
 body.hm #tchad#tchad .tc-legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:12px}
 body.hm #tchad#tchad .tc-legend li{display:inline-flex;align-items:center;gap:7px}
 body.hm #tchad#tchad .tc-legend li::before{content:"";width:12px;height:12px;border-radius:50%}
-body.hm #tchad#tchad .tc-legend .tc-k0::before{background:rgba(226,194,113,.35);border:1px dashed #e2c271}
-body.hm #tchad#tchad .tc-legend .tc-k1::before{height:0;width:18px;border-radius:0;border-top:3px dashed #e2c271}
-body.hm #tchad#tchad .tc-legend .tc-k2::before{background:#f2efe8;border-radius:2px}
+body.hm #tchad#tchad .tc-legend .tc-k0::before{background:rgba(226,194,113,.35);border:1px dashed var(--et-c-or,#E8C36A)}
+body.hm #tchad#tchad .tc-legend .tc-k1::before{height:0;width:18px;border-radius:0;border-top:3px dashed var(--et-c-or,#E8C36A)}
+body.hm #tchad#tchad .tc-legend .tc-k2::before{background:var(--et-c-creme,#FAF7F1);border-radius:2px}
 body.hm #tchad#tchad .tc-legend .tc-k3::before{background:#7cc99a}
 body.hm #tchad#tchad .tc-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:tc}
 body.hm #tchad#tchad .tc-list>li{position:relative;isolation:isolate;border-radius:18px;padding:18px 20px 16px 58px;border:1px solid rgba(255,255,255,.12);counter-increment:tc}
@@ -462,7 +462,7 @@ body.hm #contact-accueil#contact-accueil .hm-exits a:last-child{--ed-line:transp
    et leurs libellés se perdaient sur la photo. Voile sombre porté par un pseudo-élément, comme le voile clair du thème clair. */
 html:not(.et-plight) body.hm #vision#vision .hm-brief>div{position:relative;isolation:isolate}
 html:not(.et-plight) body.hm #vision#vision .hm-brief>div::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(8,14,26,.62);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-html:not(.et-plight) body.hm #vision#vision .hm-brief dt{color:#e3e8f0}
+html:not(.et-plight) body.hm #vision#vision .hm-brief dt{color:var(--et-c-ciel,#EAF0F8)}
 
 /* 30 nov. 2026 (revue design, constat 2) : cartes des cinq segments. Le voile du panneau était retiré en thème clair
    (règle x_cd « main div {background-image:none!important} ») et son flou par nav_a : texte posé à nu sur la photo.
