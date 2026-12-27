@@ -189,6 +189,28 @@ def run(browser, route, width, theme, motion, kind):
                     assert css_inline['groups']==['bundle_head_b2.css','bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css,clarity-20261005.css'],css_inline
                     assert [s['group'] for s in css_inline['routeInline']]==['home-2026.css','immersif-2026.css'] and all(s['applied'] and s['ordered'] and len(s['hash'])==12 for s in css_inline['routeInline']),css_inline
                     assert len(css_inline['sheets'])==5 and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
+                    # The independently named layers are synchronous, with their
+                    # precedence declared before the external blocking links.
+                    layers=page.evaluate(r"""()=>[...document.querySelectorAll('head style[data-et-home-layer]')].map(s=>{
+                      const n=s.dataset.etHomeLayer, earlier=[...document.querySelectorAll('head style')].find(x=>x!==s&&x.textContent.includes('@layer '+n+';'));
+                      const links=[...document.querySelectorAll('head link[rel=stylesheet]')];
+                      return {name:n,applied:!!s.sheet&&s.sheet.cssRules.length>0,
+                        ordered:!!earlier&&links.every(l=>(earlier.compareDocumentPosition(l)&4)&&(l.compareDocumentPosition(s)&4))};
+                    })""")
+                    assert [x['name'] for x in layers]==['et-verre.et-map-ui','et-image-qa','et-visual-coherence','et-design-system'] and all(x['applied'] and x['ordered'] for x in layers),layers
+                    result['homeLayers']=layers
+                    # Scroll the previously off-screen SVG into view. Its reserved
+                    # geometry must remain stable and its keyboard target usable.
+                    viewport=page.locator('#tchad .et-map--energy .et-map-viewport')
+                    assert viewport.count()==1
+                    before=viewport.bounding_box()
+                    viewport.scroll_into_view_if_needed()
+                    viewport.focus()
+                    page.wait_for_function("()=>{const s=document.querySelector('#tchad .et-map--energy .et-map-viewport > svg');return !!s&&s.getBoundingClientRect().height>100&&s.getBoundingClientRect().width>100}")
+                    after=viewport.bounding_box()
+                    assert before and after and min(after['width'],after['height'])>100 and abs(before['width']-after['width'])<=1 and abs(before['height']-after['height'])<=1,(before,after)
+                    assert viewport.evaluate("e=>document.activeElement===e"), 'map keyboard focus'
+                    result['mapGeometry']={'width':after['width'],'height':after['height']}
 
                 result['visualSignature']=page.evaluate(r"""()=>{
                   const rect=n=>n.getBoundingClientRect();

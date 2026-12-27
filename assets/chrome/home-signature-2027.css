@@ -205,3 +205,10 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] #signatur
     #main-content[data-et-signature="2027"] #top.et-hero>.et-inner {padding-block-end:80px!important}
   }
 }
+
+/* The FR/EN energy-map viewport already reserves its responsive height/ratio.
+   Its SVG can be rendered when relevant without changing the scroll geometry,
+   map controls, keyboard access, or the Arabic home. */
+#main-content[data-et-signature="2027"]:not([dir="rtl"]) #tchad .et-map--energy .et-map-viewport {
+  content-visibility:auto;
+}

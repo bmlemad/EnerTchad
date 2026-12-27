@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mandatoryHomeTokens, pruneHomeCSS } from './home-route-css.mjs';
+import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers } from './home-route-css.mjs';
 
 test('only positive outer class/id requirements can prove absence', () => {
   const cases = [
@@ -29,4 +29,15 @@ test('selector list pruning leaves live alternatives, negative and nested select
   assert.match(out.css, /\.live\{color:blue/);
   assert.match(out.css, /@keyframes alive/);
   assert.match(out.css, /& \.absent/);
+});
+
+test('independent layers retain the first declarations and all unlayered rules',()=>{
+  const original='<head><style data-et-map-style>@layer et-verre.et-map-ui{.map{x:y}}.outside{x:y}@layer et-verre.et-map-ui{.map2{x:y}}</style><style data-et-image-qa-css>@layer et-image-qa{.img{x:y}}</style><style data-et-visual-coherence-css>@layer et-visual-coherence{.v{x:y}}</style><style data-et-design-system="1">@layer et-design-system{.d{x:y}}</style><link rel="stylesheet" href="x.css"><style id="following">.following{x:y}</style></head>';
+  const result=moveIndependentHomeLayers(original,['@layer et-verre{.other{x:y}}']);
+  assert.notEqual(result,original);
+  assert.match(result,/<style data-et-map-style>@layer et-verre\.et-map-ui;\.outside\{x:y\}<\/style>/);
+  assert.match(result,/<link rel="stylesheet" href="x.css"><style data-et-home-layer="et-verre.et-map-ui">@layer et-verre\.et-map-ui\{\.map\{x:y\}\}@layer et-verre\.et-map-ui\{\.map2\{x:y\}\}/);
+  assert(result.indexOf('data-et-home-layer="et-design-system"') < result.indexOf('id="following"'));
+  assert.equal(moveIndependentHomeLayers(original,['@layer et-design-system{.other{x:y}}']),original);
+  assert.equal(moveIndependentHomeLayers(original,['@layer et-verre{@layer et-map-ui{.other{x:y}}}']),original);
 });

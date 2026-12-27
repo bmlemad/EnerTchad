@@ -1,5 +1,5 @@
 // Strict static Home route partition. Keep all original stylesheets for other
-// routes and never defer or reorder styles. Only remove selectors requiring a
+// routes and never defer styles or change their cascade order. Only remove selectors requiring a
 // page-specific class/id from a reviewed namespace, absent from the actual HTML
 // elements and inline scripts of both Home documents AND every shipped JS/JSON.
 // Functional and attribute arguments, escapes, nested rules, keyframes and
@@ -25,7 +25,7 @@ export const GROUPS = [
 export const homeRouteName = group => 'home-route-' + group[0];
 const inlineGroup = new Set(['home-route-home-2026.css','home-route-immersif-2026.css']);
 const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|pp-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-|fl-|tool-|seg-topics(?:-|$)|mod-filters(?:-|$)|mod-status(?:-|$)|chantiers-nav(?:-|$)|inline-voie-link|inline-gold-badge|map-(?:info|stat|stage|grid)|im-(?:scene|glass|status-fait))/;
-const explicit = new Set('bcrumb rootland subland cmpt secc slac docl dc-zo pe-lead pe-c pe-st pet pe-n pe-cap hero-halo foot-news foot-pole foot-poles pn-intro equipes-accueil flip2 coeurs eq-list ttf-card biz-card oeco-card sb-card ec-tier ec-tiers svc-head fn-form projet-phare aller-plus-loin home-publications commercial-scope mod-service-fields prod-grid client-grid sites-grid tech-future-grid besoin-client'.split(' '));
+const explicit = new Set('bcrumb rootland subland cmpt secc slac docl dc-zo pe-lead pe-c pe-st pet pe-n pe-cap hero-halo foot-news foot-pole foot-poles pn-intro equipes-accueil flip2 coeurs eq-list ttf-card biz-card oeco-card sb-card ec-tier ec-tiers svc-head fn-form projet-phare aller-plus-loin home-publications commercial-scope mod-service-fields prod-grid client-grid sites-grid tech-future-grid besoin-client sec-next div-grid thr-wrap gauge-c ref-grid field-row form-grid tier2-grid dist-step modref-grid tech-grid truck-grid jfoot tj-svg et-status et-web svc-top'.split(' '));
 const eligible = name => family.test(name) || explicit.has(name);
 const tokens = text => text.match(/[\w-]+/g) || [];
 function addTokens(set, text) { for (const t of tokens(text)) set.add(t); }
@@ -130,6 +130,51 @@ export async function compileHomeRouteCss(root) {
   console.log('Home route CSS: '+info.groups.reduce((n,g)=>n+g.sources.reduce((m,s)=>m+s.removed.length,0),0)+' absent selectors removed, '+GROUPS.length+' blocking groups.');
   return info;
 }
+// Move the contents of independently named layers behind the blocking links,
+// keeping the first declaration of each layer at its original location. This
+// lets the HTML preload scanner discover links earlier without deferring CSS,
+// changing layer precedence or moving any unlayered rule.
+const earlyLayers = new Map([
+  ['data-et-map-style','et-verre.et-map-ui'],
+  ['data-et-image-qa-css','et-image-qa'],
+  ['data-et-visual-coherence-css','et-visual-coherence'],
+  ['data-et-design-system','et-design-system']
+]);
+export function moveIndependentHomeLayers(html, linkedCss) {
+  const end=html.indexOf('</head>');
+  const head=html.slice(0,end), links=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)];
+  const first=links[0],last=links.at(-1);
+  if(!first||!last)return html;
+  const styles=[...head.matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/g)], planned=[];
+  const references=(text,name)=>{
+    let found=false;
+    postcss.parse(text).walkAtRules('layer',r=>{
+      if(r.params.split(',').map(x=>x.trim()).some(x=>x===name || (name.includes('.')&&x===name.split('.').at(-1))))found=true;
+    });
+    return found;
+  };
+  for(const [marker,name] of earlyLayers){
+    const matches=styles.filter(m=>new RegExp('\\b'+marker+'(?:[=\\s]|$)').test(m[1]));
+    if(matches.length!==1)return html;
+    const m=matches[0];
+    if(m.index>=first.index||linkedCss.some(css=>references(css,name))||styles.some(x=>x!==m&&references(x[2],name)))return html;
+    const root=postcss.parse(m[2]), keep=[], moved=[];
+    for(const node of root.nodes){
+      if(node.type==='atrule'&&node.name==='layer'&&node.params===name&&node.nodes)moved.push(node.toString());
+      else if(node.type==='rule'||node.type==='comment')keep.push(node.toString());
+      else return html;
+    }
+    if(!moved.length)return html;
+    const declaration='@layer '+name+';';
+    planned.push({m,early:'<style'+m[1]+'>'+declaration+keep.join('')+'</style>',late:'<style data-et-home-layer="'+name+'">'+moved.join('')+'</style>'});
+  }
+  // Only the original layer declaration and any unlayered rules remain before
+  // the links; the exact rules of each layer are still blocking inline CSS.
+  const at=last.index+last[0].length;
+  let result=html.slice(0,at)+planned.map(x=>x.late).join('')+html.slice(at);
+  for(const x of planned.sort((a,b)=>b.m.index-a.m.index))result=result.slice(0,x.m.index)+x.early+result.slice(x.m.index+x.m[0].length);
+  return result;
+}
 export function partitionHomeLinks(html,versions) {
   if(!html.includes('data-et-home-css-inline=')||html.includes('data-et-home-route-css='))return html;
   let manifest;try{manifest=JSON.parse(readFileSync(HOME_ROUTE_MANIFEST,'utf8'));}catch{return html;}
@@ -156,7 +201,8 @@ export function partitionHomeLinks(html,versions) {
     edits.push({start:first.index,end:last.index+last[0].length,text:replacement});
   }
   for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
-  return html;
+  const linkedCss=GROUPS.filter(g=>!inlineGroup.has(homeRouteName(g))).map(g=>readFileSync('out/assets/chrome/'+homeRouteName(g),'utf8'));
+  return moveIndependentHomeLayers(html,linkedCss);
 }
 export async function verifyHomeRouteCss(root,versions) {
   const info=JSON.parse(await readFile(HOME_ROUTE_MANIFEST,'utf8'));
