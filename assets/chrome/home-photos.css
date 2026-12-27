@@ -25,7 +25,7 @@ html:not(.et-plight) #main-content.et-home{--hm-surface:var(--et-night,#0A1422);
    Navigateurs sans @layer : la couche est ignorée, la page reste opaque comme avant. */
 @layer verre{
 html.et-plight #nav .nav-in,html.et-plight #nav .nx-bar{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.et-plight #nav .nav-links>.nav-item,html.et-plight #nav .nav-links>.nav-item>a,html.et-plight #nav .nav-links>.nav-item>button{background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.et-plight #nav .nav-links>.nav-item,html.et-plight #nav .nav-links>.nav-item>a,html.et-plight #nav .nav-links>.nav-item>button{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.et-plight #main-content.et-home .et-hero .et-metrics{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.18)!important;border-top-color:rgba(255,255,255,.3)!important;border-radius:18px!important;padding:22px 26px!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 40px -24px rgba(0,0,0,.6)!important}
 @media (prefers-reduced-transparency:reduce){
 html.et-plight #main-content.et-home .et-hero .et-metrics{background:rgba(16,26,44,.86)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -34,8 +34,8 @@ html.et-plight #main-content.et-home .et-hero .et-metrics{background:rgba(16,26,
 
 /* Verre givré, thème sombre des accueils FR/EN (même couche « verre »). L’en-tête passe en verre fumé. */
 @layer verre{
-html:not(.et-plight) #nav .nav-in,html:not(.et-plight) #nav .nx-bar{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html:not(.et-plight) #nav .nav-links>.nav-item,html:not(.et-plight) #nav .nav-links>.nav-item>a,html:not(.et-plight) #nav .nav-links>.nav-item>button{background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(.et-plight) #nav .nav-in,html:not(.et-plight) #nav .nx-bar{background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(.et-plight) #nav .nav-links>.nav-item,html:not(.et-plight) #nav .nav-links>.nav-item>a,html:not(.et-plight) #nav .nav-links>.nav-item>button{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:not(.et-plight) #main-content.et-home .et-hero .et-metrics{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04))!important;border:1px solid var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)))!important;border-top-color:rgba(255,255,255,.24)!important;border-radius:18px!important;padding:22px 26px!important;-webkit-backdrop-filter:blur(14px) saturate(1.4)!important;backdrop-filter:blur(14px) saturate(1.4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 40px -24px rgba(0,0,0,.7)!important}
 @media (prefers-reduced-transparency:reduce){
 html:not(.et-plight) #main-content.et-home .et-hero .et-metrics{background:rgba(16,26,44,.9)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
