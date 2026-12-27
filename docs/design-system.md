@@ -798,6 +798,22 @@ Contrôle sur 20 pages, 1 440 et 390 px, deux thèmes : 23 558 éléments change
 propriété ne change hors des retraits exprimés en em (4,512 → 4,5 px) et du bouton « Partager » (son état varie d'un
 chargement à l'autre) ; aucun débordement horizontal ; pages 0 à 1,5 % moins hautes (lignes recalculées).
 
+### Suite : valeurs exactes rattachées aux jetons (27 décembre 2026)
+
+Mesure du 27 décembre dans `assets/chrome/` : 106 tailles en rem encore écrites en dur tombaient exactement sur un pas de
+l'échelle (.75rem 80 fois, 1.25rem 16, 1.5rem 9, 1.125rem et 2.4rem une fois), et 84 arrondis de 999px sur le jeton
+`--et-radius-pill`. Ils s'écrivent désormais `var(--et-fs-N,valeur)` et `var(--et-radius-pill,999px)` : 191 déclarations
+dans 40 feuilles et 350 dans 30 jeux de CSS critique (empreintes recalées). La valeur de secours est la même que celle du
+jeton : le rendu ne change pas.
+
+- **Gardés** : les tailles en px (passer en rem changerait le comportement quand le lecteur agrandit le texte du
+  navigateur : c'est une décision à part) ; les rayons 6, 10 et 16 px, que les jetons `--et-radius-sm/md/lg` de
+  `premium-chrome.css` désignent encore mais qui ne font pas partie de l'échelle 0 / 2 px / 18 px / pilule / cercle
+  validée le 21 décembre ; `design-system.css` (plafond de 4 800 octets du contrat partagé) ; `modern-ui-2026.css`, qu'aucune
+  page ne charge et qui redéfinit ces jetons à d'autres valeurs.
+- **Contrôle** : styles calculés (taille, interligne, quatre rayons, largeur et hauteur de chaque élément et de ses
+  pseudo-éléments) et position de chaque élément, main contre le lot, 323 URL en clair à 1 440 px et en sombre à 390 px.
+
 ## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
 
 L'audit du 20 décembre les présentait comme « trois noms pour la même couche ». Mesure faite, c'est faux : fusionner `verre`
