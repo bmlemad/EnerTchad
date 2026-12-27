@@ -80,7 +80,7 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 #main-content.hm-review .hm-contact{font-size:var(--et-fs-14,.875rem)}
 #main-content.hm-review .hm-eyebrow,#main-content.hm-review .hm-step{font-size:var(--et-fs-12,.75rem);letter-spacing:.12em;text-transform:uppercase}
 #main-content.hm-review .hm-meta,#main-content.hm-review .hm-status{font-size:var(--et-fs-14,.875rem);line-height:1.6}
-#main-content.hm-review .hm-status{padding:5px 9px;border:1px solid var(--hm-review-line);border-radius:6px}
+#main-content.hm-review .hm-status{padding:4px 8px;border:1px solid var(--hm-review-line);border-radius:6px}
 #main-content.hm-review .hm-split,#main-content.hm-review .hm-target{display:grid;grid-template-columns:2fr 1fr;gap:36px;align-items:start}
 #main-content.hm-review .hm-target>a{align-self:center}
 #main-content.hm-review .et-inline-links{margin-top:24px}

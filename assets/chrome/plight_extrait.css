@@ -499,7 +499,7 @@ footer .foot-social a:not(#_):not(#__){
 
 .foot-legal-links a:not(#_):not(#__){
   display:inline-block!important;
-  padding:11px 6px!important;margin:0!important;
+  padding:10px 6px!important;margin:0!important;
   line-height:1.2}
 
 /* --- plan du site : la page dont tout l'objet est de taper des liens ---
@@ -508,22 +508,22 @@ footer .foot-social a:not(#_):not(#__){
 .sm-col li{margin:0 0 2px}
 
 .sm-col a{
-  padding:9px 0;min-height:44px}
+  padding:8px 0;min-height:44px}
 
 /* --- en-tetes autonomes : « <- Retour au site » ------------------------ */
 .hd .back,
 a.back{
   display:inline-block;
-  padding:11px 6px;margin:-11px -6px}
+  padding:10px 6px;margin:-10px -6px}
 
 /* --- glossaire : filtres par theme -------------------------------------
    29 px de haut, .7rem, ecart 7 px. Egalement un gain de lisibilite :
    .78rem au lieu de .7rem, cohérent avec les pastilles .chip de /boutique. */
-.cats{gap:9px}
+.cats{gap:8px}
 
 .cats button{
   min-height:44px;
-  padding:10px 15px;
+  padding:10px 14px;
   font-size:var(--et-fs-12,.75rem)}
 
 /* --- carte du reseau aval : cercles de captage des hubs -----------------
@@ -869,7 +869,7 @@ main .mseg{
  display:inline-flex;
  align-self:flex-start;
  width:auto!important;
- padding:3px 10px;
+ padding:2px 10px;
  border-radius:var(--et-radius-pill,999px);
  font-size:var(--et-fs-12,.75rem);
  line-height:1.5;
@@ -1181,7 +1181,7 @@ html.et-plight footer :is(p,li,dd) a:not([class]){
        de bordure. Au clavier, le curseur focalise ne se distinguait plus du tout
        (WCAG 2.4.7). Mesure : 15/255 d'ecart au maximum entre focalise et non
        focalise, sur un halo creme. */
-input[type=range]:not(#_):not(#__){min-height:28px;padding-block:10.5px;background-clip:content-box}
+input[type=range]:not(#_):not(#__){min-height:28px;padding-block:10px;background-clip:content-box}
 input[type=range]:not(#_):not(#__):focus-visible{
   outline:2px solid var(--etfv,var(--et-gold-brand,#E8C36A))!important;
   outline-offset:3px;
@@ -1218,7 +1218,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
   footer .foot-grid .foot-col>h3:not(#_):not(#__){padding:0!important}
   footer .foot-grid .foot-col>h3>button:not(#_):not(#__){
     display:block;width:100%;text-align:start;
-    padding:15px 26px 15px 0!important;margin:0!important;min-height:50px}
+    padding:14px 26px 14px 0!important;margin:0!important;min-height:50px}
 }
 
 /* Ch323 — 6. Deux gardes de lisibilite et de gene sur telephone.

@@ -825,6 +825,17 @@ texte du navigateur, ces textes grandissent avec le reste (WCAG 1.4.4).
 - **Gardés en px** : tailles dans la propriété raccourcie `font:`, bornes px des `clamp()`, CSS écrit dans les pages et
   attributs `style`, `design-system.css`, `modern-ui-2026.css` (chargé par aucune page).
 
+## Espacements : valeurs impaires au pair inférieur (27 décembre 2026, aperçu validé par le DG : option A)
+
+Mesure des feuilles partagées : 2 625 valeurs en px dans `margin*`, `padding*` et `gap`, 64 valeurs distinctes, 86 % paires.
+Chaque valeur impaire ou fractionnaire de 3 à 64 px passe au pair inférieur (1 px au plus) : 354 valeurs dans 43 feuilles,
+602 dans les 33 jeux de CSS critique (empreintes recalées). L'option B (grille de 4 px, 2 px au plus, pages 1,5 à 1,9 %
+moins hautes) n'a pas été retenue.
+
+- **Gardés** : 0 à 2 px ; au-delà de 64 px (décalages calés sur la hauteur de l'en-tête : 77, 79, 83 px) ; valeurs de secours
+  des `var()` (`var(--nav-h,77px)`) ; CSS écrit dans les pages et attributs `style` ; `design-system.css` ; `modern-ui-2026.css`.
+- Une échelle de jetons d'espacement (`--et-sp-*`) reste à décider : l'écrire partout en `var()` alourdirait chaque page.
+
 ## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
 
 L'audit du 20 décembre les présentait comme « trois noms pour la même couche ». Mesure faite, c'est faux : fusionner `verre`
@@ -875,6 +886,20 @@ Images et cases de quantité restent hors règle.
 Un panneau posé sur un fond sombre garde, en thème clair, l'ombre du thème sombre (même logique que les sur-titres de ces contextes). Restent hors niveaux : filets intérieurs des contrôles de l'en-tête, soulignement du menu actif, contours de focus, halos de la carte et de la chaîne de valeur.
 
 Vérification : diff des styles calculés contre la version en ligne, avec témoin négatif (version en ligne contre elle-même) ; seuls le rayon et l'ombre changent, le reste relève du bruit déjà présent dans le témoin.
+
+### Derniers rayons hors échelle (27 décembre 2026, aperçu validé par le DG : « Appliquer »)
+
+Recensement des rayons rendus sur les 324 pages (1 440 px, éléments visibles avec fond, bordure ou ombre) : 327 éléments
+hors de l'échelle sur une vingtaine de pages. Trois règles en fin de couche `et-verre` de `assets/chrome/verre-2026.css` :
+
+- **0** : champs du formulaire fournisseur (Achats), filtres de Publications, recherche du glossaire, liste des champs de
+  la carte Atlas, boutons du calculateur de baril, bouton GALYAM ;
+- **2 px** : pastilles et puces de la carte Atlas, étiquettes et icônes du réseau aval ;
+- **18 px** : encadrés du formulaire fournisseur, notes de cible, défilement des projets, cadres de carte, liste du
+  cadastre, héros, barres et chiffres du calculateur, étapes du corridor logistique, carte de la page Tchad.
+
+Après : cercles et pilules inchangés (1 752 et 1 059 éléments) ; restent hors échelle 59 éléments, tous dans le
+configurateur (page autonome) ou dans des attributs `style` écrits dans les pages.
 
 ### Derniers boutons en pilule (21 décembre 2026, aperçu validé par le DG)
 

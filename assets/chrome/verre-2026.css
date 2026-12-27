@@ -466,5 +466,11 @@ html.et-plight:not(#z1):not(#z2):not(#z3):not(#z4) :is(.et-hero .hm-verre,#impac
    le configurateur, qui charge une ancienne série de feuilles, garde les liens d'en-tête plats des autres pages. */
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-add,#oCta,.cart-btn) {background:#D4A64A!important;background-image:none!important;color:#101C2B!important;-webkit-text-fill-color:#101C2B;border-color:#D4A64A!important}
 html:has(link[href*="/ios_hb1.css"]):not(#z1):not(#z2):not(#z3):not(#z4) #nav a.nav-trigger {background:none!important;border-color:transparent!important;border-radius:0!important;font-family:Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:500!important}
+/* Arrondis hors échelle ramenés à 0 / 2 px / 18 px (27 décembre 2026, aperçu validé par le DG) : contrôles d'Achats, de
+   Publications, du glossaire, liste des champs de la carte Atlas, boutons du calculateur → 0 ; icônes et pastilles → 2 px ;
+   encadrés, panneaux et cadres de carte → 18 px. */
+.sf input:not([type="checkbox"]),.sf select,.sf textarea,.gp-button,.mod-filters input,.mod-filters select,.cdm-g button,#q,body:not(.hm):not(.et-modern-exclude) :is(.ivt-cta,.btn,.cta,.cta-btn,.action-btn){border-radius:0!important}
+.cdm-chip i,.cdm-gh i,.cdm-sw,.avnet-p-tags span,.avnet-p .ic,div.ic{border-radius:2px!important}
+.sf fieldset,.sf [role="status"],.et-target-note,.et-project-scroll,:is(.ngs-stage,.map-wrap,.cmap-frame,.atc-map,.cdm-frame,.avnet-panel),.cdm-list,.thero,.bars,.punch,.icorr-stage,.icorr-panel,main#main-content .tp-map{border-radius:18px!important}
 
 }
