@@ -10,7 +10,7 @@
   #nezBar.nez-auto svg{width:19px;height:19px;flex:none}
   #nezBar.nez-auto a:focus-visible{outline:2px solid var(--et-c-or,#E8C36A);outline-offset:-3px;border-radius:8px}
   html:is(.et-plight,.et-jlight) #nezBar.nez-auto{background:rgba(255,255,255,.95);border-top-color:rgba(16,26,44,.14)}
-  html:is(.et-plight,.et-jlight) #nezBar.nez-auto a{color:#3A4657}
+  html:is(.et-plight,.et-jlight) #nezBar.nez-auto a{color:var(--et-c-ardoise,#2A3648)}
   body:has(>#nezBar.nez-auto){padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 }
 @media (orientation:landscape) and (max-height:450px){#nezBar.nez-auto{display:none}}

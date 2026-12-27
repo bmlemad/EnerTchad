@@ -81,11 +81,11 @@
   --et-night-2:var(--et-c-nuit-claire,#142033);
   --et-abyss:var(--et-c-encre,#0B1422);
   --et-ink-900:var(--et-c-encre-nuit,#0A1A2F);
-  --et-ink-600:#4B5870;
+  --et-ink-600:var(--et-c-gris-bleu,#4A5668);
   --et-snow:var(--et-c-brume,#F5F7FA);
   --et-slate-300:var(--et-c-gris-clair,#A9B4C4);
   --et-line-light:#E3E6EB;
-  --et-line-dark:#22314A;
+  --et-line-dark:var(--et-c-ardoise,#2A3648);
   --et-gold-200:var(--et-c-or-clair,#F0CE82);
   --et-gold-300:var(--et-c-or-sable,#D9B567);
   --et-gold-500:#B8913A;
@@ -151,9 +151,9 @@ html:not(.et-plight,.et-jlight){
 @font-face{font-family:"Instrument Serif";src:url("/assets/fonts/InstrumentSerif-latin.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"National Park";src:url("/assets/fonts/NationalPark-Bold-latin.woff2") format("woff2");font-weight:700;font-display:swap}
 
-html #nav.pn{--pn-bg:var(--et-white,#FFFFFF);--pn-ink:var(--et-ink-900,#0A1A2F);--pn-ink2:var(--et-ink-600,#4B5870);--pn-line:var(--et-line-light,#E3E6EB);--pn-gold:var(--et-gold-500,#B8913A);--pn-gold-ink:var(--et-gold-700,#7A5A12);--pn-mist:var(--et-mist,#F4F5F7);
+html #nav.pn{--pn-bg:var(--et-white,#FFFFFF);--pn-ink:var(--et-ink-900,#0A1A2F);--pn-ink2:var(--et-ink-600,#4A5668);--pn-line:var(--et-line-light,#E3E6EB);--pn-gold:var(--et-gold-500,#B8913A);--pn-gold-ink:var(--et-gold-700,#7A5A12);--pn-mist:var(--et-mist,#F4F5F7);
   --pn-serif:"Instrument Serif","Instrument Serif Fallback G","Instrument Serif Fallback T","Instrument Serif Fallback N","Instrument Serif Fallback D","Iowan Old Style",Georgia,serif;--pn-sans:"Inter",InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif}
-html:not(.et-plight,.et-jlight):not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) #nav.pn{--pn-bg:var(--et-night,#0A1422);--pn-ink:var(--et-snow,#F1F3F6);--pn-ink2:var(--et-slate-300,#A9B4C4);--pn-line:var(--et-line-dark,#22314A);--pn-gold:var(--et-gold-300,#D9B567);--pn-gold-ink:var(--et-gold-300,#D9B567);--pn-mist:var(--et-night-2,#0F1B2C)}
+html:not(.et-plight,.et-jlight):not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) #nav.pn{--pn-bg:var(--et-night,#0A1422);--pn-ink:var(--et-snow,#F1F3F6);--pn-ink2:var(--et-slate-300,#A9B4C4);--pn-line:var(--et-line-dark,#2A3648);--pn-gold:var(--et-gold-300,#D9B567);--pn-gold-ink:var(--et-gold-300,#D9B567);--pn-mist:var(--et-night-2,#0F1B2C)}
 
 html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not(#p8):not(#p9):not(#p10):not(#p11):not(#p12):not(#p13):not(#p14):not(#p15):not(#p16):not(#p17):not(#p18):not(#p19):not(#p20):not(#p21):not(#p22):not(#p23) #nav.pn{border:0!important;color:var(--pn-ink)!important;font-family:var(--pn-sans)}
 html #nav.pn::before,html #nav.pn::after{display:none}
@@ -297,7 +297,7 @@ html:not(#p0):not(#p1):not(#p2):not(#p3):not(#p4):not(#p5):not(#p6):not(#p7):not
   --et-ico-line:rgba(20,32,46,.12);
   --et-ico-ink:var(--et-c-nuit-claire,#142033);
   --et-ico-well:linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,242,232,.78));
-  --et-ico-shadow:0 1px 0 rgba(255,255,255,.92) inset,0 12px 30px -22px rgba(19,29,43,.44);
+  --et-ico-shadow:0 1px 0 rgba(255,255,255,.92) inset,0 12px 30px -22px rgba(26,35,48,.44);
 }
 html:not(.et-plight):not(.et-jlight){
   --et-ico-line:rgba(232,195,106,.18);

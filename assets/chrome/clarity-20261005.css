@@ -9,10 +9,10 @@
 .et-route,.et-chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0;list-style:none}
 .et-chain{grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0}
 .et-route a,.et-chain a{display:flex;flex-direction:column;gap:8px;min-height:72px;padding:20px;border:1px solid rgba(19,32,51,.18);border-radius:16px;text-decoration:none;background:rgba(255,255,255,.88);color:var(--et-c-nuit-claire,#142033);line-height:1.5;overflow-wrap:anywhere}
-.et-route a:hover,.et-chain a:hover{border-color:#1769aa}.et-route span,.et-chain span{font-size:var(--et-fs-14,.875rem);color:#43536a}.et-route b,.et-chain b{font-size:var(--et-fs-16,1rem)}
+.et-route a:hover,.et-chain a:hover{border-color:#1769aa}.et-route span,.et-chain span{font-size:var(--et-fs-14,.875rem);color:var(--et-c-gris-bleu,#4A5668)}.et-route b,.et-chain b{font-size:var(--et-fs-16,1rem)}
 .et-facts{display:grid;gap:10px;margin:18px 0;font-size:var(--et-fs-14,.875rem);line-height:1.6}.et-facts div{border-top:1px solid currentColor;padding-top:8px}.et-facts dt{font-weight:700}.et-facts dd{margin:2px 0 0;overflow-wrap:anywhere}
 .et-reading{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.et-reading a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--et-c-gris-clair,#A9B4C4);border-radius:24px;text-decoration:none;color:var(--et-c-nuit-claire,#142033);background:var(--et-white,#fff)}
-.et-review{font-size:var(--et-fs-14,.875rem);line-height:1.6;color:#43536a}.et-milestones{display:grid;gap:14px;padding-left:24px;line-height:1.6}.et-milestones time{font-weight:700}
+.et-review{font-size:var(--et-fs-14,.875rem);line-height:1.6;color:var(--et-c-gris-bleu,#4A5668)}.et-milestones{display:grid;gap:14px;padding-left:24px;line-height:1.6}.et-milestones time{font-weight:700}
 body .et-route a:focus-visible,body .et-chain a:focus-visible,body .et-reading a:focus-visible{outline:3px solid #1769aa;outline-offset:4px}
 @media(max-width:760px){.et-route,.et-chain{grid-template-columns:minmax(0,1fr)}.et-route a,.et-chain a{padding:16px;min-width:0}.et-reading{gap:8px}.sp-nav{flex-wrap:wrap;justify-content:flex-end}.sp-topin{align-items:flex-start;padding:12px 0}.sp-nav a{display:inline-flex;align-items:center;min-height:44px}.sp-btn,.ph-actions a,.pp-chips a{min-height:44px;display:inline-flex;align-items:center}.sp-actions,.ph-actions{flex-wrap:wrap}.sp-card,.pp-cell{min-width:0;overflow-wrap:anywhere}.sp h1{font-size:clamp(2.4rem,11vw,4rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.et-route a,.et-chain a{transition:none}}
@@ -57,7 +57,7 @@ html:not(#ef0):not(#ef1):not(#ef2):not(#ef3):not(#ef4):not(#ef5):not(#ef6):not(#
 /* Accueil arabe (ar.html) : palette commune et vrai thème sombre (audit du design, étape 3). Variables lues par les règles ci-dessus ;
    l’accueil FR/EN pose les siennes dans home-photos.css. */
 html.et-plight main.et-home[dir="rtl"]{--hm-surface:var(--et-white,#FFFFFF);--hm-tint:var(--et-mist,#F4F5F7)}
-html:not(.et-plight) main.et-home[dir="rtl"]{--hm-surface:var(--et-night,#0A1422);--hm-tint:var(--et-night-2,#0F1B2C);--hm-ink:var(--et-snow,#F1F3F6);--hm-card:var(--et-night-2,#0F1B2C);--hm-card-line:var(--et-line-dark,#22314A)}
+html:not(.et-plight) main.et-home[dir="rtl"]{--hm-surface:var(--et-night,#0A1422);--hm-tint:var(--et-night-2,#0F1B2C);--hm-ink:var(--et-snow,#F1F3F6);--hm-card:var(--et-night-2,#0F1B2C);--hm-card-line:var(--et-line-dark,#2A3648)}
 
 /* Accueil arabe : chaîne en cinq segments sans carte orpheline (inspection du 25 novembre 2026, constat 11) ; mise en page seule. */
 @media (min-width:1181px){#main-content.et-home[dir="rtl"] #chaine .et-segments{grid-template-columns:repeat(5,minmax(0,1fr))}}

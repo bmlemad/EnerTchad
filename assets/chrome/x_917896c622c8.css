@@ -104,7 +104,7 @@ html:not(.et-plight):not(.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c
    celle du theme sombre — blanc a 78 % sur une carte pale, 2,74:1 : les points s'affichaient,
    pas les noms de villes. Defaut jamais vu jusqu'ici parce que le banc de mesure lisait
    color et non fill sur le texte SVG ; l'angle mort est comble au meme chapitre. */
-html.et-plight .avnet-lab,html.et-jlight .avnet-lab{fill:#25314A;color:#25314A}
+html.et-plight .avnet-lab,html.et-jlight .avnet-lab{fill:var(--et-c-ardoise,#2A3648);color:var(--et-c-ardoise,#2A3648)}
 
 
 /* Ch238 : les indicateurs du heros (.pgh-kpi) sont poses sur la photo, pas sur une section.
@@ -234,10 +234,10 @@ html:not(.et-plight):not(.et-jlight) .sk{color:#9CC7F6;text-shadow:0 1px 2px rgb
 
 /* 241.1 — signature de la marque dans la barre, theme clair (4,25) */
 html:is(.et-plight,.et-jlight) .nav .brand-tx small:not(#_):not(#__):not(#___),
-html:is(.et-plight,.et-jlight) .nav-in .brand-tx small:not(#_):not(#__):not(#___){color:#39424F!important}
+html:is(.et-plight,.et-jlight) .nav-in .brand-tx small:not(#_):not(#__):not(#___){color:var(--et-c-ardoise,#2A3648)!important}
 
 /* 241.2 — etiquette de partage (3,81) */
-html:is(.et-plight,.et-jlight) .share-k{color:#454F62}
+html:is(.et-plight,.et-jlight) .share-k{color:var(--et-c-gris-bleu,#4A5668)}
 
 /* 241.3 — sens de pagination des communiques et de la FAQ (3,88) */
 html:is(.et-plight,.et-jlight) .pgr .dir{color:#55400C}
@@ -282,7 +282,7 @@ html:not(.et-plight):not(.et-jlight) .tag b{color:#B4F2D8}
 /* 241.12 — deux reliquats qui resistaient a une specificite de trois : le lien d'alerte
    des carrieres, servi par une regle de page, et les mentions en petit du theme clair. */
 html:is(.et-plight,.et-jlight) .b111-note a{color:var(--et-c-bronze-fonce,#4C380B)}
-html:is(.et-plight,.et-jlight) small:not(#_):not(#__):not(#___):not(#____){color:#454F62!important}
+html:is(.et-plight,.et-jlight) small:not(#_):not(#__):not(#___):not(#____){color:var(--et-c-gris-bleu,#4A5668)!important}
 
 /* ————————————————————————————————————————————————————————————
    Ch585 — le mini-site arabe et la page 404 gardaient sable-texture.webp
@@ -414,7 +414,7 @@ html:not(.et-plight):not(.et-jlight) .c7l{
   -webkit-text-fill-color:#93A1B8;
 }
 
-/* 592 : audit — le jeton clair #5A6678 vit sur 15 pages en six familles de
+/* 592 : audit — le jeton clair #4A5668 vit sur 15 pages en six familles de
    selecteurs. Le 591 n en avait releve qu une (.b111) ; la mesure trouve
    .cmp-cap a 4,48 sur clients. Toute la famille passe a #4A5568. */
 html.et-plight:not([lang="ar"]) .cmp-hint:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______),

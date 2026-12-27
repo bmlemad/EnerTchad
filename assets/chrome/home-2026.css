@@ -10,15 +10,15 @@
 /* Palette par thème : variables lues par les règles communes et par clarity-20261005.css (--hm-tint, --hm-card…). */
 html:is(.et-plight,.et-jlight) #main-content.et-home{
   --hm-surface:var(--et-white,#FFFFFF);--hm-tint:var(--et-mist,#F4F5F7);--hm-ink:var(--et-ui-ink,#0a1a2f);
-  --hm-muted:var(--et-ui-muted,#4b5870);--hm-line:var(--et-ui-line,#dfe3e9);--hm-card:var(--et-white,#FFFFFF);
+  --hm-muted:var(--et-ui-muted,#4a5668);--hm-line:var(--et-ui-line,#dfe3e9);--hm-card:var(--et-white,#FFFFFF);
   --hm-card-line:var(--et-ui-line,#dfe3e9);--hm-accent:var(--et-ui-focus,#80611e);
   --hm-band:var(--et-ink-900,#0A1A2F);--hm-band-ink:var(--et-snow,#F1F3F6);--hm-band-muted:rgba(241,243,246,.74);
   --hm-band-line:rgba(241,243,246,.18);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:#13223A;
   --hm-hero-veil:rgba(10,26,47,.78)}
 html:not(.et-plight,.et-jlight) #main-content.et-home{
   --hm-surface:var(--et-night,#0A1422);--hm-tint:var(--et-night-2,#0F1B2C);--hm-ink:var(--et-snow,#F1F3F6);
-  --hm-muted:var(--et-ui-muted,#b5c0d0);--hm-line:var(--et-line-dark,#22314A);--hm-card:var(--et-night-2,#0F1B2C);
-  --hm-card-line:var(--et-line-dark,#22314A);--hm-accent:var(--et-ui-action,#e0bd70);
+  --hm-muted:var(--et-ui-muted,#b5c0d0);--hm-line:var(--et-line-dark,#2A3648);--hm-card:var(--et-night-2,#0F1B2C);
+  --hm-card-line:var(--et-line-dark,#2A3648);--hm-accent:var(--et-ui-action,#e0bd70);
   --hm-band:var(--et-abyss,#07111F);--hm-band-ink:var(--et-snow,#F1F3F6);--hm-band-muted:rgba(241,243,246,.72);
   --hm-band-line:rgba(241,243,246,.16);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:var(--et-c-nuit-claire,#142033);
   --hm-hero-veil:rgba(7,17,31,.82)}

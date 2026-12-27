@@ -15,7 +15,7 @@ html:not(.et-plight):not(.et-jlight){--muted:#93A1B8}
 .nav .brand{color:var(--et-c-brume,#F5F7FA);text-decoration:none}
 html.et-plight .nav .brand,html.et-jlight .nav .brand{color:var(--et-c-encre-ardoise,#1A2330)}
 .nav .brand-tx small{color:var(--et-c-gris-clair,#A9B4C4)}
-html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:#39424F}
+html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:var(--et-c-ardoise,#2A3648)}
 
 /* EnerTchad 2026 — Liquid Glass v3 : hiérarchie matière + budget responsive */
 :root{

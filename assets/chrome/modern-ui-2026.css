@@ -227,7 +227,7 @@ html.et-plight .et-command-card small{color:var(--et-c-gris-bleu,#4A5668)}
 
 html.et-plight{
   --et-premium-ink:var(--et-c-nuit-claire,#142033);
-  --et-premium-muted:#586579;
+  --et-premium-muted:var(--et-c-gris-bleu,#4A5668);
   --et-premium-line:rgba(23,35,55,.12);
 }
 .wrap,.et-command-in,.et-proof-in,.et-intents,.nh-in{
