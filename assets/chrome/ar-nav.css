@@ -53,7 +53,7 @@ html.et-plight .arh-sd-fr{color:#7A5410}
   .arbar{position:fixed;inset-inline:0;bottom:0;z-index:95;display:flex;gap:4px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--et-night,#0A1422);border-top:1px solid rgba(255,255,255,.12)}
   html.et-plight .arbar{background:var(--et-paper,#ffffff);border-top-color:rgba(10,26,47,.12)}
   .arbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 2px;border-radius:12px;color:rgba(245,247,250,.72);text-decoration:none;font-size:var(--et-fs-12,.75rem)}
-  html.et-plight .arbar a{color:#3A4657}
+  html.et-plight .arbar a{color:var(--et-c-ardoise,#2A3648)}
   .arbar a svg{width:20px;height:20px}
   .arbar a[aria-current]{color:var(--et-gold-300,#D9B567);background:rgba(217,168,79,.12)}
   html.et-plight .arbar a[aria-current]{color:#7A5410;background:rgba(122,84,16,.08)}

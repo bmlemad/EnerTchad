@@ -259,7 +259,7 @@ html.et-plight .m457{background:color-mix(in srgb,var(--mja) 8%,rgba(255,255,255
  font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mja);white-space:nowrap}
 .m457-a{display:inline-flex;align-items:baseline;gap:10px;min-width:0;flex:1 1 320px;
  text-decoration:none;color:var(--et-c-ciel,#EAF0F8)}
-html.et-plight .m457-a{color:#1E293B}
+html.et-plight .m457-a{color:var(--et-c-nuit-claire,#142033)}
 .m457-a time{font-family:var(--fm,ui-monospace,monospace);font-size:.75rem;font-weight:700;
  letter-spacing:.06em;color:var(--mja);white-space:nowrap}
 .m457-a span{font-size:var(--et-fs-14,.875rem);line-height:1.4}

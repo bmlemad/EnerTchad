@@ -474,7 +474,7 @@ html.et-plight:not([lang="ar"]) .plnav-nom, html.et-jlight:not([lang="ar"]) .pln
 html.et-plight:not([lang="ar"]) .plnav-kpi b, html.et-jlight:not([lang="ar"]) .plnav-kpi b,
 html.et-plight:not([lang="ar"]) .plnav-kpi span, html.et-jlight:not([lang="ar"]) .plnav-kpi span,
 html.et-plight:not([lang="ar"]) .plnav-anc a, html.et-jlight:not([lang="ar"]) .plnav-anc a{
-  color:#26324A; -webkit-text-fill-color:#26324A;
+  color:var(--et-c-ardoise,#2A3648); -webkit-text-fill-color:var(--et-c-ardoise,#2A3648);
   border-color:rgba(11,20,34,.16);
 }
 html.et-plight:not([lang="ar"]) .plnav-no, html.et-jlight:not([lang="ar"]) .plnav-no,
@@ -534,9 +534,9 @@ html.et-plight:not([lang="ar"]) .plmap-p text, html.et-jlight:not([lang="ar"]) .
 html.et-plight:not([lang="ar"]) .plmap-p circle, html.et-jlight:not([lang="ar"]) .plmap-p circle{
   stroke:rgba(255,255,255,.9)}
 html.et-plight:not([lang="ar"]) .plmap-station circle, html.et-jlight:not([lang="ar"]) .plmap-station circle{
-  fill:#5A6678}
+  fill:var(--et-c-gris-bleu,#4A5668)}
 html.et-plight:not([lang="ar"]) .plmap-li::before, html.et-jlight:not([lang="ar"]) .plmap-li::before{
-  background:#5A6678}
+  background:var(--et-c-gris-bleu,#4A5668)}
 html.et-plight:not([lang="ar"]) .plmap-corr, html.et-jlight:not([lang="ar"]) .plmap-corr{stroke:#8A6210}
 html.et-plight:not([lang="ar"]) .plmap-corr-t, html.et-jlight:not([lang="ar"]) .plmap-corr-t{fill:var(--et-c-bronze,#7A5A12)}
 html.et-plight:not([lang="ar"]) .plmap-bassin circle, html.et-jlight:not([lang="ar"]) .plmap-bassin circle,

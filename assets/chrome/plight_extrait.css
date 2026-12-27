@@ -68,7 +68,7 @@ html.et-jlight .cb-k:not(#_) { color: rgb(240, 206, 130) !important; }
 html.et-jlight .cb, html.et-jlight [class*="cta-band"] { background: rgb(11, 20, 34) !important; }
 html.et-jlight .cb-btn:not(#_) { background: rgb(232, 195, 106) !important; color: rgb(11, 20, 34) !important; }
 html.et-jlight .jfoot :not(a) { color: rgba(245, 247, 250, 0.85); }
-html.et-plight .share-k, html.et-plight main [class*="share-k"] { color: rgb(85, 100, 124); }
+html.et-plight .share-k, html.et-plight main [class*="share-k"] { color: rgb(74, 86, 104); }
 html.et-plight [class^="pgr"] .pgr-t, html.et-plight .pgr-t { color: rgb(16, 22, 31); }
 html.et-plight .pgr-dir { color: rgb(107, 80, 15); }
 html.et-plight .back { color: rgba(245, 247, 250, 0.88); }
@@ -127,7 +127,7 @@ html.et-plight header.hero { background: radial-gradient(120% 90% at 72% 8%, rgb
 html.et-plight #aurora { z-index: -1; opacity: 0.5; }
 html.et-plight main:not(#_), html.et-plight body > section:not(#_) { background: linear-gradient(rgba(251, 249, 243, 0.4) 0%, rgba(243, 241, 234, 0.48) 100%) !important; }
 html.et-plight main .card:not(#_), html.et-plight main [class*="card"]:not(#_), html.et-plight main [class*="panel"]:not(#_), html.et-plight main article:not(#_), html.et-plight body > section .card:not(#_), html.et-plight body > section [class*="card"]:not(#_) { -webkit-backdrop-filter: blur(26px) saturate(185%);backdrop-filter: blur(26px) saturate(185%); background: linear-gradient(160deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.32)) !important; border: 1px solid rgba(255, 255, 255, 0.85) !important; box-shadow: rgba(26, 35, 48, 0.32) 0px 24px 48px -28px, rgba(255, 255, 255, 0.95) 0px 1px 0px inset !important; }
-html.et-plight main .note, html.et-plight body > section .note { -webkit-backdrop-filter: blur(14px) saturate(160%);backdrop-filter: blur(14px) saturate(160%); color: rgb(58, 70, 87); background: rgba(255, 255, 255, 0.52) !important; border-color: rgba(26, 35, 48, 0.22); }
+html.et-plight main .note, html.et-plight body > section .note { -webkit-backdrop-filter: blur(14px) saturate(160%);backdrop-filter: blur(14px) saturate(160%); color: rgb(42, 54, 72); background: rgba(255, 255, 255, 0.52) !important; border-color: rgba(26, 35, 48, 0.22); }
 html.et-plight main .note b, html.et-plight body > section .note b { color: rgb(11, 20, 34); }
 html.et-plight main .note a, html.et-plight body > section .note a { color: rgb(14, 65, 114); }
 html.et-jlight .jtop, html.et-plight .jtop { background: linear-gradient(rgba(8, 13, 22, 0.84), rgba(8, 13, 22, 0.7)) !important; }
@@ -223,14 +223,14 @@ html.et-plight footer a.foot-pole:hover{
 /* jetons de valeurs */
 html.et-plight footer .foot-vals span,
 html.et-jlight footer .foot-vals span{
-  color:#3A4657;
+  color:var(--et-c-ardoise,#2A3648);
   background:rgba(255,255,255,.58)!important;
   border-color:var(--et-hair-ink,rgba(26,35,48,.16))}
 
 /* reseaux sociaux */
 html.et-plight footer .foot-social a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight footer .foot-social a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#3A4657!important;
+  color:var(--et-c-ardoise,#2A3648)!important;
   background:rgba(255,255,255,.62)!important;
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important}
 html.et-plight footer .foot-social a:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -438,7 +438,7 @@ html.et-jlight #nezBar:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
 html.et-plight #nezBar a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nezBar button:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight #nezBar a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#3A4657!important;text-shadow:none}
+  color:var(--et-c-ardoise,#2A3648)!important;text-shadow:none}
 html.et-plight #nezBar a[aria-current]:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nezBar a.on:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nezBar a.active:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -975,7 +975,7 @@ html:not(.et-plight):not(.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c
    celle du theme sombre — blanc a 78 % sur une carte pale, 2,74:1 : les points s'affichaient,
    pas les noms de villes. Defaut jamais vu jusqu'ici parce que le banc de mesure lisait
    color et non fill sur le texte SVG ; l'angle mort est comble au meme chapitre. */
-html.et-plight .avnet-lab,html.et-jlight .avnet-lab{fill:#25314A;color:#25314A}
+html.et-plight .avnet-lab,html.et-jlight .avnet-lab{fill:var(--et-c-ardoise,#2A3648);color:var(--et-c-ardoise,#2A3648)}
 
 
 /* Ch238 : les indicateurs du heros (.pgh-kpi) sont poses sur la photo, pas sur une section.
@@ -1105,10 +1105,10 @@ html:not(.et-plight):not(.et-jlight) .sk{color:#9CC7F6;text-shadow:0 1px 2px rgb
 
 /* 241.1 — signature de la marque dans la barre, theme clair (4,25) */
 html:is(.et-plight,.et-jlight) .nav .brand-tx small:not(#_):not(#__):not(#___),
-html:is(.et-plight,.et-jlight) .nav-in .brand-tx small:not(#_):not(#__):not(#___){color:#39424F!important}
+html:is(.et-plight,.et-jlight) .nav-in .brand-tx small:not(#_):not(#__):not(#___){color:var(--et-c-ardoise,#2A3648)!important}
 
 /* 241.2 — etiquette de partage (3,81) */
-html:is(.et-plight,.et-jlight) .share-k{color:#454F62}
+html:is(.et-plight,.et-jlight) .share-k{color:var(--et-c-gris-bleu,#4A5668)}
 
 /* 241.3 — sens de pagination des communiques et de la FAQ (3,88) */
 html:is(.et-plight,.et-jlight) .pgr .dir{color:#55400C}
@@ -1153,7 +1153,7 @@ html:not(.et-plight):not(.et-jlight) .tag b{color:#B4F2D8}
 /* 241.12 — deux reliquats qui resistaient a une specificite de trois : le lien d'alerte
    des carrieres, servi par une regle de page, et les mentions en petit du theme clair. */
 html:is(.et-plight,.et-jlight) .b111-note a{color:var(--et-c-bronze-fonce,#4C380B)}
-html:is(.et-plight,.et-jlight) small:not(#_):not(#__):not(#___):not(#____){color:#454F62!important}
+html:is(.et-plight,.et-jlight) small:not(#_):not(#__):not(#___):not(#____){color:var(--et-c-gris-bleu,#4A5668)!important}
 
 /* 247 — signature de la barre en sombre : #A8B4C7 (voir feuille commune). */
 html:not(.et-plight):not(.et-jlight) .brand-tx small:not(#_):not(#__):not(#___) { color: var(--et-c-gris-clair,#A9B4C4) !important; }

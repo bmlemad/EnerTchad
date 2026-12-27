@@ -588,6 +588,26 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 - **21 décembre 2026, suite** : `verre-2026.css` (en tête de toutes les pages, 51 emplois), `plight_extrait.css` (Nos activités FR/EN et deux outils, 30, avec sa copie de CSS critique), `hub-nav-lisible-a.css` et `-b.css` (pages de segments, 34 chacune). Styles calculés identiques sur 47 000 éléments (toutes propriétés de couleur, ::before et ::after compris, 10 pages, clair/sombre, 1440/1241/390).
 - **21 décembre 2026, fin de la palette** : les 26 dernières feuilles (136 emplois : home-2026, immersif-2026, premium-chrome, pole-premium, nav_a…) et leurs copies dans les 33 jeux de CSS critique. Plus aucune couleur de la palette n'est écrite en dur hors `var()` dans `assets/chrome/`. Styles calculés identiques (toutes propriétés de couleur) sur 80 000 éléments, 18 pages.
 
+## Décisions de palette (27 décembre 2026, choix du DG sur aperçus avant / après)
+
+Recensement des couleurs rendues (324 URL, 1 440 px) : en thème sombre, 53 % de la surface des fonds était vert pétrole
+(fond de page, cartes de verre) sous un en-tête et des bandeaux bleu nuit ; en thème clair, 37 % des caractères étaient dans
+22 gris bleutés hors palette ; 0,9 % étaient des liens bleus du Journal. Trois choix du DG :
+
+- **A — une seule teinte sombre, le bleu nuit** (« Bleu nuit ») : les sept teintes vert pétrole (#081918, #0B1C1B, #0B1D1B,
+  #102A2A, #103030, #1D5A5A, #061412) deviennent leurs équivalents bleu nuit à luminosité égale (teinte 214°), dans les
+  deux thèmes : fond `--vc-*`, cartes de verre, bandes `--vc-bande`, texte des boutons or (`lib/button-coherence.js`,
+  #101C2B) ; rattachées à un jeton quand il est à ΔE ≤ 2. Le sarcelle des boutons d'Achats et les verts de statut restent.
+- **B — gris du texte rattachés** (« Rattacher ») : 22 gris bleutés à ΔE 2 à 6 d'un jeton prennent ce jeton (ardoise,
+  gris-bleu, nuit-claire, encre-ardoise…).
+- **C — derniers liens bleus à l'encre** (« Encre du texte ») : les liens « Dans le même segment » du Journal
+  (`nav.seg-topics`, 82 pages) rejoignent la règle des liens de la couche `et-liens` ; ils étaient bleus en thème clair et
+  or sable en thème sombre.
+
+Contrôle : styles calculés de tous les éléments, main contre le lot, 324 URL, deux thèmes : tout écart relève de A, B ou C.
+Contraste des textes sur fond uni : aucun passage sous le seuil ; axe : 0 échec AA. Pire contraste du fond sombre
+(`test_verre_clair_contrast.py`) : 5,20:1 (5,00:1 avant).
+
 ## Doublons de teintes (27 décembre 2026, lot suivant l'audit des couleurs)
 
 Les couleurs écrites en dur à ΔE2000 ≤ 2 d'un jeton (sous le seuil de perception, 2,3) sont rattachées à ce jeton, dans

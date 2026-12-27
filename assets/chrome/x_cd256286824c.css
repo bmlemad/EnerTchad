@@ -136,7 +136,7 @@ html.et-jlight .cb-k{color:var(--et-gold-200,#F0CE82)}
 html.et-jlight .cb,html.et-jlight [class*="cta-band"]{background:var(--et-c-encre,#0B1422)!important}
 html.et-jlight .cb-btn{background:var(--et-gold-brand,#E8C36A)!important;color:var(--et-c-encre,#0B1422)}
 html.et-jlight .jfoot *:not(#_):not(a){color:rgba(245,247,250,.85)!important}
-html.et-plight .share-k,html.et-plight main [class*="share-k"]{color:#55647C}
+html.et-plight .share-k,html.et-plight main [class*="share-k"]{color:var(--et-c-gris-bleu,#4A5668)}
 html.et-plight [class^="pgr"] .pgr-t,html.et-plight .pgr-t{color:var(--et-c-encre-profonde,#10161F)}
 html.et-plight .pgr-dir{color:var(--et-gold-800,#6B500F)}
 html.et-plight .back{color:rgba(245,247,250,.88)}
@@ -331,14 +331,14 @@ html.et-plight footer a.foot-pole:hover{
 /* jetons de valeurs */
 html.et-plight footer .foot-vals span,
 html.et-jlight footer .foot-vals span{
-  color:#3A4657;
+  color:var(--et-c-ardoise,#2A3648);
   background:rgba(255,255,255,.58)!important;
   border-color:var(--et-hair-ink,rgba(26,35,48,.16))}
 
 /* reseaux sociaux */
 html.et-plight footer .foot-social a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight footer .foot-social a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#3A4657!important;
+  color:var(--et-c-ardoise,#2A3648)!important;
   background:rgba(255,255,255,.62)!important;
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important}
 html.et-plight footer .foot-social a:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -546,7 +546,7 @@ html.et-jlight #nezBar:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
 html.et-plight #nezBar a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nezBar button:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight #nezBar a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
-  color:#3A4657!important;text-shadow:none}
+  color:var(--et-c-ardoise,#2A3648)!important;text-shadow:none}
 html.et-plight #nezBar a[aria-current]:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nezBar a.on:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight #nezBar a.active:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -1162,7 +1162,7 @@ html.et-jlight .ct-err{color:#B42318}
    page imprimee. */
 @media print{#ckn,#aurail,#homeFab,#plightBtn,#jlightBtn,#toTop,#toTop-fix{display:none}}
 
-html.et-plight main .note,html.et-plight body>section .note{color:#3A4657;background:rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-color:rgba(26,35,48,.22)}
+html.et-plight main .note,html.et-plight body>section .note{color:var(--et-c-ardoise,#2A3648);background:rgba(255,255,255,.52)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-color:rgba(26,35,48,.22)}
 
 
 /* ======================================================================

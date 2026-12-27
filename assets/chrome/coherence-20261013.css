@@ -17,7 +17,7 @@ html.et-plight #nav .nav-cta .et-theme-hdr:focus-visible,html.et-jlight #nav .na
 @media print{.et-theme-hdr{display:none}}
 
 /* ---------- 7. En-tête des pages React ---------- */
-.sp-top.et-al{--al-bg:rgba(255,255,255,.94);--al-line:rgba(16,26,44,.08);--al-pill:rgba(16,26,44,.04);--al-muted:var(--et-ink-600,#4B5870);--al-ink:var(--et-ink-900,#0A1A2F);--al-small:var(--et-c-ardoise,#2A3648);--al-cta-bg:var(--et-ink-900,#0A1A2F);--al-cta-ink:var(--et-white,#fff);--al-links:rgba(16,26,44,.05);--al-links-sh:inset 0 2px 5px rgba(16,26,44,.18),inset 0 -1px 0 rgba(255,255,255,.75),0 1px 0 rgba(255,255,255,.55);--al-gold:#8A6A1F;--al-focus:var(--et-ink-900,#0A1A2F);background:var(--al-bg);color:var(--al-ink);border-bottom:1px solid var(--al-line);backdrop-filter:blur(18px) saturate(1.5)}
+.sp-top.et-al{--al-bg:rgba(255,255,255,.94);--al-line:rgba(16,26,44,.08);--al-pill:rgba(16,26,44,.04);--al-muted:var(--et-ink-600,#4A5668);--al-ink:var(--et-ink-900,#0A1A2F);--al-small:var(--et-c-ardoise,#2A3648);--al-cta-bg:var(--et-ink-900,#0A1A2F);--al-cta-ink:var(--et-white,#fff);--al-links:rgba(16,26,44,.05);--al-links-sh:inset 0 2px 5px rgba(16,26,44,.18),inset 0 -1px 0 rgba(255,255,255,.75),0 1px 0 rgba(255,255,255,.55);--al-gold:#8A6A1F;--al-focus:var(--et-ink-900,#0A1A2F);background:var(--al-bg);color:var(--al-ink);border-bottom:1px solid var(--al-line);backdrop-filter:blur(18px) saturate(1.5)}
 html.sp-dark .sp-top.et-al{--al-bg:rgba(13,22,38,.94);--al-line:rgba(255,255,255,.08);--al-pill:rgba(0,0,0,.18);--al-muted:var(--et-slate-300,#A9B4C4);--al-ink:var(--et-snow,#F1F3F6);--al-small:var(--et-slate-300,#A9B4C4);--al-cta-bg:var(--et-snow,#F1F3F6);--al-cta-ink:var(--et-night,#0A1422);--al-links:rgba(0,0,0,.22);--al-links-sh:inset 0 2px 6px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.05);--al-gold:var(--et-gold-300,#D9B567);--al-focus:var(--et-gold-300,#D9B567)}
 .sp-top.et-al a{color:var(--al-ink);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
 .sp-top.et-al a:focus-visible,.sp-top.et-al button:focus-visible,.sp-top.et-al summary:focus-visible{outline:3px solid var(--al-focus);outline-offset:2px}
@@ -69,7 +69,7 @@ html.sp-dark .sp-top.et-al{--al-bg:rgba(13,22,38,.94);--al-line:rgba(255,255,255
 @media print{.sp-top.et-al .et-al-util{display:none}}
 
 /* ---------- 8. Fil d'Ariane des pages React ---------- */
-.sp .sp-crumb{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 22px;padding:0;font:500 .8125rem/1.4 Inter,InterRepli,system-ui,sans-serif;color:var(--sp-muted,var(--et-ink-600,#4B5870))}
+.sp .sp-crumb{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 22px;padding:0;font:500 .8125rem/1.4 Inter,InterRepli,system-ui,sans-serif;color:var(--sp-muted,var(--et-ink-600,#4A5668))}
 .sp .sp-crumb a{display:inline-block;padding:6px 0;margin:-6px 0;color:var(--sp-ink,var(--et-ink-900,#0A1A2F));text-decoration:underline;text-decoration-color:rgba(183,139,50,.6);text-decoration-thickness:1px;text-underline-offset:4px}
 .sp .sp-crumb a:hover{text-decoration-color:currentColor}
 .sp .sp-crumb a:focus-visible{outline:2px solid var(--sp-gold,#b78b32);outline-offset:3px}

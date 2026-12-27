@@ -13,7 +13,7 @@
 .sf .hint{font-weight:400;font-size:var(--et-fs-13,.8125rem);opacity:.85;display:block}
 .sf .eng{display:flex;gap:12px;align-items:flex-start;font-weight:400;padding:14px 0 16px}
 .sf .eng a{color:inherit;text-decoration:underline}
-.sf button{justify-self:start;min-height:56px;min-width:200px;padding:12px 22px;background:#D4A64A;color:#102A2A;border:0;border-radius:0;font:700 1rem system-ui;cursor:pointer}
+.sf button{justify-self:start;min-height:56px;min-width:200px;padding:12px 22px;background:#D4A64A;color:#101C2B;border:0;border-radius:0;font:700 1rem system-ui;cursor:pointer}
 .sf button:disabled{opacity:.6;cursor:default}
 .sf [role=status]{padding:16px;border:1px solid #8b9eae;border-radius:8px;line-height:1.6}
 .sf .sf-note{font-size:var(--et-fs-14,.875rem);line-height:1.6;opacity:.9}
