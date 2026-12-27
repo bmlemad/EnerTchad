@@ -472,5 +472,10 @@ html:has(link[href*="/ios_hb1.css"]):not(#z1):not(#z2):not(#z3):not(#z4) #nav a.
 .sf input:not([type="checkbox"]),.sf select,.sf textarea,.gp-button,.mod-filters input,.mod-filters select,.cdm-g button,#q,body:not(.hm):not(.et-modern-exclude) :is(.ivt-cta,.btn,.cta,.cta-btn,.action-btn){border-radius:0!important}
 .cdm-chip i,.cdm-gh i,.cdm-sw,.avnet-p-tags span,.avnet-p .ic,div.ic{border-radius:2px!important}
 .sf fieldset,.sf [role="status"],.et-target-note,.et-project-scroll,:is(.ngs-stage,.map-wrap,.cmap-frame,.atc-map,.cdm-frame,.avnet-panel),.cdm-list,.thero,.bars,.punch,.icorr-stage,.icorr-panel,main#main-content .tp-map{border-radius:18px!important}
+/* Ombres proches des niveaux ramenées aux jetons (27 décembre 2026, aperçu validé par le DG) : encadré « Pour aller plus
+   loin » du Journal, cartes des services de l'Intermédiaire, tuiles et cartes de navigation → niveau 1 ; bouton « Haut de
+   page » (flottant) → niveau 2. */
+.jfoot,.isv-s,.svc-head,.ppl-tile,.pp-navcards{box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
+#toTop{box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre-2)!important}
 
 }
