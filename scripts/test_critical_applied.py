@@ -65,7 +65,8 @@ src = open(os.path.join(ROOT, 'scripts/next/critical.mjs'), encoding='utf-8').re
 files = re.findall(r"'(scripts/critical/[^']+\.json)'", src.split('CRITICAL_FILES')[1].split(';')[0])
 fp = json.load(open(os.path.join(ROOT, '.generated/fingerprints.json'), encoding='utf-8'))
 home_partition = json.load(open(os.path.join(ROOT,'.generated/home-route-css.json'),encoding='utf-8'))
-assert len(home_partition['groups']) == 7
+assert len(home_partition['groups']) == 6
+assert [s['name'] for g in home_partition['groups'] for s in g['sources']] == ['bundle_head_b2.css','bundle_core_a1.css','x_917896c622c8.css','nav_a.css','premium-chrome.css','clarity-20261005.css','home-2026.css','immersif-2026.css']
 BLOCK = re.compile(r'\{([^{}]*)\}')
 published, rules = {}, 0
 errors, pages, blocking_pages = [], 0, 0

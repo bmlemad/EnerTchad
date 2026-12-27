@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers } from './home-route-css.mjs';
+import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks } from './home-route-css.mjs';
 
 test('only positive outer class/id requirements can prove absence', () => {
   const cases = [
@@ -40,4 +40,14 @@ test('independent layers retain the first declarations and all unlayered rules',
   assert(result.indexOf('data-et-home-layer="et-design-system"') < result.indexOf('id="following"'));
   assert.equal(moveIndependentHomeLayers(original,['@layer et-design-system{.other{x:y}}']),original);
   assert.equal(moveIndependentHomeLayers(original,['@layer et-verre{@layer et-map-ui{.other{x:y}}}']),original);
+});
+
+test('font preloads keep identical href, type, cross-origin and priority behind blocking CSS',()=>{
+ const a='<link rel="preload" href="/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">';
+ const b=a.replace('Inter-latin','InstrumentSerif-latin');
+ const hero='<link rel="preload" id="et-bg-hero-preload" as="image" fetchpriority="high">';
+ const css='<link rel="stylesheet" href="main.css">';
+ const original='<head>'+hero+a+b+css+'<style>.x{x:y}</style></head>';
+ assert.equal(prioritizeHomeBlockingLinks(original),'<head>'+hero+css+a+b+'<style>.x{x:y}</style></head>');
+ assert.equal(prioritizeHomeBlockingLinks(original.replace('fetchpriority="low"','fetchpriority="high"')),original.replace('fetchpriority="low"','fetchpriority="high"'));
 });

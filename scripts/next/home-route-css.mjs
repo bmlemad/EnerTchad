@@ -15,7 +15,7 @@ import { digest } from './fingerprint.mjs';
 
 export const HOME_ROUTE_MANIFEST = '.generated/home-route-css.json';
 export const GROUPS = [
-  ['bundle_head_b2.css'],['bundle_core_a1.css'],
+  ['bundle_head_b2.css','bundle_core_a1.css'],
   ['x_917896c622c8.css'],
   ['nav_a.css'],
   ['premium-chrome.css','clarity-20261005.css'],
@@ -43,8 +43,8 @@ function homeTokens(text,live,dynamic) {
 }
 function pageNames(text, names) {
   const parser = new Parser({onopentag(_tag,a) {
-    for (const token of (a.class || '').split(/\s+/)) if (eligible(token)) names.add(token);
-    if (a.id && eligible(a.id)) names.add(a.id);
+    for (const token of (a.class || '').split(/\s+/)) if (eligible(token)||/^[A-Za-z_][\w]*-[\w-]+$/.test(token)) names.add(token);
+    if (a.id && (eligible(a.id)||/^[A-Za-z_][\w]*-[\w-]+$/.test(a.id))) names.add(a.id);
   }});
   parser.end(text);
 }
@@ -106,7 +106,9 @@ export async function compileHomeRouteCss(root) {
     if(/\.(?:js|mjs|json)$/.test(p)){const text=await readFile(p,'utf8');addTokens(live,text);if(!p.endsWith('.json'))addDynamicPrefixes(dynamic,text);}
     else if(p.endsWith('.html')&&!pages.includes(p)) pageNames(await readFile(p,'utf8'),seenElsewhere);
   }
-  // The families are reviewed route/component namespaces; include dead
+  // The reviewed namespaces and actual named elements on other exported
+  // routes qualify; a name must still be absent from Home markup, scripts,
+  // and dynamic namespace prefixes. Include dead
   // selectors from those namespaces even if no current page uses them.
   for(const name of GROUPS.flat()){
     const css=await readFile(join(root,'assets/chrome',name),'utf8');
@@ -175,6 +177,20 @@ export function moveIndependentHomeLayers(html, linkedCss) {
   for(const x of planned.sort((a,b)=>b.m.index-a.m.index))result=result.slice(0,x.m.index)+x.early+result.slice(x.m.index+x.m[0].length);
   return result;
 }
+// Keep the existing two low-priority, CORS-correct font hints intact, but
+// discover all blocking CSS first. The responsive hero hint stays first.
+export function prioritizeHomeBlockingLinks(html) {
+  const end=html.indexOf('</head>'),head=html.slice(0,end);
+  const links=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)],last=links.at(-1);
+  const fonts=[...head.matchAll(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*>/g)];
+  if(!last||fonts.length!==2||fonts.some(m=>m.index>=links[0].index||
+      !m[0].includes('fetchpriority="low"')||!m[0].includes('crossorigin'))||
+      fonts.map(m=>m[0].match(/href="([^"]+)"/)?.[1]).join(',')!=='/assets/fonts/Inter-latin.woff2,/assets/fonts/InstrumentSerif-latin.woff2')return html;
+  const at=last.index+last[0].length;
+  let next=html.slice(0,at)+fonts.map(m=>m[0]).join('')+html.slice(at);
+  for(const m of fonts.reverse())next=next.slice(0,m.index)+next.slice(m.index+m[0].length);
+  return next;
+}
 export function partitionHomeLinks(html,versions) {
   if(!html.includes('data-et-home-css-inline=')||html.includes('data-et-home-route-css='))return html;
   let manifest;try{manifest=JSON.parse(readFileSync(HOME_ROUTE_MANIFEST,'utf8'));}catch{return html;}
@@ -202,7 +218,7 @@ export function partitionHomeLinks(html,versions) {
   }
   for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
   const linkedCss=GROUPS.filter(g=>!inlineGroup.has(homeRouteName(g))).map(g=>readFileSync('out/assets/chrome/'+homeRouteName(g),'utf8'));
-  return moveIndependentHomeLayers(html,linkedCss);
+  return prioritizeHomeBlockingLinks(moveIndependentHomeLayers(html,linkedCss));
 }
 export async function verifyHomeRouteCss(root,versions) {
   const info=JSON.parse(await readFile(HOME_ROUTE_MANIFEST,'utf8'));
