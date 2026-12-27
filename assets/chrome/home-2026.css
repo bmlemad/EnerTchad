@@ -423,7 +423,7 @@ body.hm #tchad#tchad .tc-map{margin:0;position:relative;isolation:isolate;border
 body.hm #tchad#tchad .tc-map::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
 body.hm #tchad#tchad .tc-svg{display:block;width:100%;height:auto}
 body.hm #tchad#tchad .tc-legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:var(--et-fs-12,.75rem)}
-body.hm #tchad#tchad .tc-legend li{display:inline-flex;align-items:center;gap:7px}
+body.hm #tchad#tchad .tc-legend li{display:inline-flex;align-items:center;gap:6px}
 body.hm #tchad#tchad .tc-legend li::before{content:"";width:12px;height:12px;border-radius:50%}
 body.hm #tchad#tchad .tc-legend .tc-k0::before{background:rgba(226,194,113,.35);border:1px dashed var(--et-c-or,#E8C36A)}
 body.hm #tchad#tchad .tc-legend .tc-k1::before{height:0;width:18px;border-radius:0;border-top:3px dashed var(--et-c-or,#E8C36A)}
