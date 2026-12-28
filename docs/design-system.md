@@ -882,6 +882,26 @@ Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79
 `s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
 `x_a68928222982.css`.
 
+## Jetons sémantiques (28 décembre 2026, choix du DG : « Jetons sémantiques »)
+
+Cinq jetons nomment un rôle et non une teinte ; ils basculent une seule fois, avec le thème. Définis dans `premium-chrome.css` (bloc `:root` des jetons de couleur pour le thème clair, règle `html:not(.et-plight):not(.et-jlight)` juste après pour le thème sombre) :
+
+| Jeton | Thème clair | Thème sombre | Remplace |
+|---|---|---|---|
+| `--et-texte` | `--et-ink-900` | `--et-snow` | `--pn-ink` (barre), `--al-ink` (en-tête Atlas et Clients) |
+| `--et-texte-doux` | `--et-ink-600` | `--et-slate-300` | `--pn-ink2` |
+| `--et-filet` | `--et-line-light` | `--et-line-dark` | `--pn-line` |
+| `--et-or` | `--et-gold-500` | `--et-gold-300` | `--pn-gold` |
+| `--et-or-texte` | `--et-gold-700` | `--et-gold-300` | `--pn-gold-ink` |
+
+Les six alias, définis chacun dans leur module avec les mêmes paires de valeurs, sont retirés : 83 emplois dans `premium-chrome.css`, `subsites.css` et `coherence-20261013.css`, et leurs copies dans 29 jeux de CSS critique (qui reçoivent aussi la définition des jetons). Quatre emplois de `--pn-gold` situés hors de la barre, où l'alias n'était pas défini, gardent la valeur de secours qui s'appliquait déjà (`--et-gold-500`). Pour toute nouvelle règle de texte, filet ou or qui suit le thème : ces cinq jetons, plutôt qu'un alias de module.
+
+Vérification : styles calculés de tous les éléments et pseudo-éléments (couleurs, fonds, bordures, contours, ombres, remplissages) et valeur des jetons comparée à celle des anciens alias, sur 324 pages, thèmes clair et sombre, 390 et 1 440 px, avant et après : aucune différence. Seule variation relevée, l'apparition au défilement de /intermediaire/sites, qui varie de la même façon quand on compare main à lui-même. Garde-fou de dette CSS : plafonds de /atlas/ et /boutique/ relevés de 177 et 190 octets (définition des jetons ajoutée à leur CSS critique), !important et :not(#…) inchangés.
+
+Hors de ce lot :
+- Les alias `--sp-*` (`strategic-premium.css`) et `--ph-*` (`home-inline-premium.css`) ont les mêmes paires de valeurs, mais aucune page publiée ne charge ces deux feuilles, et aucun élément ne porte les classes `.sp`, `.sp-top` ou `main.php` qu'elles visent. Leur retrait relève d'un lot de code mort.
+- `--et-ui-ink`, `--et-ui-muted` et `--et-ui-line` forment un jeu plus ancien, aux valeurs différentes (`#142033` en clair) ; ils ne sont pas fusionnés avec les jetons sémantiques.
+
 ## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
 
 L'audit du 20 décembre les présentait comme « trois noms pour la même couche ». Mesure faite, c'est faux : fusionner `verre`
