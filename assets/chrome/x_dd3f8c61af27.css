@@ -16,7 +16,7 @@ html.et-plight main ::placeholder,html.et-plight form ::placeholder,html.et-jlig
        de bordure. Au clavier, le curseur focalise ne se distinguait plus du tout
        (WCAG 2.4.7). Mesure : 15/255 d'ecart au maximum entre focalise et non
        focalise, sur un halo creme. */
-input[type=range]:not(#_):not(#__){min-height:28px;padding-block:10.5px;background-clip:content-box}
+input[type=range]:not(#_):not(#__){min-height:28px;padding-block:10px;background-clip:content-box}
 input[type=range]:not(#_):not(#__):focus-visible{
   outline:2px solid var(--etfv,var(--et-gold-brand,#E8C36A))!important;
   outline-offset:3px!important;
@@ -53,7 +53,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
   footer .foot-grid .foot-col>h3:not(#_):not(#__){padding:0!important}
   footer .foot-grid .foot-col>h3>button:not(#_):not(#__){
     display:block;width:100%;text-align:start;
-    padding:15px 26px 15px 0!important;margin:0!important;min-height:50px}
+    padding:14px 26px 14px 0!important;margin:0!important;min-height:50px}
 }
 
 /* Ch323 — 6. Deux gardes de lisibilite et de gene sur telephone.
@@ -61,7 +61,7 @@ input[type=range]:not(#_):not(#__):focus-visible{
    Et sur ar.html le bouton de theme se posait sous le variateur de luminosite
    (chevauchement de 42 x 22 px), donc a moitie inatteignable. */
 @media(max-width:480px){
-  .brand-tx small:not(#_):not(#__){font-size:12px!important;letter-spacing:.06em!important}
+  .brand-tx small:not(#_):not(#__){font-size:var(--et-fs-12,.75rem)!important;letter-spacing:.06em!important}
 }
 @media(max-width:720px){
   body:where([data-eh~=eh8]):not(.ehz) #plightBtn:not(#_):not(#__){bottom:150px}

@@ -60,7 +60,7 @@ CARRIER = {
     'societe-en.html': r'STIM SA[^.]{0,160}oilfield services',
     'gouvernance.html': r'STIM SA[^.]{0,200}services parapétroliers',
     'gouvernance-en.html': r'STIM SA[^.]{0,200}oilfield services',
-    'groupe.html': r'services parapétroliers',
+    'groupe.html': r'services pétroliers',
     'groupe-en.html': r'oilfield services',
     # 18 décembre 2026 (textes validés par le DG) : pages qui vendent l'offre
     'stim/parc.html': r'parc serait celui de STIM SA',
@@ -123,8 +123,8 @@ if (OUT / 'index.html').exists():
 
 # 6. Positionnement intégré STIM et répartition EOR (20 décembre 2026).
 for f, phrase in {
-    'stim/index.html': 'Six pôles de services intégrés.',
-    'stim-en.html': 'Six integrated service areas.',
+    'stim/index.html': 'Trois divisions sur un socle commun.',
+    'stim-en.html': 'Three divisions on a common foundation.',
     'groupe.html': 'filiale de services pétroliers intégrés',
     'groupe-en.html': 'integrated oilfield services subsidiary',
     'ar-societe.html': 'شركة الخدمات النفطية المتكاملة التابعة للمجموعة',
@@ -139,6 +139,19 @@ for f in ('stim/index.html', 'stim-en.html'):
             errors.append(f'{f} : ancre STIM {anchor} absente ou dupliquée')
     if not all(x in text(f) for x in ('Galyam Procurement', 'NGSC', 'AfrikSafe', 'EOR')):
         errors.append(f'{f} : interfaces partenaires/EOR incomplètes')
+# 7. STIM SA en trois divisions sur un socle (décision du DG du 27 décembre 2026) ; « parapétrolier » retiré des pages STIM.
+DIV = {'stim/index.html': ('Construction du puits', 'Production & intégrité', 'Ingénierie & installations', 'Un socle commun.'),
+       'stim-en.html': ('Well construction', 'Production & integrity', 'Engineering & facilities', 'A common foundation.')}
+for f, names in DIV.items():
+    t = text(f).replace('&amp;', '&')
+    for n in names:
+        if n not in t:
+            errors.append(f'{f} : division STIM « {n} » absente')
+    if re.search(r'(?i)six pôles|six (integrated service |target service )?areas', t):
+        errors.append(f'{f} : ancien découpage en six pôles')
+for f in sorted((ROOT / 'stim').glob('*.html')):
+    if re.search(r'(?i)parapétrol', f.read_text(encoding='utf-8')):
+        errors.append(f'stim/{f.name} : « parapétrolier » au lieu de « services pétroliers »')
 for f in ('amont/eor.html', 'amont/eor-en.html'):
     raw = (ROOT / f).read_text(encoding='utf-8')
     if raw.count('id="eor-stim"') != 1 or 'STIM SA' not in text(f):

@@ -10,15 +10,15 @@
 /* Palette par thème : variables lues par les règles communes et par clarity-20261005.css (--hm-tint, --hm-card…). */
 html:is(.et-plight,.et-jlight) #main-content.et-home{
   --hm-surface:var(--et-white,#FFFFFF);--hm-tint:var(--et-mist,#F4F5F7);--hm-ink:var(--et-ui-ink,#0a1a2f);
-  --hm-muted:var(--et-ui-muted,#4b5870);--hm-line:var(--et-ui-line,#dfe3e9);--hm-card:var(--et-white,#FFFFFF);
+  --hm-muted:var(--et-ui-muted,#4a5668);--hm-line:var(--et-ui-line,#dfe3e9);--hm-card:var(--et-white,#FFFFFF);
   --hm-card-line:var(--et-ui-line,#dfe3e9);--hm-accent:var(--et-ui-focus,#80611e);
   --hm-band:var(--et-ink-900,#0A1A2F);--hm-band-ink:var(--et-snow,#F1F3F6);--hm-band-muted:rgba(241,243,246,.74);
   --hm-band-line:rgba(241,243,246,.18);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:#13223A;
   --hm-hero-veil:rgba(10,26,47,.78)}
 html:not(.et-plight,.et-jlight) #main-content.et-home{
   --hm-surface:var(--et-night,#0A1422);--hm-tint:var(--et-night-2,#0F1B2C);--hm-ink:var(--et-snow,#F1F3F6);
-  --hm-muted:var(--et-ui-muted,#b5c0d0);--hm-line:var(--et-line-dark,#22314A);--hm-card:var(--et-night-2,#0F1B2C);
-  --hm-card-line:var(--et-line-dark,#22314A);--hm-accent:var(--et-ui-action,#e0bd70);
+  --hm-muted:var(--et-ui-muted,#b5c0d0);--hm-line:var(--et-line-dark,#2A3648);--hm-card:var(--et-night-2,#0F1B2C);
+  --hm-card-line:var(--et-line-dark,#2A3648);--hm-accent:var(--et-ui-action,#e0bd70);
   --hm-band:var(--et-abyss,#07111F);--hm-band-ink:var(--et-snow,#F1F3F6);--hm-band-muted:rgba(241,243,246,.72);
   --hm-band-line:rgba(241,243,246,.16);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:var(--et-c-nuit-claire,#142033);
   --hm-hero-veil:rgba(7,17,31,.82)}
@@ -43,7 +43,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 #main-content.et-home.hm-review .et-hero-media::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(10,26,47,.35) 0%,var(--hm-hero-veil) 62%,var(--hm-band) 100%)}
 #main-content.et-home.hm-review .et-hero-media figcaption{position:absolute;right:max(16px,var(--et-ui-gutter,24px));bottom:10px;z-index:1;max-width:min(62ch,calc(100% - 32px));
-  text-align:right;font-size:.75rem;line-height:1.45;letter-spacing:.02em;color:var(--hm-band-muted);text-shadow:0 1px 2px rgba(7,17,31,.8)}
+  text-align:right;font-size:var(--et-fs-12,.75rem);line-height:1.45;letter-spacing:.02em;color:var(--hm-band-muted);text-shadow:0 1px 2px rgba(7,17,31,.8)}
 /* Lot 117 (10 novembre 2026, décision du DG) : la ligne dorée du héros repose sur une pastille sombre — sur la photo seule, son contraste
    tombait à 2,35:1 sur mobile (seuil 4,5:1). La photo et son voile ne changent pas. */
 #main-content.et-home.hm-review .et-hero .et-kicker{display:inline-block;box-sizing:content-box;color:var(--hm-band-accent);margin:0 0 20px -12px;padding:6px 12px;border-radius:10px;background:var(--hm-hero-veil)}
@@ -66,7 +66,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 #main-content.et-home.hm-review .hm-five{grid-template-columns:repeat(5,minmax(0,1fr))}
 #main-content.et-home.hm-review .hm-card{min-width:0;padding:24px;border:1px solid var(--hm-card-line);background:var(--hm-card);color:var(--hm-ink);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 #main-content.et-home.hm-review .hm-card :is(h3,p){margin:0}
-#main-content.et-home.hm-review .hm-card h3{font-size:1.25rem;line-height:1.3}
+#main-content.et-home.hm-review .hm-card h3{font-size:var(--et-fs-20,1.25rem);line-height:1.3}
 #main-content.et-home.hm-review .hm-card p{font-size:var(--et-fs-15,.9375rem);color:var(--hm-muted)}
 #main-content.et-home.hm-review .hm-card>a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.3em}
 #main-content.et-home.hm-review .hm-card .hm-contact{margin-top:auto;font-weight:600}
@@ -79,7 +79,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 #main-content.et-home.hm-review #vision .et-inner{display:grid;gap:40px}
 #main-content.et-home.hm-review #vision h2{margin:0;max-width:18ch;font-size:clamp(2.25rem,4.6vw,3.75rem)}
 #main-content.et-home.hm-review .hm-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-top:36px;border-top:1px solid var(--hm-line);margin:0;list-style:none}
-#main-content.et-home.hm-review .hm-pillars h3{font-size:1.25rem;margin:0 0 8px}
+#main-content.et-home.hm-review .hm-pillars h3{font-size:var(--et-fs-20,1.25rem);margin:0 0 8px}
 #main-content.et-home.hm-review .hm-pillars p{margin:0;color:var(--hm-muted)}
 
 /* 3. Quatre maillons : cartes opaques (contrat verre), image en bandeau, cible chiffrée publiée. */
@@ -89,10 +89,10 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 #main-content.et-home.hm-review .et-segments article{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0 0 22px;border:1px solid var(--hm-card-line);border-radius:var(--et-ui-card-radius,16px);background:var(--hm-card);box-shadow:var(--et-ui-shadow,none)}
 #main-content.et-home.hm-review .et-segments .et-seg-img{display:block;width:100%;max-width:none;aspect-ratio:16/10;height:auto;object-fit:cover;margin:0 0 18px}
 #main-content.et-home.hm-review .et-segments :is(h3,p,a){margin-inline:22px}
-#main-content.et-home.hm-review .et-segments h3{font-size:1.25rem;margin-block:0 6px}
+#main-content.et-home.hm-review .et-segments h3{font-size:var(--et-fs-20,1.25rem);margin-block:0 6px}
 #main-content.et-home.hm-review .et-segments p{margin-block:0 10px;font-size:var(--et-fs-15,.9375rem);color:var(--hm-muted)}
 #main-content.et-home.hm-review .et-segments .hm-cible{font-size:var(--et-fs-14,.875rem);color:var(--hm-ink);padding-top:10px;border-top:1px solid var(--hm-line);margin-top:auto}
-#main-content.et-home.hm-review .et-segments .hm-cible b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#main-content.et-home.hm-review .et-segments .hm-cible b{display:block;font-size:var(--et-fs-20,1.25rem);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #main-content.et-home.hm-review .et-segments article>a{margin-top:14px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:.3em}
 #main-content.et-home.hm-review .et-segments article>a::after{content:"";position:absolute;inset:0}
 #main-content.et-home.hm-review .et-segments article:focus-within{outline:3px solid var(--et-ui-focus,#80611e);outline-offset:4px}
@@ -141,7 +141,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 #main-content.et-home.hm-review .hm-route summary{cursor:pointer;list-style:none;display:grid;gap:6px;min-height:44px;padding:4px 0}
 #main-content.et-home.hm-review .hm-route summary::-webkit-details-marker{display:none}
 #main-content.et-home.hm-review .hm-route summary::before{content:counter(hm-route,decimal-leading-zero);font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;color:var(--hm-accent);font-variant-numeric:tabular-nums}
-#main-content.et-home.hm-review .hm-route h3{font-size:1.25rem;margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#main-content.et-home.hm-review .hm-route h3{font-size:var(--et-fs-20,1.25rem);margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #main-content.et-home.hm-review .hm-route h3::after{content:"+";font-weight:400;color:var(--hm-muted);transition:transform .2s ease}
 #main-content.et-home.hm-review .hm-route details[open] h3::after{transform:rotate(45deg)}
 #main-content.et-home.hm-review .hm-route .hm-tag{font-size:var(--et-fs-13,.8125rem);color:var(--hm-muted);margin:0}
@@ -230,9 +230,9 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 @media (prefers-reduced-motion:no-preference){html body.hm:has(#nav) #nav.nav.nx{transition:background-color .3s ease,backdrop-filter .3s ease}}
 @layer verre{
 html.et-plight #nav .nav-in,html.et-plight #nav .nx-bar{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.et-plight #nav .nav-links>.nav-item,html.et-plight #nav .nav-links>.nav-item>a,html.et-plight #nav .nav-links>.nav-item>button{background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html:not(.et-plight) #nav .nav-in,html:not(.et-plight) #nav .nx-bar{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html:not(.et-plight) #nav .nav-links>.nav-item,html:not(.et-plight) #nav .nav-links>.nav-item>a,html:not(.et-plight) #nav .nav-links>.nav-item>button{background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.et-plight #nav .nav-links>.nav-item,html.et-plight #nav .nav-links>.nav-item>a,html.et-plight #nav .nav-links>.nav-item>button{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(.et-plight) #nav .nav-in,html:not(.et-plight) #nav .nx-bar{background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not(.et-plight) #nav .nav-links>.nav-item,html:not(.et-plight) #nav .nav-links>.nav-item>a,html:not(.et-plight) #nav .nav-links>.nav-item>button{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(a,button,span,small,strong,b,svg):not(.nx-invest):not(.nx-invest *):not(.nx-mega *){color:var(--et-c-creme,#FAF7F1)!important}
 html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) span.bz{background:var(--et-c-creme,#FAF7F1)!important}
 html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.nav-item:hover)):not(.open):not(:has([aria-expanded="true"],.open)) :is(#mLang,#mLang b){-webkit-text-fill-color:var(--et-c-creme,#FAF7F1)!important}
@@ -270,10 +270,10 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 #main-content.et-home.hm-review .hm-impact{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--ed-rule)}
 #main-content.et-home.hm-review .hm-impact li{min-width:0;margin:0;padding:28px 0 24px;border-bottom:1px solid var(--ed-line);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 #main-content.et-home.hm-review .hm-impact :is(h3,p){margin:0}
-#main-content.et-home.hm-review .hm-impact h3{font-family:var(--ed-serif);font-weight:400;font-size:1.5rem;line-height:1.1;color:var(--ed-fg)}
+#main-content.et-home.hm-review .hm-impact h3{font-family:var(--ed-serif);font-weight:400;font-size:var(--et-fs-24,1.5rem);line-height:1.1;color:var(--ed-fg)}
 #main-content.et-home.hm-review .hm-impact p{color:var(--ed-muted);font-size:var(--et-fs-15,.9375rem);line-height:1.55}
 #main-content.et-home.hm-review .hm-impact li>a{min-height:44px;display:inline-flex;align-items:center;gap:.5em;font-size:var(--et-fs-15,.9375rem);font-weight:600}
-#main-content.et-home.hm-review .hm-impact p.hm-flag{margin-top:auto;padding-top:12px;font-family:var(--ed-mono);font-size:.75rem;letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--ed-muted)}
+#main-content.et-home.hm-review .hm-impact p.hm-flag{margin-top:auto;padding-top:12px;font-family:var(--ed-mono);font-size:var(--et-fs-12,.75rem);letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--ed-muted)}
 #main-content.et-home.hm-review .hm-impact p.hm-flag-ok{color:var(--ed-accent)}
 
 /* 4. Leadership : les deux mandats cote a cote (le tableau d'etat est sur /gouvernance#etat-publie). */
@@ -330,7 +330,7 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 @layer et-verre{
 #main-content.et-home.hm-review :is(section#vision .hm-pillars h3,.hm-impact h3){font-family:var(--ed-serif)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.1!important}
 #main-content.et-home.hm-review section#vision .hm-pillars h3{font-size:1.875rem!important}
-#main-content.et-home.hm-review .hm-impact h3{font-size:1.5rem!important}
+#main-content.et-home.hm-review .hm-impact h3{font-size:var(--et-fs-24,1.5rem)!important}
 #main-content.et-home.hm-review section#gouvernance-accueil .mod-grid{max-width:none!important}
 #main-content.et-home.hm-review section#gouvernance-accueil .mod-card::before{content:none!important}
 }
@@ -344,7 +344,7 @@ body.hm #nav .nx-bar{max-width:1240px;margin:14px auto 0;border-radius:18px;back
 body.hm #top#top.et-hero{background-image:linear-gradient(var(--hv-ink),var(--hv-ink));min-height:min(940px,100svh);display:flex;align-items:flex-end;color:var(--hv-txt)}
 body.hm #top#top.et-hero .et-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:1;filter:none}
 body.hm #top#top.et-hero .et-inner{position:relative;z-index:1;width:100%;padding-bottom:56px}
-body.hm #top#top .hm-verre{max-width:720px;border-radius:28px;padding:44px 48px;background-image:linear-gradient(rgba(8,14,26,.44),rgba(8,14,26,.44));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.15);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+body.hm #top#top .hm-verre{max-width:720px;border-radius:28px;padding:44px 48px;background-image:linear-gradient(rgba(8,14,26,.44),rgba(8,14,26,.44));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.15);}
 body.hm #top#top .hm-verre h1{color:var(--hv-txt)}
 body.hm #top#top .hm-verre .et-lead{color:var(--hv-soft)}
 body.hm #top#top .hm-verre .hm-note{color:var(--hv-mute);border-top-color:rgba(255,255,255,.16)}
@@ -381,7 +381,7 @@ body.hm #chaine#chaine .hm-cible{color:var(--hv-soft)}
 /* Leadership et Investisseurs : verre sur halos de couleur */
 body.hm #gouvernance-accueil#gouvernance-accueil,body.hm #investisseurs-accueil#investisseurs-accueil{background:radial-gradient(60% 60% at 15% 20%,rgba(30,110,194,.2),transparent 70%),radial-gradient(50% 50% at 85% 70%,rgba(219,174,74,.15),transparent 70%)}
 body.hm #gouvernance-accueil#gouvernance-accueil .mod-card{border-radius:18px;background-image:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.16)}
-body.hm.et-plight #gouvernance-accueil#gouvernance-accueil .et-inner,body.hm.et-plight #investisseurs-accueil#investisseurs-accueil .hm-inv,html.et-plight body.hm #gouvernance-accueil#gouvernance-accueil .et-inner,html.et-plight body.hm #investisseurs-accueil#investisseurs-accueil .hm-inv{background-image:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62));border-color:rgba(10,18,32,.1);box-shadow:0 30px 80px rgba(10,18,32,.12),inset 0 1px 0 rgba(255,255,255,.8)}
+body.hm.et-plight #gouvernance-accueil#gouvernance-accueil .et-inner,body.hm.et-plight #investisseurs-accueil#investisseurs-accueil .hm-inv,html.et-plight body.hm #gouvernance-accueil#gouvernance-accueil .et-inner,html.et-plight body.hm #investisseurs-accueil#investisseurs-accueil .hm-inv{background-image:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62));border-color:rgba(10,18,32,.1);}
 html.et-plight body.hm #gouvernance-accueil#gouvernance-accueil .mod-card{background-image:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6));border-color:rgba(10,18,32,.1)}
 @media (max-width:820px){body.hm #top#top .hm-verre{padding:28px 24px;border-radius:22px}body.hm #vision#vision .hm-head,body.hm #impact#impact .hm-verre-tete,body.hm #gouvernance-accueil#gouvernance-accueil .et-inner,body.hm #investisseurs-accueil#investisseurs-accueil .hm-inv,body.hm #contact-accueil#contact-accueil .et-inner>div:first-of-type{padding:28px 24px;border-radius:22px}body.hm #chaine#chaine .hm-seg{min-height:420px}body.hm #nav .nx-bar{margin:8px 8px 0;border-radius:16px}}
 body.hm #impact#impact .hm-verre-tete{max-width:760px;margin-bottom:22px}
@@ -394,12 +394,12 @@ html.et-plight body.hm #vision#vision .hm-head,html.et-plight body.hm #vision#vi
 html.et-plight body.hm #vision#vision .hm-eyebrow,html.et-plight body.hm #vision#vision .hm-brief dd{color:var(--et-c-bronze,#7a5a12)}
 html.et-plight body.hm #vision#vision .hm-brief dt{color:var(--et-c-ardoise,#2A3648)}
 /* Thème clair : le lien « La Société et sa vision » est posé sur la photo de nuit, hors du verre ; le thème lui impose l’encre sombre (clarity-20261005.css). Il reçoit donc le même verre clair que les cartes, par un pseudo-élément (25 novembre 2026 : contraste mesuré 1,1:1 avant). */
-html.et-plight body.hm #vision#vision>.et-inner>.et-actions a{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px}
+html.et-plight body.hm #vision#vision>.et-inner>.et-actions a{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:10px 18px;border-radius:var(--et-radius-pill,999px)}
 html.et-plight body.hm #vision#vision>.et-inner>.et-actions a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(10,18,32,.1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 /* QA verre, 1er décembre 2026 (« applique ») : les deux liens posés sur la photo de la Vision avaient une forme par thème
    (boîte de verre clair en thème clair, simple lien souligné en thème sombre). Même composant dans les deux thèmes :
    la boîte de verre, en verre sombre ici. Recette des cartes de l'accueil : flou 20 px, saturation 130 %. */
-html:not(.et-plight) body.hm #vision#vision>.et-inner>.et-actions a{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px}
+html:not(.et-plight) body.hm #vision#vision>.et-inner>.et-actions a{position:relative;isolation:isolate;display:inline-flex;align-items:center;padding:10px 18px;border-radius:var(--et-radius-pill,999px)}
 html:not(.et-plight) body.hm #vision#vision>.et-inner>.et-actions a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(8,14,26,.62);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.25)}
 /* Thème clair : le thème efface fonds et flous des div de <main> ; le verre clair de la Vision passe par un pseudo-élément */
 html.et-plight body.hm #vision#vision .hm-head,html.et-plight body.hm #vision#vision .hm-brief>div{position:relative;isolation:isolate}
@@ -422,8 +422,8 @@ body.hm #tchad#tchad .tc-grid{display:grid;grid-template-columns:minmax(320px,54
 body.hm #tchad#tchad .tc-map{margin:0;position:relative;isolation:isolate;border-radius:28px;padding:20px 16px 14px;border:1px solid rgba(255,255,255,.14)}
 body.hm #tchad#tchad .tc-map::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
 body.hm #tchad#tchad .tc-svg{display:block;width:100%;height:auto}
-body.hm #tchad#tchad .tc-legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:12px}
-body.hm #tchad#tchad .tc-legend li{display:inline-flex;align-items:center;gap:7px}
+body.hm #tchad#tchad .tc-legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:var(--et-fs-12,.75rem)}
+body.hm #tchad#tchad .tc-legend li{display:inline-flex;align-items:center;gap:6px}
 body.hm #tchad#tchad .tc-legend li::before{content:"";width:12px;height:12px;border-radius:50%}
 body.hm #tchad#tchad .tc-legend .tc-k0::before{background:rgba(226,194,113,.35);border:1px dashed var(--et-c-or,#E8C36A)}
 body.hm #tchad#tchad .tc-legend .tc-k1::before{height:0;width:18px;border-radius:0;border-top:3px dashed var(--et-c-or,#E8C36A)}
@@ -448,14 +448,14 @@ body.hm #equipes-accueil#equipes-accueil .eq-list{list-style:none;margin:0 0 26p
 body.hm #equipes-accueil#equipes-accueil .eq-list>li{position:relative;isolation:isolate;border-radius:18px;padding:46px 20px 20px;border:1px solid rgba(255,255,255,.12);counter-increment:eq}
 body.hm #equipes-accueil#equipes-accueil .eq-list>li::before{content:counter(eq,decimal-leading-zero);position:absolute;left:20px;top:20px;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--hv-gold);letter-spacing:.08em}
 body.hm #equipes-accueil#equipes-accueil .eq-list>li::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.05)}
-body.hm #equipes-accueil#equipes-accueil .eq-list h3{margin:0 0 8px;font-size:1.25rem}
+body.hm #equipes-accueil#equipes-accueil .eq-list h3{margin:0 0 8px;font-size:var(--et-fs-20,1.25rem)}
 body.hm #equipes-accueil#equipes-accueil .eq-list p{margin:0;font-size:var(--et-fs-14,.875rem);line-height:1.55}
 body.hm #equipes-accueil#equipes-accueil .eq-list a{display:inline-flex;min-height:24px;align-items:center;margin-top:8px;color:var(--hv-gold);font-size:var(--et-fs-14,.875rem)}
 @media (max-width:1180px){body.hm #equipes-accueil#equipes-accueil .eq-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:820px){body.hm #equipes-accueil#equipes-accueil .eq-list{grid-template-columns:minmax(0,1fr)}}
 /* Inspection du 25 novembre 2026, constat 6 : les quatre sorties de « Parlons de votre projet » étaient posées sur la photo
    sans voile (« Nous contacter » sur la cabine blanche du camion). Même verre que le panneau de titre voisin. */
-body.hm #contact-accueil#contact-accueil .hm-exits{border-top:0;border-radius:28px;padding:6px 32px;background-image:linear-gradient(rgba(8,14,26,.58),rgba(8,14,26,.58));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.15);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
+body.hm #contact-accueil#contact-accueil .hm-exits{border-top:0;border-radius:28px;padding:6px 32px;background-image:linear-gradient(rgba(8,14,26,.58),rgba(8,14,26,.58));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.15);}
 body.hm #contact-accueil#contact-accueil .hm-exits a:last-child{--ed-line:transparent;border-bottom-color:transparent}
 @media (max-width:820px){body.hm #contact-accueil#contact-accueil .hm-exits{padding:4px 24px;border-radius:22px}}
 /* Constat 7 : en thème sombre, les tuiles chiffrées de Vision n'avaient aucun flou effectif (backdrop-filter à « none » mesuré)
@@ -468,7 +468,7 @@ html:not(.et-plight) body.hm #vision#vision .hm-brief dt{color:var(--et-c-ciel,#
    (règle x_cd « main div {background-image:none!important} ») et son flou par nav_a : texte posé à nu sur la photo.
    Voile dense restauré dans les deux thèmes, panneaux de même hauteur (sur-titres alignés), liens en pied, sur-titre à 12,5 px. */
 body.hm #chaine#chaine .hm-seg .hm-seg-body{background-image:linear-gradient(180deg,rgba(8,14,26,.76),rgba(8,14,26,.9))!important}
-body.hm #chaine#chaine .hm-groupe .hm-seg-k{font-size:12px;letter-spacing:.1em;line-height:1.5;text-wrap:balance}
+body.hm #chaine#chaine .hm-groupe .hm-seg-k{font-size:var(--et-fs-12,.75rem);letter-spacing:.1em;line-height:1.5;text-wrap:balance}
 body.hm #chaine#chaine .hm-groupe .hm-seg-body>a{margin-top:auto}
 @media (min-width:821px) and (max-width:1180px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:345px}}
 @media (min-width:821px) and (max-width:900px){body.hm #chaine#chaine .hm-groupe .hm-seg-body{min-height:370px}}
@@ -488,7 +488,7 @@ body.hm #top.et-hero::after{content:none!important}
 body.hm #top[data-et-bg-layout]{display:flex;flex-direction:column;align-items:stretch;min-height:0!important}
 body.hm #top[data-et-bg-layout]>.et-inner{order:0;padding:108px 20px 32px!important}
 body.hm #top[data-et-bg-layout]>picture.et-hero-pic{order:1;display:block!important;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;z-index:0}
-body.hm #top[data-et-bg-layout] .hm-verre{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+body.hm #top[data-et-bg-layout] .hm-verre{padding:0!important;border:0!important;background:none!important;}
 body.hm #top[data-et-bg-layout]::before{content:none!important}
 }}
 
@@ -516,7 +516,7 @@ html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) a:not(
 html.et-plight body.hm #main-content :is(#tchad,#chaine,#equipes-accueil) .hm-eyebrow{color:var(--et-c-bronze,#7a5a12)!important;-webkit-text-fill-color:var(--et-c-bronze,#7a5a12)!important}
 html.et-plight body.hm #main-content :is(#tchad .tc-list,#equipes-accueil .eq-list)>li::before{color:var(--et-c-bronze,#7a5a12)!important;-webkit-text-fill-color:var(--et-c-bronze,#7a5a12)!important}
 html.et-plight body.hm #main-content :is(#tchad .tc-list,#equipes-accueil .eq-list)>li::after,html.et-plight body.hm #main-content #tchad figure.tc-map::before{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.et-plight body.hm #main-content .hm-inv{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 32px -16px rgba(16,26,44,.22)!important}
+html.et-plight body.hm #main-content .hm-inv{background-color:rgba(255,255,255,.5)!important;background-image:none!important;border-color:rgba(16,26,44,.12)!important;}
 html.et-plight body.hm #main-content .hm-inv :is(h2,h3,strong,dt,dd,th,td){color:var(--et-c-encre-nuit,#0a1a2f)!important;-webkit-text-fill-color:var(--et-c-encre-nuit,#0a1a2f)!important}
 html.et-plight body.hm #main-content .hm-inv :is(p,span,li,small,em){color:var(--et-c-ardoise,#2a3648)!important;-webkit-text-fill-color:var(--et-c-ardoise,#2a3648)!important}
 html.et-plight body.hm #main-content .hm-inv .hm-eyebrow{color:var(--et-c-bronze,#7a5a12)!important;-webkit-text-fill-color:var(--et-c-bronze,#7a5a12)!important}
@@ -543,7 +543,7 @@ body.hm #chaine#chaine .et-segments.hm-groupe>.hm-seg{scroll-snap-align:start;mi
    signature à 22,4 px. Mesure avant : 13 tailles de paragraphe (12 à 22,4 px), dont 12,5 · 12,8 · 13 · 14 · 15 · 15,2 · 17 px hors échelle. */
 /* Dans @layer et-verre (première couche déclarée) : ses !important l'emportent sur ceux des couches suivantes (visual-coherence, etc.). */
 @layer et-verre.et-home-scale{
-body.hm main :is(.hm-seg-k,.hm-maquette-tag):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:12px!important}
+body.hm main :is(.hm-seg-k,.hm-maquette-tag):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-12,.75rem)!important}
 body.hm main .hm-flag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-14,.875rem)!important}
 body.hm main :is(.hm-cible,.hm-seg-description):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-15,.9375rem)!important}
 body.hm .et-lead:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-18,1.125rem)!important}
@@ -557,7 +557,7 @@ body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):is(:hover,:
 body.hm main section a.et-secondary:is(:hover,:focus-visible):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){border-color:currentColor!important;text-decoration:underline!important;text-underline-offset:4px}
 /* 21 décembre 2026 (bouton unifié, choix du DG) : ces liens prennent la taille moyenne du bouton maison, 44 px et 14 px,
    comme les actions secondaires du reste du site. Le bouton secondaire du héros garde la grande taille (56 px, 16 px). */
-body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):not(.et-secondary):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){min-height:44px!important;font-size:14px!important}
+body.hm main section :is(.et-actions,.pp-actions)>a:not(.et-primary):not(.et-secondary):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){min-height:44px!important;font-size:var(--et-fs-14,.875rem)!important}
 }
 
 /* 20 décembre 2026 (revue de design, accord du DG) : sur téléphone, la liste des cinq repères de la section Tchad montre

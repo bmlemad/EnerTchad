@@ -12,7 +12,7 @@
 :is(.im-scene,.im-scene>:where(picture[data-et-bg-portrait]))>.im-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .im-scene::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(10,20,34,.80) 0%,rgba(10,20,34,.72) 45%,rgba(10,20,34,.92) 100%)}
-.im-scene .im-glass{border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 48px rgba(0,0,0,.28);border-radius:18px}
+.im-scene .im-glass{border:1px solid rgba(255,255,255,.16);border-radius:18px}
 /* Le site pose des fonds et des flous !important sur les cartes (thème clair : html.et-plight main article…, et un
    « backdrop-filter:none!important » universel dans nav_a.css). Comme verre-2026.css, le verre de contenu est donc déclaré
    dans la couche et-verre, la première déclarée de chaque page : pour les déclarations !important, elle l'emporte.
@@ -21,7 +21,7 @@
 /* Pastilles d'état : la forme porte l'état (plein et cerclé, plein, trait continu, tirets, pointillés), la teinte ne fait qu'appuyer.
    Le texte garde la couleur du contexte (clair sur scène, encre sur fond clair). */
 .im-status{display:inline-block;flex:none;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:var(--et-fs-12,.75rem);letter-spacing:.06em;
-  text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+  text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:var(--et-radius-pill,999px);white-space:nowrap;border:1px solid transparent}
 .im-status-fait{background:rgba(63,160,134,.22);border-color:rgba(63,160,134,.9)}
 .im-status-cours{background:rgba(200,160,70,.24)}
 .im-status-confirmer{border-color:currentColor}
@@ -71,12 +71,12 @@ html:not(.et-plight) .im-statusboard :is(.im-lede,.im-note){color:#B5C0D0}
   --ed-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --ed-gutter:clamp(20px,4vw,40px);--ed-pad:max(var(--ed-gutter),calc((100vw - 1280px)/2));--ed-band:clamp(72px,9vw,120px)}
 html:is(.et-plight,.et-jlight) #main-content.et-home.hm-review{
-  --ed-paper:var(--et-c-blanc,#FFFFFF);--ed-paper-fg:var(--et-c-encre,#0B1422);--ed-paper-muted:#3F4A5C;--ed-paper-accent:var(--et-c-bronze,#7A5A12);--ed-paper-line:rgba(10,18,32,.18);--ed-paper-rule:var(--et-c-encre,#0B1422)}
+  --ed-paper:var(--et-c-blanc,#FFFFFF);--ed-paper-fg:var(--et-c-encre,#0B1422);--ed-paper-muted:var(--et-c-gris-bleu,#4A5668);--ed-paper-accent:var(--et-c-bronze,#7A5A12);--ed-paper-line:rgba(10,18,32,.18);--ed-paper-rule:var(--et-c-encre,#0B1422)}
 html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
   --ed-paper:var(--et-c-encre-nuit,#0A1A2F);--ed-paper-fg:var(--et-c-brume,#F5F7FA);--ed-paper-muted:var(--et-c-perle,#CBD5E3);--ed-paper-accent:var(--et-c-or,#E8C36A);--ed-paper-line:rgba(255,255,255,.16);--ed-paper-rule:rgba(255,255,255,.34)}
 
 /* Bandes : fond plein, plus de photo de fond ni de voile. */
-#main-content.et-home.hm-review section{padding:var(--ed-band) var(--ed-pad);border-radius:0;box-shadow:none}
+#main-content.et-home.hm-review section{padding:var(--ed-band) var(--ed-pad);border-radius:0;}
 #main-content.et-home.hm-review section>.et-inner{max-width:1280px;margin-inline:auto}
 #main-content.et-home.hm-review .im-scene::before{content:none}
 #main-content.et-home.hm-review :is(#chaine,#gouvernance-accueil)>.im-bg{display:none}
@@ -99,7 +99,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
    (--hm-band*, --et-glass-solid, --et-glass-ink), posees ci-dessus par bande. Restent les flous, les polices, les tailles et quelques
    couleurs d'exception, poses en  par les couches du site : ils sont surcharges dans et-verre. */
 @layer et-verre{
-#main-content.et-home.hm-review :is(.im-glass,.im-board,.hm-figures li,.hm-exits a){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+#main-content.et-home.hm-review :is(.im-glass,.im-board,.hm-figures li,.hm-exits a){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:0!important}
 #main-content.et-home.hm-review :is(.im-feature,.et-segments>article,.im-board){padding:0!important}
 #main-content.et-home.hm-review #gouvernance-accueil .mod-card{padding:28px 0!important;border-bottom:1px solid var(--ed-line)!important}
 #main-content.et-home.hm-review .hm-figures li{border-bottom:1px solid var(--ed-line)!important}
@@ -122,7 +122,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review #gouvernance-accueil .mod-grid{border:0!important;border-top:1px solid var(--ed-rule)!important;padding:0!important;background:none!important}
 #main-content.et-home.hm-review .hm-band#chaine .hm-footnote{color:var(--et-c-gris-clair,#A9B4C4)!important}
 }
-#main-content.et-home.hm-review .im-glass{border:0;border-radius:0;box-shadow:none}
+#main-content.et-home.hm-review .im-glass{border:0;border-radius:0;}
 
 /* Typographie commune. */
 #main-content.et-home.hm-review .hm-eyebrow{font-family:var(--ed-mono);font-size:var(--et-fs-12,.75rem);font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--ed-accent);margin:0 0 18px}
@@ -143,7 +143,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .et-hero .mod-signature{font-family:var(--ed-serif);font-style:italic;font-size:clamp(1.375rem,2.2vw,1.875rem);color:var(--et-c-blanc,#fff);margin:0 0 14px}
 #main-content.et-home.hm-review .et-hero .et-lead{font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.55;color:#DCE2EC;max-width:54ch}
 #main-content.et-home.hm-review .et-hero .et-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-#main-content.et-home.hm-review .et-hero .et-primary{background:var(--ed-gold);color:var(--ed-ink);border-radius:0;padding:16px 30px;font-weight:600;min-height:48px;box-shadow:none}
+#main-content.et-home.hm-review .et-hero .et-primary{background:var(--ed-gold);color:var(--ed-ink);border-radius:0;padding:16px 30px;font-weight:600;min-height:48px;}
 #main-content.et-home.hm-review .et-hero .et-secondary{border:1px solid rgba(255,255,255,.5);border-radius:0;padding:16px 30px;color:var(--et-c-blanc,#fff);font-weight:600;text-decoration:none}
 #main-content.et-home.hm-review .et-hero .hm-note{margin:56px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);max-width:none;font-size:var(--et-fs-14,.875rem);color:var(--ed-ink-muted)}
 #main-content.et-home.hm-review .et-hero-media figcaption{font-family:var(--ed-mono);color:var(--ed-ink-muted)}
@@ -151,7 +151,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 /* 2. Reperes : trois grands chiffres serif sur filets. */
 #main-content.et-home.hm-review #reperes h2{margin-bottom:64px}
 #main-content.et-home.hm-review .hm-figures{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ed-rule)}
-#main-content.et-home.hm-review .hm-figures li{margin:0;padding:36px 40px 32px 0;border:0;border-bottom:1px solid var(--ed-line);border-radius:0;background:none;box-shadow:none}
+#main-content.et-home.hm-review .hm-figures li{margin:0;padding:36px 40px 32px 0;border:0;border-bottom:1px solid var(--ed-line);border-radius:0;background:none;}
 #main-content.et-home.hm-review .hm-figures b{display:block;font-family:var(--ed-serif);font-weight:400;font-size:clamp(4.5rem,8vw,7rem);line-height:1;letter-spacing:-.02em;color:var(--ed-fg)}
 #main-content.et-home.hm-review .hm-figures b small{font-size:.5em;margin-left:.08em}
 #main-content.et-home.hm-review .hm-figures .hm-figl{font-family:inherit;text-transform:none;letter-spacing:0;font-weight:600;font-size:var(--et-fs-18,1.125rem);color:var(--ed-fg);margin:14px 0 8px}
@@ -230,12 +230,12 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 /* Heros de l'accueil (DG, 12 novembre 2026) : la chaine de valeur remplace la photo. Quatre maillons cliquables,
    de la roche-mere a la pompe ; liste ordonnee de liens, ligne decorative en SVG. */
 #main-content.et-home.hm-review .et-hero>.et-inner{position:relative}
-#main-content.et-home.hm-review .et-chain{display:block;background:none;border:0;border-radius:0;box-shadow:none;padding:0;width:100%;max-width:560px;-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:48px;position:relative;font-family:var(--ed-sans,inherit)}
+#main-content.et-home.hm-review .et-chain{display:block;background:none;border:0;border-radius:0;padding:0;width:100%;max-width:560px;-webkit-backdrop-filter:none;backdrop-filter:none;margin-top:48px;position:relative;font-family:var(--ed-sans,inherit)}
 #main-content.et-home.hm-review .et-chain-line{display:none}
 #main-content.et-home.hm-review .et-chain ol{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px dashed rgba(227,188,98,.55);display:grid;gap:22px}
 #main-content.et-home.hm-review .et-chain li{margin:0;padding:0;position:relative;background:none;border:0;list-style:none}
-#main-content.et-home.hm-review .et-chain a{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;-webkit-backdrop-filter:none;backdrop-filter:none;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;color:var(--et-c-blanc,#fff);text-decoration:none;min-height:44px}
-#main-content.et-home.hm-review .et-chain a i{position:absolute;left:-30px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--ed-ink);border:4px solid var(--c,var(--ed-gold));box-shadow:0 0 0 7px rgba(255,255,255,.06)}
+#main-content.et-home.hm-review .et-chain a{background:none;border:0;border-radius:0;padding:0;margin:0;-webkit-backdrop-filter:none;backdrop-filter:none;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;color:var(--et-c-blanc,#fff);text-decoration:none;min-height:44px}
+#main-content.et-home.hm-review .et-chain a i{position:absolute;left:-30px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--ed-ink);border:4px solid var(--c,var(--ed-gold));}
 #main-content.et-home.hm-review .et-chain li:nth-child(2){--c:#6EA8E6}
 #main-content.et-home.hm-review .et-chain li:nth-child(3){--c:#E79A52}
 #main-content.et-home.hm-review .et-chain li:nth-child(4){--c:#D48BC2}
@@ -244,7 +244,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .et-chain a em{grid-column:2;font-style:normal;font-size:var(--et-fs-15,.9375rem);color:#B9C2D0}
 #main-content.et-home.hm-review .et-chain a:hover strong,#main-content.et-home.hm-review .et-chain a:focus-visible strong{text-decoration:underline;text-decoration-color:var(--ed-gold);text-underline-offset:5px;text-decoration-thickness:1px}
 #main-content.et-home.hm-review .et-chain a:focus-visible{outline:2px solid var(--ed-gold);outline-offset:6px}
-#main-content.et-home.hm-review .et-chain-end{display:block;font-family:var(--ed-mono);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#8E99AB;margin:0 0 14px}
+#main-content.et-home.hm-review .et-chain-end{display:block;font-family:var(--ed-mono);font-size:var(--et-fs-12,.75rem);letter-spacing:.2em;text-transform:uppercase;color:#8E99AB;margin:0 0 14px}
 #main-content.et-home.hm-review .et-chain-z{margin:14px 0 0}
 @media (min-width:1241px){
 #main-content.et-home.hm-review .et-hero .et-lead,#main-content.et-home.hm-review .et-hero .hm-note{max-width:min(54ch,44vw)}
@@ -258,7 +258,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .et-chain li:nth-child(3){--t:.6667}
 #main-content.et-home.hm-review .et-chain li:nth-child(4){--t:1}
 #main-content.et-home.hm-review .et-chain a{position:absolute;left:26px;top:-14px;width:max-content;max-width:300px}
-#main-content.et-home.hm-review .et-chain a i{left:-36px;top:5px;width:19px;height:19px;border-width:5px;box-shadow:0 0 0 10px rgba(255,255,255,.06)}
+#main-content.et-home.hm-review .et-chain a i{left:-36px;top:5px;width:19px;height:19px;border-width:5px;}
 #main-content.et-home.hm-review .et-chain li:nth-child(4) a{left:auto;right:26px;text-align:right;grid-template-columns:1fr auto}
 #main-content.et-home.hm-review .et-chain li:nth-child(4) a i{left:auto;right:-36px}
 #main-content.et-home.hm-review .et-chain li:nth-child(4) a span{grid-column:2;grid-row:1}
@@ -268,7 +268,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .et-chain-a{left:0;bottom:-34px}
 #main-content.et-home.hm-review .et-chain-z{right:0;top:-34px}
 }
-@layer et-verre{#main-content.et-home.hm-review .et-chain{display:block!important;background:none!important}#main-content.et-home.hm-review .et-chain a{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;color:var(--et-c-blanc,#fff)!important}#main-content.et-home.hm-review .et-chain li{background:none!important}#main-content.et-home.hm-review .et-chain a{text-decoration:none!important}#main-content.et-home.hm-review .et-chain a strong{color:var(--et-c-blanc,#fff)!important}#main-content.et-home.hm-review .et-chain a em{color:#B9C2D0!important}#main-content.et-home.hm-review .et-chain a:is(:hover,:focus-visible) strong{text-decoration:underline!important}}
+@layer et-verre{#main-content.et-home.hm-review .et-chain{display:block!important;background:none!important}#main-content.et-home.hm-review .et-chain a{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:var(--et-c-blanc,#fff)!important}#main-content.et-home.hm-review .et-chain li{background:none!important}#main-content.et-home.hm-review .et-chain a{text-decoration:none!important}#main-content.et-home.hm-review .et-chain a strong{color:var(--et-c-blanc,#fff)!important}#main-content.et-home.hm-review .et-chain a em{color:#B9C2D0!important}#main-content.et-home.hm-review .et-chain a:is(:hover,:focus-visible) strong{text-decoration:underline!important}}
 /* Barre basse mobile, thème clair : libellé actif assombri, dans la couche et-verre pour passer la règle !important du thème clair (4,12:1 mesuré sur fond translucide -> >= 4,5:1) */
 @layer et-verre{html.et-plight #nezBar a.nz-on{color:#5c3f06!important}}
 
@@ -317,7 +317,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 #main-content.et-home.hm-review .hm-news a{display:flex;flex-direction:column;gap:14px;height:100%;box-sizing:border-box;padding:28px;border:1px solid var(--ed-line);border-radius:18px;background:var(--et-white,#fff)!important;text-decoration:none!important}
 html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review .hm-news a{background:color-mix(in srgb,var(--ed-paper) 95%,var(--et-c-blanc,#fff))!important}
 #main-content.et-home.hm-review .hm-news-k{--et-glass-ink:var(--ed-muted);font-family:var(--ed-mono,"JetBrains Mono",ui-monospace,monospace);font-size:var(--et-fs-12,.75rem);letter-spacing:.06em;text-transform:uppercase}
-#main-content.et-home.hm-review .hm-news b{font-family:var(--ed-serif);font-weight:400;font-size:1.5rem;line-height:1.15}
+#main-content.et-home.hm-review .hm-news b{font-family:var(--ed-serif);font-weight:400;font-size:var(--et-fs-24,1.5rem);line-height:1.15}
 #main-content.et-home.hm-review .hm-news-go{--et-glass-ink:var(--ed-accent);margin-top:auto;font-weight:600}
 #main-content.et-home.hm-review section#impact{position:relative;isolation:isolate}
 #main-content.et-home.hm-review section#impact>.im-bg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 50%;opacity:1;z-index:-2}

@@ -41,7 +41,7 @@
 :is(main, [role="main"]) a.pp-link.pp-link-l { color: var(--et-c-brume,#F5F7FA) !important; }
 :is(main, [role="main"]) :is(a.pp-link, .pp-chips a, .pp-syn a) > span { color: inherit !important; }
 :is(main, [role="main"]) a:is(.jn-art, .jn-lead, .atlas-card, .topic-chip, .sc, .btn-ghost, .cb-btn:not(.cb-p), .lie560-c),
-:is(#cta-band a.cb-btn:not(.cb-p), section.lie560 a.lie560-c, .et-soc-foot > a) { color: inherit !important; }
+:is(#cta-band a.cb-btn:not(.cb-p), section.lie560 a.lie560-c, .et-soc-foot > a, nav.seg-topics a) { color: inherit !important; }
 /* Pied de page : liens et boutons à l'encre du pied (le logo garde ses couleurs). */
 footer.pft :is(a:not(.brand), button) { color: inherit !important; }
 /* 25 décembre 2026 (audit d'accessibilité) : liens pris dans une phrase des notes de l'Atlas (.atlas-note), de sa page
@@ -49,6 +49,8 @@ footer.pft :is(a:not(.brand), button) { color: inherit !important; }
    les distinguait (WCAG 1.4.1). Ils reprennent le soulignement des liens de lecture. */
 :is(.atlas-note, .atlas-method, .thr-note) a:not([class]) { text-decoration-line: underline !important; text-underline-offset: .18em; }
 
+/* 27 décembre 2026 (choix du DG « Encre du texte ») : les liens « Dans le même segment » du Journal (nav.seg-topics, 82 pages),
+   restés bleu #0E4172, prennent l'encre du texte comme les autres (règle ci-dessus). */
 /* 26 décembre 2026 (audit des couleurs, choix du DG « Contrastes ») : textes mesurés sous le seuil WCAG AA au pixel, écran
    par écran, dans les deux thèmes (1 440 et 390 px), puis vérifiés à l'œil. Valeur avant → après :
    - bouton or plein du bandeau d'appel (Journal, calculateur) : il prenait l'encre du bandeau, blanc sur or en thème

@@ -43,15 +43,15 @@
      et les surfaces opaques. */
 @layer et-verre;
 @layer et-verre{
-html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-tete:rgba(255,255,255,.96);--et-verre-menu:var(--et-c-blanc,#FFFFFF);--et-verre-filet:rgba(16,42,42,.18)}
-/* 26 décembre 2026 (audit des couleurs, choix du DG « En-tête sombre bleu nuit ») : en thème sombre, l'en-tête, ses boutons et le méga-menu passent du vert pétrole #102A2A au bleu nuit #0A1A2F des bandeaux (décision du 20 décembre : une seule teinte sombre). --et-verre-tete sert aux replis opaques de l'en-tête ; --et-verre-plein (cartes de l'accueil) ne change pas. */
-html:not(.et-plight){--et-verre:rgba(10,26,47,.95);--et-verre-plein:rgba(16,42,42,.96);--et-verre-tete:rgba(10,26,47,.96);--et-verre-menu:var(--et-c-encre-nuit,#0A1A2F);--et-verre-filet:rgba(212,166,74,.25)}
-html{--et-verre-heros:rgba(16,42,42,.96)}
+html.et-plight{--et-verre:rgba(255,255,255,.95);--et-verre-plein:rgba(255,255,255,.96);--et-verre-tete:rgba(255,255,255,.96);--et-verre-menu:var(--et-c-blanc,#FFFFFF);--et-verre-filet:rgba(16,28,43,.18)}
+/* 26 décembre 2026 (audit des couleurs, choix du DG « En-tête sombre bleu nuit ») : en thème sombre, l'en-tête, ses boutons et le méga-menu passent du vert pétrole #101C2B au bleu nuit #0A1A2F des bandeaux (décision du 20 décembre : une seule teinte sombre). --et-verre-tete sert aux replis opaques de l'en-tête ; --et-verre-plein (cartes de l'accueil) ne change pas. */
+html:not(.et-plight){--et-verre:rgba(10,26,47,.95);--et-verre-plein:rgba(16,28,43,.96);--et-verre-tete:rgba(10,26,47,.96);--et-verre-menu:var(--et-c-encre-nuit,#0A1A2F);--et-verre-filet:rgba(212,166,74,.25)}
+html{--et-verre-heros:rgba(16,28,43,.96)}
 #nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre)!important;-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2)!important;border-bottom:1px solid var(--et-verre-filet)!important;box-shadow:none!important}
 #main-content.et-home .et-segments>*,#main-content.et-home .et-paths>*{background:var(--et-verre-plein);-webkit-backdrop-filter:none;backdrop-filter:none}
 #nav.nx .pn-mega{background:var(--et-verre-menu);-webkit-backdrop-filter:none;backdrop-filter:none}
-.pp-figs{background:rgba(16,42,42,.96)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
-@media (min-width:761px){.pp-figs{background:rgba(16,42,42,.88)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)!important}}
+.pp-figs{background:rgba(16,28,43,.96)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (min-width:761px){.pp-figs{background:rgba(16,28,43,.88)!important;-webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)!important}}
 @media (max-width:760px){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)!important}}
 @media (prefers-reduced-transparency:reduce){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-tete)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#nav.nx,#nav.nx .nx-util,#nav.nx.scrolled,nav.pp-sub,header.arh,nav.et-space-header,#nezBar{background:var(--et-verre-tete)!important}}
@@ -63,15 +63,15 @@ html{--et-verre-heros:rgba(16,42,42,.96)}
    body::after) ne sont plus dessinés : recensement sur les 326 pages construites, aucun ne porte d'image de contenu.
    Le tracé du Tchad (motif-tchad.svg) reste. Le Configurateur et la maquette Rig-Rig gardent leur propre fond. */
 /* 19 décembre 2026 (audit visuel, R1, « applique » du DG) : retour au fond blanc institutionnel décidé le 14 décembre ; le sable reste un jeton d'accent (--et-premium-sand). */
-html.et-plight{--vc-fond:var(--et-c-blanc,#FFFFFF);--vc-haut:var(--et-c-blanc,#FFFFFF);--vc-bas:var(--et-c-blanc,#FFFFFF);--vc-verre:rgba(255,255,255,.65);--vc-reflet:rgba(255,255,255,.88);--vc-filet:rgba(16,42,42,.18);--vc-ombre:0 12px 32px -16px rgba(16,42,42,.24);--vc-bande:rgba(16,42,42,.9)}
-html:not(.et-plight){--vc-fond:#081918;--vc-haut:#0b1c1b;--vc-bas:#061412;--vc-verre:rgba(11,29,27,.70);--vc-reflet:rgba(255,255,255,.12);--vc-filet:rgba(212,166,74,.22);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.55);--vc-bande:rgba(16,42,42,.6)}
+html.et-plight{--vc-fond:var(--et-c-blanc,#FFFFFF);--vc-haut:var(--et-c-blanc,#FFFFFF);--vc-bas:var(--et-c-blanc,#FFFFFF);--vc-verre:rgba(255,255,255,.65);--vc-reflet:rgba(255,255,255,.88);--vc-filet:rgba(16,28,43,.18);--vc-ombre:0 12px 32px -16px rgba(16,28,43,.24);--vc-bande:rgba(16,28,43,.9)}
+html:not(.et-plight){--vc-fond:var(--et-c-encre-profonde,#10161F);--vc-haut:var(--et-c-encre-profonde,#10161F);--vc-bas:#060c15;--vc-verre:rgba(11,19,30,.70);--vc-reflet:rgba(255,255,255,.12);--vc-filet:rgba(212,166,74,.22);--vc-ombre:0 12px 32px -16px rgba(0,0,0,.55);--vc-bande:rgba(16,28,43,.6)}
 html{background-color:var(--vc-fond)!important;background-image:linear-gradient(180deg,var(--vc-haut) 0,var(--vc-fond) 600px,var(--vc-fond) 60%,var(--vc-bas) 100%)!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:scroll!important}
 html::before,body::before,body::after{content:none!important}
 body{background-color:transparent!important;background-image:none!important}
 #main-content,#main-content section:not(.hm-dark):not(.et-ed):not(.vi-band){background-color:transparent!important}
 #main-content section.hm-dark,#main-content section.et-ed{background-color:var(--vc-bande)!important}
 #main-content :is(.pp-cell,.pp-box,.pp-step,.mod-card,.hm-car,blockquote,td,th):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){background-color:var(--vc-verre)!important;background-image:none;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
-#main-content :is(td,th){box-shadow:none}
+#main-content :is(td,th){}
 /* 7 décembre 2026 (audit verre, choix du DG : filet 1 px) : l'or des liserés de 2 px (haut des cellules, gauche des encadrés) a pris la couleur du filet ci-dessus ; leur épaisseur restait. Cellules, encadrés et cartes d'outils (haut de 2 et 3 px) passent au filet de 1 px sur tout le pourtour, comme les autres surfaces. Les filets or des bandes et scènes ne sont pas concernés. */
 #main-content :is(.pp-cell,.pp-box,.tool-card,.tool-feature-card,.glow-card):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){border-width:1px!important;border-style:solid}
 /* 7 décembre 2026 (audit verre, lot B, choix du DG : « encadrés en verre de contenu » sur les pages de lecture) : Glossaire
@@ -88,7 +88,7 @@ body{background-color:transparent!important;background-image:none!important}
 #main-content .atc-map{border-radius:18px!important}
 #main-content :is(.atlas-note,summary.atl-h){background-color:var(--vc-verre)!important;background-image:none;border-color:var(--vc-filet)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 #main-content .atlas-note{border-width:1px!important;border-style:solid;border-radius:18px}
-@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:var(--et-c-blanc,#FFFFFF);--vc-fond:var(--et-c-blanc,#FFFFFF)}html:not(.et-plight){--vc-verre:#102a2a;--vc-fond:#081918}}
+@media (prefers-reduced-transparency:reduce){html{background-image:none!important}html.et-plight{--vc-verre:var(--et-c-blanc,#FFFFFF);--vc-fond:var(--et-c-blanc,#FFFFFF)}html:not(.et-plight){--vc-verre:#101c2b;--vc-fond:var(--et-c-encre-profonde,#10161F)}}
 @media print{html{background:var(--et-c-blanc,#fff)!important}}
 @media (forced-colors:active){html{background-image:none!important}}
 /*
@@ -130,10 +130,10 @@ html.et-plight #et-status,html.et-plight #chantiers-nav,html.et-plight figure:is
 html.et-plight #et-status :is(p,small,li,span,strong,em){color:var(--et-c-ardoise,#2a3648)!important;-webkit-text-fill-color:var(--et-c-ardoise,#2a3648)}
 html.et-plight #et-status :is(h2,h3){color:var(--et-c-encre-nuit,#0a1a2f)!important;-webkit-text-fill-color:var(--et-c-encre-nuit,#0a1a2f)}
 html.et-plight #et-status a{color:var(--et-c-bleu,#155fa8)!important;-webkit-text-fill-color:var(--et-c-bleu,#155fa8)}
-html.et-plight figure.ppmap .ppmap-hint{color:#435a70!important;-webkit-text-fill-color:#435a70}
+html.et-plight figure.ppmap .ppmap-hint{color:var(--et-c-gris-bleu,#4A5668)!important;-webkit-text-fill-color:var(--et-c-gris-bleu,#4A5668)}
 html.et-plight figure.vcx :is(.vcx-k,.vcx-hint){color:var(--et-c-bronze,#7a5a12)!important;-webkit-text-fill-color:var(--et-c-bronze,#7a5a12)}
 html.et-plight figure.vcx :is(.vcx-l,.vcx-cap){color:var(--et-c-ardoise,#2a3648)!important;-webkit-text-fill-color:var(--et-c-ardoise,#2a3648)}
-html.et-plight figure.vcx svg text[fill^="rgba(245,247,250"]{fill:#435a70}
+html.et-plight figure.vcx svg text[fill^="rgba(245,247,250"]{fill:var(--et-c-gris-bleu,#4A5668)}
 html.et-plight figure.vcx svg text[fill="#E8C36A"]{fill:var(--et-c-bronze,#7a5a12)}
 html.et-plight figure.vcx svg text[fill="#5AA7F0"]{fill:var(--et-c-bleu,#155fa8)}
 html.et-plight figure.vcx svg text[fill="#F2B45A"]{fill:#8a4b08}
@@ -154,13 +154,13 @@ html.et-plight #et-consent button{border:1px solid rgba(16,26,44,.28)!important}
    de navigation (.pp-navcards), chiffres du calculateur (.res .kpi) ; tableaux des Carnets : flou retiré. Gardent leur flou, comme le chrome, parce qu'ils glissent
    sur le contenu : la rampe de sections (#secrail) et le bouton de défilement (.scrollcue). Thème sombre inchangé. */
 html.et-plight :is(#cta-band,.pgr a,.jfoot .more a,.jkey,.lie558-c,.lie560-c,.ppl-tile,.app-card,.tool-card,.tool-feature-card,.card-m,.pp-navcards,.res .kpi):not(:is(.vi-band,.im-scene,.hm-dark,.et-ed) *){background-color:var(--vc-verre)!important;background-image:none!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important;-webkit-backdrop-filter:none;backdrop-filter:none!important}
-html.et-plight #cta-band .cb-in{background:transparent;background-image:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none!important}
+html.et-plight #cta-band .cb-in{background:transparent;background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none!important}
 html.et-plight .jfoot .more a{border-top-color:var(--vc-filet)!important;border-right-color:var(--vc-filet)!important;border-bottom-color:var(--vc-filet)!important}
 html.et-plight :is(table.jtab,article table){-webkit-backdrop-filter:none;backdrop-filter:none!important}
 /*
    Pied de page (7 décembre 2026, choix du DG : « passe au verre clair ») : en thème clair, le pied commun (footer.pft, 296
    pages, dont les 11 pages arabes) quitte le bleu nuit (#07111F) pour le verre des surfaces (blanc 50 %, reflet, filet en
-   haut). Texte à l'encre des pages claires : devise #0A1A2F, texte #2A3648, intitulés de colonne #435A70, liens #155FA8.
+   haut). Texte à l'encre des pages claires : devise #0A1A2F, texte #2A3648, intitulés de colonne #4A5668, liens #155FA8.
    Pictogrammes de contact (courriel, téléphone, adresse) : pastille blanche cernée, trait or foncé #7A5A12 au lieu de
    #E0B95B (1,9:1 sur blanc, sous le 3:1 des éléments graphiques). Le logo, une image écrite pour fond sombre (« Ener » presque blanc), est remplacé en thème clair par sa version claire
    (enertchad-logo-h.svg) par content:url(), pris en charge pour une image par Chrome, Safari et Firefox depuis la
@@ -169,10 +169,10 @@ html.et-plight :is(table.jtab,article table){-webkit-backdrop-filter:none;backdr
 html.et-plight footer.pft{background-color:var(--vc-verre);background-image:none;border-top:1px solid var(--vc-filet);box-shadow:inset 0 1px 0 var(--vc-reflet)!important;color:var(--et-c-ardoise,#2a3648)!important}
 html.et-plight footer.pft :is(p,small,span,li,strong,em,h3):not(.lum-panel *){color:var(--et-c-ardoise,#2a3648)!important;-webkit-text-fill-color:var(--et-c-ardoise,#2a3648)!important}
 html.et-plight footer.pft p.pft-motto.pft-motto:not(.lum-panel *){color:var(--et-c-encre-nuit,#0a1a2f)!important;-webkit-text-fill-color:var(--et-c-encre-nuit,#0a1a2f)!important}
-html.et-plight footer.pft :is(.pft-acc-btn,.pft-acc-btn span,.pft-acc-lab){color:#435a70!important;-webkit-text-fill-color:#435a70!important}
+html.et-plight footer.pft :is(.pft-acc-btn,.pft-acc-btn span,.pft-acc-lab){color:var(--et-c-gris-bleu,#4A5668)!important;-webkit-text-fill-color:var(--et-c-gris-bleu,#4A5668)!important}
 html.et-plight footer.pft a:not(.lum-panel *){color:var(--et-c-bleu,#155fa8);-webkit-text-fill-color:var(--et-c-bleu,#155fa8)}
 html.et-plight footer.pft img.et-logo{content:url(/assets/brand/enertchad-logo-h.svg)}
-html.et-plight footer.pft :is(.foot-social a,[data-page-share]){background:rgba(255,255,255,.6)!important;border:1px solid rgba(16,26,44,.18)!important;color:var(--et-c-bleu,#155fa8)!important;box-shadow:none}
+html.et-plight footer.pft :is(.foot-social a,[data-page-share]){background:rgba(255,255,255,.6)!important;border:1px solid rgba(16,26,44,.18)!important;color:var(--et-c-bleu,#155fa8)!important;}
 html.et-plight footer.pft :is(.foot-social a,[data-page-share]) svg{fill:currentColor;color:var(--et-c-bleu,#155fa8)!important}
 html.et-plight footer.pft .pft-contact a[href^="mailto:"]::before{background-color:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px rgba(16,26,44,.18)!important;background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%237A5A12%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%222%22/><path d=%22m3.5 7 8.5 6 8.5-6%22/></svg>")!important}
 html.et-plight footer.pft .pft-contact a[href^="tel:"]::before{background-color:rgba(255,255,255,.6)!important;box-shadow:inset 0 0 0 1px rgba(16,26,44,.18)!important;background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%237A5A12%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z%22/></svg>")!important}
@@ -235,11 +235,11 @@ body .et-readiness p{max-width:72ch!important}
    per-card blur. Keep photograph overlays, category/map/status colours and
    legacy geometry; a reflective capsule is reserved for small controls. */
 html {
-  --et-premium-petrol:#102a2a;
+  --et-premium-petrol:#101c2b;
   --et-premium-emerald:#007f73;
   --et-premium-gold:#d4a64a;
   --et-premium-sand:var(--et-c-creme,#FAF7F1);
-  --et-premium-ink:#1e293b;
+  --et-premium-ink:var(--et-c-nuit-claire,#142033);
   --et-premium-link:#74ddc7;
   --et-premium-control:rgba(10,26,47,.94);
   --et-premium-control-text:var(--et-c-blanc,#FFFFFF);
@@ -247,7 +247,7 @@ html {
 html.et-plight {
   --et-premium-link:#00665c;
   --et-premium-control:rgba(255,255,255,.88);
-  --et-premium-control-text:#102a2a;
+  --et-premium-control-text:#101c2b;
 }
 /* 20 décembre 2026 (QA du design, choix du DG sur aperçus) : angles droits de 2 px pour tous les boutons de l'en-tête,
    comme le référentiel (docs/design-system.md) ; les capsules de 999 px sont retirées. */
@@ -284,8 +284,8 @@ html.et-plight {
 }
 #main-content :is(.gp-feature,.gp-contact) :is(h2,h3,p) {color:var(--et-c-blanc,#fff)!important;-webkit-text-fill-color:var(--et-c-blanc,#fff)!important}
 #main-content .gp-modern {--gp-bg:var(--vc-verre);--gp-line:var(--vc-filet)}
-html.et-plight #main-content .gp-modern {--gp-ink:#102a2a;--gp-soft:#eaf3ed}
-html:not(.et-plight) #main-content .gp-modern {--gp-ink:#eef8f4;--gp-soft:#102a2a}
+html.et-plight #main-content .gp-modern {--gp-ink:#101c2b;--gp-soft:#eaf3ed}
+html:not(.et-plight) #main-content .gp-modern {--gp-ink:#eef8f4;--gp-soft:#101c2b}
 #main-content :is(.pp-link,.ec-other a,.ec-contact):not(:is(.pp-hero,.vi-band,.im-scene,.hm-dark,.et-ed) *) {
   color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor;
 }
@@ -294,9 +294,9 @@ html:not(.et-plight) footer.pft {background-color:var(--et-premium-petrol)!impor
 html.et-plight footer.pft a:not(.lum-panel *) {color:var(--et-premium-link)!important;-webkit-text-fill-color:currentColor}
 @media(prefers-reduced-transparency:reduce) {
   /* Unlayered legacy tokens override normal layered declarations. */
-  html:not(.et-plight) {--et-verre:var(--et-c-encre-nuit,#0A1A2F)!important;--et-verre-plein:#102a2a!important;--et-verre-tete:var(--et-c-encre-nuit,#0A1A2F)!important;--et-premium-control:var(--et-c-encre-nuit,#0A1A2F)!important;--vc-verre:#102a2a!important;--vc-bande:#102a2a!important}
-  html.et-plight {--et-verre:var(--et-c-blanc,#FFFFFF)!important;--et-verre-plein:var(--et-c-blanc,#FFFFFF)!important;--et-verre-tete:var(--et-c-blanc,#FFFFFF)!important;--et-premium-control:var(--et-c-blanc,#FFFFFF)!important;--vc-verre:var(--et-c-blanc,#FFFFFF)!important;--vc-bande:#102a2a!important}
-  #main-content .pp-figs {background:#102a2a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html:not(.et-plight) {--et-verre:var(--et-c-encre-nuit,#0A1A2F)!important;--et-verre-plein:#101c2b!important;--et-verre-tete:var(--et-c-encre-nuit,#0A1A2F)!important;--et-premium-control:var(--et-c-encre-nuit,#0A1A2F)!important;--vc-verre:#101c2b!important;--vc-bande:#101c2b!important}
+  html.et-plight {--et-verre:var(--et-c-blanc,#FFFFFF)!important;--et-verre-plein:var(--et-c-blanc,#FFFFFF)!important;--et-verre-tete:var(--et-c-blanc,#FFFFFF)!important;--et-premium-control:var(--et-c-blanc,#FFFFFF)!important;--vc-verre:var(--et-c-blanc,#FFFFFF)!important;--vc-bande:#101c2b!important}
+  #main-content .pp-figs {background:#101c2b!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html #nav:is(.nx,.et-space-header),html #nav.nx.scrolled,html #nav.nx .et-utility-bar,
   html #nezBar,html header.arh {background-color:var(--et-verre-tete)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   html #main-content :is(.gp-panel,.gp-value,.gp-trust,.atlas-card,.ec-offer,.ec-status) {
@@ -321,8 +321,8 @@ html.et-plight #main-content .mod-card a[href*="leadership"] {
   color:#00665c!important;-webkit-text-fill-color:currentColor;
 }
 #main-content .gp-button.gp-secondary {
-  background:#eaf3ed!important;color:#102a2a!important;-webkit-text-fill-color:#102a2a!important;
-  border:1px solid #102a2a!important;
+  background:#eaf3ed!important;color:#101c2b!important;-webkit-text-fill-color:#101c2b!important;
+  border:1px solid #101c2b!important;
 }
 html.et-plight #main-content :is(.ec-primary,.gp-button:not(.gp-secondary)) {
   background:#007f73!important;color:var(--et-c-blanc,#fff)!important;-webkit-text-fill-color:var(--et-c-blanc,#fff)!important;
@@ -348,21 +348,21 @@ html[data-et-space].et-plight #nav .et-al-links>a[aria-current=page] {
   background:#007f73!important;color:var(--et-c-blanc,#fff);-webkit-text-fill-color:var(--et-c-blanc,#fff);
 }
 html[data-et-space]:not(.et-plight) #nav .et-al-links>a[aria-current=page] {
-  background:#d4a64a!important;color:#102a2a!important;-webkit-text-fill-color:#102a2a;
+  background:#d4a64a!important;color:#101c2b!important;-webkit-text-fill-color:#101c2b;
 }
 #main-content .ec-hero {background:var(--vc-verre)!important}
 
 /* The exported navigation uses .et-utility-bar, while some sources retain
    .nx-util. Pair the light layout with the real first-paint foreground. */
 html.et-plight #nav.nx .et-utility-bar {
-  background:var(--et-verre)!important;color:#102a2a!important;
+  background:var(--et-verre)!important;color:#101c2b!important;
 }
 html.et-plight #main-content.et-home .hm-maquette-card {
   background:var(--vc-verre);border-color:var(--vc-filet);
-  color:#1e293b!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre);
+  color:var(--et-c-nuit-claire,#142033)!important;box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre);
 }
 html.et-plight #main-content.et-home .hm-maquette-card :is(h3,p,span,strong) {
-  color:#1e293b!important;-webkit-text-fill-color:currentColor;
+  color:var(--et-c-nuit-claire,#142033)!important;-webkit-text-fill-color:currentColor;
 }
 html.et-plight #main-content.et-home :is(.hm-maquette-card a,.et-map-hint a) {
   color:#00665c!important;-webkit-text-fill-color:currentColor;
@@ -398,7 +398,7 @@ html.et-plight #cmdk-results :is(a[href$="stim/services"],a[href$="stim/services
    Hors composant : les panneaux (contact et impact de l'accueil, manifeste des pôles) et les cadres de catégorie de
    la Boutique, qui gardent leur couleur (seul leur retrait s'aligne). */
 #main-content#main-content#main-content :is(.pp-k,.hm-eyebrow,.pv-category,.jn-kick,.atlas-kicker,.hm-seg-k,.mod-eyebrow,.seg-topics-k,.et-map-kicker,.ec-kicker,.hz .hk,.pp-cell>span:has(+:is(h2,h3,h4))) {
-  font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:12px!important;font-weight:600!important;
+  font-family:Inter,InterRepli,system-ui,sans-serif!important;font-size:var(--et-fs-12,.75rem)!important;font-weight:600!important;
   text-transform:uppercase!important;letter-spacing:.2em!important;
   color:var(--et-c-or-sable,#D9B567)!important;-webkit-text-fill-color:currentColor!important;
 }
@@ -429,7 +429,7 @@ html[lang^="ar"] #main-content#main-content#main-content .et-segments>article {b
   transform:translateY(1px)!important;box-shadow:none!important;filter:brightness(.92)!important;
 }
 #main-content#main-content#main-content :is(.pp-btn,.et-primary,.et-secondary,.ec-primary,.mod-button,#ctSend,.isv-cta,.fl-cta):is(:disabled,[aria-disabled="true"]) {
-  opacity:.45!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important;filter:none!important;
+  opacity:.45!important;cursor:not-allowed!important;transform:none!important;filter:none!important;
 }
 #main-content#main-content#main-content :is(a.pp-cell,a.atlas-card,a.ec-offer):is(:hover,:focus-visible) {
   border-color:#D4A64A!important;
@@ -441,13 +441,13 @@ html[lang^="ar"] #main-content#main-content#main-content .et-segments>article {b
    images et cases de quantité hors règle.
    ombres : niveau 1 « carte » = reflet + --vc-ombre ; niveau 2 « panneau ou élément flottant » = reflet + --vc-ombre-2 ;
    niveau 0 = à plat. Filets des contrôles, soulignement du menu actif, contours de focus et halos de la carte hors niveaux. */
-html.et-plight{--vc-ombre-2:0 24px 48px -24px rgba(16,42,42,.32)}
+html.et-plight{--vc-ombre-2:0 24px 48px -24px rgba(16,28,43,.32)}
 html:not(.et-plight){--vc-ombre-2:0 24px 48px -24px rgba(0,0,0,.6)}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pft-acc-btn,.et-skip,.skip-link,.pc-spec,.pc-ic,.pc-seg,.coords .ci,.et-soc-foot>a,div.pp-docs>a>span:first-child,.pp-box>span:not(.im-status),.hm-verre>.et-kicker) {border-radius:2px!important}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.hm-seg,.hm-verre,.hm-head,.hm-verre-tete,.hm-inv,.tc-map,figure.vcx,aside.et-status,#catalogue-filters.seg,#filters.filters) ,
 :root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#gouvernance-accueil>.et-inner,:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#contact-accueil>.et-inner>div {border-radius:18px!important}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-pack,.et-map-picker select,.mod-filters input,.esg-filter-fields select,.esg-export-actions>a,.cb-btn,#oCta) {border-radius:0!important}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) .esg-status {border-radius:999px!important}
+:root:not(#z1):not(#z2):not(#z3):not(#z4) .esg-status {border-radius:var(--et-radius-pill,999px)!important}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.kpi,.lie560-c,.jkey,figure.vcx,.et-sector-brief,.pp-box,.jfoot .more>a,.pgr>a,.pp-figs,div.pp-docs>a>span:first-child,.hm-inv,aside.et-status,.et-readiness,.ec-offer-path,#communiques>article,.hm-brief>div) {box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.hm-verre,.hm-head,.hm-verre-tete,.im-amont-card,.im-glass:not(.pp-cell),.lum-btn,.pp-island>div.panel,.esg-cards,.atlas-cards,#maptip),
 :root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#gouvernance-accueil>.et-inner,:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#contact-accueil>.et-inner>div {box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre-2)!important}
@@ -462,9 +462,20 @@ html.et-plight:not(#z1):not(#z2):not(#z3):not(#z4) :is(.et-hero .hm-verre,#impac
 :root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.prt560>a,.prt560>button,.ct-fold>div>a,.pc-add,.cart-btn,#p-go.pgo467,.sec-next>a,.atc-ctrls>.atc-btn) {border-radius:0!important}
 
 /* Or unique sur les boutons d'action de la Boutique, menu plat du configurateur (21 décembre 2026, aperçu validé par le DG) :
-   « Ajouter », « Ma demande de devis » et « Demander mon devis » prennent l'or du bouton unifié (#D4A64A, texte #102A2A) ;
+   « Ajouter », « Ma demande de devis » et « Demander mon devis » prennent l'or du bouton unifié (#D4A64A, texte #101C2B) ;
    le configurateur, qui charge une ancienne série de feuilles, garde les liens d'en-tête plats des autres pages. */
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-add,#oCta,.cart-btn) {background:#D4A64A!important;background-image:none!important;color:#102A2A!important;-webkit-text-fill-color:#102A2A;border-color:#D4A64A!important}
+:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-add,#oCta,.cart-btn) {background:#D4A64A!important;background-image:none!important;color:#101C2B!important;-webkit-text-fill-color:#101C2B;border-color:#D4A64A!important}
 html:has(link[href*="/ios_hb1.css"]):not(#z1):not(#z2):not(#z3):not(#z4) #nav a.nav-trigger {background:none!important;border-color:transparent!important;border-radius:0!important;font-family:Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:500!important}
+/* Arrondis hors échelle ramenés à 0 / 2 px / 18 px (27 décembre 2026, aperçu validé par le DG) : contrôles d'Achats, de
+   Publications, du glossaire, liste des champs de la carte Atlas, boutons du calculateur → 0 ; icônes et pastilles → 2 px ;
+   encadrés, panneaux et cadres de carte → 18 px. */
+.sf input:not([type="checkbox"]),.sf select,.sf textarea,.gp-button,.mod-filters input,.mod-filters select,.cdm-g button,#q,body:not(.hm):not(.et-modern-exclude) :is(.ivt-cta,.btn,.cta,.cta-btn,.action-btn){border-radius:0!important}
+.cdm-chip i,.cdm-gh i,.cdm-sw,.avnet-p-tags span,.avnet-p .ic,div.ic{border-radius:2px!important}
+.sf fieldset,.sf [role="status"],.et-target-note,.et-project-scroll,:is(.ngs-stage,.map-wrap,.cmap-frame,.atc-map,.cdm-frame,.avnet-panel),.cdm-list,.thero,.bars,.punch,.icorr-stage,.icorr-panel,main#main-content .tp-map{border-radius:18px!important}
+/* Ombres proches des niveaux ramenées aux jetons (27 décembre 2026, aperçu validé par le DG) : encadré « Pour aller plus
+   loin » du Journal, cartes des services de l'Intermédiaire, tuiles et cartes de navigation → niveau 1 ; bouton « Haut de
+   page » (flottant) → niveau 2. */
+.jfoot,.isv-s,.svc-head,.ppl-tile,.pp-navcards{box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre)!important}
+#toTop{box-shadow:inset 0 1px 0 var(--vc-reflet),var(--vc-ombre-2)!important}
 
 }

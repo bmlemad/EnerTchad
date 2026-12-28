@@ -588,6 +588,26 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 - **21 décembre 2026, suite** : `verre-2026.css` (en tête de toutes les pages, 51 emplois), `plight_extrait.css` (Nos activités FR/EN et deux outils, 30, avec sa copie de CSS critique), `hub-nav-lisible-a.css` et `-b.css` (pages de segments, 34 chacune). Styles calculés identiques sur 47 000 éléments (toutes propriétés de couleur, ::before et ::after compris, 10 pages, clair/sombre, 1440/1241/390).
 - **21 décembre 2026, fin de la palette** : les 26 dernières feuilles (136 emplois : home-2026, immersif-2026, premium-chrome, pole-premium, nav_a…) et leurs copies dans les 33 jeux de CSS critique. Plus aucune couleur de la palette n'est écrite en dur hors `var()` dans `assets/chrome/`. Styles calculés identiques (toutes propriétés de couleur) sur 80 000 éléments, 18 pages.
 
+## Décisions de palette (27 décembre 2026, choix du DG sur aperçus avant / après)
+
+Recensement des couleurs rendues (324 URL, 1 440 px) : en thème sombre, 53 % de la surface des fonds était vert pétrole
+(fond de page, cartes de verre) sous un en-tête et des bandeaux bleu nuit ; en thème clair, 37 % des caractères étaient dans
+22 gris bleutés hors palette ; 0,9 % étaient des liens bleus du Journal. Trois choix du DG :
+
+- **A — une seule teinte sombre, le bleu nuit** (« Bleu nuit ») : les sept teintes vert pétrole (#081918, #0B1C1B, #0B1D1B,
+  #102A2A, #103030, #1D5A5A, #061412) deviennent leurs équivalents bleu nuit à luminosité égale (teinte 214°), dans les
+  deux thèmes : fond `--vc-*`, cartes de verre, bandes `--vc-bande`, texte des boutons or (`lib/button-coherence.js`,
+  #101C2B) ; rattachées à un jeton quand il est à ΔE ≤ 2. Le sarcelle des boutons d'Achats et les verts de statut restent.
+- **B — gris du texte rattachés** (« Rattacher ») : 22 gris bleutés à ΔE 2 à 6 d'un jeton prennent ce jeton (ardoise,
+  gris-bleu, nuit-claire, encre-ardoise…).
+- **C — derniers liens bleus à l'encre** (« Encre du texte ») : les liens « Dans le même segment » du Journal
+  (`nav.seg-topics`, 82 pages) rejoignent la règle des liens de la couche `et-liens` ; ils étaient bleus en thème clair et
+  or sable en thème sombre.
+
+Contrôle : styles calculés de tous les éléments, main contre le lot, 324 URL, deux thèmes : tout écart relève de A, B ou C.
+Contraste des textes sur fond uni : aucun passage sous le seuil ; axe : 0 échec AA. Pire contraste du fond sombre
+(`test_verre_clair_contrast.py`) : 5,20:1 (5,00:1 avant).
+
 ## Doublons de teintes (27 décembre 2026, lot suivant l'audit des couleurs)
 
 Les couleurs écrites en dur à ΔE2000 ≤ 2 d'un jeton (sous le seuil de perception, 2,3) sont rattachées à ce jeton, dans
@@ -778,6 +798,56 @@ Contrôle sur 20 pages, 1 440 et 390 px, deux thèmes : 23 558 éléments change
 propriété ne change hors des retraits exprimés en em (4,512 → 4,5 px) et du bouton « Partager » (son état varie d'un
 chargement à l'autre) ; aucun débordement horizontal ; pages 0 à 1,5 % moins hautes (lignes recalculées).
 
+### Suite : valeurs exactes rattachées aux jetons (27 décembre 2026)
+
+Mesure du 27 décembre dans `assets/chrome/` : 106 tailles en rem encore écrites en dur tombaient exactement sur un pas de
+l'échelle (.75rem 80 fois, 1.25rem 16, 1.5rem 9, 1.125rem et 2.4rem une fois), et 84 arrondis de 999px sur le jeton
+`--et-radius-pill`. Ils s'écrivent désormais `var(--et-fs-N,valeur)` et `var(--et-radius-pill,999px)` : 191 déclarations
+dans 40 feuilles et 350 dans 30 jeux de CSS critique (empreintes recalées). La valeur de secours est la même que celle du
+jeton : le rendu ne change pas.
+
+- **Gardés** : les tailles en px (passer en rem changerait le comportement quand le lecteur agrandit le texte du
+  navigateur : c'est une décision à part) ; les rayons 6, 10 et 16 px, que les jetons `--et-radius-sm/md/lg` de
+  `premium-chrome.css` désignent encore mais qui ne font pas partie de l'échelle 0 / 2 px / 18 px / pilule / cercle
+  validée le 21 décembre ; `design-system.css` (plafond de 4 800 octets du contrat partagé) ; `modern-ui-2026.css`, qu'aucune
+  page ne charge et qui redéfinit ces jetons à d'autres valeurs.
+- **Contrôle** : styles calculés (taille, interligne, quatre rayons, largeur et hauteur de chaque élément et de ses
+  pseudo-éléments) et position de chaque élément, main contre le lot, 323 URL en clair à 1 440 px et en sombre à 390 px.
+
+### Suite : tailles en px passées en rem (27 décembre 2026)
+
+Mesure : sur les 324 pages, la racine vaut 16 px à 390 et 1 440 px et aucune règle ne la fixe ; elle suit donc le réglage
+de taille du navigateur. Les 105 `font-size` écrits en px dans 21 feuilles de `assets/chrome/` (et leurs 181 copies dans les
+33 jeux de CSS critique, empreintes recalées) passent en rem : `var(--et-fs-N,valeur)` sur un pas de l'échelle (92), la valeur
+rem exacte sinon (10, 10,5, 11, 17, 19 et 42 px : 13). À la taille par défaut, rendu identique ; quand le lecteur agrandit le
+texte du navigateur, ces textes grandissent avec le reste (WCAG 1.4.4).
+
+- **Gardés en px** : tailles dans la propriété raccourcie `font:`, bornes px des `clamp()`, CSS écrit dans les pages et
+  attributs `style`, `design-system.css`, `modern-ui-2026.css` (chargé par aucune page).
+
+## Espacements : valeurs impaires au pair inférieur (27 décembre 2026, aperçu validé par le DG : option A)
+
+Mesure des feuilles partagées : 2 625 valeurs en px dans `margin*`, `padding*` et `gap`, 64 valeurs distinctes, 86 % paires.
+Chaque valeur impaire ou fractionnaire de 3 à 64 px passe au pair inférieur (1 px au plus) : 354 valeurs dans 43 feuilles,
+602 dans les 33 jeux de CSS critique (empreintes recalées). L'option B (grille de 4 px, 2 px au plus, pages 1,5 à 1,9 %
+moins hautes) n'a pas été retenue.
+
+- **Gardés** : 0 à 2 px ; au-delà de 64 px (décalages calés sur la hauteur de l'en-tête : 77, 79, 83 px) ; valeurs de secours
+  des `var()` (`var(--nav-h,77px)`) ; CSS écrit dans les pages et attributs `style` ; `design-system.css` ; `modern-ui-2026.css`.
+- Une échelle de jetons d'espacement (`--et-sp-*`) reste à décider : l'écrire partout en `var()` alourdirait chaque page.
+
+## Jetons d'espacement : pour le CSS nouveau (27 décembre 2026, choix du DG : « Jetons pour le neuf »)
+
+Échelle `--et-sp-N` (valeur en px) définie dans le bloc des jetons de `assets/chrome/premium-chrome.css`, à côté de
+`--et-c-*` et `--et-fs-*` : 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48 et 64 px.
+
+- **Règle** : tout `margin`, `padding` ou `gap` nouveau s'écrit avec ces jetons (`padding:var(--et-sp-16) var(--et-sp-24)`).
+- **L'existant n'est pas réécrit** : l'écrire partout en jetons coûterait 2 à 6 Ko de CSS de plus par page (3,9 Ko en
+  médiane) et 43 Ko dans les feuilles partagées, sans changement visible.
+- **Garde-fou** : `qa/spacing-tokens.spec.js` vérifie l'échelle et plafonne à 2 051 (mesure du 27 décembre) le nombre
+  d'espacements écrits en px (3 à 64 px, hors `var()`) dans les 37 feuilles partagées que chargent 12 pages représentatives.
+  Le plafond se baisse quand un lot remplace des valeurs par des jetons ; il ne se relève pas.
+
 ## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
 
 L'audit du 20 décembre les présentait comme « trois noms pour la même couche ». Mesure faite, c'est faux : fusionner `verre`
@@ -828,6 +898,45 @@ Images et cases de quantité restent hors règle.
 Un panneau posé sur un fond sombre garde, en thème clair, l'ombre du thème sombre (même logique que les sur-titres de ces contextes). Restent hors niveaux : filets intérieurs des contrôles de l'en-tête, soulignement du menu actif, contours de focus, halos de la carte et de la chaîne de valeur.
 
 Vérification : diff des styles calculés contre la version en ligne, avec témoin négatif (version en ligne contre elle-même) ; seuls le rayon et l'ombre changent, le reste relève du bruit déjà présent dans le témoin.
+
+### Ombres proches des niveaux (27 décembre 2026, aperçu validé par le DG : « Appliquer »)
+
+Recensement des ombres rendues sur les 324 pages, deux thèmes : 85 % des éléments portent déjà un des trois niveaux. Cinq cas
+proches sont ramenés aux jetons par deux règles en fin de couche `et-verre` (`verre-2026.css`) : encadré « Pour aller plus
+loin » du Journal (`.jfoot`), cartes des services de l'Intermédiaire (`.isv-s`, `.svc-head`), tuiles et cartes de navigation
+(`.ppl-tile`, `.pp-navcards`) → niveau 1 ; bouton « Haut de page » (`#toTop`, flottant) → niveau 2. Restent hors niveaux,
+comme convenu le 21 décembre : filets intérieurs des contrôles, soulignement du menu actif, halos de la chaîne de valeur et
+du fil des articles, ombre du bandeau de consentement (posé en bas, ombre vers le haut).
+
+### Ombres écrites sans effet retirées (27 décembre 2026, choix du DG : « Mesurer puis retirer »)
+
+Méthode (celle de l'allègement du 22 décembre) : dans le navigateur, sur les 324 pages, en 8 contextes (390 et 1 440 px,
+clair et sombre, haut de page et page défilée), toutes les déclarations `box-shadow` candidates (valeur sans `var()`, règle
+sans état : survol, focus, ouvert, actif, sélectionné…) sont retirées ensemble ; l'ombre calculée de chaque élément et de ses
+pseudo-éléments `::before`/`::after` est comparée ; toute règle qui touche un élément changé est gardée ; on recommence
+jusqu'au point fixe, page par page puis sur tout le site (les règles gardées ailleurs peuvent en rendre d'autres nécessaires).
+
+- Le bandeau de consentement reste affiché pendant la mesure (une première passe le retirait et aurait supprimé son ombre).
+- Résultat : 284 déclarations candidates (sélecteur et valeur), 110 gardées, 174 sans effet ; passe finale avec les 110
+  seules, bandeau affiché : aucun écart sur les 1 296 pages × contextes.
+- Retirées : 182 déclarations dans 29 feuilles de `assets/chrome/` et 296 copies dans 32 jeux de CSS critique (empreintes
+  recalées). Celles écrites dans le CSS des pages restent.
+- Feuilles partagées : 536 → 354 déclarations d'ombre, 191 → 115 valeurs écrites en dur, `!important` 5 904 → 5 806,
+  1,640 → 1,626 Mo.
+
+### Derniers rayons hors échelle (27 décembre 2026, aperçu validé par le DG : « Appliquer »)
+
+Recensement des rayons rendus sur les 324 pages (1 440 px, éléments visibles avec fond, bordure ou ombre) : 327 éléments
+hors de l'échelle sur une vingtaine de pages. Trois règles en fin de couche `et-verre` de `assets/chrome/verre-2026.css` :
+
+- **0** : champs du formulaire fournisseur (Achats), filtres de Publications, recherche du glossaire, liste des champs de
+  la carte Atlas, boutons du calculateur de baril, bouton GALYAM ;
+- **2 px** : pastilles et puces de la carte Atlas, étiquettes et icônes du réseau aval ;
+- **18 px** : encadrés du formulaire fournisseur, notes de cible, défilement des projets, cadres de carte, liste du
+  cadastre, héros, barres et chiffres du calculateur, étapes du corridor logistique, carte de la page Tchad.
+
+Après : cercles et pilules inchangés (1 752 et 1 059 éléments) ; restent hors échelle 59 éléments, tous dans le
+configurateur (page autonome) ou dans des attributs `style` écrits dans les pages.
 
 ### Derniers boutons en pilule (21 décembre 2026, aperçu validé par le DG)
 
