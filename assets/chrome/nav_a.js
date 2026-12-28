@@ -113,9 +113,22 @@ try{(function(){
 })()}catch(e){}
 
 
+/* et-home-scroll-top:start */
 try{(function(){var nav=document.getElementById('nav')||document.querySelector('.nav.nx');if(!nav)return;
 var f=function(){nav.classList.toggle('scrolled',(window.scrollY||window.pageYOffset||0)>20)};
-addEventListener('scroll',f,{passive:true});f();})()}catch(e){}
+addEventListener('scroll',f,{passive:true});
+/* Signature FR/EN: the exported header starts unscrolled. Reading scrollY
+   synchronously at startup forced a whole-document layout (59–68 ms in the
+   three mobile traces of 3c2f1cb). Still react to actual scroll immediately;
+   reconcile restored/fragment positions after the first paint and pageshow. */
+var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+if(home){
+  var pending=false;
+  var afterPaint=function(){if(pending)return;pending=true;requestAnimationFrame(function(){setTimeout(function(){pending=false;f()},0)})};
+  addEventListener('pageshow',afterPaint);afterPaint();
+}else f();
+})()}catch(e){}
+/* et-home-scroll-top:end */
 
 ;(function(){/* a11y: keyboard-operable mega-menu (desktop) + truthful aria-expanded */var mq=window.matchMedia("(max-width:1240px)");var items=[].slice.call(document.querySelectorAll(".nav-item.nx-item"));function setAria(it,v){var b=it.querySelector(".nav-trigger");if(b)b.setAttribute("aria-expanded",v?"true":"false");}function reveal(it,on){var m=it.querySelector(".nx-mega");if(!m)return;if(on){m.style.setProperty("visibility","visible","important");m.style.setProperty("opacity","1","important");m.style.setProperty("pointer-events","auto","important");m.style.setProperty("transform","translateY(0) scale(1)","important");}else{m.style.removeProperty("visibility");m.style.removeProperty("opacity");m.style.removeProperty("pointer-events");m.style.removeProperty("transform");}}function ariaFromVis(it){if(mq.matches)return;var m=it.querySelector(".nx-mega");if(!m)return;var cs=getComputedStyle(m);setAria(it,cs.visibility!=="hidden"&&parseFloat(cs.opacity)>0.5&&cs.display!=="none");}function closeOthers(except){items.forEach(function(it){if(it!==except){reveal(it,false);if(!it.matches(":hover"))setAria(it,false);}});}items.forEach(function(item){var btn=item.querySelector(".nav-trigger");if(!btn)return;var mega=item.querySelector(".nx-mega");item.addEventListener("focusin",function(){if(mq.matches)return;closeOthers(item);});item.addEventListener("focusout",function(){if(mq.matches)return;setTimeout(function(){if(!item.contains(document.activeElement)){reveal(item,false);ariaFromVis(item);}},10);});["mouseenter","mouseleave"].forEach(function(ev){item.addEventListener(ev,function(){setTimeout(function(){ariaFromVis(item);},20);setTimeout(function(){ariaFromVis(item);},340);});});if(mega)mega.addEventListener("transitionend",function(){ariaFromVis(item);});});document.addEventListener("keydown",function(e){if(e.key!=="Escape"||mq.matches)return;items.forEach(function(item){if(item.contains(document.activeElement)){reveal(item,false);setAria(item,false);item.classList.add("kbesc");/*  : le focusin declenche par le retour du focus au declencheur venait de retirer .kbesc ; sans elle, :focus-within rouvrait le panneau alors que aria-expanded disait false */var b=item.querySelector(".nav-trigger");if(b)b.focus();}});});})();
 
@@ -406,16 +419,22 @@ try{(function(){
 }catch(e){}})();
 /* Barre mobile du bas (#nezBar) : masquée quand on descend, rendue quand on remonte, près du haut ou du pied de page, ou au focus
    clavier ; masquée tant que le menu est ouvert (QA mobile du 27 novembre 2026, décision du DG). */
+/* et-home-scroll-bottom:start */
 ;(function(){try{
   var bar=document.getElementById('nezBar');if(!bar)return;
-  var tog=document.getElementById('navTog'),last=window.scrollY||0,hid=false,tick=false;
+  var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+  var navEntry=home&&window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  /* No geometry read during initial parsing of Signature. A new visit
+     starts at 0; restoration/fragment navigation is initialized on the
+     first observed position, without treating restoration as a user scroll. */
+  var tog=document.getElementById('navTog'),last=home?(navEntry&&navEntry.type==='navigate'&&!location.hash?0:null):(window.scrollY||0),hid=false,tick=false;
   var footer=document.querySelector('footer');
   var open=function(){return !!tog&&tog.getAttribute('aria-expanded')==='true';};
   var nearFooter=function(){return footer?footer.getBoundingClientRect().top<=window.innerHeight+120:
     document.documentElement.scrollHeight-(window.scrollY||0)-window.innerHeight<=120;};
   var set=function(h){if(h===hid)return;hid=h;bar.classList.toggle('nez-cache',h);};
   var refresh=function(){var y=window.scrollY||0;
-    if(open())set(true);else if(y<120||y<last-6||nearFooter())set(false);else if(y>last+6)set(true);
+    if(open())set(true);else if(last===null||y<120||y<last-6||nearFooter())set(false);else if(y>last+6)set(true);
     last=y;};
   window.addEventListener('scroll',function(){
     if(tick)return;tick=true;
@@ -424,10 +443,14 @@ try{(function(){
   if(tog&&window.MutationObserver)new MutationObserver(function(){set(open());last=window.scrollY||0;}).observe(tog,{attributes:true,attributeFilter:['aria-expanded']});
   bar.addEventListener('focusin',function(){set(false);});
   window.addEventListener('resize',refresh);
-  window.addEventListener('pageshow',refresh);
-  /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */
-  requestAnimationFrame(function(){setTimeout(refresh,0)});
+  /* For home only, coalesce initial and pageshow reads; user scroll, focus,
+     resize and menu mutation handlers remain active synchronously. */
+  var pending=false;
+  var afterPaint=function(){if(pending)return;pending=true;requestAnimationFrame(function(){setTimeout(function(){pending=false;refresh()},0)})};
+  window.addEventListener('pageshow',home?afterPaint:refresh);
+  afterPaint();
 }catch(e){}})();
+/* et-home-scroll-bottom:end */
 
 /* 15 decembre 2026 (QA des pages lourdes) : arrivee sur une ancre. Le navigateur vise l'ancre pendant le chargement, puis les
    feuilles differees s'appliquent APRES l'evenement « load » : la page s'allonge au-dessus et le titre vise sort de l'ecran

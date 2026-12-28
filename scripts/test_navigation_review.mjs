@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
 import { htmlToDOM } from 'html-react-parser';
 import { withNavigationReview } from '../lib/navigation-review.js';
 import { withYouTubeBadge } from '../lib/youtube.js';
@@ -151,3 +152,49 @@ test('sub-site footers link to the knowledge centre', () => {
   for (const [canonical, lang, href] of [['/', 'fr', '/savoirs'], ['/index-en', 'en', '/savoirs-en'], ['/amont/', 'fr', '/savoirs']]) assert.equal(footerOf(page(canonical, lang)).split(`href="${href}"`).length - 1, 1, canonical + ' : un lien vers le Centre');
 });
 
+
+
+// Exercise the actual shipped startup blocks, not a reimplementation. No
+// home startup scrollY reads before first paint; scroll, restoration and
+// mobile-bar behaviour continue to function. Non-home keeps the old path.
+function scrollHarness({path='/',isHome=true,position=0,navType='navigate',hash=''}={}){
+ const source=read('assets/chrome/nav_a.js'),handlers=new Map(),frames=[],timers=[];
+ const header=new Set(),bar=new Set();let y=position,reads=0;
+ const node=classes=>({classList:{toggle(k,on){on?classes.add(k):classes.delete(k)}},addEventListener(){}});
+ const nav=node(header),nez=node(bar),toggle={getAttribute(){return 'false'}};
+ const document={body:{classList:{contains(k){return k==='hm'&&isHome}}},getElementById(id){return {nav,nezBar:nez,navTog:toggle}[id]},
+  querySelector(sel){return sel==='footer'?{getBoundingClientRect(){return {top:10000-y}}}:null}};
+ const listen=(type,fn)=>{const items=handlers.get(type)||[];items.push(fn);handlers.set(type,items)};
+ const performance={getEntriesByType(){return [{type:navType}]}};
+ const window={performance,addEventListener:listen,innerHeight:844,get scrollY(){reads++;return y},get pageYOffset(){reads++;return y}};
+ const ctx={window,document,location:{pathname:path,hash},performance,addEventListener:listen,
+  requestAnimationFrame(fn){frames.push(fn)},setTimeout(fn){timers.push(fn)}};
+ for(const name of ['top','bottom']){
+  const start='/* et-home-scroll-'+name+':start */',end='/* et-home-scroll-'+name+':end */';
+  assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);
+  runInNewContext(source.split(start)[1].split(end)[0],ctx);
+ }
+ const emit=type=>(handlers.get(type)||[]).forEach(fn=>fn());
+ const paint=()=>{while(frames.length)frames.shift()();while(timers.length)timers.shift()()};
+ return {header,bar,emit,paint,setY:v=>{y=v},reads:()=>reads};
+}
+test('Signature FR/EN startup avoids synchronous scroll geometry and preserves scroll affordances',()=>{
+ for(const path of ['/','/index-en','/index.html','/index-en.html']){
+  const h=scrollHarness({path});
+  assert.equal(h.reads(),0,path);
+  h.emit('pageshow');assert.equal(h.reads(),0,path+' pageshow before paint');
+  h.paint();assert(!h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
+  h.setY(600);h.emit('scroll');assert(h.header.has('scrolled'));h.paint();assert(h.bar.has('nez-cache'));
+  h.setY(400);h.emit('scroll');h.paint();assert(!h.bar.has('nez-cache'));
+  h.setY(0);h.emit('scroll');h.paint();assert(!h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
+ }
+});
+test('restored and fragment positions reconcile without hiding the bar on first observation',()=>{
+ for(const option of [{navType:'back_forward'},{navType:'reload'},{hash:'#vision'}]){
+  const h=scrollHarness({position:600,...option});
+  assert.equal(h.reads(),0);h.emit('pageshow');h.paint();
+  assert(h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
+ }
+ const outside=scrollHarness({path:'/contact',isHome:false,position:600});
+ assert(outside.reads()>0);assert(outside.header.has('scrolled'));
+});

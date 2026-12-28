@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 const base='http://127.0.0.1:4173';
-const routes=['/','/ar','/boutique/','/boutique/en/','/atlas/','/atlas-en','/boutique/clients','/boutique/en/clients'];
+const routes=['/','/index-en','/ar','/boutique/','/boutique/en/','/atlas/','/atlas-en','/boutique/clients','/boutique/en/clients'];
 const sizes=[[390,844],[768,1024],[1440,900]];
 await mkdir('qa-results/screenshots',{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -22,10 +22,35 @@ try {
    const response=await page.goto(base+route,{waitUntil:'load',timeout:45000});
    await page.evaluate(()=>document.fonts.ready);
    const metrics=await page.evaluate(()=>({title:document.title,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,canonical:document.querySelector('link[rel=canonical]')?.href||null,overflow:document.documentElement.scrollWidth>innerWidth+2}));
+   // Preserve the unscrolled first-load evidence. The fullPage screenshot
+   // alone does not guarantee that native lazy pictures below the fold are
+   // decoded. Capture a separate, deterministic Vision section afterwards.
    await page.screenshot({path:'qa-results/screenshots/'+name+'.png',fullPage:true,animations:'disabled',timeout:30000});
+   let visionBackground=null,scrollRegression=null;
+   if(route==='/'||route==='/index-en'){
+    const mobile=width===390;
+    await page.evaluate(()=>window.scrollTo({top:600,behavior:'instant'}));
+    await page.waitForFunction(m=>document.querySelector('#nav').classList.contains('scrolled')&&(!m||document.querySelector('#nezBar').classList.contains('nez-cache')),mobile,{timeout:10000});
+    const image=page.locator('#vision img.im-bg');
+    if(await image.count()!==1)throw Error('Vision must have exactly one background picture');
+    await image.scrollIntoViewIfNeeded({timeout:10000});
+    await page.waitForFunction(()=>{const img=document.querySelector('#vision img.im-bg');return img?.complete&&img.naturalWidth>0},null,{timeout:15000});
+    visionBackground=await image.evaluate(async img=>{
+      await img.decode();
+      const css=getComputedStyle(img),r=img.getBoundingClientRect();
+      return {src:img.currentSrc,complete:img.complete,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,
+        display:css.display,visibility:css.visibility,opacity:css.opacity,width:r.width,height:r.height};
+    });
+    if(!visionBackground.width||!visionBackground.height||visionBackground.display==='none'||visionBackground.visibility==='hidden'||Number(visionBackground.opacity)===0)
+      throw Error('Vision image decoded but not displayed: '+JSON.stringify(visionBackground));
+    await page.locator('#vision').screenshot({path:'qa-results/screenshots/'+name+'-vision-loaded.png',animations:'disabled',timeout:30000});
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+    await page.waitForFunction(m=>!document.querySelector('#nav').classList.contains('scrolled')&&(!m||!document.querySelector('#nezBar').classList.contains('nez-cache')),mobile,{timeout:10000});
+    scrollRegression={top:true,down:true,backToTop:true,mobileBar:mobile?'hidden on downward scroll, restored at top':null};
+   }
    const css=await page.coverage.stopCSSCoverage();
    coverage.push({route,width,styles:css.map(({url,text,ranges})=>({url,total:text.length,used:ranges.reduce((sum,r)=>sum+r.end-r.start,0)}))});
-   results.push({route,width,status:response?.status(),finalUrl:page.url(),...metrics,errors});
+   results.push({route,width,status:response?.status(),finalUrl:page.url(),...metrics,visionBackground,scrollRegression,errors});
   }catch(e){results.push({route,width,errors:[...errors,e.message]});}
   finally{await context.close();}
  }
