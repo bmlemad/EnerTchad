@@ -6,7 +6,7 @@
 // all ambiguous selectors stay; only positive top-level class/id requirements
 // may prove a selector absent. No coverage-only purge.
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Parser } from 'htmlparser2';
 import postcss from 'postcss';
@@ -21,6 +21,8 @@ export const GROUPS = [
   ['immersif-2026.css']
 ];
 export const homeRouteName = group => 'home-route-' + group[0];
+const SECONDARY = 'x_cd256286824c.css';
+const secondaryName = homeRouteName([SECONDARY]);
 const inlineGroup = new Set(['home-route-home-2026.css','home-route-immersif-2026.css']);
 const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|pp-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-|fl-|tool-|seg-topics(?:-|$)|mod-filters(?:-|$)|mod-status(?:-|$)|chantiers-nav(?:-|$)|inline-voie-link|inline-gold-badge|map-(?:info|stat|stage|grid)|im-(?:scene|glass|status-fait))/;
 const explicit = new Set('bcrumb rootland subland cmpt secc slac docl dc-zo pe-lead pe-c pe-st pet pe-n pe-cap hero-halo foot-news foot-pole foot-poles pn-intro equipes-accueil flip2 coeurs eq-list ttf-card biz-card oeco-card sb-card ec-tier ec-tiers svc-head fn-form projet-phare aller-plus-loin home-publications commercial-scope mod-service-fields prod-grid client-grid sites-grid tech-future-grid besoin-client sec-next div-grid thr-wrap gauge-c ref-grid field-row form-grid tier2-grid dist-step modref-grid tech-grid truck-grid jfoot tj-svg et-status et-web svc-top'.split(' '));
@@ -126,6 +128,15 @@ export async function compileHomeRouteCss(root) {
     await writeFile(join(root,'assets/chrome',name),css);
     info.groups.push({name,hash:digest(css),bytes:Buffer.byteLength(css),delivery:inlineGroup.has(name)?'inline':'link',sources});
   }
+  // Secondary CSS already loads asynchronously in the body. Preserve the
+  // delivery mechanism and the exact slot; only substitute its proven subset.
+  const original=minifyCss(await readFile(join(root,'assets/chrome',SECONDARY),'utf8'));
+  const secondary=pruneHomeCSS(original,absent);
+  await writeFile(join(root,'assets/chrome',secondaryName),secondary.css);
+  info.secondary={name:secondaryName,hash:digest(secondary.css),delivery:'body-preload',sources:[{
+    name:SECONDARY,originalHash:digest(original),originalBytes:Buffer.byteLength(original),
+    prunedBytes:Buffer.byteLength(secondary.css),removed:secondary.removed}]};
+  info.shared={};
   await writeFile(HOME_ROUTE_MANIFEST,JSON.stringify(info,null,2)+'\n');
   console.log('Home route CSS: '+info.groups.reduce((n,g)=>n+g.sources.reduce((m,s)=>m+s.removed.length,0),0)+' absent selectors removed, '+GROUPS.length+' blocking groups.');
   return info;
@@ -237,6 +248,36 @@ export function clusterHomeBlockingLinks(html) {
   } else if(tail!=='<noscript></noscript>')return html;
   return html.slice(0,at)+last[0]+gap+html.slice(last.index+last[0].length);
 }
+// Exact head style slots shared across routes. No changes to the first
+// layer declarations, relative order, IDs or styles outside this allowlist.
+const sharedSlots=new Set([
+  // Keep the complete glass chrome contract (including its defensive nav rules).
+  ' data-et-home-layer="et-verre.et-map-ui"',
+  ' data-et-home-layer="et-image-qa"',' data-et-home-layer="et-visual-coherence"',
+  ' data-et-home-layer="et-design-system"',' id="corporate-architecture-css"',
+  ' data-et-logo-colors',' data-pole-photography'
+]);
+export function pruneSharedHomeStyles(html,absent) {
+  const end=html.indexOf('</head>'),records=[];
+  if(end<0)return {html,records};
+  const head=html.slice(0,end).replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(tag,slot,source)=>{
+    if(!sharedSlots.has(slot))return tag;
+    const original=minifyCss(source),{css,removed}=pruneHomeCSS(original,absent);
+    if(!removed.length)return tag;
+    records.push({slot,original,originalHash:digest(original),hash:digest(css),removed});
+    return '<style'+slot+'>'+css+'</style>';
+  });
+  return {html:head+html.slice(end),records};
+}
+export function replaceSecondaryHomeSheet(html,originalHash,hash) {
+  const from='/assets/chrome/'+SECONDARY+'?v='+originalHash;
+  const to='/assets/chrome/'+secondaryName+'?v='+hash;
+  const matches=[...html.matchAll(/<link\b[^>]*>/g)].filter(m=>m[0].includes(from));
+  if(matches.length!==1||matches[0].index<html.indexOf('</head>'))return html;
+  const tag=matches[0][0];
+  if(!['',' id="nez-css"'].some(id=>tag===`<link rel="preload" as="style"${id} href="${from}" onload="this.onload=null;this.rel='stylesheet'">`))return html;
+  return html.replace(tag,tag.replace('href="'+from,'data-et-home-route-css="'+SECONDARY+'" href="'+to));
+}
 export function partitionHomeLinks(html,versions) {
   if(!html.includes('data-et-home-css-inline=')||html.includes('data-et-home-route-css='))return html;
   let manifest;try{manifest=JSON.parse(readFileSync(HOME_ROUTE_MANIFEST,'utf8'));}catch{return html;}
@@ -275,7 +316,16 @@ export function partitionHomeLinks(html,versions) {
   }
   for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
   const linkedCss=GROUPS.filter(g=>!inlineGroup.has(homeRouteName(g))).map(g=>readFileSync('out/assets/chrome/'+homeRouteName(g),'utf8'));
-  return clusterHomeBlockingLinks(prioritizeHomeBlockingLinks(moveIndependentHomeLayers(html,linkedCss)));
+  const clustered=clusterHomeBlockingLinks(prioritizeHomeBlockingLinks(moveIndependentHomeLayers(html,linkedCss)));
+  const page=clustered.match(/<html\b[^>]*\blang="(fr|en)"/)?.[1];
+  const secondary=manifest.secondary;
+  if(!page||!secondary||versions[SECONDARY]!==secondary.sources[0].originalHash||versions[secondaryName]!==secondary.hash)return clustered;
+  const body=replaceSecondaryHomeSheet(clustered,versions[SECONDARY],secondary.hash);
+  if(body===clustered)return clustered;
+  const shared=pruneSharedHomeStyles(body,new Set(manifest.absent));
+  manifest.shared[page]=shared.records;
+  writeFileSync(HOME_ROUTE_MANIFEST,JSON.stringify(manifest,null,2)+'\n');
+  return shared.html;
 }
 export async function verifyHomeRouteCss(root,versions) {
   const info=JSON.parse(await readFile(HOME_ROUTE_MANIFEST,'utf8'));
@@ -285,7 +335,7 @@ export async function verifyHomeRouteCss(root,versions) {
   // Every proof must still be absent in its body and scripts; generated style
   // mapping and CSS URLs do not create class/id tokens.
   for await(const p of walk(root))if(/\.(?:js|mjs|json)$/.test(p)){const text=await readFile(p,'utf8');addTokens(live,text);if(!p.endsWith('.json'))addDynamicPrefixes(dynamic,text);}
-  for(const g of info.groups) {
+  for(const g of [...info.groups,info.secondary]) {
     const parts=[];
     for(const s of g.sources) {
       const original=await readFile(join(root,'assets/chrome',s.name),'utf8');
@@ -304,6 +354,21 @@ export async function verifyHomeRouteCss(root,versions) {
         const matches=[...html.matchAll(/<style\b[^>]*data-et-home-route-inline="([a-f0-9]{12})"[^>]*>([\s\S]*?)<\/style>/g)].filter(m=>m[1]===g.hash);
         if(matches.length!==1||matches[0][2]!==file||html.includes('/assets/chrome/'+g.name+'?v='))throw Error('Inline partition integrity '+page+' '+g.name);
       }
+    }
+  }
+  for(const [lang,page] of [['fr','index.html'],['en','index-en.html']]) {
+    const html=await readFile(join(root,page),'utf8');
+    const secondary=info.secondary,from='/assets/chrome/'+SECONDARY+'?v='+versions[SECONDARY],to='/assets/chrome/'+secondaryName+'?v='+secondary.hash;
+    const expected=`<link rel="preload" as="style"${lang==='en'?' id="nez-css"':''} data-et-home-route-css="${SECONDARY}" href="${to}" onload="this.onload=null;this.rel='stylesheet'">`;
+    if(html.includes(from)||html.split(expected).length!==2||html.indexOf(expected)<html.indexOf('</head>'))throw Error('Secondary delivery integrity '+page);
+    const records=info.shared[lang];
+    if(!records?.length)throw Error('Missing shared CSS proof '+page);
+    const styles=[...html.slice(0,html.indexOf('</head>')).matchAll(/<style([^>]*)>([\s\S]*?)<\/style>/g)];
+    for(const r of records) {
+      const matches=styles.filter(m=>m[1]===r.slot),actual=pruneHomeCSS(r.original,absent);
+      if(!sharedSlots.has(r.slot)||matches.length!==1||digest(r.original)!==r.originalHash||digest(actual.css)!==r.hash||
+         matches[0][2]!==actual.css||JSON.stringify(actual.removed)!==JSON.stringify(r.removed)||
+         actual.removed.some(x=>present(x.token,live,dynamic)))throw Error('Shared partition integrity '+page+r.slot);
     }
   }
   return info;

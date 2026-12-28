@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap, clusterHomeBlockingLinks } from './home-route-css.mjs';
+import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap, clusterHomeBlockingLinks, pruneSharedHomeStyles, replaceSecondaryHomeSheet } from './home-route-css.mjs';
 
 test('only positive outer class/id requirements can prove absence', () => {
   const cases = [
@@ -92,4 +92,19 @@ test('blocking links cluster without deleting markup and fail closed on changed 
     for(const invalid of [before.replace('window.va=','getComputedStyle(document.body);window.va='),before.replace('id="premium-chrome"','id="changed"'),before.replace(va,va+'<style>.new{x:y}</style>')])
       assert.equal(clusterHomeBlockingLinks(invalid),invalid);
   }
+});
+
+test('shared inline slots retain their order and only remove proven absent selectors',()=>{
+ const original='<head><style data-et-logo-colors>.live,.absent{color:red}</style><style data-et-verre>.absent{color:blue}</style><style data-et-home-layer="et-map">.absent{color:green}</style></head>';
+ const result=pruneSharedHomeStyles(original,new Set(['absent']));
+ assert.equal(result.html,'<head><style data-et-logo-colors>.live{color:red}</style><style data-et-verre>.absent{color:blue}</style><style data-et-home-layer="et-map">.absent{color:green}</style></head>');
+ assert.equal(result.records.length,1);
+ assert.deepEqual(result.records[0].removed,[{selector:'.absent',token:'absent'}]);
+});
+test('secondary body preload keeps original attributes and slot, fails closed on unexpected tags',()=>{
+ const tag=`<link rel="preload" as="style" id="nez-css" href="/assets/chrome/x_cd256286824c.css?v=aaaaaaaaaaaa" onload="this.onload=null;this.rel='stylesheet'">`;
+ const original='<head></head><body>'+tag+'</body>';
+ assert.equal(replaceSecondaryHomeSheet(original,'aaaaaaaaaaaa','bbbbbbbbbbbb'),original.replace('href="/assets/chrome/x_cd256286824c.css?v=aaaaaaaaaaaa','data-et-home-route-css="x_cd256286824c.css" href="/assets/chrome/home-route-x_cd256286824c.css?v=bbbbbbbbbbbb'));
+ assert.equal(replaceSecondaryHomeSheet(original.replace('id="nez-css"','id="unknown"'),'aaaaaaaaaaaa','bbbbbbbbbbbb'),original.replace('id="nez-css"','id="unknown"'));
+ assert.equal(replaceSecondaryHomeSheet(original+tag,'aaaaaaaaaaaa','bbbbbbbbbbbb'),original+tag);
 });
