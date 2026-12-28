@@ -40,7 +40,7 @@ Le script `scripts/check_integrity.py` signale déjà (avant ces correctifs) 144
 ## Les systèmes ajoutés (à connaître pour maintenir)
 
 ### 1 · Mode clair — deux mécanismes, un fichier de gouvernance chacun
-- **Carnets (46 pages)** : classe `html.et-jlight`, bouton ☀ injecté dans `.jtop`. JS et thème dans `assets/chrome/u_cd226c00eb4b.js` + `x_cd256286824c.css`. Fonctionne par **redéfinition des variables** `--bg/--ink/--gold…` du `:root` des journaux.
+- **Carnets (46 pages)** : classe `html.et-jlight`, bouton ☀ injecté dans `.jtop`. JS et thème dans `assets/chrome/u_cd226c00eb4b.js` + `accueil-chrome.css`. Fonctionne par **redéfinition des variables** `--bg/--ink/--gold…` du `:root` des journaux.
 - **89 autres pages** : classe `html.et-plight`, bouton fixe en bas à gauche. **La liste blanche des chemins vit dans `u_cd226c00eb4b.js`** (`var PAGES=[…]`) — pour ajouter une page au mode clair : ajouter son chemin (sans `.html`, sans `/index`) ET vérifier le rendu + axe avant.
 - **Préférence unifiée** : les deux clés localStorage (`et-jlight` / `et-plight`) sont écrites ensemble à chaque bascule et lues l'une comme repli de l'autre — le choix suit le visiteur entre carnets et pages classiques.
 - **Auto-thème** : sans choix stocké, `prefers-color-scheme: light` applique le clair automatiquement ; le bouton ☀ reste prioritaire dans les deux sens.
@@ -54,7 +54,7 @@ Le script `scripts/check_integrity.py` signale déjà (avant ces correctifs) 144
 - **Hors périmètre (11 pages)** : accueils FR/EN/AR, boutique FR/EN, outils React, explorateur, 404. L'accueil échoue structurellement (carrousel en `background-image`, effets de titre).
 
 ### 3 · Feuille d'impression
-Bloc `@media print` en fin de `x_917896c622c8.css` (143 pages) : fond blanc, chrome masqué, `.reveal` forcés visibles, URLs des liens externes imprimées. Mêmes astuces de spécificité.
+Bloc `@media print` en fin de `reglage-luminosite.css` (143 pages) : fond blanc, chrome masqué, `.reveal` forcés visibles, URLs des liens externes imprimées. Mêmes astuces de spécificité.
 
 ### 4 · Recherche Ctrl+K
 Index de base dans `c_abd9013c3955.js` (FR) / `c_df4f446df566.js` (EN) + **extension `cmdk_extra.js`** (`window.CMDK_EXTRA`, 120 entrées dont 5 ancres profondes ESG/alerte/anti-fraude/avertissements/arabe). Pour ajouter une entrée : objet `{c,id,t,k,url}` dans le JSON de `cmdk_extra.js`.
