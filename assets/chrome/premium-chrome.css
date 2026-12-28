@@ -1,4 +1,4 @@
-@layer verre,et-glass;
+@layer et-verre-correctifs,et-verre-habillage;
 
 /* design-tokens:start — jetons du contrat de design (déplacés du bloc écrit dans la page le 22 décembre 2026, budget du contrat partagé) */
 :root {
@@ -37,7 +37,7 @@
 /* design-tokens:end */
 
 /* header-footer-review:start */
-@layer et-glass {
+@layer et-verre-habillage {
   /* The legacy language clone must never consume the Menu target on small screens
      or remain visible beside the desktop utility-bar language switch. */
   #nav.nx #mLang {display:none!important}
@@ -883,13 +883,13 @@ html:not(#ps0):not(#ps1):not(#ps2):not(#ps3):not(#ps4):not(#ps5):not(#ps6):not(#
 
 
 
-@layer verre{
+@layer et-verre-correctifs{
 body:has(#nav) a.et-skip,body:has(#nav) a.skip-link{position:fixed!important;z-index:10000!important;top:10px!important;left:12px!important;right:auto!important;bottom:auto!important;display:inline-block;margin:0;padding:10px 16px!important;border-radius:10px!important;background:var(--et-gold-brand,#E8C36A)!important;color:var(--et-c-encre-nuit,#0A1A2F)!important;font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif!important;text-decoration:none!important;opacity:0;transform:translateY(calc(-100% - 24px))!important}
 body:has(#nav) a.et-skip:focus,body:has(#nav) a.et-skip:focus-visible,body:has(#nav) a.skip-link:focus,body:has(#nav) a.skip-link:focus-visible{transform:none!important;outline:3px solid var(--et-c-encre-nuit,#0A1A2F)!important;outline-offset:2px!important;opacity:1!important}
 }
 
 
-@layer verre{
+@layer et-verre-correctifs{
 
 @media (min-width:1241px){
 html:is(.et-plight,.et-jlight) body:has(#nav) #nav .nav-links{background:transparent!important;border-radius:0;padding:4px 6px!important;gap:2px}
@@ -913,7 +913,7 @@ footer.pft .foot-social a{background:rgba(0,0,0,.25)!important;border:0!importan
 }
 
 
-@layer verre{
+@layer et-verre-correctifs{
 footer .pft-contact a[href^="mailto:"],footer .pft-contact a[href^="tel:"]{display:inline-flex!important;align-items:center;gap:10px}
 footer .pft-contact a[href^="mailto:"]::before,footer .pft-contact a[href^="tel:"]::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.25) center/15px 15px no-repeat;box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08)}
 footer .pft-contact a[href^="mailto:"]::before{background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23E0B95B%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%222%22/><path d=%22m3.5 7 8.5 6 8.5-6%22/></svg>")}
@@ -921,14 +921,14 @@ footer .pft-contact a[href^="tel:"]::before{background-image:url("data:image/svg
 }
 
 
-@layer verre{
+@layer et-verre-correctifs{
 footer .pft-contact a.pft-addr{display:inline-flex!important;align-items:center;gap:10px}
 footer .pft-contact a.pft-addr::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.25) center/15px 15px no-repeat!important;background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23E0B95B%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z%22/><circle cx=%2212%22 cy=%229%22 r=%222.5%22/></svg>")!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.08)}
 a[href^="https://wa.me/"]+a[href^="mailto:"]::before{content:"";flex:none;width:15px;height:15px;margin-right:6px;background:currentColor;-webkit-mask:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%222%22/><path d=%22m3.5 7 8.5 6 8.5-6%22/></svg>") center/15px 15px no-repeat;mask:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect x=%223%22 y=%225%22 width=%2218%22 height=%2214%22 rx=%222%22/><path d=%22m3.5 7 8.5 6 8.5-6%22/></svg>") center/15px 15px no-repeat}
 }
 
 
-@layer verre{
+@layer et-verre-correctifs{
 @media (min-width:1241px){
 #nav .nav-item>.nx-mega::after{content:"";display:block!important;position:absolute;left:0!important;right:0!important;top:auto!important;bottom:100%!important;width:auto!important;height:20px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;opacity:1!important;transform:none!important;pointer-events:auto!important}
 }
@@ -966,7 +966,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 
 /* et-liquid-glass:start */
 
-@layer et-glass {
+@layer et-verre-habillage {
   :root {
     --et-glass-light:rgba(12,22,38,.82);
     --et-glass-dense:rgba(12,22,38,.96);
@@ -1048,7 +1048,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 /* et-liquid-glass:end */
 
 /* et-modern:start */
-@layer et-glass {
+@layer et-verre-habillage {
   [data-page-share] {min-width:44px;min-height:44px}
   html[data-et-modern] #main-content:not(h1) {font-family:Inter,InterRepli,system-ui,sans-serif!important}
 /* 25 déc. 2026 (ex-PR #769, choix du DG) : largeur des titres en em et non en ch. Le « ch » se mesure sur le 0 de la police affichée ; celui de la police de repli est plus étroit, donc 24ch donnaient un titre plus étroit avant l'arrivée d'Instrument Serif, une ligne de plus, puis un saut. 24 × 0,46 = 11,04em : même largeur une fois la police chargée. */
@@ -1092,8 +1092,8 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 }
 
 /* Fiche de document : la coquille porte le cadre, le lien et le bouton d'aperçu sont dedans.
-   La remise à nu du lien est posée dans les deux couches qui habillent .mod-card (et-glass, et-verre). */
-@layer et-glass{
+   La remise à nu du lien est posée dans les deux couches qui habillent .mod-card (et-verre-habillage, et-verre). */
+@layer et-verre-habillage{
   #main-content .mod-doc-shell{box-sizing:border-box!important;padding:24px!important;border:1px solid var(--vc-filet,var(--et-glass-line))!important;border-radius:18px!important;background-color:var(--vc-verre,var(--et-glass-dense))!important;box-shadow:inset 0 1px 0 var(--vc-reflet,transparent),var(--vc-ombre,0 0 #0000)!important}
   #main-content .mod-doc-shell>.mod-card:not(#_){flex:1 1 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   #main-content .mod-doc-shell>.mod-card:not(#_)::before{content:none!important}
@@ -1106,7 +1106,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 }
 /* et-modern:end */
 /* et-visual:start */
-@layer et-glass {
+@layer et-verre-habillage {
   #nav #mLang,#nav #mLang b {color:var(--et-glass-ink)!important;-webkit-text-fill-color:var(--et-glass-ink)!important}
   body:has(.et-theme-hdr) #plightBtn {display:none}
   /* 7 décembre 2026 (pied de page « version mesurée ») : de 901 à 1 240 px et en paysage bas seulement ; ailleurs le bouton est rangé par corporate-architecture.css (ligne légale sur ordinateur, rangée avec les préférences sur mobile). */
@@ -1151,7 +1151,7 @@ footer.pft .foot-news .fn-alt a{display:inline-block;padding:4px 0}
 /* et-lot29-logo:start */
 /* Lot 29 (B3) : logotype SVG (scripts/gen_logo.py). « Ener » en currentColor, « Tchad » en or du
    theme (--et-logo-or). L'accroche reste en HTML (.brand-tx.et-tag) sous le mot. */
-@layer et-glass{
+@layer et-verre-habillage{
 :root{--et-logo-or:var(--et-c-or,#E8C36A)}
 html:is(.et-plight,.et-jlight),html:not(.sp-dark):has(.sp-top){--et-logo-or:var(--et-c-bronze,#7A5A12)}
 .et-logo{display:block;height:44px!important;width:auto!important;flex:none}
@@ -1168,7 +1168,7 @@ img.et-logo{height:44px!important;width:auto!important}
 
 /* et-lot29-focus:start */
 /* Lot 29 (B2) : un seul style de focus clavier — anneau or 2 px decale de 2 px, lisere nuit 4 px. */
-@layer et-glass{
+@layer et-verre-habillage{
 :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #C9A24A!important;outline-offset:2px!important;box-shadow:0 0 0 4px var(--et-ink-900,#0A1A2F)!important}
 html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])):focus-visible{box-shadow:0 0 0 4px var(--et-paper,#ffffff)!important;outline-color:var(--et-gold-700,#7A5A12)!important}
 }
@@ -1177,7 +1177,7 @@ html:is(.et-plight,.et-jlight) :is(a,button,input,select,textarea,summary,[tabin
 /* et-lot29-ar:start */
 /* Lot 29 (B1) : pages arabes dans le systeme commun (data-et-modern="industrial") — titres en
    Noto Naskh Arabic (H1/H2, 500), texte et H3 en Noto Sans Arabic, interlettrage nul. */
-@layer et-glass{
+@layer et-verre-habillage{
 html[lang=ar] #main-content,html[lang=ar] #main-content.et-home{font-family:"Noto Sans Arabic",Inter,InterRepli,system-ui,sans-serif!important}
 html[lang=ar] #main-content :is(h1,h2,h4),html[lang=ar] #main-content.et-home :is(h1,h2){font-family:"Noto Naskh Arabic","Noto Sans Arabic",Inter,InterRepli,sans-serif!important;letter-spacing:0!important;font-weight:500!important}
 html[lang=ar] #main-content :is(h1,h2){line-height:1.4!important}
@@ -1190,7 +1190,7 @@ html[lang=ar] #main-content h3{font-family:"Noto Sans Arabic",Inter,InterRepli,s
 /* Lot 29 (A) : bareme du verre en trois niveaux (coque des navigations, cartes, dense) et coque
    niveau 1 etendue a l'en-tete arabe, aux en-tetes de service et au configurateur. Rien ne floute
    dans la coque : les surfaces internes restent sans backdrop-filter. */
-@layer et-glass{
+@layer et-verre-habillage{
 :root{--verre-1:var(--et-glass-light);--verre-2:var(--et-glass-dense);--verre-3:var(--et-glass-solid);--verre-blur:blur(16px) saturate(1.15);--verre-line:var(--et-glass-line);--verre-reflect:inset 0 1px 0 var(--et-glass-reflect);--verre-shadow:0 10px 30px -18px rgba(10,20,34,.45)}
 #nav.nx,.sp-top.et-al,.pp-sub{box-shadow:var(--verre-reflect),var(--verre-shadow)}
 #nav.nx .nx-bar,#nav.nx .nav-in{-webkit-backdrop-filter:none;backdrop-filter:none!important;background:transparent;box-shadow:none}
@@ -1212,11 +1212,11 @@ html:not(.et-plight,.et-jlight){--field-bg:rgba(8,14,26,.55);--field-fg:var(--et
 /* et-lot33-champs:end */
 
 /* Lot 50 : focus lisible sur le fond marine des héros (contraste ≥ 3:1). */
-@layer et-glass{html :is(.pp-hero,.pole-hero,header.hero) :is(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--et-c-or,#E8C36A)!important;outline-offset:3px!important}}
+@layer et-verre-habillage{html :is(.pp-hero,.pole-hero,header.hero) :is(a,button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--et-c-or,#E8C36A)!important;outline-offset:3px!important}}
 
 /* Surcharges ecrites dans @layer et-verre. Mesure : sur le site construit (npm run build, branche ovh-static), le
    CSS en ligne declare et-verre en premier sur 275 pages sur 278 ; pour les !important, la premiere couche declaree
-   l'emporte. Sur les pages sources de main, c'est et-glass qui est declaree en premier (bundle_head_b2.css) : ces
+   l'emporte. Sur les pages sources de main, c'est et-verre-habillage qui est declaree en premier (bundle_head_b2.css) : ces
    surcharges n'y gagnent pas, le rendu de reference est celui du build. */
 /* Direction editoriale (DG, 10 novembre 2026) — pied de page : devise en grand serif, colonnes a plat sur filets,
    plus de carte arrondie ; lettre d'information entre deux filets, champ et bouton a aretes vives. Meme couche que la barre de navigation ci-dessus. Le pied reste sombre dans les deux themes. */
@@ -1228,9 +1228,9 @@ footer.pft .foot-col{border:0!important;border-top:1px solid rgba(255,255,255,.1
 footer.pft .foot-col h3{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace!important;font-weight:400!important;font-size:var(--et-fs-12,.75rem)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--et-c-gris-clair,#A9B4C4)!important}
 footer.pft .fn-form :is(input,button),footer.pft .foot-social a{border-radius:0!important}
 }
-/* Pages arabes : elles ne chargent pas bundle_head_b2.css, donc @layer verre y est declaree avant et-glass et ses
+/* Pages arabes : elles ne chargent pas bundle_head_b2.css, donc @layer et-verre-correctifs y est declaree avant et-verre-habillage et ses
    !important priment. Les colonnes a plat s'ecrivent donc aussi dans verre. La devise arabe n'est pas touchee. */
-@layer verre{footer.pft.pft-ar .foot-col{background:transparent;border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;border-radius:0;padding:20px 0 0}}
+@layer et-verre-correctifs{footer.pft.pft-ar .foot-col{background:transparent;border:0!important;border-top:1px solid rgba(255,255,255,.16)!important;border-radius:0;padding:20px 0 0}}
 
 /* Centre de Connaissances (21 novembre 2026, revue des en-têtes) : signes distinctifs de son en-tête. Classes neuves posées par
    lib/main-nav.js ; aucune déclaration forcée, aucune règle du gabarit disputée. */

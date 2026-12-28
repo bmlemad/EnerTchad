@@ -100,11 +100,11 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 
 /* 4 et 8. Bandes marine : repères et centre investisseurs. */
 /* Fonds de section : les gabarits hérités imposent à toute section de l'accueil un fond uni et un texte sombre en
-   !important (html[data-et-modern] #main-content > section, dans la couche et-glass ; html.et-plight main section:not(#_),
-   hors couche). Ce fichier les départage dans la même couche et-glass, par la seule spécificité : un !important en couche
+   !important (html[data-et-modern] #main-content > section, dans la couche et-verre-habillage ; html.et-plight main section:not(#_),
+   hors couche). Ce fichier les départage dans la même couche et-verre-habillage, par la seule spécificité : un !important en couche
    l'emporte sur ceux hors couche, et dans la couche c'est le sélecteur le plus précis qui gagne. Dix-sept déclarations (le texte
    des bandes doit aussi reprendre -webkit-text-fill-color, que ces gabarits fixent sur chaque div et titre). */
-@layer et-glass{
+@layer et-verre-habillage{
 #main-content.et-home.hm-review .et-tinted{background:var(--hm-tint)!important}
 #main-content.et-home.hm-review .hm-band{background:var(--hm-band)!important;color:var(--hm-band-ink)!important}
 #main-content.et-home.hm-review :is(.hm-band,.et-hero) :is(article,figcaption,div,ul,ol,li,h2,h3,b,small,time,span,p:not(.hm-eyebrow):not(.et-kicker)){color:inherit!important;-webkit-text-fill-color:currentColor!important}
@@ -228,7 +228,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
    (variante A du 11 octobre, en-tête transparent validé le 15 octobre 2026). Ce sont les seules déclarations !important de
    ce fichier : dans la couche verre, un !important l'emporte sur les !important hors couche sans surenchère de spécificité. */
 @media (prefers-reduced-motion:no-preference){html body.hm:has(#nav) #nav.nav.nx{transition:background-color .3s ease,backdrop-filter .3s ease}}
-@layer verre{
+@layer et-verre-correctifs{
 html.et-plight #nav .nav-in,html.et-plight #nav .nx-bar{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.et-plight #nav .nav-links>.nav-item,html.et-plight #nav .nav-links>.nav-item>a,html.et-plight #nav .nav-links>.nav-item>button{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:not(.et-plight) #nav .nav-in,html:not(.et-plight) #nav .nx-bar{background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

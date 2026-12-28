@@ -14,7 +14,7 @@
    - replis : opaque à 96 % si le navigateur ne floute pas (@supports not) ou si l'utilisateur demande moins
      de transparence (prefers-reduced-transparency).
    Pourquoi une couche (@layer) déclarée la première : les gabarits existants posent leurs réglages dans des couches
-   nommées (et-glass dans premium-chrome.css, verre dans pole-premium.css) avec !important ; pour les déclarations
+   nommées (et-verre-habillage dans premium-chrome.css, et-verre-correctifs dans pole-premium.css) avec !important ; pour les déclarations
    !important, la première couche déclarée l'emporte sur les suivantes et sur les règles hors couche, quelle que soit
    leur spécificité (CSS Cascading 5, § 6.4). Une spécificité renforcée (48 :not(#id)) ne suffisait pas — mesuré le
    1er novembre 2026 : seul le filet s'appliquait. L'étape 2 retirera les déclarations devenues mortes.
@@ -143,7 +143,7 @@ html.et-plight #et-consent :is(p,span,strong,em){color:var(--et-c-ardoise,#2a364
 html.et-plight #et-consent a{color:var(--et-c-bleu,#155fa8)!important;-webkit-text-fill-color:var(--et-c-bleu,#155fa8)}
 html.et-plight #et-consent button{border:1px solid rgba(16,26,44,.28)!important}
 /*
-   Lot B (7 décembre 2026, même audit) : en thème clair, la deuxième recette de verre, héritée des gabarits « et-glass »
+   Lot B (7 décembre 2026, même audit) : en thème clair, la deuxième recette de verre, héritée des gabarits « et-verre-habillage »
    (dégradés blancs de 22 à 88 %, flou de 20 px saturé à 130 % sur le contenu, 10 px saturé à 125 % sous 760 px, 7 px sur
    les chiffres du calculateur), s'aligne sur celle des surfaces : blanc 50 %, reflet 1 px, ombre douce, sans flou.
    Relevé en ligne du 6 décembre : 808 éléments de contenu floutés sur 72 pages à 1 440 px (Carnets, calculateur du baril

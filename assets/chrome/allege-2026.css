@@ -1,7 +1,7 @@
 /* Lot 102 (choix du DG, 2 novembre 2026) : chrome allégé, règle hybride.
    Mise en ligne par scripts/next/critical.mjs (glassChrome) juste après verre-2026.css, en tête du <head> :
    la couche et-allege est déclarée la deuxième, ses !important l'emportent sur les couches des gabarits
-   (et-glass, verre) et sur les règles hors couche — ordre des couches, pas spécificité (lot 90).
+   (et-verre-habillage, et-verre-correctifs) et sur les règles hors couche — ordre des couches, pas spécificité (lot 90).
    Mesure (m76/mesure102.py, export du 2 nov.) : barre principale + 6 menus + icônes + « 90 secondes » + FR · EN +
    ع + appel à l'action = 1 433 px de contenu ; la barre (max 1 360 px, marges et retraits compris) n'en offre que
    1 312. D'où le seuil :

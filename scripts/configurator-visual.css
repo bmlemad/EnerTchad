@@ -1,4 +1,4 @@
-@layer et-glass {
+@layer et-verre-habillage {
   html[data-et-visual="config"] {--cfg-bg:#0c1626!important;--cfg-card:#17263c!important;--cfg-ink:#f5f3ed!important;--cfg-muted:#c5cfdd!important;--cfg-line:#64758d!important;--cfg-selected:#302b20!important}
   html.et-plight[data-et-visual="config"] {--cfg-bg:#faf7f1!important;--cfg-card:#fffdf8!important;--cfg-ink:#182538!important;--cfg-muted:#43536b!important;--cfg-line:#a5aeb9!important;--cfg-selected:#fbf2de!important}
   html[data-et-visual="config"] body {background:var(--cfg-bg)!important;color:var(--cfg-ink)!important}

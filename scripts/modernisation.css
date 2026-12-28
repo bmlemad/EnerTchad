@@ -1,4 +1,4 @@
-@layer et-glass {
+@layer et-verre-habillage {
   [data-page-share] {min-width:44px!important;min-height:44px!important}
   html[data-et-modern] #main-content {font-family:Inter,InterRepli,system-ui,sans-serif!important}
 /* 25 déc. 2026 (ex-PR #769, choix du DG) : largeur des titres en em et non en ch. Le « ch » se mesure sur le 0 de la police affichée ; celui de la police de repli est plus étroit, donc 24ch donnaient un titre plus étroit avant l'arrivée d'Instrument Serif, une ligne de plus, puis un saut. 24 × 0,46 = 11,04em : même largeur une fois la police chargée. */

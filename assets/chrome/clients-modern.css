@@ -1,6 +1,6 @@
 /* Scoped customer-space presentation. Important rules in this layer override the
    legacy unlayered premium rules without increasing selector specificity. */
-@layer ec-modern {
+@layer et-espace-clients {
 .ec-page{--ec-bg:var(--et-paper,#ffffff);--ec-card:var(--et-white,#fff);--ec-ink:var(--et-ink-900,#0a1a2f);--ec-muted:var(--et-ink-600,#4a5668);--ec-line:#dfe2e6;--ec-gold:#80611e}
 html:not(.et-plight) .ec-page{--ec-bg:#101b2a!important;--ec-card:#172536!important;--ec-ink:var(--et-snow,#f1f3f6)!important;--ec-muted:#b5c0d0!important;--ec-line:var(--et-c-ardoise,#2A3648)!important;--ec-gold:#e0bd70!important}
 .ec-page .ec-shell{width:100%!important;max-width:1200px!important;margin:0 auto!important;padding:0 clamp(20px,4vw,40px)!important;box-sizing:border-box}
@@ -48,7 +48,7 @@ html:not(.et-plight) .ec-page{--ec-bg:#101b2a!important;--ec-card:#172536!import
 @media print{.ec-page .ec-hero,.ec-page .ec-entry{padding:20px 0!important}.ec-page .ec-offers{display:block!important}.ec-page .ec-offer{break-inside:avoid;margin-bottom:12px!important}}
 }
 
-@layer ec-modern {
+@layer et-espace-clients {
 .ec-page .ec-offer-path{display:flex;flex-direction:column;min-width:0}
 .ec-page .ec-offer-path .ec-offer{flex:1}
 .ec-page .ec-contact{display:block;padding:14px 18px!important;color:var(--gold-l,var(--et-gold-brand,#E8C36A))!important;text-underline-offset:4px}
