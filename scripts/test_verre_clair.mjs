@@ -54,7 +54,7 @@ test('lot B : chaque famille passe au verre des surfaces, sans flou', () => {
   assert.ok(LOT_B, 'règle du lot B absente');
   const list = LOT_B.slice(LOT_B.indexOf(':is(') + 4, LOT_B.indexOf('):not(')).split(',');
   for (const f of FAMILIES) assert.ok(list.includes(f), `famille absente : ${f}`);
-  for (const d of ['background-color:var(--vc-verre)!important', 'background-image:none!important', 'backdrop-filter:none!important']) assert.ok(LOT_B.includes(d), `déclaration absente : ${d}`);
+  for (const d of ['background-color:var(--et-surface-verre)!important', 'background-image:none!important', 'backdrop-filter:none!important']) assert.ok(LOT_B.includes(d), `déclaration absente : ${d}`);
 });
 
 test('lot B : la rampe de sections et le bouton de défilement gardent leur flou', () => {
@@ -66,7 +66,7 @@ const PIED = LINES.filter(l => l.startsWith('html.et-plight footer.pft'));
 
 test('pied : verre des surfaces en thème clair', () => {
   const base = PIED.find(l => l.startsWith('html.et-plight footer.pft{'));
-  assert.ok(base && base.includes('background-color:var(--vc-verre)!important') && /background-image:none(!important)?[;}]/.test(base), 'règle de verre du pied absente'); // 7 décembre 2026 : !important retiré là où aucune règle concurrente ne pose d'image
+  assert.ok(base && base.includes('background-color:var(--et-surface-verre)!important') && /background-image:none(!important)?[;}]/.test(base), 'règle de verre du pied absente'); // 7 décembre 2026 : !important retiré là où aucune règle concurrente ne pose d'image
 });
 
 test('pied : logo clair en thème clair, fichier présent', () => {
