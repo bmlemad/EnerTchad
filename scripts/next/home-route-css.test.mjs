@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks } from './home-route-css.mjs';
+import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap } from './home-route-css.mjs';
 
 test('only positive outer class/id requirements can prove absence', () => {
   const cases = [
@@ -50,4 +50,17 @@ test('font preloads keep identical href, type, cross-origin and priority behind 
  const original='<head>'+hero+a+b+css+'<style>.x{x:y}</style></head>';
  assert.equal(prioritizeHomeBlockingLinks(original),'<head>'+hero+css+a+b+'<style>.x{x:y}</style></head>');
  assert.equal(prioritizeHomeBlockingLinks(original.replace('fetchpriority="low"','fetchpriority="high"')),original.replace('fetchpriority="low"','fetchpriority="high"'));
+});
+
+test('only known inert language and deferred-script gap may be crossed, preserving identifiers',()=>{
+  const group=['x_917896c622c8.css','nav_a.css'];
+  const links='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
+  const fr=links+'<script>window.addEventListener("load",function(){var s=document.createElement("script");s.src="/assets/chrome/cmdk_extra.js?v=145a2e53b205";s.defer=true;document.head.appendChild(s);},{once:true});</script>';
+  const en=links+'<script defer src="/assets/chrome/cmdk_en.js?v=cd84dd686a09"></script><script defer src="/assets/chrome/modern-home-2026.js?v=444ef1ac94e0"></script>';
+  assert(safeHomeGroupGap(group,fr));
+  assert(safeHomeGroupGap(group,en));
+  assert(!safeHomeGroupGap(group,en.replace('defer ','async ')));
+  assert(!safeHomeGroupGap(group,fr.replace('s.defer=true','getComputedStyle(document.body)')));
+  assert(!safeHomeGroupGap(group,fr+'<style>.a{color:red}</style>'));
+  assert(!safeHomeGroupGap(['bundle_head_b2.css','bundle_core_a1.css'],fr));
 });

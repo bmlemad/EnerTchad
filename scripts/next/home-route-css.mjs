@@ -16,8 +16,7 @@ import { digest } from './fingerprint.mjs';
 export const HOME_ROUTE_MANIFEST = '.generated/home-route-css.json';
 export const GROUPS = [
   ['bundle_head_b2.css','bundle_core_a1.css'],
-  ['x_917896c622c8.css'],
-  ['nav_a.css'],
+  ['x_917896c622c8.css','nav_a.css'],
   ['premium-chrome.css','clarity-20261005.css'],
   ['home-2026.css'],
   ['immersif-2026.css']
@@ -191,6 +190,20 @@ export function prioritizeHomeBlockingLinks(html) {
   for(const m of fonts.reverse())next=next.slice(0,m.index)+next.slice(m.index+m[0].length);
   return next;
 }
+// The only non-adjacent group crosses the four exact language alternatives
+// and a known load-handler (FR) or deferred external scripts (EN). None
+// reads CSS or mutates layout during parsing. Preserve every gap byte;
+// reject any newly introduced tag/script, even if it looks harmless.
+export function safeHomeGroupGap(group, gap) {
+  if(!gap.trim())return true;
+  if(group.join(',')!=='x_917896c622c8.css,nav_a.css')return false;
+  const alternate='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
+  const value=gap.trim();
+  if(!value.startsWith(alternate))return false;
+  const rest=value.slice(alternate.length);
+  return /^<script>window\.addEventListener\("load",function\(\)\{var s=document\.createElement\("script"\);s\.src="\/assets\/chrome\/cmdk_extra\.js(?:\?v=[a-f0-9]{12})?";s\.defer=true;document\.head\.appendChild\(s\);\},\{once:true\}\);<\/script>$/.test(rest) ||
+    /^<script defer src="\/assets\/chrome\/cmdk_en\.js(?:\?v=[a-f0-9]{12})?"><\/script><script defer src="\/assets\/chrome\/modern-home-2026\.js(?:\?v=[a-f0-9]{12})?"><\/script>$/.test(rest);
+}
 export function partitionHomeLinks(html,versions) {
   if(!html.includes('data-et-home-css-inline=')||html.includes('data-et-home-route-css='))return html;
   let manifest;try{manifest=JSON.parse(readFileSync(HOME_ROUTE_MANIFEST,'utf8'));}catch{return html;}
@@ -202,7 +215,8 @@ export function partitionHomeLinks(html,versions) {
     const matches=links.filter(m=>group.includes(nameOf(m[1]))),name=homeRouteName(group);
     const meta=manifest.groups.find(g=>g.name===name);
     if(matches.length!==group.length||!meta||versions[name]!==meta.hash||meta.sources.some(s=>versions[s.name]!==s.originalHash))return html;
-    if(matches.slice(1).some((m,i)=>html.slice(matches[i].index+matches[i][0].length,m.index).trim()||/\bid=|\bmedia=/.test(m[0])))return html;
+    const gaps=matches.slice(1).map((m,i)=>html.slice(matches[i].index+matches[i][0].length,m.index));
+    if(matches.slice(1).some((m,i)=>!safeHomeGroupGap(group,gaps[i])||/\bid=|\bmedia=/.test(m[0])))return html;
     const first=matches[0], last=matches.at(-1);
     let replacement=first[0].replace(/href="[^"]+"/,'data-et-home-route-css="'+group.join(',')+'" href="/assets/chrome/'+name+'?v='+versions[name]+'"');
     // Exact inline replacement of the two small final groups. Their content
@@ -214,7 +228,7 @@ export function partitionHomeLinks(html,versions) {
       if(group.length!==1||!id||meta.delivery!=='inline'||digest(css)!==meta.hash||/url\s*\(|@(?:import|namespace|charset)\b|<\/?style\b/i.test(css))return html;
       replacement='<style id="'+id+'" data-et-home-route-css="'+group[0]+'" data-et-home-route-inline="'+meta.hash+'">'+css+'</style>';
     }
-    edits.push({start:first.index,end:last.index+last[0].length,text:replacement});
+    edits.push({start:first.index,end:last.index+last[0].length,text:replacement+gaps.join('')});
   }
   for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
   const linkedCss=GROUPS.filter(g=>!inlineGroup.has(homeRouteName(g))).map(g=>readFileSync('out/assets/chrome/'+homeRouteName(g),'utf8'));
