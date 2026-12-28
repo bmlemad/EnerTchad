@@ -69,11 +69,11 @@ html[lang="ar"]{scroll-padding-top:82px}
 html[lang="ar"] main [id]{scroll-margin-top:0!important}
 
 /* La navigation du tiroir doit aussi sortir du rail horizontal tablette. */
-@layer et-glass{@media(min-width:761px) and (max-width:900px){html[lang=ar] .arh-drawer .arh-nav{flex-wrap:wrap!important;overflow:visible!important;gap:4px 12px!important}}}
+@layer et-verre-habillage{@media(min-width:761px) and (max-width:900px){html[lang=ar] .arh-drawer .arh-nav{flex-wrap:wrap!important;overflow:visible!important;gap:4px 12px!important}}}
 
 /* Premium Glass 2.1 : une colonne lisible et centrée sur tablette, sans rail vide.
    Le fond du tiroir reste opaque ; les actions gardent la largeur tactile et l'ordre DOM. */
-@layer et-glass{
+@layer et-verre-habillage{
   @media (max-width:900px){
     html[lang=ar] .arh-drawer :is(.arh-nav,.arh-tools,.et-audience-arabic){
       inline-size:100%!important;max-inline-size:640px!important;box-sizing:border-box!important;margin-inline:auto!important;

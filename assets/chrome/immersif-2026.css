@@ -93,7 +93,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 
 /* Surcharges ecrites dans @layer et-verre. Mesure : sur le site construit (npm run build, branche ovh-static), le
    CSS en ligne declare et-verre en premier sur 275 pages sur 278 ; pour les , la premiere couche declaree
-   l'emporte. Sur les pages sources de main, c'est et-glass qui est declaree en premier (bundle_head_b2.css) : ces
+   l'emporte. Sur les pages sources de main, c'est et-verre-habillage qui est declaree en premier (bundle_head_b2.css) : ces
    surcharges n'y gagnent pas, le rendu de reference est celui du build. */
 /* Les fonds et les couleurs des bandes passent par les variables que lisent deja les regles de l'accueil
    (--hm-band*, --et-glass-solid, --et-glass-ink), posees ci-dessus par bande. Restent les flous, les polices, les tailles et quelques
@@ -275,7 +275,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home.hm-review{
 /* Refonte de l'accueil, 23 novembre 2026 (maquette validee par le DG ; logo et en-tete inchanges). Heros pleine largeur sur
    l'illustration de la raffinerie, quatre metiers en grandes cartes illustrees, bloc Actualites, bande Impact illustree,
    leadership en monogrammes, investisseurs et carrieres cote a cote. Les couleurs passent par les variables que lisent les
-   regles !important de la couche et-glass (--hm-band, --et-glass-ink, --et-glass-solid) : bandes papier = vision,
+   regles !important de la couche et-verre-habillage (--hm-band, --et-glass-ink, --et-glass-solid) : bandes papier = vision,
    actualites, leadership, investisseurs ; bandes encre = chaine, impact, contact. */
 #main-content.et-home.hm-review :is(section#vision,section#actualites-accueil,section#gouvernance-accueil,section#investisseurs-accueil){
   --ed-fg:var(--ed-paper-fg);--ed-muted:var(--ed-paper-muted);--ed-accent:var(--ed-paper-accent);--ed-line:var(--ed-paper-line);--ed-rule:var(--ed-paper-rule);
