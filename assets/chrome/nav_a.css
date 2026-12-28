@@ -1119,7 +1119,7 @@ html:not(:has(link#premium-chrome)) #nav.nx .nx-bar{background:transparent!impor
 
 /* 13 décembre 2026 (audit des sous-pages) : la fenêtre de recherche Ctrl+K s’affichait sans mise en forme
    sur 125 pages, dont les 44 communiqués, Investisseurs et les sous-pages Amont/Aval en anglais : ses règles
-   n’étaient que dans x_00bf8a1c8438.css et c_c79b7a1d9fec.css, absentes de ces pages. nav_a.css est chargé
+   n’étaient que dans palette-recherche.css et c_c79b7a1d9fec.css, absentes de ces pages. nav_a.css est chargé
    par toutes les pages qui ont la recherche ; les règles y sont recopiées telles quelles. */
 
 .cmdk-panel{animation:ckIn .2s cubic-bezier(.2,.7,.2,1)}
