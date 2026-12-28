@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const lum = c => { const v = c.map(x => x / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
 const BG = [251, 250, 248];
 
-for (const f of ['bundle_core_a1.css', 'x_dd3f8c61af27.css']) {
+for (const f of ['bundle_core_a1.css', 'formulaires-accents.css']) {
   test(`${f} : texte d'exemple clair ≥ 4,5:1`, () => {
     const css = readFileSync(new URL(`../assets/chrome/${f}`, import.meta.url), 'utf8');
     const m = [...css.matchAll(/html\.et-plight main ::placeholder[^{]*\{color:rgba\((\d+),(\d+),(\d+),([0-9.]+)\)/g)];

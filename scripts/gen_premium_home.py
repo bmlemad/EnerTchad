@@ -14,9 +14,9 @@ Usage : python3 scripts/gen_premium_home.py   (apres gen_premium_chrome.py)
 import re
 
 BUILD = '202610011600'
-DROP_CSS = ['x_9e73ac04de58', 'x_efffae1a94e5', 'x_ccf230b9a3a4', 'x_dd3f8c61af27', 'x_8fabe2089c24',
-            's_0c793eb7ae', 'x_a5f948c9bac5', 'x_fd494c68ff2b', 'modern-inner-2026', 'x_77d650c4a7a2',
-            'home-inline-2026', 'home-inline-en-2026', 'u_057e77b5b4cf', 'plight_extrait', 'fond647',
+DROP_CSS = ['cartes-halo-chiffres', 'x_efffae1a94e5', 'pied-de-page', 'formulaires-accents', 'cartes-retournables',
+            's_0c793eb7ae', 'nav-onglets-verre', 'heros-diaporama', 'modern-inner-2026', 'x_77d650c4a7a2',
+            'home-inline-2026', 'home-inline-en-2026', 'calculateur-blocs-communs', 'plight_extrait', 'fond647',
             'modern-ui-2026', 'home-corporate-2026']
 # Scripts et blocs propres a l ancien accueil, retires apres le pied de page
 DROP_TAIL = ['hx-slide', 'hxShuffle', 'prem-home-js', 'id="subbar-fix"', 'id="flip-js"', 'id="flip2-js"', 'tilehub-js',

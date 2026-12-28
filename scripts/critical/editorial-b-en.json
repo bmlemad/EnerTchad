@@ -1,6 +1,6 @@
 {
  "gabarit": "gabarit à 5 feuilles d’en-tête : quatre pages anglaises restées hors jeu (Tchad, Le Groupe, Récit, Durabilité), QA-07, 13 décembre 2026",
- "source": "scripts/critical/extract.py, union 412×915 et 1440×900 × clair/sombre sur les 4 pages du jeu. La page Rig-Rig (maquette 3D en cadre) reste bloquante. Leur sixième feuille (x_00bf8a1c8438.css, palette de recherche) est liée dans le corps de page, pas dans l’en-tête : elle reste telle quelle.",
+ "source": "scripts/critical/extract.py, union 412×915 et 1440×900 × clair/sombre sur les 4 pages du jeu. La page Rig-Rig (maquette 3D en cadre) reste bloquante. Leur sixième feuille (palette-recherche.css, palette de recherche) est liée dans le corps de page, pas dans l’en-tête : elle reste telle quelle.",
  "order": [
   "bundle_head_b2.css",
   "bundle_core_a1.css",

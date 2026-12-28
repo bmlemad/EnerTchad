@@ -132,7 +132,7 @@ html body #par-pole h2{font-size:clamp(1.35rem,3.4vw,2.35rem);line-height:1.08}
 /* Ch663 — en-tete et pied de page transparents, pour laisser voir le decor en permanence.
    Mesure : le pied de page etait entierement opaque en theme clair (une couleur pleine
    avec degrade cremeux, sur une regle a cinq :not() de specificite dans plight_extrait.css
-   et x_cd256286824c.css) et sans le moindre flou en theme sombre (72% d opacite mais aucun
+   et accueil-chrome.css) et sans le moindre flou en theme sombre (72% d opacite mais aucun
    backdrop-filter). Le bandeau de navigation, lui, montait a 93-95% d opacite une fois
    defile, verrouille par une regle a huit :not() sur #nav.nx.scrolled. Les deux sont
    ramenes a un verre commun, plus transparent, avec le meme flou que le reste du site —

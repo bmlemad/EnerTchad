@@ -52,7 +52,7 @@ L = {
                defi='Challenge', rep='EnerTchad response', cible='Target', syn='Synergy', contrib='Also contributes to',
                carn='The segment’s notebooks', next='Along the chain', capsk='The integrated base'),
 }
-KEEP_CSS = ('bundle_head_b2', 'bundle_core_a1', 'nav_a.css', 'premium-chrome', 'x_00bf8a1c8438')
+KEEP_CSS = ('bundle_head_b2', 'bundle_core_a1', 'nav_a.css', 'premium-chrome', 'palette-recherche')
 DROP_TAIL = ['hx-slide', 'hxShuffle', 'prem-home-js', 'id="subbar-fix"', 'id="flip-js"', 'id="flip2-js"', 'tilehub-js',
              'id="pl-close"', 'id="scrollguard"', 'id="kpi-count"', 'id="tchad-heure-js"', 'id="fil-js"', 'id="et640-js"',
              's_bded434d4e', 's_321e9a1a41', 's_1d29ed9395', 'id="cue-tact-js"', 'secrail-js', 'id="hero-x-js"']

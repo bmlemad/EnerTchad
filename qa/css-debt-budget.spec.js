@@ -22,7 +22,7 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // Cascade étape 3 (lot 109, 10 novembre 2026) : 484 sélecteurs morts retirés de nav_a.css (sans correspondance sur les 248 pages et
 // dont une classe n'est posée par aucun code du dépôt) ; 273 sélecteurs :not(#…) de moins par page, plafonds abaissés d'autant.
 // Cascade étape 3, suite (lot 115, 10 novembre 2026) : les 94 sélecteurs prouvés morts restants sont retirés de bundle_core_a1.css,
-// x_cd256286824c.css et bundle_head_b2.css ; 8 à 12 sélecteurs :not(#…) de moins par page, plafonds abaissés d'autant.
+// accueil-chrome.css et bundle_head_b2.css ; 8 à 12 sélecteurs :not(#…) de moins par page, plafonds abaissés d'autant.
 // 3 décembre 2026, QA des fonds (#427 comme base) : comparaison des deux exports préparés
 // par la même chaîne. Les anciens plafonds échouaient déjà sur 8 pages (dont Amont et
 // un carnet aussi en octets). Seuls les plafonds réellement dépassés sont réalignés
