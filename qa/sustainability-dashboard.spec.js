@@ -457,7 +457,9 @@ for (const [lang, route] of Object.entries(routes)) {
             ['dashboard', 'local', '2', 0]
           ]) {
             const origin = new URL(route + '?theme=hse&status=1&qa_tracking=discard#donnees-esg', base);
-            await page.goto(origin.href);
+            // Deferred dashboard code runs before DOMContentLoaded. Wait for its
+            // actual filter state, not unrelated late-loaded page assets.
+            await page.goto(origin.href, { waitUntil: 'domcontentloaded' });
             await page.evaluate(() => document.querySelector('#et-consent')?.remove());
             await expect(theme).toHaveValue('hse');
             await expect(status).toHaveValue('1');
@@ -521,7 +523,9 @@ for (const [lang, route] of Object.entries(routes)) {
         const page = await context.newPage();
         await page.emulateMedia({ reducedMotion: 'reduce' });
         const initial = new URL(route + '#donnees-esg', base);
-        await page.goto(initial.href);
+        // A restore test checks initialized DOM state, not the load event of
+        // unrelated assets. Keep the same assertions and 30s test timeout.
+        await page.goto(initial.href, { waitUntil: 'domcontentloaded' });
         await page.evaluate(() => document.querySelector('#et-consent')?.remove());
         const panel = page.locator('#donnees-esg');
         const theme = panel.locator('#esg-filter-theme');
@@ -530,6 +534,7 @@ for (const [lang, route] of Object.entries(routes)) {
         const pdf = panel.locator('[data-esg-pdf]');
         const activate = link => isMobile ? link.tap() : link.press('Enter');
         const currentMetrics = () => visible.evaluateAll(items => items.map(item => item.dataset.esgMetric));
+        await expect(panel.locator('[data-esg-filters]')).toBeVisible();
 
         await theme.selectOption('local');
         await status.selectOption('0');
@@ -547,7 +552,7 @@ for (const [lang, route] of Object.entries(routes)) {
           await expect(pdf).toHaveAttribute('href', `/cibles-2030-pdf/enertchad-cibles-2030-${lang}-local-0.pdf`);
         }
 
-        await page.reload();
+        await page.reload({ waitUntil: 'domcontentloaded' });
         await expectSelection();
 
         const indicator = panel.locator('[data-esg-metric="achats-locaux"] [data-esg-factsheet]');
@@ -557,7 +562,7 @@ for (const [lang, route] of Object.entries(routes)) {
         await activate(indicator);
         await expect(page).toHaveURL(factsheet.href);
         await expect(page.locator(factsheet.hash)).toBeVisible();
-        await page.goBack();
+        await page.goBack({ waitUntil: 'domcontentloaded' });
         await expectSelection();
 
         await activate(indicator);
@@ -569,14 +574,14 @@ for (const [lang, route] of Object.entries(routes)) {
         expect(await currentMetrics()).toEqual(['achats-locaux', 'emplois-tchadiens']);
 
         await status.selectOption('2');
-        await page.reload();
+        await page.reload({ waitUntil: 'domcontentloaded' });
         await expect(theme).toHaveValue('local');
         await expect(status).toHaveValue('2');
         await expect(panel.locator('[data-esg-empty]')).toBeVisible();
         await expect(visible).toHaveCount(0);
 
         await panel.locator('[data-esg-reset]').click();
-        await page.reload();
+        await page.reload({ waitUntil: 'domcontentloaded' });
         await expect(page).toHaveURL(initial.href);
         await expect(theme).toHaveValue('');
         await expect(status).toHaveValue('');

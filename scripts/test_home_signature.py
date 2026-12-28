@@ -99,10 +99,12 @@ class SignatureTest(unittest.TestCase):
                     inline=re.findall(r'<style id="et-home-signature" data-et-home-css-inline="([a-f0-9]{12})">([\s\S]*?)</style>',text)
                     self.assertEqual(inline, [(digest, css)])
                     hrefs=[a["href"] for a in home.stylesheets]
-                    groups=['bundle_head_b2.css,bundle_core_a1.css','x_917896c622c8.css,nav_a.css','premium-chrome.css,clarity-20261005.css']
+                    groups=['bundle_head_b2.css,bundle_core_a1.css,x_917896c622c8.css,nav_a.css','premium-chrome.css,clarity-20261005.css']
                     self.assertEqual([a.get('data-et-home-route-css') for a in home.stylesheets],groups)
-                    self.assertEqual(len(hrefs), 3)
-                    self.assertEqual(len(set(hrefs)), 3)
+                    self.assertEqual(len(hrefs), 2)
+                    self.assertEqual(len(set(hrefs)), 2)
+                    self.assertEqual([a.get('id') for a in home.stylesheets], ['lum-css','premium-chrome'])
+                    self.assertEqual(text.count('/*et-nav-once*/'), 1)
                     font_hints=re.findall(r'<link[^>]*rel="preload"[^>]*as="font"[^>]*>',text)
                     self.assertEqual(len(font_hints),2)
                     self.assertTrue(all('fetchpriority="low"' in h and 'crossorigin' in h and text.index(h)>text.rindex('rel="stylesheet"') for h in font_hints))

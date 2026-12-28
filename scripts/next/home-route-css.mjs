@@ -15,8 +15,7 @@ import { digest } from './fingerprint.mjs';
 
 export const HOME_ROUTE_MANIFEST = '.generated/home-route-css.json';
 export const GROUPS = [
-  ['bundle_head_b2.css','bundle_core_a1.css'],
-  ['x_917896c622c8.css','nav_a.css'],
+  ['bundle_head_b2.css','bundle_core_a1.css','x_917896c622c8.css','nav_a.css'],
   ['premium-chrome.css','clarity-20261005.css'],
   ['home-2026.css'],
   ['immersif-2026.css']
@@ -190,13 +189,16 @@ export function prioritizeHomeBlockingLinks(html) {
   for(const m of fonts.reverse())next=next.slice(0,m.index)+next.slice(m.index+m[0].length);
   return next;
 }
-// The only non-adjacent group crosses the four exact language alternatives
-// and a known load-handler (FR) or deferred external scripts (EN). None
-// reads CSS or mutates layout during parsing. Preserve every gap byte;
-// reject any newly introduced tag/script, even if it looks harmless.
-export function safeHomeGroupGap(group, gap) {
+// Only two exact non-adjacent stylesheet pairs may be joined. The manifest
+// and initial navigation class script do not read CSS or body geometry; the
+// script still executes in head before any body markup. The language links
+// and known load/defer scripts do not read CSS during parsing. Preserve all
+// gap bytes, including the class script, and fail closed on any change.
+export function safeHomeGroupGap(left, right, gap) {
   if(!gap.trim())return true;
-  if(group.join(',')!=='x_917896c622c8.css,nav_a.css')return false;
+  if(left==='bundle_core_a1.css'&&right==='x_917896c622c8.css')
+    return gap.trim()==='<link rel="manifest" href="/site.webmanifest"><script>/*et-nav-once*/try{if(sessionStorage.getItem("et-nav"))document.documentElement.className+=" et-navd";sessionStorage.setItem("et-nav","1");}catch(e){}</script>';
+  if(left!=='x_917896c622c8.css'||right!=='nav_a.css')return false;
   const alternate='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
   const value=gap.trim();
   if(!value.startsWith(alternate))return false;
@@ -216,9 +218,19 @@ export function partitionHomeLinks(html,versions) {
     const meta=manifest.groups.find(g=>g.name===name);
     if(matches.length!==group.length||!meta||versions[name]!==meta.hash||meta.sources.some(s=>versions[s.name]!==s.originalHash))return html;
     const gaps=matches.slice(1).map((m,i)=>html.slice(matches[i].index+matches[i][0].length,m.index));
-    if(matches.slice(1).some((m,i)=>!safeHomeGroupGap(group,gaps[i])||/\bid=|\bmedia=/.test(m[0])))return html;
+    if(matches.slice(1).some((m,i)=>!safeHomeGroupGap(group[i],group[i+1],gaps[i])))return html;
     const first=matches[0], last=matches.at(-1);
-    let replacement=first[0].replace(/href="[^"]+"/,'data-et-home-route-css="'+group.join(',')+'" href="/assets/chrome/'+name+'?v='+versions[name]+'"');
+    // Only the exact original lum-css ID may move into the first link of
+    // this group. The other removed links must be plain, active stylesheets
+    // with no media, handlers, disabled, title, alternate or other metadata.
+    const lumIndex=group.indexOf('x_917896c622c8.css');
+    if(matches.slice(1).some((m,i)=>{
+      const plain='<link rel="stylesheet" href="'+m[1]+'">';
+      const lum='<link rel="stylesheet" id="lum-css" href="'+m[1]+'">';
+      return m[0]!==((i+1===lumIndex)?lum:plain);
+    }))return html;
+    if(lumIndex>0&&first[0]!=='<link rel="stylesheet" href="'+first[1]+'">')return html;
+    let replacement=first[0].replace(/href="[^"]+"/,(lumIndex>0?'id="lum-css" ':'')+'data-et-home-route-css="'+group.join(',')+'" href="/assets/chrome/'+name+'?v='+versions[name]+'"');
     // Exact inline replacement of the two small final groups. Their content
     // cannot contain URLs (including fragments), import or style escapes.
     // Keep the original ID and position; every other group stays external.

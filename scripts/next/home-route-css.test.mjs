@@ -53,14 +53,25 @@ test('font preloads keep identical href, type, cross-origin and priority behind 
 });
 
 test('only known inert language and deferred-script gap may be crossed, preserving identifiers',()=>{
-  const group=['x_917896c622c8.css','nav_a.css'];
+  const safe=gap=>safeHomeGroupGap('x_917896c622c8.css','nav_a.css',gap);
   const links='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
   const fr=links+'<script>window.addEventListener("load",function(){var s=document.createElement("script");s.src="/assets/chrome/cmdk_extra.js?v=145a2e53b205";s.defer=true;document.head.appendChild(s);},{once:true});</script>';
   const en=links+'<script defer src="/assets/chrome/cmdk_en.js?v=cd84dd686a09"></script><script defer src="/assets/chrome/modern-home-2026.js?v=444ef1ac94e0"></script>';
-  assert(safeHomeGroupGap(group,fr));
-  assert(safeHomeGroupGap(group,en));
-  assert(!safeHomeGroupGap(group,en.replace('defer ','async ')));
-  assert(!safeHomeGroupGap(group,fr.replace('s.defer=true','getComputedStyle(document.body)')));
-  assert(!safeHomeGroupGap(group,fr+'<style>.a{color:red}</style>'));
-  assert(!safeHomeGroupGap(['bundle_head_b2.css','bundle_core_a1.css'],fr));
+  assert(safe(fr));
+  assert(safe(en));
+  assert(!safe(en.replace('defer ','async ')));
+  assert(!safe(fr.replace('s.defer=true','getComputedStyle(document.body)')));
+  assert(!safe(fr+'<style>.a{color:red}</style>'));
+  assert(!safeHomeGroupGap('bundle_head_b2.css','bundle_core_a1.css',fr));
+});
+
+test('only the exact initial navigation class script may be crossed',()=>{
+  const gap='<link rel="manifest" href="/site.webmanifest"><script>/*et-nav-once*/try{if(sessionStorage.getItem("et-nav"))document.documentElement.className+=" et-navd";sessionStorage.setItem("et-nav","1");}catch(e){}</script>';
+  const safe=value=>safeHomeGroupGap('bundle_core_a1.css','x_917896c622c8.css',value);
+  assert(safe(gap));
+  assert(safe('\n '+gap+'\n'));
+  assert(!safe(gap.replace('sessionStorage.setItem("et-nav","1")','getComputedStyle(document.documentElement)')));
+  assert(!safe(gap+'<script src="/unexpected.js"></script>'));
+  assert(!safe(gap.replace('et-navd','different')));
+  assert(!safeHomeGroupGap('bundle_head_b2.css','bundle_core_a1.css',gap));
 });
