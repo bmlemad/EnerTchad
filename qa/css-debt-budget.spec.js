@@ -126,6 +126,9 @@ const budgets = [
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
   // 24 décembre 2026 (épuration, choix du DG) : 35 règles sans effet retirées des copies critiques des accueils FR et EN
   // (scripts/critical/home-fr.json, home-en.json ; 50 !important, ~6,9 Ko par page) ; plafonds réalignés sur la mesure, sans marge.
+  // 28 décembre 2026, après-midi (noms des couches, choix du DG) : verre, et-glass et ec-modern deviennent
+  // et-verre-correctifs, et-verre-habillage et et-espace-clients, ordre inchangé ; noms plus longs dans le CSS critique :
+  // +126 octets en ligne sur /atlas/, +140 sur /boutique/ ; !important, :not(#…) et chaînes inchangés. Plafonds relevés d'autant.
   // 28 décembre 2026 (jetons sémantiques, choix du DG) : --et-texte, --et-texte-doux, --et-filet, --et-or et --et-or-texte
   // remplacent les alias --pn-* et --al-ink ; leur définition entre dans le CSS critique des pages qui les emploient. /atlas/ et
   // /boutique/ n'en avaient pas encore la copie : +177 et +190 octets en ligne ; !important, :not(#…) et chaînes inchangés.
@@ -185,7 +188,7 @@ const budgets = [
   // /atlas/, /boutique/ : jeux critiques ré-extraits (lot 131), +266 octets, +18 :not(#…).
   // 20 novembre 2026 (QA complète lancée sur le site en ligne, 10 pages hors plafond) : plafonds remis aux valeurs mesurées. Causes :
   // feuille pole-premium.css, « verre institutionnel » (décision du DG, #187 à #191) : +74 !important et +1 378 sélecteurs :not(#…)
-  // par page, sans que les plafonds aient été relevés alors. Le même jour, ces règles passent dans la couche « verre » : les 1 378
+  // par page, sans que les plafonds aient été relevés alors. Le même jour, ces règles passent dans la couche « et-verre-correctifs » : les 1 378
   // :not(#…) disparaissent (plafonds :not(#…) inchangés, de nouveau tenus), 7 !important sans effet sont retirés et 2 ajoutés ; restent +69 ;
   // toutes les pages, journal compris : +3 !important venus de lots postérieurs au 17 novembre (écart mesuré, cause non recherchée) ;
   // /amont/ : +33 octets de CSS écrits dans la page (écart mesuré, cause non recherchée).
@@ -214,8 +217,8 @@ const budgets = [
   // 25 décembre 2026, nuit (ex-PR #769, choix du DG) : 14 règles de l'accueil de l'Atlas (chiffres du secteur, profils) copiées
   // dans sa CSS critique (scripts/critical/atlas.json) ; sans elles, la grille des chiffres se formait à l'arrivée de la feuille
   // et le haut de page sautait (0,149 à 0,228 avec feuilles retardées de 0,9 s). +1 338 octets en ligne, sans !important ni :not(#…).
-  ['/atlas/', 3271, 19462, 217755, 46],
-  ['/boutique/', 3086, 18716, 165385, 40],
+  ['/atlas/', 3271, 19462, 217881, 46],
+  ['/boutique/', 3086, 18716, 165525, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
