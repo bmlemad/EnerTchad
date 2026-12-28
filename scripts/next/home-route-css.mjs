@@ -206,6 +206,37 @@ export function safeHomeGroupGap(left, right, gap) {
   return /^<script>window\.addEventListener\("load",function\(\)\{var s=document\.createElement\("script"\);s\.src="\/assets\/chrome\/cmdk_extra\.js(?:\?v=[a-f0-9]{12})?";s\.defer=true;document\.head\.appendChild\(s\);\},\{once:true\}\);<\/script>$/.test(rest) ||
     /^<script defer src="\/assets\/chrome\/cmdk_en\.js(?:\?v=[a-f0-9]{12})?"><\/script><script defer src="\/assets\/chrome\/modern-home-2026\.js(?:\?v=[a-f0-9]{12})?"><\/script>$/.test(rest);
 }
+// Discover both blocking stylesheets together. No preload or extra network
+// request; keep both active, in the same cascade order. Move only the final
+// link, not the intervening scripts, metadata or subsequent inline layers.
+// The exact intervening head scripts either register callbacks for after
+// parsing or set a class without CSS reads. Unknown markup fails closed.
+export function clusterHomeBlockingLinks(html) {
+  const end=html.indexOf('</head>');
+  if(end<0)return html;
+  const links=[...html.slice(0,end).matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)];
+  if(links.length!==2)return html;
+  const [first,last]=links;
+  if(!/^<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2\.css,bundle_core_a1\.css,x_917896c622c8\.css,nav_a\.css" href="\/assets\/chrome\/home-route-bundle_head_b2\.css\?v=[a-f0-9]{12}">$/.test(first[0])||
+     !/^<link rel="stylesheet" id="premium-chrome" data-et-home-route-css="premium-chrome\.css,clarity-20261005\.css" href="\/assets\/chrome\/home-route-premium-chrome\.css\?v=[a-f0-9]{12}">$/.test(last[0]))return html;
+  const at=first.index+first[0].length;
+  const gap=html.slice(at,last.index);
+  const a=gap.indexOf('<link rel="alternate"'),b=gap.indexOf('<script id="va-init">');
+  if(a<0||b<=a||!safeHomeGroupGap('bundle_core_a1.css','x_917896c622c8.css',gap.slice(0,a))||
+     !safeHomeGroupGap('x_917896c622c8.css','nav_a.css',gap.slice(a,b)))return html;
+  const va='<script id="va-init">window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>';
+  const fold='<script id="m497-js">(function(){function go(){try{if(matchMedia("(max-width:640px)").matches)document.querySelectorAll("details.mfold").forEach(function(d){d.removeAttribute("open")})}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>';
+  const rest=gap.slice(b);
+  if(!rest.startsWith(va))return html;
+  const afterVA=rest.slice(va.length).trimStart();
+  if(!afterVA.startsWith(fold))return html;
+  const tail=afterVA.slice(fold.length).trim();
+  const langGap=gap.slice(a,b);
+  if(langGap.includes('/cmdk_extra.js')){
+    if(!/^<noscript><\/noscript>\s*<noscript><\/noscript>\s*<script defer src="\/assets\/chrome\/modern-home-2026\.js(?:\?v=[a-f0-9]{12})?"><\/script>$/.test(tail))return html;
+  } else if(tail!=='<noscript></noscript>')return html;
+  return html.slice(0,at)+last[0]+gap+html.slice(last.index+last[0].length);
+}
 export function partitionHomeLinks(html,versions) {
   if(!html.includes('data-et-home-css-inline=')||html.includes('data-et-home-route-css='))return html;
   let manifest;try{manifest=JSON.parse(readFileSync(HOME_ROUTE_MANIFEST,'utf8'));}catch{return html;}
@@ -244,7 +275,7 @@ export function partitionHomeLinks(html,versions) {
   }
   for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
   const linkedCss=GROUPS.filter(g=>!inlineGroup.has(homeRouteName(g))).map(g=>readFileSync('out/assets/chrome/'+homeRouteName(g),'utf8'));
-  return prioritizeHomeBlockingLinks(moveIndependentHomeLayers(html,linkedCss));
+  return clusterHomeBlockingLinks(prioritizeHomeBlockingLinks(moveIndependentHomeLayers(html,linkedCss)));
 }
 export async function verifyHomeRouteCss(root,versions) {
   const info=JSON.parse(await readFile(HOME_ROUTE_MANIFEST,'utf8'));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap } from './home-route-css.mjs';
+import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap, clusterHomeBlockingLinks } from './home-route-css.mjs';
 
 test('only positive outer class/id requirements can prove absence', () => {
   const cases = [
@@ -74,4 +74,22 @@ test('only the exact initial navigation class script may be crossed',()=>{
   assert(!safe(gap+'<script src="/unexpected.js"></script>'));
   assert(!safe(gap.replace('et-navd','different')));
   assert(!safeHomeGroupGap('bundle_head_b2.css','bundle_core_a1.css',gap));
+});
+
+test('blocking links cluster without deleting markup and fail closed on changed script',()=>{
+  const first='<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,x_917896c622c8.css,nav_a.css" href="/assets/chrome/home-route-bundle_head_b2.css?v=a6dad716c59d">';
+  const last='<link rel="stylesheet" id="premium-chrome" data-et-home-route-css="premium-chrome.css,clarity-20261005.css" href="/assets/chrome/home-route-premium-chrome.css?v=e237697cfa10">';
+  const nav='<link rel="manifest" href="/site.webmanifest"><script>/*et-nav-once*/try{if(sessionStorage.getItem("et-nav"))document.documentElement.className+=" et-navd";sessionStorage.setItem("et-nav","1");}catch(e){}</script>';
+  const links='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
+  const va='<script id="va-init">window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>';
+  const fold='<script id="m497-js">(function(){function go(){try{if(matchMedia("(max-width:640px)").matches)document.querySelectorAll("details.mfold").forEach(function(d){d.removeAttribute("open")})}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>';
+  const fr='<script>window.addEventListener("load",function(){var s=document.createElement("script");s.src="/assets/chrome/cmdk_extra.js?v=145a2e53b205";s.defer=true;document.head.appendChild(s);},{once:true});</script>';
+  const en='<script defer src="/assets/chrome/cmdk_en.js?v=cd84dd686a09"></script><script defer src="/assets/chrome/modern-home-2026.js?v=444ef1ac94e0"></script>';
+  const extra='<script defer src="/assets/chrome/modern-home-2026.js?v=444ef1ac94e0"></script>';
+  for(const gap of ['\n'+nav+links+fr+'\n'+va+'\n'+fold+'<noscript></noscript>\n\n<noscript></noscript>\n'+extra+'\n','\n'+nav+links+en+'\n'+va+'\n'+fold+'<noscript></noscript>\n']){
+    const before='<head>'+first+gap+last+'<style>.x{x:y}</style></head>';
+    assert.equal(clusterHomeBlockingLinks(before),'<head>'+first+last+gap+'<style>.x{x:y}</style></head>');
+    for(const invalid of [before.replace('window.va=','getComputedStyle(document.body);window.va='),before.replace('id="premium-chrome"','id="changed"'),before.replace(va,va+'<style>.new{x:y}</style>')])
+      assert.equal(clusterHomeBlockingLinks(invalid),invalid);
+  }
 });

@@ -104,6 +104,7 @@ class SignatureTest(unittest.TestCase):
                     self.assertEqual(len(hrefs), 2)
                     self.assertEqual(len(set(hrefs)), 2)
                     self.assertEqual([a.get('id') for a in home.stylesheets], ['lum-css','premium-chrome'])
+                    self.assertRegex(text, r'<link rel="stylesheet" id="lum-css"[^>]+><link rel="stylesheet" id="premium-chrome"[^>]+>')
                     self.assertEqual(text.count('/*et-nav-once*/'), 1)
                     font_hints=re.findall(r'<link[^>]*rel="preload"[^>]*as="font"[^>]*>',text)
                     self.assertEqual(len(font_hints),2)
