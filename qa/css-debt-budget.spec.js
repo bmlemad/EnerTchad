@@ -126,6 +126,10 @@ const budgets = [
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
   // 24 décembre 2026 (épuration, choix du DG) : 35 règles sans effet retirées des copies critiques des accueils FR et EN
   // (scripts/critical/home-fr.json, home-en.json ; 50 !important, ~6,9 Ko par page) ; plafonds réalignés sur la mesure, sans marge.
+  // 28 décembre 2026 (jetons sémantiques, choix du DG) : --et-texte, --et-texte-doux, --et-filet, --et-or et --et-or-texte
+  // remplacent les alias --pn-* et --al-ink ; leur définition entre dans le CSS critique des pages qui les emploient. /atlas/ et
+  // /boutique/ n'en avaient pas encore la copie : +177 et +190 octets en ligne ; !important, :not(#…) et chaînes inchangés.
+  // Plafonds relevés d'autant, sans marge.
   // 27 décembre 2026, soir (ombres proches des niveaux ramenées aux jetons, aperçu validé par le DG) : deux règles en fin de
   // couche et-verre (verre écrit en tête de chaque page) : +2 !important et +192 octets en ligne sur les 11 pages ;
   // :not(#…) et chaînes inchangés. Plafonds relevés d'autant.
@@ -210,8 +214,8 @@ const budgets = [
   // 25 décembre 2026, nuit (ex-PR #769, choix du DG) : 14 règles de l'accueil de l'Atlas (chiffres du secteur, profils) copiées
   // dans sa CSS critique (scripts/critical/atlas.json) ; sans elles, la grille des chiffres se formait à l'arrivée de la feuille
   // et le haut de page sautait (0,149 à 0,228 avec feuilles retardées de 0,9 s). +1 338 octets en ligne, sans !important ni :not(#…).
-  ['/atlas/', 3271, 19462, 217578, 46],
-  ['/boutique/', 3086, 18716, 165195, 40],
+  ['/atlas/', 3271, 19462, 217755, 46],
+  ['/boutique/', 3086, 18716, 165385, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
