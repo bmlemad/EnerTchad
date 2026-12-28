@@ -882,6 +882,19 @@ Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79
 `s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
 `x_a68928222982.css`.
 
+## Noms des couches (28 décembre 2026, choix du DG : « Noms des couches »)
+
+Les couches gardent leur ordre et leur rôle (voir « Les trois couches du verre » ci-dessous) ; seuls leurs noms changent, pour se lire dans une même famille :
+
+| Ancien nom | Nouveau nom | Rôle |
+|---|---|---|
+| `et-verre` | `et-verre` (inchangé) | première couche, posée en tête de chaque page : règles de dernier mot |
+| `et-glass` | `et-verre-habillage` | habillage premium des gabarits |
+| `verre` | `et-verre-correctifs` | corrections du verre de l'en-tête et de l'accueil, dernière couche déclarée |
+| `ec-modern` | `et-espace-clients` | présentation de l'espace Clients (ce n'est pas une couche du verre, d'où un nom hors de la famille `et-verre-*`) |
+
+Renommés partout où ils sont écrits : feuilles, CSS critique, pages qui déclarent l'ordre des couches, scripts qui écrivent du CSS (`lib/main-nav.js`, `lib/pole-folds.js`, etc.), commentaires. Les sections antérieures de ce document gardent les anciens noms. Règle inchangée : une nouvelle règle va dans `et-verre` si elle doit gagner, dans `et-design-system` si c'est un composant du contrat ; rien de neuf dans `et-verre-habillage` ni dans `et-verre-correctifs`. Vérification : site construit comparé à celui d'avant, anciens noms remplacés par les nouveaux et empreintes de cache neutralisées : identique octet pour octet ; garde-fou de dette CSS relevé de 126 octets sur /atlas/ et 140 sur /boutique/ (noms plus longs dans leur CSS critique).
+
 ## Jetons sémantiques (28 décembre 2026, choix du DG : « Jetons sémantiques »)
 
 Cinq jetons nomment un rôle et non une teinte ; ils basculent une seule fois, avec le thème. Définis dans `premium-chrome.css` (bloc `:root` des jetons de couleur pour le thème clair, règle `html:not(.et-plight):not(.et-jlight)` juste après pour le thème sombre) :
