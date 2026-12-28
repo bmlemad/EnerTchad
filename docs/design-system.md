@@ -455,7 +455,7 @@ articles du journal, carte de l'Atlas) et téléchargée sur toutes les pages (1
 des accueils en Georgia (une règle `!important` partagée écrasait `var(--ed-serif)`) ; le bouton des préférences d'audience en
 police système.
 
-- `--fd` (police d'affichage historique) vaut Inter dans `bundle_head_b2.css`, `c_ac3d961d5d38.css`, `fond647.css`,
+- `--fd` (police d'affichage historique) vaut Inter dans `bundle_head_b2.css`, `autonomes-racine.css`, `fond647.css`,
   `s_9c80e27170.css`, comme déjà dans `pole-premium.css` ; empreintes et valeur mises à jour dans 28 jeux critiques.
 - `lib/mobile-fixes.js` : signature des accueils en `var(--ed-serif)` (style en ligne).
 - `audience-consent.js` : bandeau et bouton des préférences en Inter, bouton à angles vifs.
@@ -538,7 +538,7 @@ Contrôles : `qa/glass-chrome-contract.spec.js`, `qa/verre-maison.spec.js`.
 
 Audit des 117 sous-pages en ligne (en-tête, fil d'Ariane, pied de page, paires FR/EN, métadonnées) : structure homogène. Corrigé :
 
-- **Recherche Ctrl+K** : ses règles vivaient dans `x_00bf8a1c8438.css` et `c_c79b7a1d9fec.css`, absentes de 125 pages sur 309 (communiqués, Investisseurs, sous-pages Amont/Aval anglaises…) où la fenêtre s'affichait sans mise en forme. Elles sont recopiées dans `nav_a.css`, chargé par toute page qui a la recherche.
+- **Recherche Ctrl+K** : ses règles vivaient dans `palette-recherche.css` et `c_c79b7a1d9fec.css`, absentes de 125 pages sur 309 (communiqués, Investisseurs, sous-pages Amont/Aval anglaises…) où la fenêtre s'affichait sans mise en forme. Elles sont recopiées dans `nav_a.css`, chargé par toute page qui a la recherche.
 - **Onglets des sous-pages** (`nav.pp-sub`) : les onglets ne rétrécissent plus. Sous 1241 px la barre défile ; au-delà, elle passe à la ligne (lignes serrées par une marge basse de -30 px qui annule l'écart prioritaire de `pole-premium.css`).
 - **Barre du bas mobile** : l'Atlas et l'Espace clients la gardent (`scripts/next/subsites.mjs`) ; le Calculateur et le Configurateur la reçoivent au build (`lib/mobile-bar.js`, feuille autonome `nezbar-autonome.css`, hors jeux critiques). Les pages arabes ont leur barre `#arBar`.
 - **`/communique/`** : redirigé vers `/communiques` (`redirects.json`), au lieu d'une erreur 403.
@@ -584,7 +584,7 @@ clair et sombre, 1280 et 390 px), contrôle négatif propre.
 | `--et-c-ciel` | #eaf0f8 | #eaf0f8 |
 | `--et-c-creme` | #faf7f1 | #faf7f1 |
 
-- **21 décembre 2026** : même conversion pour `x_cd256286824c.css` (accueils FR et EN, 99 emplois) et `bundle_head_b2.css` (237 pages, 29 emplois, avec ses 27 copies de CSS critique et leur empreinte). Les couleurs déjà écrites en `var(--…,#hex)` ne sont pas reconverties ; `@property` n'est pas touché. Rendu identique au pixel sur les accueils FR/EN, Groupe et Contact (clair/sombre, 1440/390).
+- **21 décembre 2026** : même conversion pour `accueil-chrome.css` (accueils FR et EN, 99 emplois) et `bundle_head_b2.css` (237 pages, 29 emplois, avec ses 27 copies de CSS critique et leur empreinte). Les couleurs déjà écrites en `var(--…,#hex)` ne sont pas reconverties ; `@property` n'est pas touché. Rendu identique au pixel sur les accueils FR/EN, Groupe et Contact (clair/sombre, 1440/390).
 - **21 décembre 2026, suite** : `verre-2026.css` (en tête de toutes les pages, 51 emplois), `plight_extrait.css` (Nos activités FR/EN et deux outils, 30, avec sa copie de CSS critique), `hub-nav-lisible-a.css` et `-b.css` (pages de segments, 34 chacune). Styles calculés identiques sur 47 000 éléments (toutes propriétés de couleur, ::before et ::after compris, 10 pages, clair/sombre, 1440/1241/390).
 - **21 décembre 2026, fin de la palette** : les 26 dernières feuilles (136 emplois : home-2026, immersif-2026, premium-chrome, pole-premium, nav_a…) et leurs copies dans les 33 jeux de CSS critique. Plus aucune couleur de la palette n'est écrite en dur hors `var()` dans `assets/chrome/`. Styles calculés identiques (toutes propriétés de couleur) sur 80 000 éléments, 18 pages.
 
@@ -847,6 +847,40 @@ moins hautes) n'a pas été retenue.
 - **Garde-fou** : `qa/spacing-tokens.spec.js` vérifie l'échelle et plafonne à 2 051 (mesure du 27 décembre) le nombre
   d'espacements écrits en px (3 à 64 px, hors `var()`) dans les 37 feuilles partagées que chargent 12 pages représentatives.
   Le plafond se baisse quand un lot remplace des valeurs par des jetons ; il ne se relève pas.
+
+## Nommage des feuilles (28 décembre 2026, choix du DG : « Les 20 libres seulement », noms déduits du contenu)
+
+Vingt feuilles de `assets/chrome/` portaient un nom illisible (préfixe et empreinte). Elles prennent un nom qui dit ce
+qu'elles habillent, en minuscules avec tirets ; toutes leurs mentions sont mises à jour (pages, générateurs, jeux de CSS
+critique, tests, documentation). Contrôle : la sortie construite est identique octet pour octet à celle de main une fois
+les anciens noms remplacés par les nouveaux (hors PDF horodatés et identifiants de construction).
+
+| Ancien nom | Nouveau nom |
+|---|---|
+| `x_cd256286824c.css` | `accueil-chrome.css` |
+| `u2_2588bdebd508.css` | `atlas-modernisation.css` |
+| `c_ac3d961d5d38.css` | `autonomes-racine.css` |
+| `u_057e77b5b4cf.css` | `calculateur-blocs-communs.css` |
+| `x_685ad1e3eb1b.css` | `calculateur-diaporama.css` |
+| `x_9e73ac04de58.css` | `cartes-halo-chiffres.css` |
+| `u2_9911ff40ea28.css` | `cartes-reflets.css` |
+| `x_8fabe2089c24.css` | `cartes-retournables.css` |
+| `x_d941ee01aba2.css` | `entete-pole-clair.css` |
+| `s_5aa38ca9bd.css` | `fond-aval-reseau.css` |
+| `s_19895ec63c.css` | `fond-technologies-outils.css` |
+| `x_dd3f8c61af27.css` | `formulaires-accents.css` |
+| `x_fd494c68ff2b.css` | `heros-diaporama.css` |
+| `u2_031e3ab1ced4.css` | `liens-connexes.css` |
+| `x_a5f948c9bac5.css` | `nav-onglets-verre.css` |
+| `x_00bf8a1c8438.css` | `palette-recherche.css` |
+| `x_ccf230b9a3a4.css` | `pied-de-page.css` |
+| `x_917896c622c8.css` | `reglage-luminosite.css` |
+| `s_d0fc612525.css` | `sommaire-lateral.css` |
+| `x_54cf12a81868.css` | `sous-menu-pole.css` |
+
+Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79b7a1d9fec.css`, `c_eda8729082dd.css`,
+`s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
+`x_a68928222982.css`.
 
 ## Les trois couches du verre : trois priorités, pas trois noms d'une même couche (21 décembre 2026)
 
