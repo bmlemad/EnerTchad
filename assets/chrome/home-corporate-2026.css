@@ -65,7 +65,7 @@
 
 /* Homepage chrome search */
 .nx-search{display:inline-flex;align-items:center;gap:6px;color:var(--et-c-gris-clair,#A9B4C4);text-decoration:none;padding-inline:2px}
-.nx-search::before{content:"";width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%;display:inline-block;box-shadow:3px 3px 0 -2px currentColor;transform:translateY(-1px) rotate(-45deg)}
+.nx-search::before{content:"";width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%;display:inline-block;transform:translateY(-1px) rotate(-45deg)}
 .nx-search:hover{color:var(--et-gold-brand,#E8C36A)}
 @media(max-width:760px){
   .nx-search{width:30px;height:30px;padding:0;justify-content:center;font-size:0;border:1px solid var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));border-radius:var(--et-radius-pill,999px)}

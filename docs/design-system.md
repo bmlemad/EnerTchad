@@ -908,6 +908,22 @@ loin » du Journal (`.jfoot`), cartes des services de l'Intermédiaire (`.isv-s`
 comme convenu le 21 décembre : filets intérieurs des contrôles, soulignement du menu actif, halos de la chaîne de valeur et
 du fil des articles, ombre du bandeau de consentement (posé en bas, ombre vers le haut).
 
+### Ombres écrites sans effet retirées (27 décembre 2026, choix du DG : « Mesurer puis retirer »)
+
+Méthode (celle de l'allègement du 22 décembre) : dans le navigateur, sur les 324 pages, en 8 contextes (390 et 1 440 px,
+clair et sombre, haut de page et page défilée), toutes les déclarations `box-shadow` candidates (valeur sans `var()`, règle
+sans état : survol, focus, ouvert, actif, sélectionné…) sont retirées ensemble ; l'ombre calculée de chaque élément et de ses
+pseudo-éléments `::before`/`::after` est comparée ; toute règle qui touche un élément changé est gardée ; on recommence
+jusqu'au point fixe, page par page puis sur tout le site (les règles gardées ailleurs peuvent en rendre d'autres nécessaires).
+
+- Le bandeau de consentement reste affiché pendant la mesure (une première passe le retirait et aurait supprimé son ombre).
+- Résultat : 284 déclarations candidates (sélecteur et valeur), 110 gardées, 174 sans effet ; passe finale avec les 110
+  seules, bandeau affiché : aucun écart sur les 1 296 pages × contextes.
+- Retirées : 182 déclarations dans 29 feuilles de `assets/chrome/` et 296 copies dans 32 jeux de CSS critique (empreintes
+  recalées). Celles écrites dans le CSS des pages restent.
+- Feuilles partagées : 536 → 354 déclarations d'ombre, 191 → 115 valeurs écrites en dur, `!important` 5 904 → 5 806,
+  1,640 → 1,626 Mo.
+
 ### Derniers rayons hors échelle (27 décembre 2026, aperçu validé par le DG : « Appliquer »)
 
 Recensement des rayons rendus sur les 324 pages (1 440 px, éléments visibles avec fond, bordure ou ombre) : 327 éléments

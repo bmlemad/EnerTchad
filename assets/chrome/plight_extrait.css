@@ -27,7 +27,7 @@ html.et-plight:not(#_):not(#__) { background: radial-gradient(58% 46% at 10% 4%,
 html.et-plight body { background: rgb(250, 247, 241) !important; }
 html.et-plight main .cp-ct a b { color: rgb(16, 22, 31); }
 html.et-plight main section:not(#_), html.et-plight main article:not(#_), html.et-plight main div:not(#_):not([role="img"]) { background-image: none !important; }
-html.et-plight main article { background-color: rgb(255, 255, 255); border: 1px solid var(--et-hair-ink,rgba(26,35,48,.16)); box-shadow: rgba(26, 35, 48, 0.06) 0px 2px 10px !important; }
+html.et-plight main article { background-color: rgb(255, 255, 255); border: 1px solid var(--et-hair-ink,rgba(26,35,48,.16));  }
 html.et-plight #secrail a { background: rgba(11, 20, 34, 0.85) !important; color: rgba(245, 247, 250, 0.85); border-color: var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12))); }
 html.et-plight main button:not(#_):not(#plightBtn) { color: rgb(26, 35, 48) !important; }
 html.et-plight main [role="tab"]:not(#_), html.et-plight main [role="button"]:not(#_) { color: rgb(26, 35, 48) !important; }
@@ -214,7 +214,7 @@ html.et-jlight footer a.foot-pole{
   color:var(--et-c-ardoise,#2A3648);
   background:rgba(255,255,255,.62)!important;
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16));
-  box-shadow:0 1px 2px rgba(26,35,48,.05)!important}
+  }
 html.et-plight footer a.foot-pole:hover{
   color:var(--et-gold-800,#6B500F);
   background:rgba(255,255,255,.9)!important;
@@ -252,7 +252,7 @@ html.et-plight footer .brand-mk,
 html.et-jlight footer .brand-mk{
   background:linear-gradient(145deg,#16294A,var(--et-c-encre,#0B1422))!important;
   border:1px solid rgba(138,98,16,.38);
-  box-shadow:0 4px 16px rgba(26,35,48,.22),inset 0 1px 0 rgba(255,255,255,.08)!important}
+  }
 html.et-plight footer .brand-tx .s,
 html.et-jlight footer .brand-tx .s{
   background:linear-gradient(110deg,#12558F,var(--et-c-bronze,#7A5A12))!important;
@@ -301,7 +301,7 @@ html.et-plight .nav .brand-mk,
 html.et-jlight .nav .brand-mk{
   background:linear-gradient(145deg,#16294A,var(--et-c-encre,#0B1422))!important;
   border:1px solid rgba(138,98,16,.38);
-  box-shadow:0 4px 16px rgba(26,35,48,.20),inset 0 1px 0 rgba(255,255,255,.08)!important}
+  }
 /* « Ener » est un noeud de texte nu dans .brand-tx : il heritait de --cream
    (quasi blanc) et devenait invisible sur la barre claire. */
 html.et-plight .nav .brand-tx:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
@@ -349,7 +349,7 @@ html.et-jlight .nav-tog:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   color:var(--et-c-ardoise,#2A3648)!important;
   background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.4))!important;
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75)!important}
+  }
 html.et-plight .nav-search:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nav-cta .nav-search:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nav-tog:hover:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
@@ -365,7 +365,7 @@ html.et-plight .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
-  box-shadow:0 44px 90px -34px rgba(26,35,48,.38)!important;
+  
   color:var(--et-c-ardoise,#2A3648)!important}
 }
 html.et-plight .nx .nx-mega::before{
@@ -395,7 +395,7 @@ html.et-plight .nx .nx-feat:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
   color:var(--et-c-ardoise,#2A3648)!important;
   border:1px solid rgba(138,98,16,.28)!important;
   background-image:linear-gradient(165deg,rgba(21,95,168,.12),rgba(255,255,255,.94)),radial-gradient(120% 90% at 100% 0%,rgba(184,138,42,.16),transparent 55%)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
+  }
 html.et-plight .nx-feat .tag:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx .nx-feat .tag:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx-feat .arr:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
@@ -451,7 +451,7 @@ html.et-plight #nezBar a:active:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
 html.et-plight main .hubdrawer{
  background:rgba(255,255,255,.66)!important;
  border-top:1px solid rgba(26,35,48,.14);
- box-shadow:0 10px 30px -18px rgba(26,35,48,.35)!important}
+ }
 html.et-plight main .hubdrawer a{color:var(--et-c-bleu,#155FA8)}
 html.et-plight main .hubdrawer a:hover{background:rgba(26,35,48,.055)!important;color:#0E4172}
 html.et-plight main .hubdrawer .hd-h{color:#5C6879}
@@ -921,7 +921,7 @@ html.et-plight main .traj .t,
 html.et-plight main .hz .h,
 html.et-plight main .ec-tiers .ec-tier,
 html.et-plight main .ppl-sel .ppl-f{
- box-shadow:0 1px 2px rgba(26,35,48,.045),0 12px 30px -22px rgba(26,35,48,.42)!important}
+ }
 
 html:not(.et-plight) main .divc,
 html:not(.et-plight) main .prof,
@@ -942,7 +942,7 @@ html.et-plight .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-plight .nx .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5),
 html.et-jlight .nx-mega:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5){
 border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;
-box-shadow:0 18px 40px -24px rgba(26,35,48,.25)!important}
+}
 }
 
 /* Ch219 : cibles tactiles des curseurs (WCAG 2.5.8 : 24px min) */
@@ -960,16 +960,16 @@ html:where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-
   background-color:transparent;
   background-image:linear-gradient(180deg,rgba(252,250,246,.56) 0%,rgba(252,250,246,.40) 100%);
   border-color:var(--et-hair-ink,rgba(26,35,48,.16));
-  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 20px 40px -30px rgba(30,24,10,.42)!important;
+  
   -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3)}
 html:not(.et-plight):not(.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-card,.dx-card,.epw-card,.app-card,.app-panel){
   background-image:linear-gradient(180deg,rgba(9,15,27,.66) 0%,rgba(9,15,27,.54) 100%);
   border-color:var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));
-  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 22px 46px -30px rgba(0,0,0,.6)!important}
+  }
 /* le texte secondaire de ces tuiles suit la meme regle d'eclaircissement que la famille */
 html:not(.et-plight):not(.et-jlight):where([data-eh~=eh10]):not(.ehz) :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-card,.dx-card,.epw-card,.app-card,.app-panel) :is(p,li,dd,span){
   color:#D9E2EE;-webkit-text-fill-color:#D9E2EE}
-@media print{ :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-card,.dx-card,.epw-card,.app-card,.app-panel){background:var(--et-white,#fff)!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;border-color:#bbb} }
+@media print{ :is(.cmp-c,.ppj-kpi,.pgh-kpi,.fp-card,.ct-card,.dx-card,.epw-card,.app-card,.app-panel){background:var(--et-white,#fff)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:#bbb} }
 
 /* Ch238 : etiquettes de la carte reseau (texte SVG). En theme clair, leur encre restait
    celle du theme sombre — blanc a 78 % sur une carte pale, 2,74:1 : les points s'affichaient,

@@ -58,14 +58,14 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:va
     background:#0D1A2A!important;
     -webkit-backdrop-filter:none!important;
     backdrop-filter:none!important;
-    box-shadow:0 12px 30px rgba(0,0,0,.24)!important;
+    
   }
   html.et-plight .hpcard,html.et-plight .hxi-card,html.et-plight .mfo-lever,html.et-plight .hncard,
   html.et-plight .sc-card,html.et-plight .hx-stat,html.et-plight .hubdrawer,html.et-plight .flip-face,
   html.et-plight .hpcard-kpis,html.et-plight .hx-slide .rt,html.et-plight .hx-aside,
   html.et-plight [class*="router"],html.et-plight .nx-mega,html.et-plight .mega,html.et-plight .nx-panel{
     background:var(--et-c-creme,#FAF7F1)!important;
-    box-shadow:0 12px 30px rgba(24,45,67,.10)!important;
+    
   }
 }
 
