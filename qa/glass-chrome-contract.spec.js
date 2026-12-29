@@ -20,7 +20,9 @@ const CHROME = ['#nav.nx', '#nav.nx .nx-util', 'nav.pp-sub', 'header.arh', 'nav.
 // Verre clair (23 novembre 2026, choix du DG) : la bande de chiffres des héros devient du verre (72 % + flou 18 px dès 761 px,
 // 86 % sans flou en dessous) ; le reste du verre clair (fond de lumières, sections transparentes, cartes à 50 %) est borné
 // par scripts/test_verre_clair_contrast.py.
-const SOLID = ['#nav.nx .pn-mega', '#main-content.et-home .et-paths > *', '#main-content.et-home .et-segments > *:not(.im-glass)'];
+// 29 décembre 2026 (QA) : sur l'accueil arabe, les segments suivent la carte unifiée décidée par le DG le 21 décembre (#775,
+// surface « verre maison ») ; la règle des surfaces pleines continue de s'appliquer aux accueils FR et EN.
+const SOLID = ['#nav.nx .pn-mega', '#main-content.et-home .et-paths > *', 'html:not([lang^="ar"]) #main-content.et-home .et-segments > *:not(.im-glass)'];
 const FIGS = '.pp-figs';
 const SCENE = '.im-scene .im-glass';
 const SEGMENTS = ['/amont/', '/amont-en', '/intermediaire/', '/intermediaire-en', '/petrochimie/', '/petrochimie-en', '/aval/', '/aval-en'];
