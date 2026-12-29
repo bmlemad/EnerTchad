@@ -149,7 +149,7 @@ for (const theme of ['clair', 'sombre']) {
       await page.goto(new URL(path, base).href, { waitUntil: 'networkidle', timeout: 60000 });
       const r = await page.evaluate(sel => {
         const bad = []; let n = 0;
-        const filet = getComputedStyle(document.documentElement).getPropertyValue('--vc-filet').replace(/\s/g, '');
+        const filet = getComputedStyle(document.documentElement).getPropertyValue('--et-surface-filet').replace(/\s/g, '');
         for (const e of document.querySelectorAll('#main-content :is(' + sel + ')')) {
           const c = getComputedStyle(e); n++;
           const id = `${e.tagName}.${(e.className + '').split(' ')[0]}`;
@@ -185,7 +185,7 @@ for (const path of ['/', '/index-en']) {
         return { tchad: bg('tchad'), chaine: bg('chaine'), impact: bg('impact'), contact: bg('contact-accueil'),
           titre: getComputedStyle(document.querySelector('#tchad h2')).color, inv: getComputedStyle(document.querySelector('.hm-inv')).backgroundColor };
       });
-      const sombre = theme === 'clair' ? 'rgba(16, 28, 43, 0.9)' : 'rgba(16, 28, 43, 0.6)'; // --vc-bande de chaque thème
+      const sombre = theme === 'clair' ? 'rgba(16, 28, 43, 0.9)' : 'rgba(16, 28, 43, 0.6)'; // --et-surface-bande de chaque thème
       for (const k of ['impact', 'contact']) expect(r[k], `${path} : scène à photo ${k}`).toBe(sombre);
       if (theme === 'clair') {
         // 20 décembre 2026 : la bande Équipes a quitté l'accueil (revue de design, validé par le DG).

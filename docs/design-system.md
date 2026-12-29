@@ -882,6 +882,23 @@ Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79
 `s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
 `x_a68928222982.css`.
 
+## Préfixes de modules (28 décembre 2026, choix du DG : « Préfixes de modules »)
+
+Les variables propres à un module portent désormais le préfixe de la marque suivi du nom du module, au lieu de deux lettres :
+
+| Ancien préfixe | Nouveau préfixe | Module |
+|---|---|---|
+| `--hm-` | `--et-accueil-` | accueil (`home-2026.css`, `immersif-2026.css`, `verre-2026.css`…) |
+| `--ed-` | `--et-edito-` | bandes éditoriales de l'accueil |
+| `--al-` | `--et-espace-` | en-tête des espaces Atlas et Clients |
+| `--pn-` | `--et-barre-` | barre de navigation (`premium-chrome.css`) |
+| `--ec-` | `--et-clients-` | espace Clients |
+| `--vc-` | `--et-surface-` | fond de page et verre des cartes (`verre-2026.css`) |
+| `--sp-` | `--et-strat-` | pages stratégiques (feuille chargée par aucune page) |
+| `--ph-` | `--et-accueil-premium-` | ancien accueil premium (feuille chargée par aucune page) |
+
+127 noms renommés, 1 901 emplois, dans les feuilles, le CSS critique, les scripts qui écrivent du CSS et les tests ; aucun nom nouveau ne heurte une variable existante ; aucune page figée ne cite ces préfixes. Les sections antérieures de ce document gardent les anciens noms. Hors champ : `--pp-*` et `--g-*`, cités par les pages figées du Journal. Vérification : site construit comparé à celui d'avant, anciens noms remplacés et empreintes de cache neutralisées : identique octet pour octet. Coût : noms plus longs dans le CSS écrit dans la page, +164 à +1 091 octets sur les 9 pages du garde-fou de dette concernées (plafonds relevés d'autant) ; !important et :not(#…) inchangés.
+
 ## Noms des couches (28 décembre 2026, choix du DG : « Noms des couches »)
 
 Les couches gardent leur ordre et leur rôle (voir « Les trois couches du verre » ci-dessous) ; seuls leurs noms changent, pour se lire dans une même famille :
