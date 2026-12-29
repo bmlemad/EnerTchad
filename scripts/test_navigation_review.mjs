@@ -198,3 +198,39 @@ test('restored and fragment positions reconcile without hiding the bar on first 
  const outside=scrollHarness({path:'/contact',isHome:false,position:600});
  assert(outside.reads()>0);assert(outside.header.has('scrolled'));
 });
+
+function consentGeometryHarness({signature=true,barPresent=true,supported=true,width=390}={}){
+ const source=readFileSync('assets/chrome/audience-consent.js','utf8');
+ const start='/* et-consent-geometry:start */',end='/* et-consent-geometry:end */';
+ assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);
+ let callback,reads=0,writes=0,disconnected=false;const frames=[],timers=[],handlers=new Map(),values=new Map(),watched=[];
+ const box={hidden:false,getBoundingClientRect(){reads++;return {height:56.4}}};
+ const bar={getBoundingClientRect(){reads++;return {height:67.6}}};
+ const document={getElementById(id){if(id==='main-content')return {getAttribute:k=>k==='data-et-signature'&&signature?'2027':null};return id==='nezBar'&&barPresent?bar:null},
+  documentElement:{style:{getPropertyValue:k=>values.get(k)||'',setProperty(k,v){values.set(k,v);writes++}}}};
+ const window={innerWidth:width,addEventListener(k,fn){handlers.set(k,fn)},removeEventListener(k,fn){if(handlers.get(k)===fn)handlers.delete(k)}};
+ const ctx={document,window,box,ResizeObserver:supported?class{constructor(fn){callback=fn}observe(target,opts){watched.push([target,opts.box])}disconnect(){disconnected=true}}:undefined,
+  requestAnimationFrame:fn=>frames.push(fn),setTimeout:fn=>timers.push(fn)};
+ runInNewContext(source.split(start)[1].split(end)[0],ctx);
+ const active=ctx.observeFit(),flush=()=>{while(frames.length)frames.shift()();while(timers.length)timers.shift()()};
+ const entry=(target,blockSize)=>({target,borderBoxSize:[{blockSize}]});
+ return {active,box,bar,values,watched,flush,reads:()=>reads,writes:()=>writes,disconnected:()=>disconnected,
+  feed:(bh,nh)=>callback([entry(box,bh),entry(bar,nh)]),unsupported:()=>callback([{target:box}]),
+  resize:w=>{window.innerWidth=w;handlers.get('resize')?.()},fit:()=>ctx.fit()};
+}
+test('Signature consent geometry uses observed border-box sizes, not startup layout reads',()=>{
+ const h=consentGeometryHarness();assert(h.active);assert.deepEqual(h.watched.map(x=>x[1]),['border-box','border-box']);
+ h.feed(56.4,67.6);h.feed(56.4,67.6);assert.equal(h.reads(),0);assert.equal(h.writes(),0);
+ h.flush();assert.equal(h.values.get('--et-nez-h'),'68px');assert.equal(h.values.get('--et-consent-h'),'132px');assert.equal(h.reads(),0);assert.equal(h.writes(),2);
+ h.feed(56.4,67.6);h.flush();assert.equal(h.writes(),2);
+ h.resize(900);h.flush();assert.equal(h.values.get('--et-nez-h'),'0px');assert.equal(h.values.get('--et-consent-h'),'64px');
+ h.resize(390);h.feed(80,67.6);h.flush();assert.equal(h.values.get('--et-consent-h'),'156px');assert.equal(h.reads(),0);
+ h.box.hidden=true;h.feed(0,68);h.flush();assert.equal(h.values.get('--et-consent-h'),'156px');
+ h.box.hidden=false;h.fit();assert.equal(h.reads(),2);assert.equal(h.values.get('--et-consent-h'),'132px');
+});
+test('Signature consent geometry fails closed to the original fit when border-box observations are unavailable',()=>{
+ for(const options of [{signature:false},{barPresent:false},{supported:false}]){const h=consentGeometryHarness(options);assert.equal(h.active,false);assert.equal(h.reads(),0);}
+ const h=consentGeometryHarness();h.unsupported();assert(h.disconnected());assert.equal(h.reads(),0);
+ h.flush();assert.equal(h.reads(),2);assert.equal(h.values.get('--et-consent-h'),'132px');
+ h.resize(900);assert.equal(h.reads(),3);assert.equal(h.values.get('--et-consent-h'),'64px');
+});
