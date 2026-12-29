@@ -123,9 +123,14 @@ addEventListener('scroll',f,{passive:true});
    reconcile restored/fragment positions after the first paint and pageshow. */
 var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
 if(home){
+  var navEntry=window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  var newTop=!!(navEntry&&navEntry.type==='navigate'&&!location.hash);
   var pending=false;
   var afterPaint=function(){if(pending)return;pending=true;requestAnimationFrame(function(){setTimeout(function(){pending=false;f()},0)})};
-  addEventListener('pageshow',afterPaint);afterPaint();
+  /* Fresh fragment-free visits already have the correct exported state.
+     Avoid a layout read even after paint unless restoration is possible. */
+  addEventListener('pageshow',function(e){if(!newTop||location.hash||(e&&e.persisted))afterPaint()});
+  if(!newTop)afterPaint();
 }else f();
 })()}catch(e){}
 /* et-home-scroll-top:end */
@@ -427,7 +432,8 @@ try{(function(){
   /* No geometry read during initial parsing of Signature. A new visit
      starts at 0; restoration/fragment navigation is initialized on the
      first observed position, without treating restoration as a user scroll. */
-  var tog=document.getElementById('navTog'),last=home?(navEntry&&navEntry.type==='navigate'&&!location.hash?0:null):(window.scrollY||0),hid=false,tick=false;
+  var newTop=!!(navEntry&&navEntry.type==='navigate'&&!location.hash);
+  var tog=document.getElementById('navTog'),last=home?(newTop?0:null):(window.scrollY||0),hid=false,tick=false;
   var footer=document.querySelector('footer');
   var open=function(){return !!tog&&tog.getAttribute('aria-expanded')==='true';};
   var nearFooter=function(){return footer?footer.getBoundingClientRect().top<=window.innerHeight+120:
@@ -443,12 +449,17 @@ try{(function(){
   if(tog&&window.MutationObserver)new MutationObserver(function(){set(open());last=window.scrollY||0;}).observe(tog,{attributes:true,attributeFilter:['aria-expanded']});
   bar.addEventListener('focusin',function(){set(false);});
   window.addEventListener('resize',refresh);
-  /* For home only, coalesce initial and pageshow reads; user scroll, focus,
-     resize and menu mutation handlers remain active synchronously. */
+  /* Fresh home visits need no initial geometry; restored/fragment visits
+     reconcile after paint. Scroll, focus, resize and menu handlers remain active. */
   var pending=false;
   var afterPaint=function(){if(pending)return;pending=true;requestAnimationFrame(function(){setTimeout(function(){pending=false;refresh()},0)})};
-  window.addEventListener('pageshow',home?afterPaint:refresh);
-  afterPaint();
+  window.addEventListener('pageshow',home?function(e){
+    if(!newTop||location.hash||(e&&e.persisted)){
+      if((e&&e.persisted)||(newTop&&location.hash))last=null;
+      afterPaint();
+    }
+  }:refresh);
+  if(!home||!newTop)afterPaint();
 }catch(e){}})();
 /* et-home-scroll-bottom:end */
 

@@ -165,7 +165,7 @@ function scrollHarness({path='/',isHome=true,position=0,navType='navigate',hash=
  const document={body:{classList:{contains(k){return k==='hm'&&isHome}}},getElementById(id){return {nav,nezBar:nez,navTog:toggle}[id]},
   querySelector(sel){return sel==='footer'?{getBoundingClientRect(){return {top:10000-y}}}:null}};
  const listen=(type,fn)=>{const items=handlers.get(type)||[];items.push(fn);handlers.set(type,items)};
- const performance={getEntriesByType(){return [{type:navType}]}};
+ const performance={getEntriesByType(){return navType?[{type:navType}]:[]}};
  const window={performance,addEventListener:listen,innerHeight:844,get scrollY(){reads++;return y},get pageYOffset(){reads++;return y}};
  const ctx={window,document,location:{pathname:path,hash},performance,addEventListener:listen,
   requestAnimationFrame(fn){frames.push(fn)},setTimeout(fn){timers.push(fn)}};
@@ -174,7 +174,7 @@ function scrollHarness({path='/',isHome=true,position=0,navType='navigate',hash=
   assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);
   runInNewContext(source.split(start)[1].split(end)[0],ctx);
  }
- const emit=type=>(handlers.get(type)||[]).forEach(fn=>fn());
+ const emit=(type,event={})=>(handlers.get(type)||[]).forEach(fn=>fn(event));
  const paint=()=>{while(frames.length)frames.shift()();while(timers.length)timers.shift()()};
  return {header,bar,emit,paint,setY:v=>{y=v},reads:()=>reads};
 }
@@ -183,18 +183,22 @@ test('Signature FR/EN startup avoids synchronous scroll geometry and preserves s
   const h=scrollHarness({path});
   assert.equal(h.reads(),0,path);
   h.emit('pageshow');assert.equal(h.reads(),0,path+' pageshow before paint');
-  h.paint();assert(!h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
+  h.paint();assert.equal(h.reads(),0,path+' fresh visit after paint');assert(!h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
   h.setY(600);h.emit('scroll');assert(h.header.has('scrolled'));h.paint();assert(h.bar.has('nez-cache'));
   h.setY(400);h.emit('scroll');h.paint();assert(!h.bar.has('nez-cache'));
   h.setY(0);h.emit('scroll');h.paint();assert(!h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
  }
 });
 test('restored and fragment positions reconcile without hiding the bar on first observation',()=>{
- for(const option of [{navType:'back_forward'},{navType:'reload'},{hash:'#vision'}]){
+ for(const option of [{navType:'back_forward'},{navType:'reload'},{hash:'#vision'},{navType:null}]){
   const h=scrollHarness({position:600,...option});
   assert.equal(h.reads(),0);h.emit('pageshow');h.paint();
   assert(h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
  }
+ const restored=scrollHarness();
+ restored.emit('pageshow');restored.paint();assert.equal(restored.reads(),0);
+ restored.setY(600);restored.emit('pageshow',{persisted:true});restored.paint();
+ assert(restored.reads()>0);assert(restored.header.has('scrolled'));assert(!restored.bar.has('nez-cache'));
  const outside=scrollHarness({path:'/contact',isHome:false,position:600});
  assert(outside.reads()>0);assert(outside.header.has('scrolled'));
 });
