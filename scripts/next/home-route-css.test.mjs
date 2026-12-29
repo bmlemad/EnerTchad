@@ -53,7 +53,7 @@ test('font preloads keep identical href, type, cross-origin and priority behind 
 });
 
 test('only known inert language and deferred-script gap may be crossed, preserving identifiers',()=>{
-  const safe=gap=>safeHomeGroupGap('x_917896c622c8.css','nav_a.css',gap);
+  const safe=gap=>safeHomeGroupGap('reglage-luminosite.css','nav_a.css',gap);
   const links='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
   const fr=links+'<script>window.addEventListener("load",function(){var s=document.createElement("script");s.src="/assets/chrome/cmdk_extra.js?v=145a2e53b205";s.defer=true;document.head.appendChild(s);},{once:true});</script>';
   const en=links+'<script defer src="/assets/chrome/cmdk_en.js?v=cd84dd686a09"></script><script defer src="/assets/chrome/modern-home-2026.js?v=444ef1ac94e0"></script>';
@@ -67,7 +67,7 @@ test('only known inert language and deferred-script gap may be crossed, preservi
 
 test('only the exact initial navigation class script may be crossed',()=>{
   const gap='<link rel="manifest" href="/site.webmanifest"><script>/*et-nav-once*/try{if(sessionStorage.getItem("et-nav"))document.documentElement.className+=" et-navd";sessionStorage.setItem("et-nav","1");}catch(e){}</script>';
-  const safe=value=>safeHomeGroupGap('bundle_core_a1.css','x_917896c622c8.css',value);
+  const safe=value=>safeHomeGroupGap('bundle_core_a1.css','reglage-luminosite.css',value);
   assert(safe(gap));
   assert(safe('\n '+gap+'\n'));
   assert(!safe(gap.replace('sessionStorage.setItem("et-nav","1")','getComputedStyle(document.documentElement)')));
@@ -77,7 +77,7 @@ test('only the exact initial navigation class script may be crossed',()=>{
 });
 
 test('blocking links cluster without deleting markup and fail closed on changed script',()=>{
-  const first='<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,x_917896c622c8.css,nav_a.css" href="/assets/chrome/home-route-bundle_head_b2.css?v=a6dad716c59d">';
+  const first='<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css" href="/assets/chrome/home-route-bundle_head_b2.css?v=a6dad716c59d">';
   const last='<link rel="stylesheet" id="premium-chrome" data-et-home-route-css="premium-chrome.css,clarity-20261005.css" href="/assets/chrome/home-route-premium-chrome.css?v=e237697cfa10">';
   const nav='<link rel="manifest" href="/site.webmanifest"><script>/*et-nav-once*/try{if(sessionStorage.getItem("et-nav"))document.documentElement.className+=" et-navd";sessionStorage.setItem("et-nav","1");}catch(e){}</script>';
   const links='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
@@ -102,9 +102,9 @@ test('shared inline slots retain their order and only remove proven absent selec
  assert.deepEqual(result.records[0].removed,[{selector:'.absent',token:'absent'}]);
 });
 test('secondary body preload keeps original attributes and slot, fails closed on unexpected tags',()=>{
- const tag=`<link rel="preload" as="style" id="nez-css" href="/assets/chrome/x_cd256286824c.css?v=aaaaaaaaaaaa" onload="this.onload=null;this.rel='stylesheet'">`;
+ const tag=`<link rel="preload" as="style" id="nez-css" href="/assets/chrome/accueil-chrome.css?v=aaaaaaaaaaaa" onload="this.onload=null;this.rel='stylesheet'">`;
  const original='<head></head><body>'+tag+'</body>';
- assert.equal(replaceSecondaryHomeSheet(original,'aaaaaaaaaaaa','bbbbbbbbbbbb'),original.replace('href="/assets/chrome/x_cd256286824c.css?v=aaaaaaaaaaaa','data-et-home-route-css="x_cd256286824c.css" href="/assets/chrome/home-route-x_cd256286824c.css?v=bbbbbbbbbbbb'));
+ assert.equal(replaceSecondaryHomeSheet(original,'aaaaaaaaaaaa','bbbbbbbbbbbb'),original.replace('href="/assets/chrome/accueil-chrome.css?v=aaaaaaaaaaaa','data-et-home-route-css="accueil-chrome.css" href="/assets/chrome/home-route-accueil-chrome.css?v=bbbbbbbbbbbb'));
  assert.equal(replaceSecondaryHomeSheet(original.replace('id="nez-css"','id="unknown"'),'aaaaaaaaaaaa','bbbbbbbbbbbb'),original.replace('id="nez-css"','id="unknown"'));
  assert.equal(replaceSecondaryHomeSheet(original+tag,'aaaaaaaaaaaa','bbbbbbbbbbbb'),original+tag);
 });

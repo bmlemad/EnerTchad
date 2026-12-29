@@ -7,70 +7,70 @@
    bloc « verre » de la barre de navigation, repris à l'identique de home-photos.css (fin de fichier) ; les cartes
    restent opaques (contrat verre) ; mouvement réduit respecté. */
 
-/* Palette par thème : variables lues par les règles communes et par clarity-20261005.css (--hm-tint, --hm-card…). */
+/* Palette par thème : variables lues par les règles communes et par clarity-20261005.css (--et-accueil-tint, --et-accueil-card…). */
 html:is(.et-plight,.et-jlight) #main-content.et-home{
-  --hm-surface:var(--et-white,#FFFFFF);--hm-tint:var(--et-mist,#F4F5F7);--hm-ink:var(--et-ui-ink,#0a1a2f);
-  --hm-muted:var(--et-ui-muted,#4a5668);--hm-line:var(--et-ui-line,#dfe3e9);--hm-card:var(--et-white,#FFFFFF);
-  --hm-card-line:var(--et-ui-line,#dfe3e9);--hm-accent:var(--et-ui-focus,#80611e);
-  --hm-band:var(--et-ink-900,#0A1A2F);--hm-band-ink:var(--et-snow,#F1F3F6);--hm-band-muted:rgba(241,243,246,.74);
-  --hm-band-line:rgba(241,243,246,.18);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:#13223A;
-  --hm-hero-veil:rgba(10,26,47,.78)}
+  --et-accueil-surface:var(--et-white,#FFFFFF);--et-accueil-tint:var(--et-mist,#F4F5F7);--et-accueil-ink:var(--et-ui-ink,#0a1a2f);
+  --et-accueil-muted:var(--et-ui-muted,#4a5668);--et-accueil-line:var(--et-ui-line,#dfe3e9);--et-accueil-card:var(--et-white,#FFFFFF);
+  --et-accueil-card-line:var(--et-ui-line,#dfe3e9);--et-accueil-accent:var(--et-ui-focus,#80611e);
+  --et-accueil-band:var(--et-ink-900,#0A1A2F);--et-accueil-band-ink:var(--et-snow,#F1F3F6);--et-accueil-band-muted:rgba(241,243,246,.74);
+  --et-accueil-band-line:rgba(241,243,246,.18);--et-accueil-band-accent:var(--et-gold-300,#E0BD70);--et-accueil-band-card:#13223A;
+  --et-accueil-hero-veil:rgba(10,26,47,.78)}
 html:not(.et-plight,.et-jlight) #main-content.et-home{
-  --hm-surface:var(--et-night,#0A1422);--hm-tint:var(--et-night-2,#0F1B2C);--hm-ink:var(--et-snow,#F1F3F6);
-  --hm-muted:var(--et-ui-muted,#b5c0d0);--hm-line:var(--et-line-dark,#2A3648);--hm-card:var(--et-night-2,#0F1B2C);
-  --hm-card-line:var(--et-line-dark,#2A3648);--hm-accent:var(--et-ui-action,#e0bd70);
-  --hm-band:var(--et-abyss,#07111F);--hm-band-ink:var(--et-snow,#F1F3F6);--hm-band-muted:rgba(241,243,246,.72);
-  --hm-band-line:rgba(241,243,246,.16);--hm-band-accent:var(--et-gold-300,#E0BD70);--hm-band-card:var(--et-c-nuit-claire,#142033);
-  --hm-hero-veil:rgba(7,17,31,.82)}
+  --et-accueil-surface:var(--et-night,#0A1422);--et-accueil-tint:var(--et-night-2,#0F1B2C);--et-accueil-ink:var(--et-snow,#F1F3F6);
+  --et-accueil-muted:var(--et-ui-muted,#b5c0d0);--et-accueil-line:var(--et-line-dark,#2A3648);--et-accueil-card:var(--et-night-2,#0F1B2C);
+  --et-accueil-card-line:var(--et-line-dark,#2A3648);--et-accueil-accent:var(--et-ui-action,#e0bd70);
+  --et-accueil-band:var(--et-abyss,#07111F);--et-accueil-band-ink:var(--et-snow,#F1F3F6);--et-accueil-band-muted:rgba(241,243,246,.72);
+  --et-accueil-band-line:rgba(241,243,246,.16);--et-accueil-band-accent:var(--et-gold-300,#E0BD70);--et-accueil-band-card:var(--et-c-nuit-claire,#142033);
+  --et-accueil-hero-veil:rgba(7,17,31,.82)}
 
-#main-content.et-home.hm-review{background:var(--hm-surface);color:var(--hm-ink)}
+#main-content.et-home.hm-review{background:var(--et-accueil-surface);color:var(--et-accueil-ink)}
 #main-content.et-home.hm-review section :is(h2,h3,p,b,span,li,summary){color:inherit}
 #main-content.et-home.hm-review section{padding:var(--et-ui-section,clamp(48px,6vw,80px)) var(--et-ui-gutter,clamp(20px,4vw,48px))}
 #main-content.et-home.hm-review .et-inner{max-width:1240px;margin-inline:auto}
-#main-content.et-home.hm-review .hm-eyebrow{font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;text-transform:uppercase;color:var(--hm-accent);margin:0 0 14px}
-#main-content.et-home.hm-review .hm-lead{font-size:clamp(1.15rem,1.6vw,1.375rem);line-height:1.5;max-width:40ch;color:var(--hm-muted);margin:0}
+#main-content.et-home.hm-review .hm-eyebrow{font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;text-transform:uppercase;color:var(--et-accueil-accent);margin:0 0 14px}
+#main-content.et-home.hm-review .hm-lead{font-size:clamp(1.15rem,1.6vw,1.375rem);line-height:1.5;max-width:40ch;color:var(--et-accueil-muted);margin:0}
 #main-content.et-home.hm-review .hm-lead-wide{max-width:60ch}
-#main-content.et-home.hm-review .hm-muted{color:var(--hm-muted)}
+#main-content.et-home.hm-review .hm-muted{color:var(--et-accueil-muted)}
 #main-content.et-home.hm-review .hm-more{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;font-weight:600;text-underline-offset:.3em}
 
 /* 1. Héros : photo sous un voile marine, titre large (taille fixée par le contrat : .hm #ph-h1), barre de navigation
    transparente au sommet (règles « verre » reprises de home-photos.css, validées le 15 octobre 2026). */
-#main-content.et-home.hm-review .et-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--hm-band);color:var(--hm-band-ink);
+#main-content.et-home.hm-review .et-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--et-accueil-band);color:var(--et-accueil-band-ink);
   margin-top:calc(-1 * var(--nav-h,138px));padding:calc(var(--nav-h,138px) + 72px) var(--et-ui-gutter,clamp(20px,4vw,48px)) 88px;min-height:min(88vh,860px);display:flex;align-items:flex-end}
 #main-content.et-home.hm-review .et-hero>.et-inner{width:100%}
 #main-content.et-home.hm-review .et-hero-media{position:absolute;inset:0;z-index:-1;margin:0}
 #main-content.et-home.hm-review .et-hero-media img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
 #main-content.et-home.hm-review .et-hero-media::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(10,26,47,.35) 0%,var(--hm-hero-veil) 62%,var(--hm-band) 100%)}
+  background:linear-gradient(180deg,rgba(10,26,47,.35) 0%,var(--et-accueil-hero-veil) 62%,var(--et-accueil-band) 100%)}
 #main-content.et-home.hm-review .et-hero-media figcaption{position:absolute;right:max(16px,var(--et-ui-gutter,24px));bottom:10px;z-index:1;max-width:min(62ch,calc(100% - 32px));
-  text-align:right;font-size:var(--et-fs-12,.75rem);line-height:1.45;letter-spacing:.02em;color:var(--hm-band-muted);text-shadow:0 1px 2px rgba(7,17,31,.8)}
+  text-align:right;font-size:var(--et-fs-12,.75rem);line-height:1.45;letter-spacing:.02em;color:var(--et-accueil-band-muted);text-shadow:0 1px 2px rgba(7,17,31,.8)}
 /* Lot 117 (10 novembre 2026, décision du DG) : la ligne dorée du héros repose sur une pastille sombre — sur la photo seule, son contraste
    tombait à 2,35:1 sur mobile (seuil 4,5:1). La photo et son voile ne changent pas. */
-#main-content.et-home.hm-review .et-hero .et-kicker{display:inline-block;box-sizing:content-box;color:var(--hm-band-accent);margin:0 0 20px -12px;padding:6px 12px;border-radius:10px;background:var(--hm-hero-veil)}
-#main-content.et-home.hm-review .et-hero h1{max-width:12ch;margin:0 0 20px;text-wrap:balance;color:var(--hm-band-ink)}
-#main-content.et-home.hm-review .et-hero .mod-signature{font-size:clamp(1.25rem,2vw,1.625rem);line-height:1.4;margin:0 0 18px;color:var(--hm-band-ink)}
-#main-content.et-home.hm-review .et-hero .et-lead{max-width:56ch;color:var(--hm-band-muted);margin:0}
-#main-content.et-home.hm-review .et-hero .hm-note{font-size:var(--et-fs-14,.875rem);line-height:1.55;max-width:72ch;color:var(--hm-band-muted);margin:16px 0 0}
-#main-content.et-home.hm-review .et-hero .hm-note a{color:var(--hm-band-ink)}
+#main-content.et-home.hm-review .et-hero .et-kicker{display:inline-block;box-sizing:content-box;color:var(--et-accueil-band-accent);margin:0 0 20px -12px;padding:6px 12px;border-radius:10px;background:var(--et-accueil-hero-veil)}
+#main-content.et-home.hm-review .et-hero h1{max-width:12ch;margin:0 0 20px;text-wrap:balance;color:var(--et-accueil-band-ink)}
+#main-content.et-home.hm-review .et-hero .mod-signature{font-size:clamp(1.25rem,2vw,1.625rem);line-height:1.4;margin:0 0 18px;color:var(--et-accueil-band-ink)}
+#main-content.et-home.hm-review .et-hero .et-lead{max-width:56ch;color:var(--et-accueil-band-muted);margin:0}
+#main-content.et-home.hm-review .et-hero .hm-note{font-size:var(--et-fs-14,.875rem);line-height:1.55;max-width:72ch;color:var(--et-accueil-band-muted);margin:16px 0 0}
+#main-content.et-home.hm-review .et-hero .hm-note a{color:var(--et-accueil-band-ink)}
 #main-content.et-home.hm-review .et-hero .et-actions{margin-top:28px}
-#main-content.et-home.hm-review .et-hero .et-primary{background:var(--hm-band-accent);color:var(--et-ink-900,#0A1A2F);font-weight:600;padding:12px 24px}
-#main-content.et-home.hm-review .et-hero .et-secondary{display:inline-flex;align-items:center;min-height:48px;padding:12px 6px;color:var(--hm-band-ink);text-underline-offset:.3em}
+#main-content.et-home.hm-review .et-hero .et-primary{background:var(--et-accueil-band-accent);color:var(--et-ink-900,#0A1A2F);font-weight:600;padding:12px 24px}
+#main-content.et-home.hm-review .et-hero .et-secondary{display:inline-flex;align-items:center;min-height:48px;padding:12px 6px;color:var(--et-accueil-band-ink);text-underline-offset:.3em}
 
 /* 1 bis. Bande des trois besoins : parcours de qualification conservé (décision du DG, 8 novembre), compact. */
 #main-content.et-home.hm-review #besoin-client{padding-block:40px}
 #main-content.et-home.hm-review #besoin-client .hm-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;margin-bottom:20px}
 #main-content.et-home.hm-review #besoin-client h2{margin:0}
-#main-content.et-home.hm-review #besoin-client #commercial-scope{margin:0;font-size:var(--et-fs-15,.9375rem);color:var(--hm-muted);max-width:70ch}
+#main-content.et-home.hm-review #besoin-client #commercial-scope{margin:0;font-size:var(--et-fs-15,.9375rem);color:var(--et-accueil-muted);max-width:70ch}
 #main-content.et-home.hm-review .hm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--et-ui-gap,24px);margin:0}
 #main-content.et-home.hm-review .hm-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #main-content.et-home.hm-review .hm-five{grid-template-columns:repeat(5,minmax(0,1fr))}
-#main-content.et-home.hm-review .hm-card{min-width:0;padding:24px;border:1px solid var(--hm-card-line);background:var(--hm-card);color:var(--hm-ink);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#main-content.et-home.hm-review .hm-card{min-width:0;padding:24px;border:1px solid var(--et-accueil-card-line);background:var(--et-accueil-card);color:var(--et-accueil-ink);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 #main-content.et-home.hm-review .hm-card :is(h3,p){margin:0}
 #main-content.et-home.hm-review .hm-card h3{font-size:var(--et-fs-20,1.25rem);line-height:1.3}
-#main-content.et-home.hm-review .hm-card p{font-size:var(--et-fs-15,.9375rem);color:var(--hm-muted)}
+#main-content.et-home.hm-review .hm-card p{font-size:var(--et-fs-15,.9375rem);color:var(--et-accueil-muted)}
 #main-content.et-home.hm-review .hm-card>a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.3em}
 #main-content.et-home.hm-review .hm-card .hm-contact{margin-top:auto;font-weight:600}
-#main-content.et-home.hm-review .hm-step{font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;text-transform:uppercase;color:var(--hm-accent);margin:0}
+#main-content.et-home.hm-review .hm-step{font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;text-transform:uppercase;color:var(--et-accueil-accent);margin:0}
 #main-content.et-home.hm-review .hm-compact .hm-card{padding:18px 20px;gap:6px}
 #main-content.et-home.hm-review .hm-compact .hm-card h3{font-size:var(--et-fs-18,1.125rem)}
 #main-content.et-home.hm-review .hm-compact .hm-card>a{min-height:40px}
@@ -78,87 +78,87 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 /* 2. Vision : titre large, phrase d'intention, trois piliers séparés par un filet. */
 #main-content.et-home.hm-review #vision .et-inner{display:grid;gap:40px}
 #main-content.et-home.hm-review #vision h2{margin:0;max-width:18ch;font-size:clamp(2.25rem,4.6vw,3.75rem)}
-#main-content.et-home.hm-review .hm-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-top:36px;border-top:1px solid var(--hm-line);margin:0;list-style:none}
+#main-content.et-home.hm-review .hm-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-top:36px;border-top:1px solid var(--et-accueil-line);margin:0;list-style:none}
 #main-content.et-home.hm-review .hm-pillars h3{font-size:var(--et-fs-20,1.25rem);margin:0 0 8px}
-#main-content.et-home.hm-review .hm-pillars p{margin:0;color:var(--hm-muted)}
+#main-content.et-home.hm-review .hm-pillars p{margin:0;color:var(--et-accueil-muted)}
 
 /* 3. Quatre maillons : cartes opaques (contrat verre), image en bandeau, cible chiffrée publiée. */
 #main-content.et-home.hm-review #chaine h2{margin:0 0 12px;max-width:22ch}
 #main-content.et-home.hm-review #chaine>.et-inner>p{margin:0 0 36px}
 #main-content.et-home.hm-review .et-segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--et-ui-gap,24px)}
-#main-content.et-home.hm-review .et-segments article{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0 0 22px;border:1px solid var(--hm-card-line);border-radius:var(--et-ui-card-radius,16px);background:var(--hm-card);box-shadow:var(--et-ui-shadow,none)}
+#main-content.et-home.hm-review .et-segments article{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0 0 22px;border:1px solid var(--et-accueil-card-line);border-radius:var(--et-ui-card-radius,16px);background:var(--et-accueil-card);box-shadow:var(--et-ui-shadow,none)}
 #main-content.et-home.hm-review .et-segments .et-seg-img{display:block;width:100%;max-width:none;aspect-ratio:16/10;height:auto;object-fit:cover;margin:0 0 18px}
 #main-content.et-home.hm-review .et-segments :is(h3,p,a){margin-inline:22px}
 #main-content.et-home.hm-review .et-segments h3{font-size:var(--et-fs-20,1.25rem);margin-block:0 6px}
-#main-content.et-home.hm-review .et-segments p{margin-block:0 10px;font-size:var(--et-fs-15,.9375rem);color:var(--hm-muted)}
-#main-content.et-home.hm-review .et-segments .hm-cible{font-size:var(--et-fs-14,.875rem);color:var(--hm-ink);padding-top:10px;border-top:1px solid var(--hm-line);margin-top:auto}
+#main-content.et-home.hm-review .et-segments p{margin-block:0 10px;font-size:var(--et-fs-15,.9375rem);color:var(--et-accueil-muted)}
+#main-content.et-home.hm-review .et-segments .hm-cible{font-size:var(--et-fs-14,.875rem);color:var(--et-accueil-ink);padding-top:10px;border-top:1px solid var(--et-accueil-line);margin-top:auto}
 #main-content.et-home.hm-review .et-segments .hm-cible b{display:block;font-size:var(--et-fs-20,1.25rem);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #main-content.et-home.hm-review .et-segments article>a{margin-top:14px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:.3em}
 #main-content.et-home.hm-review .et-segments article>a::after{content:"";position:absolute;inset:0}
 #main-content.et-home.hm-review .et-segments article:focus-within{outline:3px solid var(--et-ui-focus,#80611e);outline-offset:4px}
-#main-content.et-home.hm-review .hm-footnote{font-size:var(--et-fs-13,.8125rem);color:var(--hm-muted);margin:20px 0 0}
+#main-content.et-home.hm-review .hm-footnote{font-size:var(--et-fs-13,.8125rem);color:var(--et-accueil-muted);margin:20px 0 0}
 
 /* 4 et 8. Bandes marine : repères et centre investisseurs. */
 /* Fonds de section : les gabarits hérités imposent à toute section de l'accueil un fond uni et un texte sombre en
-   !important (html[data-et-modern] #main-content > section, dans la couche et-glass ; html.et-plight main section:not(#_),
-   hors couche). Ce fichier les départage dans la même couche et-glass, par la seule spécificité : un !important en couche
+   !important (html[data-et-modern] #main-content > section, dans la couche et-verre-habillage ; html.et-plight main section:not(#_),
+   hors couche). Ce fichier les départage dans la même couche et-verre-habillage, par la seule spécificité : un !important en couche
    l'emporte sur ceux hors couche, et dans la couche c'est le sélecteur le plus précis qui gagne. Dix-sept déclarations (le texte
    des bandes doit aussi reprendre -webkit-text-fill-color, que ces gabarits fixent sur chaque div et titre). */
-@layer et-glass{
-#main-content.et-home.hm-review .et-tinted{background:var(--hm-tint)!important}
-#main-content.et-home.hm-review .hm-band{background:var(--hm-band)!important;color:var(--hm-band-ink)!important}
+@layer et-verre-habillage{
+#main-content.et-home.hm-review .et-tinted{background:var(--et-accueil-tint)!important}
+#main-content.et-home.hm-review .hm-band{background:var(--et-accueil-band)!important;color:var(--et-accueil-band-ink)!important}
 #main-content.et-home.hm-review :is(.hm-band,.et-hero) :is(article,figcaption,div,ul,ol,li,h2,h3,b,small,time,span,p:not(.hm-eyebrow):not(.et-kicker)){color:inherit!important;-webkit-text-fill-color:currentColor!important}
-#main-content.et-home.hm-review :is(.hm-band,.et-hero) a:not(.et-primary){color:var(--hm-band-ink)!important;-webkit-text-fill-color:currentColor!important}
-#main-content.et-home.hm-review .et-hero .et-primary{background:var(--hm-band-accent)!important;color:var(--et-ink-900,#0A1A2F)!important;-webkit-text-fill-color:currentColor!important}
-#main-content.et-home.hm-review .hm-band .hm-eyebrow,#main-content.et-home.hm-review .et-hero .et-kicker{color:var(--hm-band-accent)!important;-webkit-text-fill-color:currentColor!important}
-#main-content.et-home.hm-review .et-hero :is(.et-lead,.hm-note,figcaption),#main-content.et-home.hm-review .hm-band :is(.hm-lead,.hm-fign,.hm-card p){color:var(--hm-band-muted)!important}
-#main-content.et-home.hm-review .et-hero{background:var(--hm-band)!important}
-#main-content.et-home.hm-review .hm-band .hm-card{background:var(--hm-band-card)!important;border-color:var(--hm-band-line)!important}
+#main-content.et-home.hm-review :is(.hm-band,.et-hero) a:not(.et-primary){color:var(--et-accueil-band-ink)!important;-webkit-text-fill-color:currentColor!important}
+#main-content.et-home.hm-review .et-hero .et-primary{background:var(--et-accueil-band-accent)!important;color:var(--et-ink-900,#0A1A2F)!important;-webkit-text-fill-color:currentColor!important}
+#main-content.et-home.hm-review .hm-band .hm-eyebrow,#main-content.et-home.hm-review .et-hero .et-kicker{color:var(--et-accueil-band-accent)!important;-webkit-text-fill-color:currentColor!important}
+#main-content.et-home.hm-review .et-hero :is(.et-lead,.hm-note,figcaption),#main-content.et-home.hm-review .hm-band :is(.hm-lead,.hm-fign,.hm-card p){color:var(--et-accueil-band-muted)!important}
+#main-content.et-home.hm-review .et-hero{background:var(--et-accueil-band)!important}
+#main-content.et-home.hm-review .hm-band .hm-card{background:var(--et-accueil-band-card)!important;border-color:var(--et-accueil-band-line)!important}
 }
 
-#main-content.et-home.hm-review .hm-band .hm-eyebrow{color:var(--hm-band-accent)}
-#main-content.et-home.hm-review .hm-band .hm-lead,#main-content.et-home.hm-review .hm-band .hm-muted{color:var(--hm-band-muted)}
+#main-content.et-home.hm-review .hm-band .hm-eyebrow{color:var(--et-accueil-band-accent)}
+#main-content.et-home.hm-review .hm-band .hm-lead,#main-content.et-home.hm-review .hm-band .hm-muted{color:var(--et-accueil-band-muted)}
 #main-content.et-home.hm-review .hm-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin:56px 0 0;padding:0;list-style:none}
-#main-content.et-home.hm-review .hm-figures li{border-top:2px solid var(--hm-band-accent);padding-top:22px;display:grid;gap:8px;align-content:start}
+#main-content.et-home.hm-review .hm-figures li{border-top:2px solid var(--et-accueil-band-accent);padding-top:22px;display:grid;gap:8px;align-content:start}
 #main-content.et-home.hm-review .hm-figures b{font-size:clamp(3.25rem,6vw,5.5rem);line-height:1;letter-spacing:-.03em;font-weight:600;font-variant-numeric:tabular-nums}
 #main-content.et-home.hm-review .hm-figures b small{font-size:.5em;font-weight:500;letter-spacing:0;margin-left:.08em}
 #main-content.et-home.hm-review .hm-figures .hm-figl{font-size:var(--et-fs-18,1.125rem);font-weight:600;margin:0}
-#main-content.et-home.hm-review .hm-figures .hm-fign{font-size:var(--et-fs-14,.875rem);color:var(--hm-band-muted);margin:0}
+#main-content.et-home.hm-review .hm-figures .hm-fign{font-size:var(--et-fs-14,.875rem);color:var(--et-accueil-band-muted);margin:0}
 
 /* 5. Gouvernance : cartes des dirigeants (premium-chrome .mod-card) sur fond teinté, portrait en réserve. */
 #main-content.et-home.hm-review #gouvernance-accueil .hm-lead-wide{margin-top:12px}
 #main-content.et-home.hm-review .mod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--et-ui-gap,24px);margin-top:40px;max-width:760px}
-#main-content.et-home.hm-review .mod-card{background:var(--hm-card);border:1px solid var(--hm-card-line);border-radius:var(--et-ui-card-radius,16px);padding:24px;display:flex;flex-direction:column;gap:8px}
-#main-content.et-home.hm-review .mod-eyebrow{font-size:var(--et-fs-12,.75rem);letter-spacing:.12em;text-transform:uppercase;color:var(--hm-accent);margin:0}
+#main-content.et-home.hm-review .mod-card{background:var(--et-accueil-card);border:1px solid var(--et-accueil-card-line);border-radius:var(--et-ui-card-radius,16px);padding:24px;display:flex;flex-direction:column;gap:8px}
+#main-content.et-home.hm-review .mod-eyebrow{font-size:var(--et-fs-12,.75rem);letter-spacing:.12em;text-transform:uppercase;color:var(--et-accueil-accent);margin:0}
 #main-content.et-home.hm-review .mod-card h3{font-size:var(--et-fs-22,1.375rem);margin:0}
 #main-content.et-home.hm-review .mod-card>a{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.3em}
 
 /* 6. Feuille de route : cinq étapes, chacune dépliable (details) ; seule l'étape en cours est datée. */
 #main-content.et-home.hm-review .hm-route{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;counter-reset:hm-route}
-#main-content.et-home.hm-review .hm-route li{border-top:3px solid var(--hm-line);padding-top:18px;counter-increment:hm-route}
-#main-content.et-home.hm-review .hm-route li.hm-now{border-top-color:var(--hm-accent)}
+#main-content.et-home.hm-review .hm-route li{border-top:3px solid var(--et-accueil-line);padding-top:18px;counter-increment:hm-route}
+#main-content.et-home.hm-review .hm-route li.hm-now{border-top-color:var(--et-accueil-accent)}
 #main-content.et-home.hm-review .hm-route details{margin:0}
 #main-content.et-home.hm-review .hm-route summary{cursor:pointer;list-style:none;display:grid;gap:6px;min-height:44px;padding:4px 0}
 #main-content.et-home.hm-review .hm-route summary::-webkit-details-marker{display:none}
-#main-content.et-home.hm-review .hm-route summary::before{content:counter(hm-route,decimal-leading-zero);font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;color:var(--hm-accent);font-variant-numeric:tabular-nums}
+#main-content.et-home.hm-review .hm-route summary::before{content:counter(hm-route,decimal-leading-zero);font-size:var(--et-fs-12,.75rem);letter-spacing:.14em;color:var(--et-accueil-accent);font-variant-numeric:tabular-nums}
 #main-content.et-home.hm-review .hm-route h3{font-size:var(--et-fs-20,1.25rem);margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#main-content.et-home.hm-review .hm-route h3::after{content:"+";font-weight:400;color:var(--hm-muted);transition:transform .2s ease}
+#main-content.et-home.hm-review .hm-route h3::after{content:"+";font-weight:400;color:var(--et-accueil-muted);transition:transform .2s ease}
 #main-content.et-home.hm-review .hm-route details[open] h3::after{transform:rotate(45deg)}
-#main-content.et-home.hm-review .hm-route .hm-tag{font-size:var(--et-fs-13,.8125rem);color:var(--hm-muted);margin:0}
-#main-content.et-home.hm-review .hm-route li.hm-now .hm-tag{color:var(--hm-accent);font-weight:600}
-#main-content.et-home.hm-review .hm-route details>p{margin:10px 0 0;font-size:var(--et-fs-15,.9375rem);color:var(--hm-muted)}
-#main-content.et-home.hm-review .hm-route details>p a{color:var(--hm-ink)}
+#main-content.et-home.hm-review .hm-route .hm-tag{font-size:var(--et-fs-13,.8125rem);color:var(--et-accueil-muted);margin:0}
+#main-content.et-home.hm-review .hm-route li.hm-now .hm-tag{color:var(--et-accueil-accent);font-weight:600}
+#main-content.et-home.hm-review .hm-route details>p{margin:10px 0 0;font-size:var(--et-fs-15,.9375rem);color:var(--et-accueil-muted)}
+#main-content.et-home.hm-review .hm-route details>p a{color:var(--et-accueil-ink)}
 
 /* 7. Impact : cinq cartes, chacune dit si la donnée est publiée ou attendue. */
 #main-content.et-home.hm-review #impact .hm-five{margin-top:40px}
-#main-content.et-home.hm-review .hm-card p.hm-flag{font-size:var(--et-fs-12,.75rem);letter-spacing:.08em;text-transform:uppercase;color:var(--hm-muted);margin-top:auto;padding-top:12px}
-#main-content.et-home.hm-review .hm-card p.hm-flag-ok{color:var(--hm-accent)}
+#main-content.et-home.hm-review .hm-card p.hm-flag{font-size:var(--et-fs-12,.75rem);letter-spacing:.08em;text-transform:uppercase;color:var(--et-accueil-muted);margin-top:auto;padding-top:12px}
+#main-content.et-home.hm-review .hm-card p.hm-flag-ok{color:var(--et-accueil-accent)}
 
 /* 8. Centre investisseurs (bande marine) : deux publications datées, trois accès. */
 #main-content.et-home.hm-review #home-publications .hm-two{margin-top:40px}
-#main-content.et-home.hm-review #home-publications .hm-card p{color:var(--hm-band-muted)}
+#main-content.et-home.hm-review #home-publications .hm-card p{color:var(--et-accueil-band-muted)}
 #main-content.et-home.hm-review #home-publications .hm-meta{font-size:var(--et-fs-13,.8125rem)}
-#main-content.et-home.hm-review .et-inline-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:32px;padding-top:24px;border-top:1px solid var(--hm-band-line)}
+#main-content.et-home.hm-review .et-inline-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:32px;padding-top:24px;border-top:1px solid var(--et-accueil-band-line)}
 #main-content.et-home.hm-review .et-inline-links a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:.3em}
 
 /* Apparition au défilement (modern-home-2026.js pose .is-visible ; sans script ou en mouvement réduit, tout est visible). */
@@ -175,10 +175,10 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
 
 /* Lot 116 (10 novembre 2026, décision du DG : accueil allégé de moitié) : bande finale, quatre sorties vers les pages internes. */
 #main-content.et-home.hm-review #aller-plus-loin h2{margin:0 0 28px;font-size:clamp(1.75rem,3vw,2.5rem)}
-#main-content.et-home.hm-review .hm-exits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hm-line)}
-#main-content.et-home.hm-review .hm-exits a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;padding:20px;font-size:var(--et-fs-18,1.125rem);font-weight:600;text-decoration:none;border-bottom:1px solid var(--hm-line)}
+#main-content.et-home.hm-review .hm-exits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--et-accueil-line)}
+#main-content.et-home.hm-review .hm-exits a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:96px;padding:20px;font-size:var(--et-fs-18,1.125rem);font-weight:600;text-decoration:none;border-bottom:1px solid var(--et-accueil-line)}
 #main-content.et-home.hm-review .hm-exits a:first-child{padding-left:0}
-#main-content.et-home.hm-review .hm-exits a+a{border-left:1px solid var(--hm-line)}
+#main-content.et-home.hm-review .hm-exits a+a{border-left:1px solid var(--et-accueil-line)}
 #main-content.et-home.hm-review .hm-exits a:hover{text-decoration:underline;text-underline-offset:.3em}
 @media (max-width:900px){
   #main-content.et-home.hm-review .hm-exits{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -228,7 +228,7 @@ html:not(.et-plight,.et-jlight) #main-content.et-home{
    (variante A du 11 octobre, en-tête transparent validé le 15 octobre 2026). Ce sont les seules déclarations !important de
    ce fichier : dans la couche verre, un !important l'emporte sur les !important hors couche sans surenchère de spécificité. */
 @media (prefers-reduced-motion:no-preference){html body.hm:has(#nav) #nav.nav.nx{transition:background-color .3s ease,backdrop-filter .3s ease}}
-@layer verre{
+@layer et-verre-correctifs{
 html.et-plight #nav .nav-in,html.et-plight #nav .nx-bar{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.et-plight #nav .nav-links>.nav-item,html.et-plight #nav .nav-links>.nav-item>a,html.et-plight #nav .nav-links>.nav-item>button{background:transparent!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html:not(.et-plight) #nav .nav-in,html:not(.et-plight) #nav .nx-bar{background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -241,40 +241,40 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 }
 
 /* Six blocs (decision du DG, 12 novembre 2026) : vision, activites, impact, leadership, investisseurs, contact.
-   Le reste de l'accueil est au Centre de connaissances (/savoirs). Memes jetons --ed-* que la
+   Le reste de l'accueil est au Centre de connaissances (/savoirs). Memes jetons --et-edito-* que la
    direction editoriale (immersif-2026.css, chargee apres cette feuille) : d'ou « section#… » dans les selecteurs,
    un cran de specificite au-dessus de ses regles par identifiant. Bandes « papier » et « encre » alternees. */
 #main-content.et-home.hm-review :is(section#vision,section#impact,section#investisseurs-accueil){
-  background:var(--ed-paper);color:var(--ed-paper-fg);
-  --ed-fg:var(--ed-paper-fg);--ed-muted:var(--ed-paper-muted);--ed-accent:var(--ed-paper-accent);--ed-line:var(--ed-paper-line);--ed-rule:var(--ed-paper-rule);
-  --hm-band:var(--ed-paper);--hm-band-ink:var(--ed-paper-fg);--hm-band-muted:var(--ed-paper-muted);--hm-band-accent:var(--ed-paper-accent);--hm-band-line:var(--ed-paper-line);--hm-band-card:transparent;
-  --et-glass-solid:var(--ed-paper);--et-glass-ink:var(--ed-paper-fg)}
+  background:var(--et-edito-paper);color:var(--et-edito-paper-fg);
+  --et-edito-fg:var(--et-edito-paper-fg);--et-edito-muted:var(--et-edito-paper-muted);--et-edito-accent:var(--et-edito-paper-accent);--et-edito-line:var(--et-edito-paper-line);--et-edito-rule:var(--et-edito-paper-rule);
+  --et-accueil-band:var(--et-edito-paper);--et-accueil-band-ink:var(--et-edito-paper-fg);--et-accueil-band-muted:var(--et-edito-paper-muted);--et-accueil-band-accent:var(--et-edito-paper-accent);--et-accueil-band-line:var(--et-edito-paper-line);--et-accueil-band-card:transparent;
+  --et-glass-solid:var(--et-edito-paper);--et-glass-ink:var(--et-edito-paper-fg)}
 #main-content.et-home.hm-review :is(section#gouvernance-accueil,section#contact-accueil){
-  background:var(--ed-ink);color:var(--ed-ink-fg);
-  --ed-fg:var(--ed-ink-fg);--ed-muted:var(--ed-ink-muted);--ed-accent:var(--ed-gold);--ed-line:var(--ed-ink-line);--ed-rule:var(--ed-ink-rule);
-  --hm-band:var(--ed-ink);--hm-band-ink:var(--ed-ink-fg);--hm-band-muted:var(--ed-ink-muted);--hm-band-accent:var(--ed-gold);--hm-band-line:var(--ed-ink-line);--hm-band-card:transparent;
-  --et-glass-solid:var(--ed-ink);--et-glass-ink:var(--ed-ink-fg)}
+  background:var(--et-edito-ink);color:var(--et-edito-ink-fg);
+  --et-edito-fg:var(--et-edito-ink-fg);--et-edito-muted:var(--et-edito-ink-muted);--et-edito-accent:var(--et-edito-gold);--et-edito-line:var(--et-edito-ink-line);--et-edito-rule:var(--et-edito-ink-rule);
+  --et-accueil-band:var(--et-edito-ink);--et-accueil-band-ink:var(--et-edito-ink-fg);--et-accueil-band-muted:var(--et-edito-ink-muted);--et-accueil-band-accent:var(--et-edito-gold);--et-accueil-band-line:var(--et-edito-ink-line);--et-accueil-band-card:transparent;
+  --et-glass-solid:var(--et-edito-ink);--et-glass-ink:var(--et-edito-ink-fg)}
 #main-content.et-home.hm-review section .et-actions{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:40px}
 #main-content.et-home.hm-review section .et-actions a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:600}
 
 /* 1. Vision : phrase d'intention, trois piliers sur filets. */
 #main-content.et-home.hm-review section#vision .et-inner{gap:0}
 #main-content.et-home.hm-review section#vision h2{max-width:20ch;margin-bottom:20px}
-#main-content.et-home.hm-review section#vision .hm-pillars{gap:0 clamp(32px,4vw,56px);margin-top:64px;padding:0;border-top:1px solid var(--ed-rule)}
-#main-content.et-home.hm-review section#vision .hm-pillars li{padding:28px 0 32px;border-bottom:1px solid var(--ed-line)}
-#main-content.et-home.hm-review section#vision .hm-pillars h3{font-family:var(--ed-serif);font-weight:400;font-size:1.875rem;line-height:1.1;color:var(--ed-fg);margin:0 0 12px}
-#main-content.et-home.hm-review section#vision .hm-pillars p{color:var(--ed-muted);font-size:var(--et-fs-16,1rem);line-height:1.55}
+#main-content.et-home.hm-review section#vision .hm-pillars{gap:0 clamp(32px,4vw,56px);margin-top:64px;padding:0;border-top:1px solid var(--et-edito-rule)}
+#main-content.et-home.hm-review section#vision .hm-pillars li{padding:28px 0 32px;border-bottom:1px solid var(--et-edito-line)}
+#main-content.et-home.hm-review section#vision .hm-pillars h3{font-family:var(--et-edito-serif);font-weight:400;font-size:1.875rem;line-height:1.1;color:var(--et-edito-fg);margin:0 0 12px}
+#main-content.et-home.hm-review section#vision .hm-pillars p{color:var(--et-edito-muted);font-size:var(--et-fs-16,1rem);line-height:1.55}
 
 /* 3. Impact : cinq colonnes sur filets, chacune avec son etat de publication (liste, pas des cartes). */
 #main-content.et-home.hm-review section#impact .hm-lead{margin-top:20px}
-#main-content.et-home.hm-review .hm-impact{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--ed-rule)}
-#main-content.et-home.hm-review .hm-impact li{min-width:0;margin:0;padding:28px 0 24px;border-bottom:1px solid var(--ed-line);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#main-content.et-home.hm-review .hm-impact{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--et-edito-rule)}
+#main-content.et-home.hm-review .hm-impact li{min-width:0;margin:0;padding:28px 0 24px;border-bottom:1px solid var(--et-edito-line);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 #main-content.et-home.hm-review .hm-impact :is(h3,p){margin:0}
-#main-content.et-home.hm-review .hm-impact h3{font-family:var(--ed-serif);font-weight:400;font-size:var(--et-fs-24,1.5rem);line-height:1.1;color:var(--ed-fg)}
-#main-content.et-home.hm-review .hm-impact p{color:var(--ed-muted);font-size:var(--et-fs-15,.9375rem);line-height:1.55}
+#main-content.et-home.hm-review .hm-impact h3{font-family:var(--et-edito-serif);font-weight:400;font-size:var(--et-fs-24,1.5rem);line-height:1.1;color:var(--et-edito-fg)}
+#main-content.et-home.hm-review .hm-impact p{color:var(--et-edito-muted);font-size:var(--et-fs-15,.9375rem);line-height:1.55}
 #main-content.et-home.hm-review .hm-impact li>a{min-height:44px;display:inline-flex;align-items:center;gap:.5em;font-size:var(--et-fs-15,.9375rem);font-weight:600}
-#main-content.et-home.hm-review .hm-impact p.hm-flag{margin-top:auto;padding-top:12px;font-family:var(--ed-mono);font-size:var(--et-fs-12,.75rem);letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--ed-muted)}
-#main-content.et-home.hm-review .hm-impact p.hm-flag-ok{color:var(--ed-accent)}
+#main-content.et-home.hm-review .hm-impact p.hm-flag{margin-top:auto;padding-top:12px;font-family:var(--et-edito-mono);font-size:var(--et-fs-12,.75rem);letter-spacing:.1em;line-height:1.5;text-transform:uppercase;color:var(--et-edito-muted)}
+#main-content.et-home.hm-review .hm-impact p.hm-flag-ok{color:var(--et-edito-accent)}
 
 /* 4. Leadership : les deux mandats cote a cote (le tableau d'etat est sur /gouvernance#etat-publie). */
 #main-content.et-home.hm-review section#gouvernance-accueil .mod-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,5vw,72px)}
@@ -293,8 +293,8 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 #main-content.et-home.hm-review section#investisseurs-accueil .hm-inv>.et-inline-links{grid-column:1/-1}
 
 /* 6. Contact : sorties en grandes lignes serif, sur bande encre. */
-#main-content.et-home.hm-review section#contact-accueil h2{margin-bottom:20px;color:var(--ed-ink-fg);-webkit-text-fill-color:currentColor}
-#main-content.et-home.hm-review section#contact-accueil .hm-exits a{color:var(--ed-ink-fg);-webkit-text-fill-color:currentColor}
+#main-content.et-home.hm-review section#contact-accueil h2{margin-bottom:20px;color:var(--et-edito-ink-fg);-webkit-text-fill-color:currentColor}
+#main-content.et-home.hm-review section#contact-accueil .hm-exits a{color:var(--et-edito-ink-fg);-webkit-text-fill-color:currentColor}
 
 @media (max-width:1100px){
   #main-content.et-home.hm-review .hm-impact{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -316,9 +316,9 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 /* 20 novembre 2026 — « EnerTchad en bref » : quatre chiffres publiés (fiche investisseur), dans le bloc Vision, avant les piliers.
    Le chiffre se lit d'abord (ordre visuel inversé), le libellé reste le terme de la liste de définitions. */
 #main-content.et-home.hm-review section#vision .hm-brief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin:56px 0 0;padding:0}
-#main-content.et-home.hm-review section#vision .hm-brief div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding:24px 0 0;border-top:1px solid var(--ed-rule)}
-#main-content.et-home.hm-review section#vision .hm-brief dd{margin:0;font-family:var(--ed-serif);font-weight:400;font-size:clamp(2rem,3.4vw,3rem);line-height:1;color:var(--ed-fg);font-variant-numeric:tabular-nums;white-space:nowrap}
-#main-content.et-home.hm-review section#vision .hm-brief dt{color:var(--ed-muted);font-size:var(--et-fs-15,.9375rem);line-height:1.45}
+#main-content.et-home.hm-review section#vision .hm-brief div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding:24px 0 0;border-top:1px solid var(--et-edito-rule)}
+#main-content.et-home.hm-review section#vision .hm-brief dd{margin:0;font-family:var(--et-edito-serif);font-weight:400;font-size:clamp(2rem,3.4vw,3rem);line-height:1;color:var(--et-edito-fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+#main-content.et-home.hm-review section#vision .hm-brief dt{color:var(--et-edito-muted);font-size:var(--et-fs-15,.9375rem);line-height:1.45}
 @media (max-width:900px){
   #main-content.et-home.hm-review section#vision .hm-brief{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(20px,5vw,40px);margin-top:40px}
 }
@@ -328,7 +328,7 @@ html body.hm:has(#nav) #nav.nav.nx:not(.scrolled):not(:focus-within):not(:has(.n
 /* Polices, cadres et ombres poses en !important par les couches du site : surcharges ecrites, comme celles de la
    direction editoriale, dans @layer et-verre (premiere couche declaree sur le site construit). */
 @layer et-verre{
-#main-content.et-home.hm-review :is(section#vision .hm-pillars h3,.hm-impact h3){font-family:var(--ed-serif)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.1!important}
+#main-content.et-home.hm-review :is(section#vision .hm-pillars h3,.hm-impact h3){font-family:var(--et-edito-serif)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.1!important}
 #main-content.et-home.hm-review section#vision .hm-pillars h3{font-size:1.875rem!important}
 #main-content.et-home.hm-review .hm-impact h3{font-size:var(--et-fs-24,1.5rem)!important}
 #main-content.et-home.hm-review section#gouvernance-accueil .mod-grid{max-width:none!important}
@@ -456,7 +456,7 @@ body.hm #equipes-accueil#equipes-accueil .eq-list a{display:inline-flex;min-heig
 /* Inspection du 25 novembre 2026, constat 6 : les quatre sorties de « Parlons de votre projet » étaient posées sur la photo
    sans voile (« Nous contacter » sur la cabine blanche du camion). Même verre que le panneau de titre voisin. */
 body.hm #contact-accueil#contact-accueil .hm-exits{border-top:0;border-radius:28px;padding:6px 32px;background-image:linear-gradient(rgba(8,14,26,.58),rgba(8,14,26,.58));-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);border:1px solid rgba(255,255,255,.15);}
-body.hm #contact-accueil#contact-accueil .hm-exits a:last-child{--ed-line:transparent;border-bottom-color:transparent}
+body.hm #contact-accueil#contact-accueil .hm-exits a:last-child{--et-edito-line:transparent;border-bottom-color:transparent}
 @media (max-width:820px){body.hm #contact-accueil#contact-accueil .hm-exits{padding:4px 24px;border-radius:22px}}
 /* Constat 7 : en thème sombre, les tuiles chiffrées de Vision n'avaient aucun flou effectif (backdrop-filter à « none » mesuré)
    et leurs libellés se perdaient sur la photo. Voile sombre porté par un pseudo-élément, comme le voile clair du thème clair. */

@@ -15,13 +15,13 @@ import { digest } from './fingerprint.mjs';
 
 export const HOME_ROUTE_MANIFEST = '.generated/home-route-css.json';
 export const GROUPS = [
-  ['bundle_head_b2.css','bundle_core_a1.css','x_917896c622c8.css','nav_a.css'],
+  ['bundle_head_b2.css','bundle_core_a1.css','reglage-luminosite.css','nav_a.css'],
   ['premium-chrome.css','clarity-20261005.css'],
   ['home-2026.css'],
   ['immersif-2026.css']
 ];
 export const homeRouteName = group => 'home-route-' + group[0];
-const SECONDARY = 'x_cd256286824c.css';
+const SECONDARY = 'accueil-chrome.css';
 const secondaryName = homeRouteName([SECONDARY]);
 const inlineGroup = new Set(['home-route-home-2026.css','home-route-immersif-2026.css']);
 const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|pp-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-|fl-|tool-|seg-topics(?:-|$)|mod-filters(?:-|$)|mod-status(?:-|$)|chantiers-nav(?:-|$)|inline-voie-link|inline-gold-badge|map-(?:info|stat|stage|grid)|im-(?:scene|glass|status-fait))/;
@@ -207,9 +207,9 @@ export function prioritizeHomeBlockingLinks(html) {
 // gap bytes, including the class script, and fail closed on any change.
 export function safeHomeGroupGap(left, right, gap) {
   if(!gap.trim())return true;
-  if(left==='bundle_core_a1.css'&&right==='x_917896c622c8.css')
+  if(left==='bundle_core_a1.css'&&right==='reglage-luminosite.css')
     return gap.trim()==='<link rel="manifest" href="/site.webmanifest"><script>/*et-nav-once*/try{if(sessionStorage.getItem("et-nav"))document.documentElement.className+=" et-navd";sessionStorage.setItem("et-nav","1");}catch(e){}</script>';
-  if(left!=='x_917896c622c8.css'||right!=='nav_a.css')return false;
+  if(left!=='reglage-luminosite.css'||right!=='nav_a.css')return false;
   const alternate='<link rel="alternate" hreflang="fr" href="https://enertchad.com/"><link rel="alternate" hreflang="en" href="https://enertchad.com/index-en"><link rel="alternate" hreflang="ar" href="https://enertchad.com/ar"><link rel="alternate" hreflang="x-default" href="https://enertchad.com/">';
   const value=gap.trim();
   if(!value.startsWith(alternate))return false;
@@ -228,13 +228,13 @@ export function clusterHomeBlockingLinks(html) {
   const links=[...html.slice(0,end).matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)];
   if(links.length!==2)return html;
   const [first,last]=links;
-  if(!/^<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2\.css,bundle_core_a1\.css,x_917896c622c8\.css,nav_a\.css" href="\/assets\/chrome\/home-route-bundle_head_b2\.css\?v=[a-f0-9]{12}">$/.test(first[0])||
+  if(!/^<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2\.css,bundle_core_a1\.css,reglage-luminosite\.css,nav_a\.css" href="\/assets\/chrome\/home-route-bundle_head_b2\.css\?v=[a-f0-9]{12}">$/.test(first[0])||
      !/^<link rel="stylesheet" id="premium-chrome" data-et-home-route-css="premium-chrome\.css,clarity-20261005\.css" href="\/assets\/chrome\/home-route-premium-chrome\.css\?v=[a-f0-9]{12}">$/.test(last[0]))return html;
   const at=first.index+first[0].length;
   const gap=html.slice(at,last.index);
   const a=gap.indexOf('<link rel="alternate"'),b=gap.indexOf('<script id="va-init">');
-  if(a<0||b<=a||!safeHomeGroupGap('bundle_core_a1.css','x_917896c622c8.css',gap.slice(0,a))||
-     !safeHomeGroupGap('x_917896c622c8.css','nav_a.css',gap.slice(a,b)))return html;
+  if(a<0||b<=a||!safeHomeGroupGap('bundle_core_a1.css','reglage-luminosite.css',gap.slice(0,a))||
+     !safeHomeGroupGap('reglage-luminosite.css','nav_a.css',gap.slice(a,b)))return html;
   const va='<script id="va-init">window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>';
   const fold='<script id="m497-js">(function(){function go(){try{if(matchMedia("(max-width:640px)").matches)document.querySelectorAll("details.mfold").forEach(function(d){d.removeAttribute("open")})}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>';
   const rest=gap.slice(b);
@@ -295,7 +295,7 @@ export function partitionHomeLinks(html,versions) {
     // Only the exact original lum-css ID may move into the first link of
     // this group. The other removed links must be plain, active stylesheets
     // with no media, handlers, disabled, title, alternate or other metadata.
-    const lumIndex=group.indexOf('x_917896c622c8.css');
+    const lumIndex=group.indexOf('reglage-luminosite.css');
     if(matches.slice(1).some((m,i)=>{
       const plain='<link rel="stylesheet" href="'+m[1]+'">';
       const lum='<link rel="stylesheet" id="lum-css" href="'+m[1]+'">';

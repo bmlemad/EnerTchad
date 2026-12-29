@@ -170,7 +170,7 @@ export function earlyConsent(html) {
 // Lot 90, étape 1 (choix du DG, 1er novembre 2026) : un seul verre sur le chrome. La feuille
 // assets/chrome/verre-2026.css (source unique, commentée) est mise en ligne EN TÊTE du <head> de chaque
 // page qui porte une des surfaces concernées : sa couche @layer et-verre est ainsi déclarée la première,
-// et ses déclarations !important l'emportent sur les couches et-glass (premium-chrome.css) et verre
+// et ses déclarations !important l'emportent sur les couches et-verre-habillage (premium-chrome.css) et et-verre-correctifs
 // (pole-premium.css) comme sur les règles hors couche — ordre des couches, pas spécificité (CSS Cascading 5,
 // § 6.4). En ligne plutôt que liée : 1,2 Ko, aucune requête, appliquée dès la première peinture, avant les
 // feuilles différées des jeux critiques. Idempotent. Mesure : 140 styles calculés conformes sur 6 pages,

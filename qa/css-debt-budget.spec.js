@@ -22,7 +22,7 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // Cascade étape 3 (lot 109, 10 novembre 2026) : 484 sélecteurs morts retirés de nav_a.css (sans correspondance sur les 248 pages et
 // dont une classe n'est posée par aucun code du dépôt) ; 273 sélecteurs :not(#…) de moins par page, plafonds abaissés d'autant.
 // Cascade étape 3, suite (lot 115, 10 novembre 2026) : les 94 sélecteurs prouvés morts restants sont retirés de bundle_core_a1.css,
-// x_cd256286824c.css et bundle_head_b2.css ; 8 à 12 sélecteurs :not(#…) de moins par page, plafonds abaissés d'autant.
+// accueil-chrome.css et bundle_head_b2.css ; 8 à 12 sélecteurs :not(#…) de moins par page, plafonds abaissés d'autant.
 // 3 décembre 2026, QA des fonds (#427 comme base) : comparaison des deux exports préparés
 // par la même chaîne. Les anciens plafonds échouaient déjà sur 8 pages (dont Amont et
 // un carnet aussi en octets). Seuls les plafonds réellement dépassés sont réalignés
@@ -126,6 +126,18 @@ const budgets = [
   // 4 décembre 2026 : une priorité locale pour les mentions Impact à 14 px, sans nouvelle chaîne d’identifiants.
   // 24 décembre 2026 (épuration, choix du DG) : 35 règles sans effet retirées des copies critiques des accueils FR et EN
   // (scripts/critical/home-fr.json, home-en.json ; 50 !important, ~6,9 Ko par page) ; plafonds réalignés sur la mesure, sans marge.
+  // 28 décembre 2026, soir (préfixes de modules, choix du DG) : --hm-, --ed-, --al-, --pn-, --ec-, --vc-, --sp- et --ph- deviennent
+  // --et-accueil-, --et-edito-, --et-espace-, --et-barre-, --et-clients-, --et-surface-, --et-strat- et --et-accueil-premium- ;
+  // noms plus longs dans le CSS écrit dans la page : +164 à +1 091 octets sur 9 pages (/atlas/ et /boutique/ +1 091, /ar-societe +680,
+  // /contact +577, /carnets +447, /journal-criblage-eor +368, /amont/ +304, /petrochimie/raffinage et /carrieres +164) ;
+  // !important, :not(#…) et chaînes inchangés. Plafonds relevés d'autant, sans marge.
+  // 28 décembre 2026, après-midi (noms des couches, choix du DG) : verre, et-glass et ec-modern deviennent
+  // et-verre-correctifs, et-verre-habillage et et-espace-clients, ordre inchangé ; noms plus longs dans le CSS critique :
+  // +126 octets en ligne sur /atlas/, +140 sur /boutique/ ; !important, :not(#…) et chaînes inchangés. Plafonds relevés d'autant.
+  // 28 décembre 2026 (jetons sémantiques, choix du DG) : --et-texte, --et-texte-doux, --et-filet, --et-or et --et-or-texte
+  // remplacent les alias --pn-* et --al-ink ; leur définition entre dans le CSS critique des pages qui les emploient. /atlas/ et
+  // /boutique/ n'en avaient pas encore la copie : +177 et +190 octets en ligne ; !important, :not(#…) et chaînes inchangés.
+  // Plafonds relevés d'autant, sans marge.
   // 27 décembre 2026, soir (ombres proches des niveaux ramenées aux jetons, aperçu validé par le DG) : deux règles en fin de
   // couche et-verre (verre écrit en tête de chaque page) : +2 !important et +192 octets en ligne sur les 11 pages ;
   // :not(#…) et chaînes inchangés. Plafonds relevés d'autant.
@@ -181,7 +193,7 @@ const budgets = [
   // /atlas/, /boutique/ : jeux critiques ré-extraits (lot 131), +266 octets, +18 :not(#…).
   // 20 novembre 2026 (QA complète lancée sur le site en ligne, 10 pages hors plafond) : plafonds remis aux valeurs mesurées. Causes :
   // feuille pole-premium.css, « verre institutionnel » (décision du DG, #187 à #191) : +74 !important et +1 378 sélecteurs :not(#…)
-  // par page, sans que les plafonds aient été relevés alors. Le même jour, ces règles passent dans la couche « verre » : les 1 378
+  // par page, sans que les plafonds aient été relevés alors. Le même jour, ces règles passent dans la couche « et-verre-correctifs » : les 1 378
   // :not(#…) disparaissent (plafonds :not(#…) inchangés, de nouveau tenus), 7 !important sans effet sont retirés et 2 ajoutés ; restent +69 ;
   // toutes les pages, journal compris : +3 !important venus de lots postérieurs au 17 novembre (écart mesuré, cause non recherchée) ;
   // /amont/ : +33 octets de CSS écrits dans la page (écart mesuré, cause non recherchée).
@@ -200,23 +212,23 @@ const budgets = [
   // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
   // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
-  ['/amont/', 3440, 21147, 177057, 40],
-  ['/petrochimie/raffinage', 3685, 22434, 248254, 40],
-  ['/carrieres', 3698, 22500, 258089, 40],
+  ['/amont/', 3440, 21147, 177361, 40],
+  ['/petrochimie/raffinage', 3685, 22434, 248418, 40],
+  ['/carrieres', 3698, 22500, 258253, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3417, 21867, 204223, 40],
-  ['/carnets', 3255, 19487, 189174, 40],
-  ['/journal-criblage-eor', 2411, 10466, 179201, 40],
+  ['/contact', 3417, 21867, 204800, 40],
+  ['/carnets', 3255, 19487, 189621, 40],
+  ['/journal-criblage-eor', 2411, 10466, 179569, 40],
   // 25 décembre 2026, nuit (ex-PR #769, choix du DG) : 14 règles de l'accueil de l'Atlas (chiffres du secteur, profils) copiées
   // dans sa CSS critique (scripts/critical/atlas.json) ; sans elles, la grille des chiffres se formait à l'arrivée de la feuille
   // et le haut de page sautait (0,149 à 0,228 avec feuilles retardées de 0,9 s). +1 338 octets en ligne, sans !important ni :not(#…).
-  ['/atlas/', 3271, 19462, 217578, 46],
-  ['/boutique/', 3086, 18716, 165195, 40],
+  ['/atlas/', 3271, 19462, 218972, 46],
+  ['/boutique/', 3086, 18716, 166616, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
   // Cette page ne charge pas home-2026.css ; la correction des accueils ne modifie pas cette mesure.
-  ['/ar-societe', 2729, 22080, 126408, 40],
+  ['/ar-societe', 2729, 22080, 127088, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;

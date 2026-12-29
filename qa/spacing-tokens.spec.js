@@ -35,8 +35,8 @@ test('visual system — consolidated tokens: spacing scale is defined and raw px
   // sources once, and independently prove the delivered variant does not
   // introduce any raw spacing. Explicit allowlist; never ignore a stylesheet.
   const routeGroups = new Set([
-    'bundle_head_b2.css,bundle_core_a1.css,x_917896c622c8.css,nav_a.css',
-    'premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css','x_cd256286824c.css'
+    'bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css',
+    'premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css','accueil-chrome.css'
   ]);
   function addVariant(group, value) {
     expect(routeGroups.has(group), 'known route CSS provenance').toBe(true);

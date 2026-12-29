@@ -47,7 +47,7 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] {
 }
 @layer et-verre {
   #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero {
-    --hm-band:var(--et-c-encre-nuit,#0a1a2f);--hm-band-ink:#f5f1e9;--hm-band-accent:#d5ab50;--hm-band-muted:#e1e8e6;
+    --et-accueil-band:var(--et-c-encre-nuit,#0a1a2f);--et-accueil-band-ink:#f5f1e9;--et-accueil-band-accent:#d5ab50;--et-accueil-band-muted:#e1e8e6;
     background-color:var(--et-c-encre-nuit,#0a1a2f)!important;color:#f5f1e9!important;
   }
   #main-content[data-et-signature="2027"] :is(#top,#signature-hero).et-hero h1 {
