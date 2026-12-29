@@ -8,8 +8,13 @@
   var arabic = document.documentElement.lang === 'ar';
   var status = document.getElementById('ctDeliveryStatus');
   var button = document.getElementById('ctSend');
+  // État désactivé annoncé aussi aux lecteurs d'écran (aria-disabled), QA du 29 décembre 2026.
+  function setDisabled(on) {
+    button.disabled = on;
+    if (on) button.setAttribute('aria-disabled', 'true'); else button.removeAttribute('aria-disabled');
+  }
   function unavailable() {
-    button.disabled = true;
+    setDisabled(true);
     status.hidden = false;
     status.textContent = arabic ? 'المراسلة غير متاحة مؤقتًا. هذه معاينة فقط: يُرجى عدم إدخال بيانات شخصية أو سرية. لا يمكن إرسال أي نموذج.' : english ? 'Messaging is temporarily inactive. This screen is a preview: do not enter personal or confidential data. No form can be submitted.' : 'Messagerie temporairement inactive. Cet écran est un aperçu : ne saisissez aucune donnée personnelle ou confidentielle. Aucun formulaire ne peut être transmis.';
   }
@@ -28,7 +33,7 @@
       return;
     }
     sending = true;
-    button.disabled = true;
+    setDisabled(true);
     status.hidden = false;
     status.textContent = arabic ? 'جارٍ الإرسال…' : english ? 'Sending…' : 'Envoi en cours…';
     var controller = new AbortController();
@@ -51,7 +56,7 @@
       form.reset();
     } catch (error) {
       status.textContent = error && error.message === 'rate-limited' ? (arabic ? 'محاولات كثيرة. انتظر عشر دقائق أو استخدم قناة تواصل أخرى. تم الاحتفاظ بالنص.' : english ? 'Too many attempts. Wait ten minutes or use another contact channel. Your text has been kept.' : 'Trop de tentatives. Attendez dix minutes ou utilisez un autre canal de contact. Votre texte est conservé.') : arabic ? 'لم يتم تأكيد الاستلام. حاول مجددًا أو استخدم البريد الإلكتروني أو واتساب. تم الاحتفاظ بالنص.' : english ? 'Receipt could not be confirmed. Retry or use email or WhatsApp. Your text has been kept.' : 'La réception n’a pas pu être confirmée. Réessayez ou utilisez l’e-mail ou WhatsApp. Votre texte est conservé.';
-      button.disabled = false;
+      setDisabled(false);
     } finally {
       clearTimeout(timeout);
       sending = false;
