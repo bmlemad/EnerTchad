@@ -29,10 +29,10 @@ for page in root.rglob('*.html'):
   assert len(links)==(3 if modern else 5),str(page)+': wrong quick navigation count'
   # Only the two Signature home routes may use the grouped, fingerprinted
   # route stylesheet. The responsive quick-nav block must be byte-identical.
-  grouped='home-route-premium-chrome.css'
-  if 'data-et-home-route-css="premium-chrome.css,clarity-20261005.css"' in text:
+  grouped='home-route-blocking.css'
+  if 'data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css"' in text:
    assert page.relative_to(root).as_posix() in ('index.html','index-en.html'),str(page)+': unexpected home CSS outside FR/EN home'
-   assert f'data-et-home-route-css="premium-chrome.css,clarity-20261005.css" href="/assets/chrome/{grouped}?v={VERSIONS[grouped]}"' in text,str(page)+': grouped quick navigation stylesheet missing'
+   assert f'data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css" href="/assets/chrome/{grouped}?v={VERSIONS[grouped]}"' in text,str(page)+': grouped quick navigation stylesheet missing'
    assert quick_nav_rules(grouped)==SHARED,str(page)+': responsive quick navigation rules differ'
   else:
    assert f'premium-chrome.css?v={VERSIONS["premium-chrome.css"]}' in text,str(page)+': shared stylesheet version missing'

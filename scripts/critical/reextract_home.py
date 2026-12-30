@@ -20,8 +20,10 @@ with sync_playwright() as pw:
         acc = new_acc()
         collect(browser, BASE, route, acc)
         css = emit(acc)
-        order=partition['order']
-        external=[g['name'] for g in partition['groups'] if g['delivery']=='link']
+        merged=partition['combined']
+        order=[merged['name']]+[g['name'] for g in partition['groups'] if g['delivery']=='inline']
+        external=[merged['name']]
+        assert fingerprints[merged['name']]==merged['hash'], (lang,merged['name'])
         assert all(name in css for name in external), (lang, list(css), external)
         # Inline groups already contain exact CSS and have independently been
         # verified against the browser's applied styles and file fingerprints.
@@ -35,6 +37,9 @@ with sync_playwright() as pw:
         proposal['sheets'] = {name: {'v':fingerprints[name],'css':css[name]} for name in order}
         proposal['delivery'] = 'blocking-route-partition'
         proposal['groups'] = {g['name']:{'sources':[s['name'] for s in g['sources']],'delivery':g['delivery']} for g in partition['groups']}
+        proposal['groups'][merged['name']]={'sources':[s['name'] for g in partition['groups'] if g['delivery']=='link' for s in g['sources']],'delivery':'link'}
+        for name in merged['groups']:
+            del proposal['groups'][name]
         proposal['source'] = 'scripts/critical/reextract_home.py, CDP loopback, 360×800 / 412×915 / 1440×900, clair/sombre'
         (OUT/path.name).write_text(json.dumps(proposal, ensure_ascii=False)+'\n')
         print(lang, 'critical sheets re-extracted:',len(proposal['sheets']), flush=True)

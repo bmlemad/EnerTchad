@@ -35,8 +35,7 @@ test('visual system — consolidated tokens: spacing scale is defined and raw px
   // sources once, and independently prove the delivered variant does not
   // introduce any raw spacing. Explicit allowlist; never ignore a stylesheet.
   const routeGroups = new Set([
-    'bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css',
-    'premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css','accueil-chrome.css'
+    'bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css','home-2026.css','immersif-2026.css','accueil-chrome.css'
   ]);
   function addVariant(group, value) {
     expect(routeGroups.has(group), 'known route CSS provenance').toBe(true);
@@ -55,7 +54,7 @@ test('visual system — consolidated tokens: spacing scale is defined and raw px
       if (!href || !href.startsWith('/assets/chrome/')) continue;
       const p = href.split('?')[0];
       if (group) {
-        expect(p).toBe('/assets/chrome/home-route-' + group.split(',')[0]);
+        expect(p).toBe(group==='bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css'?'/assets/chrome/home-route-blocking.css':'/assets/chrome/home-route-' + group.split(',')[0]);
         addVariant(group, { url: p });
       } else {
         expect(p.startsWith('/assets/chrome/home-route-')).toBe(false);

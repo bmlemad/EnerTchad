@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap, clusterHomeBlockingLinks, pruneSharedHomeStyles, replaceSecondaryHomeSheet } from './home-route-css.mjs';
+import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap, clusterHomeBlockingLinks, consolidateHomeBlockingLinks, pruneSharedHomeStyles, replaceSecondaryHomeSheet } from './home-route-css.mjs';
 
 test('only positive outer class/id requirements can prove absence', () => {
   const cases = [
@@ -107,4 +107,18 @@ test('secondary body preload keeps original attributes and slot, fails closed on
  assert.equal(replaceSecondaryHomeSheet(original,'aaaaaaaaaaaa','bbbbbbbbbbbb'),original.replace('href="/assets/chrome/accueil-chrome.css?v=aaaaaaaaaaaa','data-et-home-route-css="accueil-chrome.css" href="/assets/chrome/home-route-accueil-chrome.css?v=bbbbbbbbbbbb'));
  assert.equal(replaceSecondaryHomeSheet(original.replace('id="nez-css"','id="unknown"'),'aaaaaaaaaaaa','bbbbbbbbbbbb'),original.replace('id="nez-css"','id="unknown"'));
  assert.equal(replaceSecondaryHomeSheet(original+tag,'aaaaaaaaaaaa','bbbbbbbbbbbb'),original+tag);
+});
+
+
+test('consolidation accepts only the adjacent fingerprinted active pair',()=>{
+ const first='<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css" href="/assets/chrome/home-route-bundle_head_b2.css?v=aaaaaaaaaaaa">';
+ const second='<link rel="stylesheet" id="premium-chrome" data-et-home-route-css="premium-chrome.css,clarity-20261005.css" href="/assets/chrome/home-route-premium-chrome.css?v=bbbbbbbbbbbb">';
+ const groups=[{name:'home-route-bundle_head_b2.css',delivery:'link',hash:'aaaaaaaaaaaa'},{name:'home-route-premium-chrome.css',delivery:'link',hash:'bbbbbbbbbbbb'}];
+ const combined={name:'home-route-blocking.css',delivery:'link',hash:'cccccccccccc',groups:groups.map(g=>g.name)};
+ const html='<head><style>@layer base;</style>'+first+second+'<style>.x{color:red}</style></head>';
+ const expected='<head><style>@layer base;</style><link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css" href="/assets/chrome/home-route-blocking.css?v=cccccccccccc"><style>.x{color:red}</style></head>';
+ assert.equal(consolidateHomeBlockingLinks(html,groups,combined),expected);
+ for(const invalid of [html.replace(first,first+'<style>.x{color:blue}</style>'),html.replace('bbbbbbbbbbbb','dddddddddddd'),html.replace('id="premium-chrome"','id="premium-chrome" media="print"'),html.replace(second,second+first+second)])
+   assert.equal(consolidateHomeBlockingLinks(invalid,groups,combined),invalid);
+ assert.equal(consolidateHomeBlockingLinks(html,groups,{...combined,groups:[...combined.groups].reverse()}),html);
 });

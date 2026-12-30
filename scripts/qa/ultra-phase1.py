@@ -186,9 +186,9 @@ def run(browser, route, width, theme, motion, kind):
                 if route=='/ar':
                     assert css_inline['inline'] is None,css_inline
                 else:
-                    assert css_inline['groups']==['bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css','premium-chrome.css,clarity-20261005.css'],css_inline
+                    assert css_inline['groups']==['bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css'],css_inline
                     assert [s['group'] for s in css_inline['routeInline']]==['home-2026.css','immersif-2026.css'] and all(s['applied'] and s['ordered'] and len(s['hash'])==12 for s in css_inline['routeInline']),css_inline
-                    assert len(css_inline['sheets'])==2 and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
+                    assert len(css_inline['sheets'])==1 and '/assets/chrome/home-route-blocking.css?v=' in css_inline['sheets'][0] and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline
                     # The independently named layers are synchronous, with their
                     # precedence declared before the external blocking links.
                     layers=page.evaluate(r"""()=>[...document.querySelectorAll('head style[data-et-home-layer]')].map(s=>{

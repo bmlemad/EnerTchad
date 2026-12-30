@@ -23,6 +23,9 @@ export const GROUPS = [
 export const homeRouteName = group => 'home-route-' + group[0];
 const SECONDARY = 'accueil-chrome.css';
 const secondaryName = homeRouteName([SECONDARY]);
+const BLOCKING_GROUPS = GROUPS.slice(0,2).map(homeRouteName);
+export const COMBINED_HOME_CSS = 'home-route-blocking.css';
+const COMBINED_SOURCES = GROUPS.slice(0,2).flat().join(',');
 const inlineGroup = new Set(['home-route-home-2026.css','home-route-immersif-2026.css']);
 const family = /^(?:pgh(?:ero|[-])|pole-|psn-|nx(?:-|m|g|c|i)|pl(?:map|nav|c-|name|bar|slogan)|atlas-|pp-|ppl-|ppj-|ppt-|ppte-|pmore-|pp-search|et-(?:dr-|proj-|project-|product-|proof|evidence-|topic-index|contact-form|chain|route|quick-dual|hero-media|reading|facts|doc-standard|data-room|target-note|centre-|milestones)|hm-(?:fig|exits|route|pillars|five|news|btn|grid|duo|compact|two|now|step|more)|hx(?:-|i-)|im-(?:board|feature|table|statusboard|terminal|caption)|t550-|esg-|fp-|scada-|tier[13]-|ms-|b111-|diapo|cmp-|fl-|tool-|seg-topics(?:-|$)|mod-filters(?:-|$)|mod-status(?:-|$)|chantiers-nav(?:-|$)|inline-voie-link|inline-gold-badge|map-(?:info|stat|stage|grid)|im-(?:scene|glass|status-fait))/;
 const explicit = new Set('bcrumb rootland subland cmpt secc slac docl dc-zo pe-lead pe-c pe-st pet pe-n pe-cap hero-halo foot-news foot-pole foot-poles pn-intro equipes-accueil flip2 coeurs eq-list ttf-card biz-card oeco-card sb-card ec-tier ec-tiers svc-head fn-form projet-phare aller-plus-loin home-publications commercial-scope mod-service-fields prod-grid client-grid sites-grid tech-future-grid besoin-client sec-next div-grid thr-wrap gauge-c ref-grid field-row form-grid tier2-grid dist-step modref-grid tech-grid truck-grid jfoot tj-svg et-status et-web svc-top'.split(' '));
@@ -128,6 +131,12 @@ export async function compileHomeRouteCss(root) {
     await writeFile(join(root,'assets/chrome',name),css);
     info.groups.push({name,hash:digest(css),bytes:Buffer.byteLength(css),delivery:inlineGroup.has(name)?'inline':'link',sources});
   }
+  // Both adjacent active groups have already been partitioned and minified.
+  // Publish their exact concatenation in the same directory so relative URLs,
+  // rules, layers and order stay intact, with one rather than two requests.
+  const combined = (await Promise.all(BLOCKING_GROUPS.map(n=>readFile(join(root,'assets/chrome',n),'utf8')))).join('');
+  await writeFile(join(root,'assets/chrome',COMBINED_HOME_CSS),combined);
+  info.combined={name:COMBINED_HOME_CSS,hash:digest(combined),bytes:Buffer.byteLength(combined),groups:BLOCKING_GROUPS,delivery:'link'};
   // Secondary CSS already loads asynchronously in the body. Preserve the
   // delivery mechanism and the exact slot; only substitute its proven subset.
   const original=minifyCss(await readFile(join(root,'assets/chrome',SECONDARY),'utf8'));
@@ -248,6 +257,22 @@ export function clusterHomeBlockingLinks(html) {
   } else if(tail!=='<noscript></noscript>')return html;
   return html.slice(0,at)+last[0]+gap+html.slice(last.index+last[0].length);
 }
+// Consolidate only the exact adjacent active pair, after clustering. The
+// original two partition files remain available for independent verification.
+// No preload, async loading, changed layer order or comparison by coverage.
+export function consolidateHomeBlockingLinks(html,groups,combined) {
+  if(!combined||combined.name!==COMBINED_HOME_CSS||combined.delivery!=='link'||
+     combined.groups?.join(',')!==BLOCKING_GROUPS.join(',')||!(/^[a-f0-9]{12}$/.test(combined.hash)))return html;
+  const first=groups?.find(g=>g.name===BLOCKING_GROUPS[0]),last=groups?.find(g=>g.name===BLOCKING_GROUPS[1]);
+  if(!first||!last||![first,last].every(g=>g.delivery==='link'&&/^[a-f0-9]{12}$/.test(g.hash)))return html;
+  const groupsText=GROUPS.slice(0,2).map(g=>g.join(','));
+  const pair='<link rel="stylesheet" id="lum-css" data-et-home-route-css="'+groupsText[0]+'" href="/assets/chrome/'+first.name+'?v='+first.hash+'">'+
+    '<link rel="stylesheet" id="premium-chrome" data-et-home-route-css="'+groupsText[1]+'" href="/assets/chrome/'+last.name+'?v='+last.hash+'">';
+  const end=html.indexOf('</head>');
+  if(end<0||html.slice(0,end).split(pair).length!==2||html.split(pair).length!==2)return html;
+  const link='<link rel="stylesheet" id="lum-css" data-et-home-route-css="'+COMBINED_SOURCES+'" href="/assets/chrome/'+combined.name+'?v='+combined.hash+'">';
+  return html.replace(pair,link);
+}
 // Exact head style slots shared across routes. No changes to the first
 // layer declarations, relative order, IDs or styles outside this allowlist.
 const sharedSlots=new Set([
@@ -317,11 +342,14 @@ export function partitionHomeLinks(html,versions) {
   for(const e of edits.reverse())html=html.slice(0,e.start)+e.text+html.slice(e.end);
   const linkedCss=GROUPS.filter(g=>!inlineGroup.has(homeRouteName(g))).map(g=>readFileSync('out/assets/chrome/'+homeRouteName(g),'utf8'));
   const clustered=clusterHomeBlockingLinks(prioritizeHomeBlockingLinks(moveIndependentHomeLayers(html,linkedCss)));
-  const page=clustered.match(/<html\b[^>]*\blang="(fr|en)"/)?.[1];
+  if(versions[COMBINED_HOME_CSS]!==manifest.combined?.hash)return clustered;
+  const consolidated=consolidateHomeBlockingLinks(clustered,manifest.groups,manifest.combined);
+  if(consolidated===clustered)return clustered;
+  const page=consolidated.match(/<html\b[^>]*\blang="(fr|en)"/)?.[1];
   const secondary=manifest.secondary;
   if(!page||!secondary||versions[SECONDARY]!==secondary.sources[0].originalHash||versions[secondaryName]!==secondary.hash)return clustered;
-  const body=replaceSecondaryHomeSheet(clustered,versions[SECONDARY],secondary.hash);
-  if(body===clustered)return clustered;
+  const body=replaceSecondaryHomeSheet(consolidated,versions[SECONDARY],secondary.hash);
+  if(body===consolidated)return consolidated;
   const shared=pruneSharedHomeStyles(body,new Set(manifest.absent));
   manifest.shared[page]=shared.records;
   writeFileSync(HOME_ROUTE_MANIFEST,JSON.stringify(manifest,null,2)+'\n');
@@ -356,8 +384,16 @@ export async function verifyHomeRouteCss(root,versions) {
       }
     }
   }
+  const combined=info.combined, expected=(await Promise.all(BLOCKING_GROUPS.map(n=>readFile(join(root,'assets/chrome',n),'utf8')))).join('');
+  if(combined?.name!==COMBINED_HOME_CSS||combined.delivery!=='link'||combined.groups?.join(',')!==BLOCKING_GROUPS.join(',')||
+     combined.bytes!==Buffer.byteLength(expected)||combined.hash!==digest(expected)||versions[COMBINED_HOME_CSS]!==combined.hash||
+     (await readFile(join(root,'assets/chrome',COMBINED_HOME_CSS),'utf8'))!==expected)throw Error('Consolidated Home CSS integrity');
   for(const [lang,page] of [['fr','index.html'],['en','index-en.html']]) {
     const html=await readFile(join(root,page),'utf8');
+    const head=html.slice(0,html.indexOf('</head>'));
+    const links=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)].map(m=>m[0]);
+    const active='<link rel="stylesheet" id="lum-css" data-et-home-route-css="'+COMBINED_SOURCES+'" href="/assets/chrome/'+COMBINED_HOME_CSS+'?v='+combined.hash+'">';
+    if(links.length!==1||links[0]!==active||BLOCKING_GROUPS.some(n=>head.includes('/assets/chrome/'+n+'?v=')))throw Error('Consolidated Home CSS delivery '+page);
     const secondary=info.secondary,from='/assets/chrome/'+SECONDARY+'?v='+versions[SECONDARY],to='/assets/chrome/'+secondaryName+'?v='+secondary.hash;
     const expected=`<link rel="preload" as="style"${lang==='en'?' id="nez-css"':''} data-et-home-route-css="${SECONDARY}" href="${to}" onload="this.onload=null;this.rel='stylesheet'">`;
     if(html.includes(from)||html.split(expected).length!==2||html.indexOf(expected)<html.indexOf('</head>'))throw Error('Secondary delivery integrity '+page);

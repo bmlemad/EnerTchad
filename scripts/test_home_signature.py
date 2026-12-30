@@ -99,12 +99,19 @@ class SignatureTest(unittest.TestCase):
                     inline=re.findall(r'<style id="et-home-signature" data-et-home-css-inline="([a-f0-9]{12})">([\s\S]*?)</style>',text)
                     self.assertEqual(inline, [(digest, css)])
                     hrefs=[a["href"] for a in home.stylesheets]
-                    groups=['bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css','premium-chrome.css,clarity-20261005.css']
+                    groups=['bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css']
                     self.assertEqual([a.get('data-et-home-route-css') for a in home.stylesheets],groups)
-                    self.assertEqual(len(hrefs), 2)
-                    self.assertEqual(len(set(hrefs)), 2)
-                    self.assertEqual([a.get('id') for a in home.stylesheets], ['lum-css','premium-chrome'])
-                    self.assertRegex(text, r'<link rel="stylesheet" id="lum-css"[^>]+><link rel="stylesheet" id="premium-chrome"[^>]+>')
+                    self.assertEqual(len(hrefs), 1)
+                    self.assertEqual(len(set(hrefs)), 1)
+                    self.assertEqual([a.get('id') for a in home.stylesheets], ['lum-css'])
+                    self.assertRegex(text, r'<link rel="stylesheet" id="lum-css"[^>]+href="/assets/chrome/home-route-blocking\.css\?v=[a-f0-9]{12}">')
+                    a=(ROOT/'assets/chrome/home-route-bundle_head_b2.css').read_bytes()
+                    b=(ROOT/'assets/chrome/home-route-premium-chrome.css').read_bytes()
+                    combined=a+b
+                    self.assertEqual((ROOT/'assets/chrome/home-route-blocking.css').read_bytes(), combined)
+                    self.assertEqual(hrefs,[f'/assets/chrome/home-route-blocking.css?v={hashlib.sha256(combined).hexdigest()[:12]}'])
+                    self.assertNotIn('home-route-bundle_head_b2.css?v=',text)
+                    self.assertNotIn('home-route-premium-chrome.css?v=',text)
                     self.assertEqual(text.count('/*et-nav-once*/'), 1)
                     font_hints=re.findall(r'<link[^>]*rel="preload"[^>]*as="font"[^>]*>',text)
                     self.assertEqual(len(font_hints),2)
