@@ -1047,7 +1047,8 @@ test('trust — homepage claims expose status/context and evidence entry points'
   const html = await response.text();
 
   // The company status must remain explicit wherever the homepage presents targets.
-  expect(html).toMatch(/soci[ée]t[ée]\s+(?:en\s+constitution|anonyme[^<]{0,80}en\s+constitution)/i);
+  // 29 décembre 2026 (QA) : la société est constituée ; l'accueil dit « société nouvellement constituée ».
+  expect(html).toMatch(/soci[ée]t[ée]\s+(?:nouvellement\s+constitu[ée]e|en\s+constitution|anonyme[^<]{0,80}en\s+constitution)/i);
   expect(html).toMatch(/statut[^<]{0,120}limites/i); // « Statut et limites » depuis les lots 27-28 (lot 104)
 
   // Core quantitative sections must provide at least one evidence/document path.
@@ -1889,6 +1890,10 @@ test('fonts — declared webfonts use valid font-display and local source URLs',
     return rules;
   });
   for (const rule of report) {
+    // 29 décembre 2026 (QA) : une police de secours servie par local() seulement (InterRepli) n'est jamais téléchargée ;
+    // font-display n'y a aucun effet et n'est donc pas exigé.
+    const src = (rule.match(/src\s*:\s*([^;}]+)/i) || [])[1] || '';
+    if (src && !/url\(/i.test(src)) continue;
     expect(rule).toMatch(/font-display\s*:\s*(swap|optional|fallback|block)/i);
   }
   await page.close();
@@ -1925,7 +1930,8 @@ test('interaction — disabled and hidden controls do not become keyboard traps'
     });
     return {
       count: tabbables.length,
-      offscreen: tabbables.filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.right < -20 || r.left > innerWidth + 20); }).length
+      // 29 décembre 2026 (QA) : un élément placé dans un défilement horizontal (carrousel des segments) défile à la prise de focus.
+      offscreen: tabbables.filter(el => { const r = el.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0 && (r.right < -20 || r.left > innerWidth + 20))) return false; for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if ((ox === 'auto' || ox === 'scroll') && a.scrollWidth > a.clientWidth + 1) return false; } return true; }).length
     };
   });
   expect(report.count).toBeGreaterThan(5);
@@ -2299,7 +2305,9 @@ test('forms — submit controls are explicit and actionable', async ({ browser }
     const page = await browser.newPage();
     await page.goto(new URL(path, url).href, { waitUntil: 'domcontentloaded', timeout: 45000 });
     const controls = await page.locator('form button, form input[type="submit"], form input[type="button"]').evaluateAll(nodes => nodes.map(el => ({
-      disabled: el.hasAttribute('disabled'),
+      // 29 décembre 2026 (QA) : formulaire à messagerie inactive (data-et-delivery="disabled") : bouton désactivé qui l'annonce (aria-disabled),
+      // comme l'exige form-interaction-contract.spec.js.
+      disabled: el.hasAttribute('disabled') && !(el.form && el.form.getAttribute('data-et-delivery') === 'disabled' && el.getAttribute('aria-disabled') === 'true'),
       text: (el.textContent || el.getAttribute('value') || '').trim(),
       aria: el.getAttribute('aria-label'),
       type: el.getAttribute('type')

@@ -73,7 +73,7 @@ jobs:
           set -euo pipefail
           page=$(curl -L -sS "$SITE_URL/petrochimie/")
           case "$page" in
-            *'class="et-skip"'*|*'class="skip-link"'*) ;;
+            *'class="et-skip'*|*'skip-link"'*|*'skip-link '*) ;;
             *) echo "::warning::Production ne contient pas le skip-link source attendu sur /petrochimie/. Vérifier la synchronisation du deploiement de production avant d'interpréter la QA comme un défaut du dépôt." ;;
           esac
           case "$page" in
