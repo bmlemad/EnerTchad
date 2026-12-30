@@ -311,3 +311,37 @@ test('floating chrome skips absent controls and retains footer clearance CSS and
  h.set(0,2000);h.emit('resize');h.flush();assert(!h.cueClasses.has('hide'));assert(!h.railClasses.has('pied-off'));
  const rail=floatClearHarness({railPresent:true});rail.flush();assert.equal(rail.reads(),1);rail.set(0,300);rail.emit('scroll');rail.flush();assert(rail.railClasses.has('pied-off'));
 });
+
+
+function progressHarness({path='/',isHome=true,navType='navigate',hash='',position=0,topPresent=true,progPresent=true,reduced=false,order=['u_cd226c00eb4b.js','u2_75a2c4383ddf.js']}={}){
+ const handlers=new Map(),frames=[],classes=new Set(),ring={style:{}},progress={style:{}};
+ let y=position,scrollReads=0,heightReads=0,clicked,listenerCount=0;
+ const root={get scrollTop(){scrollReads++;return y},get scrollHeight(){heightReads++;return 2800}};
+ const btn={dataset:{},querySelector:()=>ring,classList:{toggle(k,on){on?classes.add(k):classes.delete(k)}},addEventListener(k,fn){listenerCount++;this[k]=fn}};
+ const document={documentElement:root,body:{classList:{contains:k=>k==='hm'&&isHome}},getElementById:id=>id==='toTop'&&topPresent?btn:id==='nezProg'&&progPresent?progress:null};
+ const performance={getEntriesByType:()=>navType?[{type:navType}]:[]};
+ const ctx={document,window:{performance},performance,location:{pathname:path,hash},innerHeight:800,get scrollY(){scrollReads++;return y},matchMedia:()=>({matches:reduced}),scrollTo:opts=>{clicked=opts},addEventListener(k,fn){const list=handlers.get(k)||[];list.push(fn);handlers.set(k,list)},requestAnimationFrame:fn=>frames.push(fn)};
+ const run=(source,name)=>{const start='/* et-'+name+':start */',end='/* et-'+name+':end */';assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);runInNewContext(source.split(start)[1].split(end)[0],ctx);};
+ for(const file of order){const source=read('assets/chrome/'+file);run(source,'top-progress');if(file.startsWith('u2_'))run(source,'scroll-progress');}
+ const emit=(k,event={})=>(handlers.get(k)||[]).forEach(fn=>fn(event));
+ return {ring,progress,classes,emit,paint(){while(frames.length)frames.shift()()},setY:v=>{y=v},reads:()=>[scrollReads,heightReads],click:()=>btn.click(),clicked:()=>clicked,listenerCount:()=>listenerCount};
+}
+test('Signature scroll ring and progress skip initial geometry; both bundles remain idempotent',()=>{
+ for(const path of ['/','/index-en','/index.html','/index-en.html']){
+  for(const order of [['u_cd226c00eb4b.js','u2_75a2c4383ddf.js'],['u2_75a2c4383ddf.js','u_cd226c00eb4b.js']]){
+   const h=progressHarness({path,order});h.emit('pageshow');h.paint();
+   assert.deepEqual(h.reads(),[0,0]);assert.equal(h.listenerCount(),1);assert(!h.classes.has('show'));
+   assert.equal(h.ring.style.strokeDashoffset,2*Math.PI*24);
+   h.setY(1000);h.emit('scroll');h.paint();assert(h.classes.has('show'));assert.equal(h.progress.style.width,'50%');assert.equal(h.ring.style.strokeDashoffset,Math.PI*24);
+   h.click();assert.equal(h.clicked().top,0);assert.equal(h.clicked().behavior,'smooth');
+   const heights=h.reads()[1];h.setY(0);h.emit('scroll');h.paint();assert(!h.classes.has('show'));assert.equal(h.progress.style.width,'0%');assert.equal(h.reads()[1],heights);
+  }
+ }
+});
+test('scroll progress preserves restored and anchor visits, legacy routes and reduced motion',()=>{
+ for(const option of [{navType:'back_forward'},{navType:'reload'},{hash:'#vision'},{navType:null},{path:'/contact',isHome:false}]){
+  const h=progressHarness({position:1000,reduced:true,...option});assert(h.classes.has('show'));assert.equal(h.progress.style.width,'50%');h.click();assert.equal(h.clicked().behavior,'auto');
+ }
+ const h=progressHarness();h.setY(1000);h.emit('pageshow',{persisted:true});h.paint();assert(h.classes.has('show'));assert.equal(h.progress.style.width,'50%');
+ const absent=progressHarness({topPresent:false,progPresent:false,position:1000});absent.emit('scroll');absent.emit('pageshow',{persisted:true});absent.paint();assert.deepEqual(absent.reads(),[0,0]);assert.equal(absent.listenerCount(),0);
+});

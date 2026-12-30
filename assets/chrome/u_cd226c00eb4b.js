@@ -373,7 +373,31 @@ else setTimeout(boot,1200);
 ;/* Ch257 : le bouton toTop etait mort sur 117 pages — le balisage y est mais seul
    u2_75a2c4383ddf.js (90 pages) l'animait. Bloc repris ici avec garde d'idempotence
    (les 90 pages saines chargent les deux scripts). */
-try{(function(){var b=document.getElementById('toTop');if(!b||b.dataset.ttInit)return;b.dataset.ttInit='1';var p=b.querySelector('.ttp'),C=2*Math.PI*24;if(p){p.style.strokeDasharray=C;p.style.strokeDashoffset=C;}var r=matchMedia('(prefers-reduced-motion:reduce)').matches,t=false;function u(){var s=scrollY||document.documentElement.scrollTop,hh=document.documentElement.scrollHeight-innerHeight,pr=hh>0?Math.min(s/hh,1):0;if(p)p.style.strokeDashoffset=C*(1-pr);b.classList.toggle('show',s>600);t=false;}addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:r?'auto':'smooth'});});u();})();}catch(_e){}
+/* et-top-progress:start */
+try{(function(){
+  var b=document.getElementById('toTop');if(!b||b.dataset.ttInit)return;
+  b.dataset.ttInit='1';
+  var p=b.querySelector('.ttp'),C=2*Math.PI*24;
+  if(p){p.style.strokeDasharray=C;p.style.strokeDashoffset=C;}
+  var r=matchMedia('(prefers-reduced-motion:reduce)').matches,t=false;
+  var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+  var nav=home&&window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  var fresh=!!(nav&&nav.type==='navigate'&&!location.hash);
+  function u(){
+    var s=scrollY||document.documentElement.scrollTop,show=s>600;
+    // The ring is hidden until the button is visible; no page-height read at the top.
+    if(p){var hh=show?document.documentElement.scrollHeight-innerHeight:0;p.style.strokeDashoffset=C*(1-(hh>0?Math.min(s/hh,1):0));}
+    b.classList.toggle('show',show);t=false;
+  }
+  function queue(){if(!t){t=true;requestAnimationFrame(u);}}
+  addEventListener('scroll',queue,{passive:true});
+  b.addEventListener('click',function(){scrollTo({top:0,behavior:r?'auto':'smooth'});});
+  // A fresh Signature visit starts with the hidden button and empty ring already set.
+  // Keep real restoration, anchor navigation and legacy routes on the measured path.
+  if(!fresh)u();
+  if(home)addEventListener('pageshow',function(e){if(!fresh||location.hash||(e&&e.persisted))queue();});
+})();}catch(_e){}
+/* et-top-progress:end */
 
 /* Ch450 : QA visuel face aux majors. Exxon et Chevron exposent une commande de
    pause visible sur tout mouvement automatique (carrousels, videos) ; chez nous
