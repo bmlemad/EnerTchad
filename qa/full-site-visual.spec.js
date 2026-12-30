@@ -70,7 +70,9 @@ async function auditViewport(page, url, label) {
     const badFixed = [];
     document.querySelectorAll('*').forEach(el => {
       const s = getComputedStyle(el);
-      if (s.position === 'fixed' && el.getBoundingClientRect().width > vw + 4) {
+      // 29 décembre 2026 (QA) : un décor fixe masqué aux lecteurs d'écran et inerte (motif de fond #uni544) n'est pas une anomalie.
+      const decor = el.getAttribute('aria-hidden') === 'true' && s.pointerEvents === 'none';
+      if (s.position === 'fixed' && !decor && el.getBoundingClientRect().width > vw + 4) {
         badFixed.push(el.tagName.toLowerCase());
       }
     });

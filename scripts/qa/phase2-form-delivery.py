@@ -58,7 +58,7 @@ with sync_playwright() as p:
                         continue
                     # Future transport behaviour tested only in this isolated loopback fixture.
                     # Every POST is mocked above, not forwarded to a receiver.
-                    form.evaluate("(el)=>{el.setAttribute('data-et-delivery','enabled');el.querySelector('button[type=submit]').disabled=false;}")
+                    form.evaluate("(el)=>{el.setAttribute('data-et-delivery','enabled');const b=el.querySelector('button[type=submit]');b.disabled=false;b.removeAttribute('aria-disabled');}")
                     form.locator('[name=name]').fill('Synthetic QA')
                     form.locator('[name=organization]').fill('QA only')
                     form.locator('[name=email]').fill('qa@example.invalid')
