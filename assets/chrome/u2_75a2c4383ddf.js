@@ -126,24 +126,34 @@ try{
       mag.addEventListener('pointerleave',function(){mag.style.transform='';});
     }
   }
+  /* et-secondary-ring:start */
   /* anneau de progression sur toTop */
-  var tt=document.getElementById('toTop');
-  if(tt&&!tt.querySelector('.ring')){
+  (function(){
+    var tt=document.getElementById('toTop');
+    if(!tt||tt.querySelector('.ring'))return;
     var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
     s.setAttribute('class','ring');s.setAttribute('viewBox','0 0 52 52');
     s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');
     s.innerHTML='<circle cx="26" cy="26" r="24"/>';
     tt.appendChild(s);
-    var c=s.querySelector('circle'),L=151,tk;
+    var c=s.querySelector('circle'),L=151,tk=false;
+    c.style.strokeDashoffset=L.toFixed(1);
+    var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+    var nav=home&&window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+    var fresh=!!(nav&&nav.type==='navigate'&&!location.hash);
     function up(){
-      var max=document.documentElement.scrollHeight-innerHeight;
-      var p=max>0?Math.min(1,scrollY/max):0;
+      var y=scrollY,max=y>0?document.documentElement.scrollHeight-innerHeight:0;
+      var p=max>0?Math.min(1,y/max):0;
       c.style.strokeDashoffset=(L*(1-p)).toFixed(1);
     }
-    addEventListener('scroll',function(){if(!tk){tk=requestAnimationFrame(function(){up();tk=null;});}},{passive:true});
-    /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */
-    requestAnimationFrame(function(){setTimeout(up,0)});
-  }
+    function queue(){if(!tk){tk=true;requestAnimationFrame(function(){up();tk=false;});}}
+    addEventListener('scroll',queue,{passive:true});
+    // The hidden ring starts empty. Reconcile actual scrolling and restored
+    // positions; no full-page layout read on a new Signature visit.
+    if(!fresh)requestAnimationFrame(function(){setTimeout(up,0)});
+    if(home)addEventListener('pageshow',function(e){if(!fresh||location.hash||(e&&e.persisted))queue();});
+  })();
+  /* et-secondary-ring:end */
 })();
 
 }catch(_e){/* section absente sur cette page */}

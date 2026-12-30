@@ -345,3 +345,36 @@ test('scroll progress preserves restored and anchor visits, legacy routes and re
  const h=progressHarness();h.setY(1000);h.emit('pageshow',{persisted:true});h.paint();assert(h.classes.has('show'));assert.equal(h.progress.style.width,'50%');
  const absent=progressHarness({topPresent:false,progPresent:false,position:1000});absent.emit('scroll');absent.emit('pageshow',{persisted:true});absent.paint();assert.deepEqual(absent.reads(),[0,0]);assert.equal(absent.listenerCount(),0);
 });
+
+function secondaryRingHarness({path='/',home=true,kind='navigate',hash='',position=0,present=true,existing=false}={}){
+ const source=read('assets/chrome/u2_75a2c4383ddf.js');
+ const start='/* et-secondary-ring:start */',end='/* et-secondary-ring:end */';
+ assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);
+ let y=position,reads=0,appended=0;const circle={style:{}},attrs={},frames=[],timers=[],handlers=new Map();
+ const svg={setAttribute(k,v){attrs[k]=v},querySelector:()=>circle};
+ const top={querySelector:()=>existing?svg:null,appendChild(){appended++;}};
+ const document={body:{classList:{contains:k=>k==='hm'&&home}},documentElement:{get scrollHeight(){reads++;return 2800}},
+   getElementById:id=>id==='toTop'&&present?top:null,createElementNS:()=>svg};
+ const performance={getEntriesByType:()=>kind?[{type:kind}]:[]};
+ const ctx={document,location:{pathname:path,hash},window:{performance},performance,innerHeight:800,get scrollY(){return y},
+   addEventListener(k,fn){handlers.set(k,fn)},requestAnimationFrame:fn=>frames.push(fn),setTimeout:fn=>timers.push(fn)};
+ runInNewContext(source.split(start)[1].split(end)[0],ctx);
+ return {circle,attrs,reads:()=>reads,appended:()=>appended,setY:v=>{y=v},emit:(k,e={})=>handlers.get(k)?.(e),
+   flush(){while(frames.length||timers.length){while(frames.length)frames.shift()();while(timers.length)timers.shift()()}}};
+}
+test('secondary top ring skips initial full-page layout, retains scroll and BFCache progress',()=>{
+ for(const path of ['/','/index-en','/index.html','/index-en.html']){
+   const h=secondaryRingHarness({path});assert.equal(h.appended(),1);assert.equal(h.attrs['aria-hidden'],'true');assert.equal(h.attrs.focusable,'false');
+   h.emit('pageshow');h.flush();assert.equal(h.reads(),0);assert.equal(h.circle.style.strokeDashoffset,'151.0');
+   h.setY(1000);h.emit('scroll');h.emit('scroll');h.flush();assert.equal(h.reads(),1);assert.equal(h.circle.style.strokeDashoffset,'75.5');
+   h.setY(0);h.emit('scroll');h.flush();assert.equal(h.reads(),1);assert.equal(h.circle.style.strokeDashoffset,'151.0');
+   h.setY(1500);h.emit('pageshow',{persisted:true});h.flush();assert.equal(h.circle.style.strokeDashoffset,'37.8');
+ }
+});
+test('secondary top ring preserves legacy, fragment and restoration paths and avoids duplicate controls',()=>{
+ for(const option of [{kind:'back_forward'},{kind:'reload'},{hash:'#vision'},{kind:null},{path:'/contact',home:false}]){
+   const h=secondaryRingHarness({position:1000,...option});h.flush();assert.equal(h.circle.style.strokeDashoffset,'75.5',JSON.stringify(option));assert.equal(h.reads(),1);
+ }
+ const legacyTop=secondaryRingHarness({path:'/contact',home:false});legacyTop.flush();assert.equal(legacyTop.reads(),0);
+ for(const option of [{present:false},{existing:true}]){const h=secondaryRingHarness(option);h.emit('scroll');h.flush();assert.equal(h.reads(),0);assert.equal(h.appended(),0);}
+});
