@@ -104,21 +104,62 @@ try{(function(){
    et de 132px en grand ecran. Le panneau de menu mobile et le mega-menu, qui
    se dimensionnent par calc(100dvh - var(--nav-h)), depassaient donc le bas de
    la fenetre de 21 a 60px. On observe la barre plutot que la fenetre. */
+/* et-nav-height-observer:start */
 try{(function(){
   var n=document.getElementById('nav');
   if(!n)return;
-  function pose(){
-    var h=Math.round(n.getBoundingClientRect().height);
-    var re=document.documentElement,now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();
-    /* Rien si la valeur est deja la bonne (valeur de depart posee en CSS) : ecrire sur la racine fait recalculer toute la page. */
-    if(h>0&&now!==h+'px')re.style.setProperty('--nav-h',h+'px');
+  var re=document.documentElement;
+  function applyHeight(h){
+    if(!Number.isFinite(h)||h<=0)return;
+    var val=h+'px',now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();
+    /* Use the CSS default when already correct; do not invalidate the document. */
+    if(now!==val)re.style.setProperty('--nav-h',val);
   }
-  /* 25 déc. 2026 : l'observateur de taille livre une première mesure juste après la mise en page ; l'appel immédiat forçait un recalcul de plus. */
-  if(window.ResizeObserver)new ResizeObserver(pose).observe(n);
-  else{pose();window.addEventListener('resize',pose);}
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pose);
-  window.addEventListener('load',pose);
+  function pose(){applyHeight(Math.round(n.getBoundingClientRect().height));}
+  function legacy(){
+    var observed=false;
+    if(window.ResizeObserver){try{new ResizeObserver(pose).observe(n);observed=true;}catch(e){}}
+    if(!observed){pose();window.addEventListener('resize',pose);}
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pose);
+    window.addEventListener('load',pose);
+  }
+  /* Only exported horizontal FR/EN Signature homes: the observer is the
+     single owner of --nav-h. Every real change (fonts, breakpoints, zoom)
+     produces a border-box measurement without reading document geometry. */
+  var main=document.getElementById('main-content'),signature=main&&main.getAttribute('data-et-signature')==='2027'&&/^(fr|en)$/.test(re.lang);
+  if(signature&&window.ResizeObserver){
+    var observer,pending=false,height=0,last=-1,active=true;
+    function fallback(){
+      active=false;n.__etSignatureHeightObserver=false;
+      if(observer)observer.disconnect();
+      legacy();
+      requestAnimationFrame(function(){setTimeout(pose,0)});
+    }
+    try{
+      observer=new ResizeObserver(function(entries){
+        if(!active)return;
+        for(var i=0;i<entries.length;i++){
+          var e=entries[i];if(e.target!==n)continue;
+          var size=e.borderBoxSize&&(e.borderBoxSize[0]||e.borderBoxSize);
+          if(!size||!Number.isFinite(size.blockSize)){fallback();return;}
+          height=Math.round(size.blockSize);
+          if(!pending&&height>0&&height!==last){
+            pending=true;requestAnimationFrame(function(){
+              pending=false;if(!active||height<=0||height===last)return;
+              last=height;applyHeight(height);
+            });
+          }
+        }
+      });
+      observer.observe(n,{box:'border-box'});
+      n.__etSignatureHeightObserver=true;
+      return;
+    }catch(e){if(observer)observer.disconnect();n.__etSignatureHeightObserver=false;}
+  }
+  /* Existing behaviour for all other pages and unsupported browsers. */
+  legacy();
 })()}catch(e){}
+/* et-nav-height-observer:end */
 
 
 /* ---------------------------------------------------------------------------

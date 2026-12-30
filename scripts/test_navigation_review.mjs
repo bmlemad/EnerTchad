@@ -238,3 +238,46 @@ test('Signature consent geometry fails closed to the original fit when border-bo
  h.flush();assert.equal(h.reads(),2);assert.equal(h.values.get('--et-consent-h'),'132px');
  h.resize(900);assert.equal(h.reads(),3);assert.equal(h.values.get('--et-consent-h'),'64px');
 });
+
+// Exercise the actual shipped navigation height writers together. The
+// modern Signature observer owns --nav-h only after successful installation.
+function navHeightHarness({signature=true,lang='fr',supported=true,rejectBorderBox=false,cssHeight='64px'}={}){
+ const legacy=read('assets/chrome/c_ac04328f0f47.js').split('/* et-nav-height-legacy:start */')[1].split('/* et-nav-height-legacy:end */')[0];
+ const modern=read('assets/chrome/u_cd226c00eb4b.js').split('/* et-nav-height-observer:start */')[1].split('/* et-nav-height-observer:end */')[0];
+ let reads=0,styleReads=0,writes=0,actual=64,inline='',fontReady,disconnected=0;
+ const frames=[],timers=[],callbacks=[],observed=[],listeners=new Map();
+ const navEl={get offsetHeight(){reads++;return actual},getBoundingClientRect(){reads++;return {height:actual}}};
+ const root={lang,style:{getPropertyValue(){return inline},setProperty(name,val){assert.equal(name,'--nav-h');inline=val;writes++}}};
+ const Observer=supported?class{
+  constructor(callback){this.callback=callback;callbacks.push(callback)}
+  observe(target,opts){if(rejectBorderBox&&opts?.box==='border-box')throw Error('unsupported');observed.push({target,box:opts?.box})}
+  disconnect(){disconnected++}
+ }:undefined;
+ const document={documentElement:root,getElementById(id){return id==='nav'?navEl:id==='main-content'?{getAttribute:key=>key==='data-et-signature'&&signature?'2027':null}:null},fonts:{ready:{then(fn){fontReady=fn}}}};
+ const window={ResizeObserver:Observer,addEventListener(name,fn){const l=listeners.get(name)||[];l.push(fn);listeners.set(name,l)}};
+ const context={window,document,navEl,ResizeObserver:Observer,getComputedStyle(){styleReads++;return {getPropertyValue(){return cssHeight}}},requestAnimationFrame:fn=>frames.push(fn),setTimeout:fn=>timers.push(fn)};
+ runInNewContext(legacy+'\n'+modern,context);
+ return {navEl,observed,callbacks,feed:(height,object=false)=>callbacks[0]([{target:navEl,borderBoxSize:object?{blockSize:height}:[{blockSize:height}]}]),
+  invalid:()=>callbacks[0]([{target:navEl}]),setHeight:v=>{actual=v},measure:()=>context.setNavH(),emit:name=>(listeners.get(name)||[]).forEach(fn=>fn()),font:()=>fontReady?.(),
+  flush:()=>{while(frames.length)frames.shift()();while(timers.length)timers.shift()()},reads:()=>reads,styleReads:()=>styleReads,writes:()=>writes,value:()=>inline,disconnected:()=>disconnected};
+}
+test('FR/EN Signature uses one observed nav border-box size, without repeated geometry reads',()=>{
+ for(const lang of ['fr','en']){
+  const h=navHeightHarness({lang});assert(h.navEl.__etSignatureHeightObserver);assert.equal(h.observed.length,1);assert.equal(h.observed[0].box,'border-box');
+  h.measure();h.emit('load');h.font();assert.equal(h.reads(),0);
+  h.feed(64);h.flush();assert.equal(h.reads(),0);assert.equal(h.writes(),0);assert.equal(h.styleReads(),1);
+  h.feed(70);h.feed(71.6,true);h.flush();assert.equal(h.value(),'72px');assert.equal(h.writes(),1);
+  h.feed(71.6);h.flush();assert.equal(h.writes(),1);assert.equal(h.reads(),0);
+  h.feed(146);h.flush();assert.equal(h.value(),'146px');assert.equal(h.writes(),2);
+  h.feed(0);h.flush();assert.equal(h.value(),'146px');
+ }
+});
+test('navigation height keeps legacy measurement outside Signature and if ResizeObserver is unavailable or incompatible',()=>{
+ for(const opts of [{signature:false},{lang:'ar'},{supported:false},{rejectBorderBox:true}]){
+  const h=navHeightHarness(opts);assert(!h.navEl.__etSignatureHeightObserver);
+  h.setHeight(93);h.emit('load');assert.equal(h.value(),'93px');assert(h.reads()>0);
+ }
+ const h=navHeightHarness();h.feed(72);h.setHeight(93);h.invalid();assert(!h.navEl.__etSignatureHeightObserver);assert.equal(h.disconnected(),1);
+ h.flush();assert.equal(h.value(),'93px');assert(h.reads()>0);
+ h.setHeight(100);h.measure();assert.equal(h.value(),'100px');
+});
