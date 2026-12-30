@@ -159,15 +159,16 @@ test('sub-site footers link to the knowledge centre', () => {
 // mobile-bar behaviour continue to function. Non-home keeps the old path.
 function scrollHarness({path='/',isHome=true,position=0,navType='navigate',hash=''}={}){
  const source=read('assets/chrome/nav_a.js'),handlers=new Map(),frames=[],timers=[];
- const header=new Set(),bar=new Set();let y=position,reads=0;
+ const header=new Set(),bar=new Set();let y=position,reads=0,expanded=false,menuObserver;
  const node=classes=>({classList:{toggle(k,on){on?classes.add(k):classes.delete(k)}},addEventListener(){}});
- const nav=node(header),nez=node(bar),toggle={getAttribute(){return 'false'}};
+ const nav=node(header),nez=node(bar),toggle={getAttribute(){return String(expanded)}};
+ const MutationObserver=class{constructor(fn){menuObserver=fn}observe(){}};
  const document={body:{classList:{contains(k){return k==='hm'&&isHome}}},getElementById(id){return {nav,nezBar:nez,navTog:toggle}[id]},
   querySelector(sel){return sel==='footer'?{getBoundingClientRect(){return {top:10000-y}}}:null}};
  const listen=(type,fn)=>{const items=handlers.get(type)||[];items.push(fn);handlers.set(type,items)};
  const performance={getEntriesByType(){return navType?[{type:navType}]:[]}};
- const window={performance,addEventListener:listen,innerHeight:844,get scrollY(){reads++;return y},get pageYOffset(){reads++;return y}};
- const ctx={window,document,location:{pathname:path,hash},performance,addEventListener:listen,
+ const window={performance,MutationObserver,addEventListener:listen,innerHeight:844,get scrollY(){reads++;return y},get pageYOffset(){reads++;return y}};
+ const ctx={window,document,location:{pathname:path,hash},performance,MutationObserver,addEventListener:listen,
   requestAnimationFrame(fn){frames.push(fn)},setTimeout(fn){timers.push(fn)}};
  for(const name of ['top','bottom']){
   const start='/* et-home-scroll-'+name+':start */',end='/* et-home-scroll-'+name+':end */';
@@ -176,7 +177,7 @@ function scrollHarness({path='/',isHome=true,position=0,navType='navigate',hash=
  }
  const emit=(type,event={})=>(handlers.get(type)||[]).forEach(fn=>fn(event));
  const paint=()=>{while(frames.length)frames.shift()();while(timers.length)timers.shift()()};
- return {header,bar,emit,paint,setY:v=>{y=v},reads:()=>reads};
+ return {header,bar,emit,paint,setY:v=>{y=v},reads:()=>reads,menu:v=>{expanded=v;menuObserver()}};
 }
 test('Signature FR/EN startup avoids synchronous scroll geometry and preserves scroll affordances',()=>{
  for(const path of ['/','/index-en','/index.html','/index-en.html']){
@@ -280,4 +281,33 @@ test('navigation height keeps legacy measurement outside Signature and if Resize
  const h=navHeightHarness();h.feed(72);h.setHeight(93);h.invalid();assert(!h.navEl.__etSignatureHeightObserver);assert.equal(h.disconnected(),1);
  h.flush();assert.equal(h.value(),'93px');assert(h.reads()>0);
  h.setHeight(100);h.measure();assert.equal(h.value(),'100px');
+});
+
+test('duplicate closed mobile menu attributes on Signature do not read scroll geometry',()=>{
+ const h=scrollHarness();
+ h.menu(false);h.menu(false);h.paint();assert.equal(h.reads(),0);
+ h.setY(600);h.menu(true);assert(h.bar.has('nez-cache'));assert(h.reads()>0);
+ h.menu(false);assert(!h.bar.has('nez-cache'));
+ const reads=h.reads();h.menu(false);assert.equal(h.reads(),reads);
+});
+function floatClearHarness({cuePresent=false,railPresent=false}={}){
+ const source=read('assets/chrome/u_cd226c00eb4b.js'),start='/* et-float-clear:start */',end='/* et-float-clear:end */';
+ assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);
+ let reads=0,y=0,foot=2000,height=2400,scrolled,styleAdded=0;
+ const handlers=new Map(),frames=[],timers=[],cueClasses=new Set(),railClasses=new Set(),attrs=new Map(),cueEvents=new Map();
+ const node=classes=>({classList:{toggle(k,on){on?classes.add(k):classes.delete(k)}}});
+ const cue={...node(cueClasses),getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>attrs.set(k,v),addEventListener:(k,fn)=>cueEvents.set(k,fn)};
+ const rail=node(railClasses),root={get scrollHeight(){reads++;return height},get scrollTop(){reads++;return y}};
+ const document={head:{appendChild(){styleAdded++}},documentElement:root,readyState:'complete',createElement(){return {}},getElementById(id){return id==='scrollcue'&&cuePresent?cue:id==='secrail'&&railPresent?rail:null},querySelector(sel){return sel==='footer'?{getBoundingClientRect(){reads++;return {top:foot}}}:null}};
+ const window={innerHeight:800,get scrollY(){reads++;return y},scrollBy(v){scrolled=v}};
+ runInNewContext(source.split(start)[1].split(end)[0],{document,window,matchMedia:()=>({matches:false}),addEventListener:(k,fn)=>handlers.set(k,fn),requestAnimationFrame:fn=>frames.push(fn),setTimeout:fn=>timers.push(fn)});
+ const flush=()=>{while(frames.length||timers.length){while(frames.length)frames.shift()();while(timers.length)timers.shift()()}};
+ return {cue,cueClasses,railClasses,attrs,flush,reads:()=>reads,styleAdded:()=>styleAdded,scrolled:()=>scrolled,click:()=>cueEvents.get('click')(),emit:k=>handlers.get(k)(),set:(pos,f)=>{y=pos;foot=f}};
+}
+test('floating chrome skips absent controls and retains footer clearance CSS and real controls',()=>{
+ const empty=floatClearHarness();empty.flush();empty.emit('load');empty.emit('scroll');empty.flush();assert.equal(empty.reads(),0);assert.equal(empty.styleAdded(),1);
+ const h=floatClearHarness({cuePresent:true,railPresent:true});h.flush();assert(!h.cueClasses.has('hide'));assert.equal(h.cue.tabIndex,0);h.click();assert.equal(h.scrolled().top,680);
+ h.set(1600,300);h.emit('scroll');h.flush();assert(h.cueClasses.has('hide'));assert(h.railClasses.has('pied-off'));assert.equal(h.cue.tabIndex,-1);assert.equal(h.attrs.get('aria-hidden'),'true');
+ h.set(0,2000);h.emit('resize');h.flush();assert(!h.cueClasses.has('hide'));assert(!h.railClasses.has('pied-off'));
+ const rail=floatClearHarness({railPresent:true});rail.flush();assert.equal(rail.reads(),1);rail.set(0,300);rail.emit('scroll');rail.flush();assert(rail.railClasses.has('pied-off'));
 });

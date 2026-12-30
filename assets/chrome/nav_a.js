@@ -446,7 +446,14 @@ try{(function(){
     if(tick)return;tick=true;
     requestAnimationFrame(function(){tick=false;refresh();});
   },{passive:true});
-  if(tog&&window.MutationObserver)new MutationObserver(function(){set(open());last=window.scrollY||0;}).observe(tog,{attributes:true,attributeFilter:['aria-expanded']});
+  var menuOpen=open();
+  if(tog&&window.MutationObserver)new MutationObserver(function(){
+    var current=open();
+    /* Multiple startup scripts may write aria-expanded=false again. On
+       Signature it is not a menu transition and needs no geometry read. */
+    if(home&&!current&&!menuOpen)return;
+    menuOpen=current;last=window.scrollY||0;set(current);
+  }).observe(tog,{attributes:true,attributeFilter:['aria-expanded']});
   bar.addEventListener('focusin',function(){set(false);});
   window.addEventListener('resize',refresh);
   /* Fresh home visits need no initial geometry; restored/fragment visits

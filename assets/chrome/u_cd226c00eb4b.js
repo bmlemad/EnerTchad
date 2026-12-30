@@ -181,6 +181,7 @@ try{(function(){
    4. #plightBtn recouvrait « FAQ ». Le degagement du pied existait deja sous
       520px (etFootClear) ; il manquait au-dessus.
    --------------------------------------------------------------------------- */
+/* et-float-clear:start */
 ;(function(){try{
   var s=document.createElement('style');s.id='etFloatClear';
   s.textContent=
@@ -196,23 +197,25 @@ try{(function(){
   var tick=false;
   function upd(){
     tick=false;
+    var cue=document.getElementById('scrollcue');
+    var rail=document.getElementById('secrail')||document.getElementById('aurail');
+    /* No floating controls on Signature homes: do not force a document
+       layout to compute geometry that would never be used. */
+    if(!cue&&!rail)return;
     var d=document.documentElement;
-    var y=window.scrollY||d.scrollTop||0;
     var vh=window.innerHeight||d.clientHeight;
-    var reste=d.scrollHeight-y-vh;          // ce qu'il reste a derouler
     var f=document.querySelector('footer');
     var pied=f?f.getBoundingClientRect().top:1e9;
-
-    var cue=document.getElementById('scrollcue');
     if(cue){
+      var y=window.scrollY||d.scrollTop||0,h=d.scrollHeight;
+      var reste=h-y-vh;          // ce qu'il reste a derouler
       // on masque des qu'il n'y a plus rien dessous, des que le pied est
       // entame, ou si la page n'est pas defilante du tout.
-      var off=(reste<=120)||(pied<vh-40)||((d.scrollHeight-vh)<80);
+      var off=(reste<=120)||(pied<vh-40)||((h-vh)<80);
       cue.classList.toggle('hide',off);
       cue.setAttribute('aria-hidden',off?'true':'false');
       cue.tabIndex=off?-1:0;
     }
-    var rail=document.getElementById('secrail')||document.getElementById('aurail');
     if(rail)rail.classList.toggle('pied-off',pied<vh*0.62);
   }
   function onS(){if(!tick){tick=true;requestAnimationFrame(upd);}}
@@ -240,6 +243,7 @@ try{(function(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);
   else go();
 }catch(e){}})();
+/* et-float-clear:end */
 
 /* Ch169 : compteurs KPI — les chiffres se comptent a l'apparition. */
 try{(function etcCount(){
