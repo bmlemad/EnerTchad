@@ -3,7 +3,7 @@
 html.et-plight main ::placeholder,html.et-plight form ::placeholder,html.et-jlight main ::placeholder,html.et-jlight form ::placeholder{color:rgba(42,54,72,.75)!important}
 
 /* Ch219 : cibles tactiles des curseurs (WCAG 2.5.8 : 24px min) */
-@media(pointer:coarse){input[type=range]:not(#_),.lum-range{min-height:28px}}
+@media(pointer:coarse){input[type=range],.lum-range{min-height:28px}}
 
 /* Ch322 : les curseurs (input[type=range]) etaient pris dans deux regles ecrites
    pour les champs de texte.
@@ -17,7 +17,7 @@ html.et-plight main ::placeholder,html.et-plight form ::placeholder,html.et-jlig
        (WCAG 2.4.7). Mesure : 15/255 d'ecart au maximum entre focalise et non
        focalise, sur un halo creme. */
 input[type=range]:not(#_):not(#__){min-height:28px;padding-block:10px;background-clip:content-box}
-input[type=range]:not(#_):not(#__):focus-visible{
+input[type=range]:focus-visible{
   outline:2px solid var(--etfv,var(--et-gold-brand,#E8C36A))!important;
   outline-offset:3px!important;
   box-shadow:none!important}
@@ -64,14 +64,14 @@ input[type=range]:not(#_):not(#__):focus-visible{
   .brand-tx small:not(#_):not(#__){font-size:var(--et-fs-12,.75rem)!important;letter-spacing:.06em!important}
 }
 @media(max-width:720px){
-  body:where([data-eh~=eh8]):not(.ehz) #plightBtn:not(#_):not(#__){bottom:150px}
+  body:where([data-eh~=eh8]):not(.ehz) #plightBtn{bottom:150px}
 }
 
 /* Ch323 — 7. Le courriel et le telephone du pied de page sont les deux liens
    qu'on touche le plus depuis un telephone : ils mesuraient 18 px de haut,
    marge interne comprise. On les porte a 44 px. */
 @media(max-width:760px){
-  footer .foot-col a[href^="mailto:"]:not(#_),footer .foot-col a[href^="tel:"]:not(#_){
+  footer .foot-col a[href^="mailto:"],footer .foot-col a[href^="tel:"]{
     display:flex!important;align-items:center;min-height:44px;padding:8px 0!important}
 }
 
@@ -80,10 +80,10 @@ input[type=range]:not(#_):not(#__):focus-visible{
    disparaissait vers 4,3 s en tirant tout le contenu vers le haut. Saut de
    mise en page mesure a 0,22-0,23 sur telephone bride. Le voile est un
    element de couverture : sa place est hors flux, partout. */
-#preloader:not(#_):not(#__){position:fixed;inset:0;z-index:9999;pointer-events:none}
+#preloader{position:fixed;inset:0;z-index:9999;pointer-events:none}
 /* et le voile doit s'effacer des que le script le marque « done » : sans cette
    regle il restait opaque une seconde et demie par-dessus la page. */
-#preloader.done:not(#_):not(#__){opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
+#preloader.done{opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s}
 
 /* Ch332 : les pastilles de pole du pied de page tiraient leur teinte des
    variables de theme de chaque page — quatre familles de feuilles, quatre
@@ -106,10 +106,10 @@ footer .foot-pole[href^="/enerconseils"],footer .foot-pole[href^="/pole-enercons
    restaient rouges en theme sombre mais viraient au bleu nuit en theme clair —
    la repeinture de theme passait dessus. Un message d'erreur doit rester un
    message d'erreur : rouge sombre lisible sur fond creme (6,3:1). */
-html.et-plight .ct-err:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):not(#e6),
-html.et-jlight .ct-err:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):not(#e6){color:#B42318!important}
+html.et-plight .ct-err,
+html.et-jlight .ct-err{color:#B42318!important}
 
 /* Ch349 : a l'impression, le chrome d'ecran a position fixe (bandeau cookies,
    rail de traversee, retour accueil, bascule de theme) se repetait sur chaque
    page imprimee. */
-@media print{#ckn:not(#e1):not(#e2):not(#e3),#aurail:not(#e1):not(#e2):not(#e3),#homeFab:not(#e1):not(#e2):not(#e3),#plightBtn:not(#e1):not(#e2):not(#e3),#jlightBtn:not(#e1):not(#e2):not(#e3),#toTop:not(#e1):not(#e2):not(#e3),#toTop-fix:not(#e1):not(#e2):not(#e3){display:none!important}}
+@media print{#ckn,#aurail,#homeFab,#plightBtn,#jlightBtn,#toTop,#toTop-fix{display:none!important}}

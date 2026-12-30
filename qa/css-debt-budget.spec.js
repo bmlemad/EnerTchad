@@ -138,6 +138,9 @@ const budgets = [
   // remplacent les alias --pn-* et --al-ink ; leur définition entre dans le CSS critique des pages qui les emploient. /atlas/ et
   // /boutique/ n'en avaient pas encore la copie : +177 et +190 octets en ligne ; !important, :not(#…) et chaînes inchangés.
   // Plafonds relevés d'autant, sans marge.
+  // 30 décembre 2026 (poids de la cascade, étape 4, choix du DG) : 333 chaînes :not(#…) qu'aucun concurrent ne peut reprendre
+  // retirées de 33 feuilles (veto sur 340 pages × 3 contextes, scripts/css/cascade/work4) : 1 900 à 4 000 sélecteurs :not(#…)
+  // de moins par page (mesure avant / après sur les 11 pages). Plafonds :not(#…) abaissés à la mesure (CSS_BUDGET_REPORT=1), sans marge ; !important inchangés.
   // 27 décembre 2026, soir (ombres proches des niveaux ramenées aux jetons, aperçu validé par le DG) : deux règles en fin de
   // couche et-verre (verre écrit en tête de chaque page) : +2 !important et +192 octets en ligne sur les 11 pages ;
   // :not(#…) et chaînes inchangés. Plafonds relevés d'autant.
@@ -177,8 +180,8 @@ const budgets = [
   // sur le gabarit pôle). Plafonds décalés de ces écarts mesurés sur chaque ligne (accueils sur la mesure, sans marge).
   // 24 décembre 2026, soir (revue du design, lot 1) : mention « Illustration de synthèse » en légende discrète (lib/image-qa.js,
   // 2 !important et 13 octets de moins par page) ; plafonds des accueils réalignés sur la mesure, sans marge.
-  ['/', 2871, 9676, 161959, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
-  ['/index-en', 2871, 9678, 162199, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
+  ['/', 2871, 6497, 161959, 44], // lot 106-A : accueil refondu ; mesure du 24 décembre 2026
+  ['/index-en', 2871, 6497, 162199, 44], // lot 106-B : accueil EN refondu ; mesure du 24 décembre 2026
   // Lot 113 (10 novembre 2026, décision du DG) : direction immersive, phase B ; scène « conviction » des pôles posée au build par
   // lib/immersif-poles.js : +7 !important (verre, texte clair, hauteur de la photo ; couche et-verre) et +1 943 octets de CSS en ligne.
   // Lot 145 (17 novembre 2026, décision du DG après mesure, registre 1442) : les 9 pages ci-dessous dépassaient depuis les lots décidés
@@ -212,23 +215,23 @@ const budgets = [
   // Plus longues chaînes inchangées (30). Plafonds posés aux valeurs mesurées ; à abaisser quand la cascade sera consolidée.
   // /amont/, octets écrits dans la page : +3 213 octets nets mesurés le 2 décembre ; le bloc #pp-compact-css (#374, #377) en pèse 7 488.
   // Même jour : chaîne de #pp-compact-css ramenée de 30 à 23 (rendu identique, voir lib/pole-compact.js) : -126 sur /amont/.
-  ['/amont/', 3440, 21147, 177361, 40],
-  ['/petrochimie/raffinage', 3685, 22434, 248418, 40],
-  ['/carrieres', 3698, 22500, 258253, 40],
+  ['/amont/', 3440, 17884, 177361, 40],
+  ['/petrochimie/raffinage', 3685, 19704, 248418, 40],
+  ['/carrieres', 3698, 19770, 258253, 40],
   // PR #139 added the 480-byte after-enquiry block before this design change.
-  ['/contact', 3417, 21867, 204800, 40],
-  ['/carnets', 3255, 19487, 189621, 40],
-  ['/journal-criblage-eor', 2411, 10466, 179569, 40],
+  ['/contact', 3417, 18415, 204800, 40],
+  ['/carnets', 3255, 16388, 189621, 40],
+  ['/journal-criblage-eor', 2411, 8024, 179569, 40],
   // 25 décembre 2026, nuit (ex-PR #769, choix du DG) : 14 règles de l'accueil de l'Atlas (chiffres du secteur, profils) copiées
   // dans sa CSS critique (scripts/critical/atlas.json) ; sans elles, la grille des chiffres se formait à l'arrivée de la feuille
   // et le haut de page sautait (0,149 à 0,228 avec feuilles retardées de 0,9 s). +1 338 octets en ligne, sans !important ni :not(#…).
-  ['/atlas/', 3271, 19462, 218972, 46],
-  ['/boutique/', 3086, 18716, 166616, 40],
+  ['/atlas/', 3271, 17151, 218972, 46],
+  ['/boutique/', 3086, 16348, 166616, 40],
   // Lot 108 (9 novembre 2026, décision du DG) : menu mobile arabe, en-tête mobile de 160 à 64 px ; le premier écran montre
   // plus de contenu, la CSS critique écrite dans la page reprend donc plus de règles existantes (+15 !important, +486 :not(#…), +8 003 octets).
   // Dérive antérieure mesurée sur la base f76b860 : 92 559 octets en ligne (soit +16, allocation design comprise).
   // Cette page ne charge pas home-2026.css ; la correction des accueils ne modifie pas cette mesure.
-  ['/ar-societe', 2729, 22080, 127088, 40],
+  ['/ar-societe', 2729, 18077, 127088, 40],
 ];
 
 const notIdPattern = /:not\(#[\w-]+\)/g;

@@ -882,6 +882,19 @@ Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79
 `s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
 `x_a68928222982.css`.
 
+## Poids de la cascade, étape 4 (30 décembre 2026, choix du DG : « Poids de la cascade »)
+
+- Les chaînes `:not(#…)` (`:not(#_):not(#__)`, `:not(#q0)…:not(#q16)`…) ne servent qu'à gonfler la spécificité d'une règle pour qu'elle l'emporte sur une autre. Une chaîne n'est retirée que si, sur chacune des 340 pages, en clair et en sombre à 1 440 px et en clair à 412 px, aucune autre règle ne reprendrait la main après retrait : media queries et états transitoires (survol, focus, classes posées par script) comptés comme présents, propriétés logiques et physiques traitées ensemble, propriétés animées exclues. Même outillage que les étapes 1 à 3 (`scripts/css/cascade/`).
+- Résultat : 333 des 1 412 règles qui portaient encore une chaîne la perdent, dans 33 feuilles et leurs copies de CSS critique (12 779 copies mises à jour, 253 laissées intactes parce qu'ambiguës). 4 931 `:not(#…)` de moins dans les feuilles (25 629 → 20 698), 48 Ko de moins ; 1 900 à 4 000 de moins par page. Les 1 079 autres chaînes décident réellement d'un style et restent. Aucun `!important` touché (5 468 avant et après).
+- Vérification : styles calculés de chaque élément et pseudo-élément comparés avant et après sur 76 pages : les 12 pages de l'échantillon dans leurs 13 états (largeurs, thèmes, menu ouvert, survol et focus forcés, volet mobile, défilé), plus des pages choisies pour que chaque feuille modifiée soit vérifiée sur au moins trois pages qui la chargent, ou sur toutes quand elle en compte moins (`home-corporate-2026.css` n'est chargée par aucune page). 277 chargements identiques sur 284 ; les 7 écarts, rejoués un par un sans autre processus, disparaissent tous sauf un : les étiquettes de la maquette de Rig-Rig, placées image par image, qui varient de la même façon quand on compare l'ancienne version à elle-même. Les écarts de couleur relevés pendant les transitions (animations figées) ont été recontrôlés animations actives : styles finaux identiques.
+- Fichiers supprimés au lot « Code mort » : le publieur SFTP ne retire jamais un fichier du serveur. `scripts/ovh/package.py` déclare donc `strategic-premium.css` et `home-inline-premium.css` « supprimés définitivement » (410) dans le `.htaccess` (règle testée sur Apache 2.4).
+
+## Code mort retiré (30 décembre 2026, choix du DG : « Code mort »)
+
+- `strategic-premium.css` (22 Ko) et `home-inline-premium.css` (60 Ko) étaient publiées mais chargées par aucune page (les pages React stratégiques et l'ancien accueil premium ne sont plus servis) : supprimées, avec la source et le générateur de la seconde (`scripts/home-premium.src.css`, `scripts/premium_home_css.py`).
+- 59 règles de `coherence-20261013.css` (6,9 Ko, chargée par 343 pages) et une de `clarity-20261005.css` visaient `.sp`, `.sp-top`, `.sp-dark` ou `main.php`, classes qu'aucune page ne porte (le seul script qui pose `sp-dark` exige `body.sp`, absent partout) : retirées des feuilles et de 27 jeux de CSS critique, avec 5 blocs `@media` devenus vides. Les alias `--et-strat-*` et `--et-accueil-premium-*` disparaissent avec elles.
+- Vérification : chacun des 162 sélecteurs retirés ne trouve aucun élément sur les 324 pages, en thème clair à 390 px et sombre à 1 440 px.
+
 ## Préfixes de modules (28 décembre 2026, choix du DG : « Préfixes de modules »)
 
 Les variables propres à un module portent désormais le préfixe de la marque suivi du nom du module, au lieu de deux lettres :

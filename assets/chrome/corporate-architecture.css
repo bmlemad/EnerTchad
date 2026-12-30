@@ -15,8 +15,8 @@ footer .foot-resources a{display:inline-flex;align-items:center;min-height:44px;
 footer .foot-resources a:hover,footer .foot-resources a:focus-visible{color:var(--gold-l)}
 /* Pied de page sombre (footer.pft) : la rangée reprend les teintes du pied, dans les deux thèmes (les règles du thème clair imposent sinon une encre sombre). */
 html footer.pft .foot-resources{border-top-color:var(--pf-line,rgba(255,255,255,.14))}
-html footer.pft .foot-resources .foot-resources-t:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):not(#e6),html footer.pft .foot-resources a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):not(#e6){color:var(--pf-ink2,#A7B1C2)!important}
-html footer.pft .foot-resources a:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):not(#e6):is(:hover,:focus-visible){color:var(--pf-ink,#F3F1EC)!important}
+html footer.pft .foot-resources .foot-resources-t,html footer.pft .foot-resources a{color:var(--pf-ink2,#A7B1C2)!important}
+html footer.pft .foot-resources a:is(:hover,:focus-visible){color:var(--pf-ink,#F3F1EC)!important}
 /* 17 novembre 2026 : pied de page a deux colonnes (la colonne qui repetait le menu est retiree) ; le bloc de marque occupe la place liberee */
 @media(min-width:561px){footer.pft[data-et-footer-columns="2"] .foot-grid>:first-child{grid-column:span 2}}
 /* 17 novembre 2026 : dans le bloc de marque du pied de page, l'e-mail, le telephone et l'adresse sont chacun sur leur ligne (ils partageaient une ligne a l'ordinateur) */

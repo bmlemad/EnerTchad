@@ -665,7 +665,7 @@ nav.toc,#inv-toc,.corp-nav,.pole-subnav,#secrail,.ttg,#aurora,.grain,.diapo,.pgh
       (4 essais sur 4, +11 % de frames affichees). Rendu identique a l'oeil sur
       fond sombre — le degrade du halo est deja clair sur du bleu nuit.
    ========================================================================== */
-html:not(#_){scroll-behavior:auto}
+html{scroll-behavior:auto}
 @media(max-width:1024px){
   .hero-halo,.prem-mesh{mix-blend-mode:normal}
 }
@@ -840,7 +840,7 @@ html{-webkit-tap-highlight-color:transparent}
    ========================================================================== */
 @media(pointer:coarse){
   /* la ligne de liens legaux du pied de page : 21px de haut, la plus fine du site */
-  .foot-legal-links:not(#_):not(#__) a{min-height:44px;display:inline-flex;align-items:center}
+  .foot-legal-links a{min-height:44px;display:inline-flex;align-items:center}
 
   /* bandeau cookies : le seul endroit ou rater la cible a une consequence */
   #ckn .ck-row a,#ckn .ck-row button{min-height:44px;

@@ -86,13 +86,13 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 .nx-col a[aria-current="page"] strong{color:var(--gold-l,var(--et-gold-brand,#E8C36A))}
 .nx-util-in>a[aria-current]{color:var(--gold-l,var(--et-gold-brand,#E8C36A));font-weight:600}
 @media(min-width:761px){
-.nx .nx-mega:not(#_x){min-width:720px;max-width:min(92vw,820px);
+.nx .nx-mega{min-width:720px;max-width:min(92vw,820px);
  border:1px solid var(--et-hair-glow,var(--et-hair-glow,rgba(90,167,240,.12)));border-radius:20px;padding:22px 22px 18px;gap:8px 26px;
  
  transform:translateY(14px) scale(.985)}
 @media(min-width:1241px){
- .nav-item:hover .nx-mega:not(#_x),.nav-item.open .nx-mega:not(#_x),.nav-item:focus-within .nx-mega:not(#_x){transform:translateY(0) scale(1)}}
-.nav-item.open .nx-mega:not(#_x),.nav-item:focus-within .nx-mega:not(#_x){transform:translateY(0) scale(1)}
+ .nav-item:hover .nx-mega,.nav-item.open .nx-mega,.nav-item:focus-within .nx-mega{transform:translateY(0) scale(1)}}
+.nav-item.open .nx-mega,.nav-item:focus-within .nx-mega{transform:translateY(0) scale(1)}
 .nx .nx-mega::before{content:"";position:absolute;top:0;left:22px;right:22px;height:2px;border-radius:2px;
  background:linear-gradient(90deg,transparent,rgba(219,174,74,.75),rgba(194,146,46,.3),transparent)}
 .nx .nx-col .nxh{color:#DBAE4A;border-bottom-color:rgba(219,174,74,.22)}
@@ -114,7 +114,7 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 }
 @media(prefers-reduced-motion:reduce){
 .nx .nx-mega,.nx .nx-col a,.nx .nx-col a::after,.nx .nx-feat,.nx .nx-feat .arr{transition:none!important}
-.nx .nx-mega:not(#_x){transform:none}}
+.nx .nx-mega{transform:none}}
 #nav{overflow-x:clip}
 @media (hover:hover) and (prefers-reduced-motion: no-preference){
 .nx-util-in .nx-invest,.cb-btn.cb-p{position:relative;overflow:hidden}
@@ -125,7 +125,7 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 @media(max-width:480px){
   .nav-in.nx-bar,.nx-bar{padding-left:10px!important;padding-right:10px!important}
   .nav-cta{gap:6px!important}
-  #mLang:not(#_):not(#__):not(#___){font-size:var(--et-fs-12,.75rem);padding:4px 6px;margin-right:2px;letter-spacing:.02em}
+  #mLang{font-size:var(--et-fs-12,.75rem);padding:4px 6px;margin-right:2px;letter-spacing:.02em}
   .nav-cta .nav-search{width:38px!important;height:38px!important}
   .nav-tog{flex:0 0 auto}
   .brand-tx:not(#_){font-size:var(--et-fs-16,1rem)!important}
@@ -134,8 +134,8 @@ body[data-etui~=navopen] #ckn,body[data-etui~=navopen] .lum-ctl,body[data-etui~=
 @media(max-width:360px){
   #mLang{display:none!important}
 }
-.foot-legal-links:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
-.nx-util-in:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
+.foot-legal-links a{display:inline-flex;align-items:center;min-height:24px}
+.nx-util-in a{display:inline-flex;align-items:center;min-height:24px}
 .crumb:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:24px}
 .foot-col:not(#_):not(#__) a{display:inline-flex;align-items:center;min-height:var(--et-footer-link-min,24px)}
 .rootland:not(#_):not(#__){
@@ -176,8 +176,8 @@ html.et-jlight .rootland:not(#_):not(#__)::after{
 .diapo::before{display:none}
 .diapo::after{
   background:linear-gradient(180deg,rgba(7,12,21,.04) 0%,rgba(7,12,21,.20) 74%,rgba(7,12,21,.32) 100%) !important}
-html.et-plight .diapo:not(#_):not(#__):not(#___)::after,
-html.et-jlight .diapo:not(#_):not(#__):not(#___)::after{
+html.et-plight .diapo::after,
+html.et-jlight .diapo::after{
   background:linear-gradient(180deg,rgba(250,247,241,.06) 0%,rgba(250,247,241,.22) 74%,rgba(250,247,241,.38) 100%) !important}
 .diapo:not(#_):not(#__):not(#___){
   background:
@@ -238,7 +238,7 @@ html:not(.et-plight):not(.et-jlight) .subland::after{
 .doc-all{
   display:inline-flex;align-items:center;min-height:24px}
 .nx-langx:not(#_):not(#__){min-width:24px;justify-content:center}
-.foot-legal-links:not(#_):not(#__) a{min-width:24px;justify-content:center}
+.foot-legal-links a{min-width:24px;justify-content:center}
 nav.bcrumb:not(#_):not(#__) a{
   display:inline-flex;align-items:center;min-height:24px}
 .jsig:not(#_):not(#__) a,
@@ -792,14 +792,14 @@ html:is(.et-plight,.et-jlight) body.hm:not(#_):not(#__):not(#___) main:not(#a1):
 @media(max-width:1240px){
  #toTop:not(#_a):not(#_b){bottom:calc(72px + env(safe-area-inset-bottom))!important;right:14px;width:44px!important;height:44px!important}
  .lum-ctl:not(#_a):not(#_b){bottom:calc(72px + env(safe-area-inset-bottom))!important;right:68px!important}
- .nav-links .nx-mega:not(#_a):not(#_b){max-height:none!important;overflow:visible}
+ .nav-links .nx-mega{max-height:none!important;overflow:visible}
 }
 @media(min-width:1101px){
  .epw-g:not(#_g),.biz-grid:not(#_g),.rp-pts:not(#_g),.vt-grid:not(#_g),.plc-grid:not(#_g),.exp-g-in:not(#_g),.eth-g:not(#_g),.fam6:not(#_g),.profiles:not(#_g),.pubg:not(#_g),.tri-steps:not(#_g),.prix-grid:not(#_g),.htech-grid:not(#_g),.presse-grid:not(#_g),.secg:not(#_g),.docl:not(#_g),.cp-ct:not(#_g),.sw-grid:not(#_g),.tri-g:not(#_g),.d607-grid:not(#_g),.rtg:not(#_g),.atlas-grid:not(#_g),.glm-g:not(#_g),.fonctions-tete:not(#_g),.b111-dl:not(#_g),.docs:not(#_g),.ppl-grid:not(#_g),.sm-grid:not(#_g),.sw-row:not(#_g),.pj-grid:not(#_g),.fx2g:not(#_g){grid-template-columns:repeat(12,minmax(0,1fr))}
  .atlas-grid>*,.ppl-grid>*{grid-column:span 4}
  .atlas-grid:where([data-eh~=eh17]):not(.ehz):not(.ehz)>*,.ppl-grid:where([data-eh~=eh17]):not(.ehz):not(.ehz)>*{grid-column:span 6}
  .atlas-grid:where([data-eh~=eh18]):not(.ehz):not(.ehz)>*,.ppl-grid:where([data-eh~=eh18]):not(.ehz):not(.ehz)>*{grid-column:span 4}
- .atlas-grid:not(#_g):where([data-eh~=eh19]):not(.ehz):not(.ehz)>*,.ppl-grid:not(#_g):where([data-eh~=eh19]):not(.ehz):not(.ehz)>*{grid-column:span 3}
+ .atlas-grid:where([data-eh~=eh19]):not(.ehz):not(.ehz)>*,.ppl-grid:where([data-eh~=eh19]):not(.ehz):not(.ehz)>*{grid-column:span 3}
  .atlas-grid:not(#_g):where([data-eh~=eh20]):not(.ehz):not(.ehz)>*:nth-child(n+1):nth-child(-n+3),.ppl-grid:not(#_g):where([data-eh~=eh20]):not(.ehz):not(.ehz)>*:nth-child(n+1):nth-child(-n+3){grid-column:span 4}
  .atlas-grid:not(#_g):where([data-eh~=eh20]):not(.ehz):not(.ehz)>*:nth-child(n+4):nth-child(-n+5),.ppl-grid:not(#_g):where([data-eh~=eh20]):not(.ehz):not(.ehz)>*:nth-child(n+4):nth-child(-n+5){grid-column:span 6}
  .atlas-grid:where([data-eh~=eh21]):not(.ehz):not(.ehz)>*,.ppl-grid:where([data-eh~=eh21]):not(.ehz):not(.ehz)>*{grid-column:span 4}
@@ -996,7 +996,7 @@ html:is(.et-plight,.et-jlight) footer{
 @media(min-width:1241px){
   /* Le mega-menu reste complet, mais respire comme une navigation premium :
      moins de hauteur, davantage de hiérarchie, aucun lien supprimé. */
-  .nx .nx-mega:not(#_x){
+  .nx .nx-mega{
     min-width:700px;
     max-width:min(92vw,800px);
     padding:18px 20px 16px;
@@ -1082,7 +1082,7 @@ html.et-plight #nav .logo-img{background-image:url("data:image/svg+xml,%3Csvg%20
 #nezSheet .nzs-h b{font:600 13px/1.2 var(--fm,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#a87b25}
 #nezSheet .nzs-x{width:40px;height:40px;border:0;border-radius:50%;background:rgba(127,127,127,.12);color:inherit;font-size:var(--et-fs-16,1rem);cursor:pointer}
 #nezSheet nav{overflow:auto;padding:6px 8px 10px;overscroll-behavior:contain}
-#nezSheet nav a:not(#_){display:block;padding:10px 12px;border-radius:10px;color:var(--et-glass-ink,#0a1a2f);text-decoration:none;font:600 15px/1.3 system-ui,sans-serif}
+#nezSheet nav a{display:block;padding:10px 12px;border-radius:10px;color:var(--et-glass-ink,#0a1a2f);text-decoration:none;font:600 15px/1.3 system-ui,sans-serif}
 #nezSheet nav a+a{margin-top:2px}
 #nezSheet nav a small{display:block;margin-top:2px;font-weight:400;font-size:var(--et-fs-13,.8125rem);opacity:.72}
 #nezSheet nav a:hover,#nezSheet nav a:focus-visible{background:rgba(201,162,74,.14);outline:0}
