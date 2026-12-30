@@ -477,7 +477,7 @@ body.hm #chaine#chaine .hm-groupe .hm-seg-body>a{margin-top:auto}
 
 /* 30 nov. 2026 (revue des images de fond) : chaque carte de segment est cadrée sur son sujet ; au centre, la carte
    Exploration & Production ne montrait que du ciel, le derrick étant à droite de la photo. */
-html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/upstream-"]{object-position:68% 50%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/transport-"]{object-position:58% 50%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/refining-"]{object-position:55% 45%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/petrochemicals-"]{object-position:56% 50%!important}html:not(#rh0):not(#rh1):not(#rh2):not(#rh3):not(#rh4):not(#rh5) body.hm .et-seg-img[src*="/engineering-"]{object-position:60% 50%!important}
+html body.hm .et-seg-img[src*="/upstream-"]{object-position:68% 50%!important}html body.hm .et-seg-img[src*="/transport-"]{object-position:58% 50%!important}html body.hm .et-seg-img[src*="/refining-"]{object-position:55% 45%!important}html body.hm .et-seg-img[src*="/petrochemicals-"]{object-position:56% 50%!important}html body.hm .et-seg-img[src*="/engineering-"]{object-position:60% 50%!important}
 /* 1er decembre 2026 (revue mobile) : <picture> du heros (recadrage portrait) neutralise ; meme regle que immersif-2026.css pour l'image enfant directe. */
 picture.et-hero-pic{display:contents}#main-content.et-home.hm-review .et-hero>picture.et-hero-pic>.et-hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:72% 60%}
 
@@ -543,10 +543,10 @@ body.hm #chaine#chaine .et-segments.hm-groupe>.hm-seg{scroll-snap-align:start;mi
    signature à 22,4 px. Mesure avant : 13 tailles de paragraphe (12 à 22,4 px), dont 12,5 · 12,8 · 13 · 14 · 15 · 15,2 · 17 px hors échelle. */
 /* Dans @layer et-verre (première couche déclarée) : ses !important l'emportent sur ceux des couches suivantes (visual-coherence, etc.). */
 @layer et-verre.et-home-scale{
-body.hm main :is(.hm-seg-k,.hm-maquette-tag):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-12,.75rem)!important}
-body.hm main .hm-flag:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-14,.875rem)!important}
-body.hm main :is(.hm-cible,.hm-seg-description):not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-15,.9375rem)!important}
-body.hm .et-lead:not(#a1):not(#a2):not(#a3):not(#a4):not(#a5):not(#a6){font-size:var(--et-fs-18,1.125rem)!important}
+body.hm main :is(.hm-seg-k,.hm-maquette-tag){font-size:var(--et-fs-12,.75rem)!important}
+body.hm main .hm-flag{font-size:var(--et-fs-14,.875rem)!important}
+body.hm main :is(.hm-cible,.hm-seg-description){font-size:var(--et-fs-15,.9375rem)!important}
+body.hm .et-lead{font-size:var(--et-fs-18,1.125rem)!important}
 /* 20 décembre 2026 (revue de design, cohérence) : les liens d'action en bas de section (Vision, Énergie et développement du
    Tchad, Carnets, Impact, Équipes, Gouvernance) prennent tous le style du bouton secondaire du héros — filet d'1 px, sans
    soulignement, sans fond ni ombre, 48 px de haut. Avant : boîtes blanches à ombre (Vision), liens soulignés ailleurs,

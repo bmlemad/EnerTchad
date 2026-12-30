@@ -6,9 +6,9 @@
 html:not(.et-plight):not(.et-jlight){background:var(--jl-page-dark,#00243A)!important}
 html:not(.et-plight):not(.et-jlight) .rootland::after{background:linear-gradient(180deg,rgba(0,28,45,.68) 0%,rgba(0,21,34,.78) 100%)}
 html:not(.et-plight):not(.et-jlight) .subland::after{background:linear-gradient(180deg,rgba(0,28,45,.50) 0%,rgba(0,21,34,.60) 100%)}
-html.et-plight .dt:not(#_),html.et-jlight .dt:not(#_){opacity:1!important;color:var(--et-c-or-fonce,#6B500F)!important}
-html:not(.et-plight):not(.et-jlight) .exp-c p:not(#_),html:not(.et-plight):not(.et-jlight) .exp-items span:not(#_),html:not(.et-plight):not(.et-jlight) .exp-note:not(#_){color:var(--et-c-gris-clair,#A9B4C4)!important}
-html:not(.et-plight):not(.et-jlight) .c7d:not(#_){color:#93A1B8!important}
+html.et-plight .dt,html.et-jlight .dt{opacity:1!important;color:var(--et-c-or-fonce,#6B500F)!important}
+html:not(.et-plight):not(.et-jlight) .exp-c p,html:not(.et-plight):not(.et-jlight) .exp-items span,html:not(.et-plight):not(.et-jlight) .exp-note{color:var(--et-c-gris-clair,#A9B4C4)!important}
+html:not(.et-plight):not(.et-jlight) .c7d{color:#93A1B8!important}
 /* Ch544 - le sourd #7C8AA2 du chrome commun tombait a 4,2:1 sur le composite petrole : eclairci en sombre au niveau du token. */
 html:not(.et-plight):not(.et-jlight){--muted:#93A1B8}
 /* Ch544 - pages a chrome reduit : le logo de la barre n avait pas de couleur propre (bleu UA revele par le fond solide du verre). Filet de securite a faible specificite. */
