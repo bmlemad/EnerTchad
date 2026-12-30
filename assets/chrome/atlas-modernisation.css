@@ -57,4 +57,4 @@ html{text-rendering:optimizeLegibility}
 @media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.ppj-card,.biz-card,.ppt-card,.pmore-card,.oeco-card,.hxi-card,.sb-card,.hpcard,.fx2-f{background:var(--et-c-encre,#0B1422)!important}}
 
 /* iOS safe-area : la jauge de lecture reste visible sous l'encoche. */
-@supports(top:env(safe-area-inset-top)){.rdprog:not(#_){top:env(safe-area-inset-top)}}
+@supports(top:env(safe-area-inset-top)){.rdprog{top:env(safe-area-inset-top)}}
