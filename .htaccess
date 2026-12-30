@@ -1529,6 +1529,10 @@ RewriteRule ^ https://enertchad.com%{REQUEST_URI} [R=301,END,NE]
 # Host copies are served only by the host-specific internal rewrites.
 RewriteRule ^_subsites(?:/|$) - [R=404,END]
 
+# Retired files (30 Dec 2026, #837, DG's choice): the SFTP publisher never deletes remote copies,
+# so files removed from the repository are declared gone here (410).
+RewriteRule ^assets/chrome/(?:strategic-premium|home-inline-premium)\.css$ - [G,END]
+
 # Clean public HTML URLs; THE_REQUEST prevents internal rewrite loops.
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])" [NC]
