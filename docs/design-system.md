@@ -882,6 +882,12 @@ Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79
 `s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
 `x_a68928222982.css`.
 
+## Code mort retiré (30 décembre 2026, choix du DG : « Code mort »)
+
+- `strategic-premium.css` (22 Ko) et `home-inline-premium.css` (60 Ko) étaient publiées mais chargées par aucune page (les pages React stratégiques et l'ancien accueil premium ne sont plus servis) : supprimées, avec la source et le générateur de la seconde (`scripts/home-premium.src.css`, `scripts/premium_home_css.py`).
+- 59 règles de `coherence-20261013.css` (6,9 Ko, chargée par 343 pages) et une de `clarity-20261005.css` visaient `.sp`, `.sp-top`, `.sp-dark` ou `main.php`, classes qu'aucune page ne porte (le seul script qui pose `sp-dark` exige `body.sp`, absent partout) : retirées des feuilles et de 27 jeux de CSS critique, avec 5 blocs `@media` devenus vides. Les alias `--et-strat-*` et `--et-accueil-premium-*` disparaissent avec elles.
+- Vérification : chacun des 162 sélecteurs retirés ne trouve aucun élément sur les 324 pages, en thème clair à 390 px et sombre à 1 440 px.
+
 ## Préfixes de modules (28 décembre 2026, choix du DG : « Préfixes de modules »)
 
 Les variables propres à un module portent désormais le préfixe de la marque suivi du nom du module, au lieu de deux lettres :
