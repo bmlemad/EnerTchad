@@ -74,3 +74,11 @@ Suite (lot 115, 10 novembre 2026, base 71a5e7f06) : les autres feuilles (bundle_
 reste des 588 sélecteurs. Même commande, sur ces trois feuilles : 94 sélecteurs distincts (172 occurrences), 34 règles, −4,7 Ko ;
 28 jeux critiques mis à jour. Preuves refaites sur l'état du jour : aucune correspondance sur les 248 pages × 3 contextes ; aucune des
 70 classes en cause n'est posée par le code ajouté depuis. `cs_verify.py` sur 10 pages (64 contextes) : identique après rejeu en série. Levier plus fort, plus lourd : remplacer les chaînes de spécificité par des couches `@layer` (avis de l'advisor, registre n° 1329).
+
+## Étape 4 (30 décembre 2026, base cd912050e) : chaînes :not(#…) de toutes les feuilles
+
+Choix du DG « Poids de la cascade ». Candidats : les 42 feuilles qui portaient encore une chaîne (`work4/cands.json`, 6 319 règles). Veto sur les 340 pages de l'export × 3 contextes (1 020 chargements, aucune erreur, deux processus). `veto.py merge` → `work4/decisions.json`, réduit aux chaînes seules (les `!important` hors périmètre de ce lot sont laissés tels quels) : 333 règles sur 1 412, 33 feuilles. `prune_by_decisions.mjs --apply` : 12 779 copies critiques, 253 ambiguës laissées intactes.
+
+Vérification : styles calculés de chaque élément et pseudo-élément comparés avant et après sur 76 pages : les 12 pages de l'échantillon dans leurs 13 états (largeurs, thèmes, menu ouvert, survol et focus forcés, volet mobile, défilé), plus des pages choisies pour que chaque feuille modifiée soit vérifiée sur au moins trois pages qui la chargent, ou sur toutes quand elle en compte moins (`home-corporate-2026.css` n'est chargée par aucune page). 277 chargements identiques sur 284 ; les 7 écarts, rejoués un par un sans autre processus, disparaissent tous sauf un : les étiquettes de la maquette de Rig-Rig, placées image par image, qui varient de la même façon quand on compare l'ancienne version à elle-même. Les écarts de couleur relevés pendant les transitions (animations figées) ont été recontrôlés animations actives : styles finaux identiques.
+
+Piège relevé : attendre la fin du veto avec `pgrep -f "veto.py run"` dans une commande qui contient elle-même ce texte ne rend jamais la main (la commande se trouve elle-même). Compter les fichiers `*.html.json` à la place.
