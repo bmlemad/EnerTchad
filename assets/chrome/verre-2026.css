@@ -443,29 +443,29 @@ html[lang^="ar"] #main-content#main-content#main-content .et-segments>article {b
    niveau 0 = à plat. Filets des contrôles, soulignement du menu actif, contours de focus et halos de la carte hors niveaux. */
 html.et-plight{--et-surface-ombre-2:0 24px 48px -24px rgba(16,28,43,.32)}
 html:not(.et-plight){--et-surface-ombre-2:0 24px 48px -24px rgba(0,0,0,.6)}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pft-acc-btn,.et-skip,.skip-link,.pc-spec,.pc-ic,.pc-seg,.coords .ci,.et-soc-foot>a,div.pp-docs>a>span:first-child,.pp-box>span:not(.im-status),.hm-verre>.et-kicker) {border-radius:2px!important}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.hm-seg,.hm-verre,.hm-head,.hm-verre-tete,.hm-inv,.tc-map,figure.vcx,aside.et-status,#catalogue-filters.seg,#filters.filters) ,
-:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#gouvernance-accueil>.et-inner,:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#contact-accueil>.et-inner>div {border-radius:18px!important}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-pack,.et-map-picker select,.mod-filters input,.esg-filter-fields select,.esg-export-actions>a,.cb-btn,#oCta) {border-radius:0!important}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) .esg-status {border-radius:var(--et-radius-pill,999px)!important}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.kpi,.lie560-c,.jkey,figure.vcx,.et-sector-brief,.pp-box,.jfoot .more>a,.pgr>a,.pp-figs,div.pp-docs>a>span:first-child,.hm-inv,aside.et-status,.et-readiness,.ec-offer-path,#communiques>article,.hm-brief>div) {box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre)!important}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.hm-verre,.hm-head,.hm-verre-tete,.im-amont-card,.im-glass:not(.pp-cell),.lum-btn,.pp-island>div.panel,.esg-cards,.atlas-cards,#maptip),
-:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#gouvernance-accueil>.et-inner,:root:not(#z1):not(#z2):not(#z3):not(#z4) .hm-band#contact-accueil>.et-inner>div {box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre-2)!important}
+:root :is(.pft-acc-btn,.et-skip,.skip-link,.pc-spec,.pc-ic,.pc-seg,.coords .ci,.et-soc-foot>a,div.pp-docs>a>span:first-child,.pp-box>span:not(.im-status),.hm-verre>.et-kicker) {border-radius:2px!important}
+:root :is(.hm-seg,.hm-verre,.hm-head,.hm-verre-tete,.hm-inv,.tc-map,figure.vcx,aside.et-status,#catalogue-filters.seg,#filters.filters) ,
+:root .hm-band#gouvernance-accueil>.et-inner,:root .hm-band#contact-accueil>.et-inner>div {border-radius:18px!important}
+:root :is(.pc-pack,.et-map-picker select,.mod-filters input,.esg-filter-fields select,.esg-export-actions>a,.cb-btn,#oCta) {border-radius:0!important}
+:root .esg-status {border-radius:var(--et-radius-pill,999px)!important}
+:root :is(.kpi,.lie560-c,.jkey,figure.vcx,.et-sector-brief,.pp-box,.jfoot .more>a,.pgr>a,.pp-figs,div.pp-docs>a>span:first-child,.hm-inv,aside.et-status,.et-readiness,.ec-offer-path,#communiques>article,.hm-brief>div) {box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre)!important}
+:root :is(.hm-verre,.hm-head,.hm-verre-tete,.im-amont-card,.im-glass:not(.pp-cell),.lum-btn,.pp-island>div.panel,.esg-cards,.atlas-cards,#maptip),
+:root .hm-band#gouvernance-accueil>.et-inner,:root .hm-band#contact-accueil>.et-inner>div {box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre-2)!important}
 /* Panneaux posés sur un fond sombre en thème clair : ombre du thème sombre, comme les sur-titres de ces contextes. */
-html.et-plight:not(#z1):not(#z2):not(#z3):not(#z4) :is(.et-hero .hm-verre,#impact .hm-verre-tete,.hm-band#contact-accueil>.et-inner>div,.im-scene .im-glass:not(.pp-cell),.pp-hero .pp-figs,#maptip) {--et-surface-reflet:rgba(255,255,255,.12);--et-surface-ombre:0 12px 32px -16px rgba(0,0,0,.55);--et-surface-ombre-2:0 24px 48px -24px rgba(0,0,0,.6)}
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.foot-social>a,#filters .chip.on,#catalogue-filters>button.on) {box-shadow:none!important}
+html.et-plight :is(.et-hero .hm-verre,#impact .hm-verre-tete,.hm-band#contact-accueil>.et-inner>div,.im-scene .im-glass:not(.pp-cell),.pp-hero .pp-figs,#maptip) {--et-surface-reflet:rgba(255,255,255,.12);--et-surface-ombre:0 12px 32px -16px rgba(0,0,0,.55);--et-surface-ombre-2:0 24px 48px -24px rgba(0,0,0,.6)}
+:root :is(.foot-social>a,#filters .chip.on,#catalogue-filters>button.on) {box-shadow:none!important}
 
 /* Derniers boutons en pilule passés aux angles vifs (21 décembre 2026, aperçu validé par le DG) : partage des articles,
    liens de la page Contact, « Ajouter » et demande de devis de la Boutique, portail du segment (Activités),
    « Continuer » (Technologies), couches de la carte Atlas. Filtres, pastilles, statuts, compteurs et cases de quantité
    restent en pilule. */
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.prt560>a,.prt560>button,.ct-fold>div>a,.pc-add,.cart-btn,#p-go.pgo467,.sec-next>a,.atc-ctrls>.atc-btn) {border-radius:0!important}
+:root :is(.prt560>a,.prt560>button,.ct-fold>div>a,.pc-add,.cart-btn,#p-go.pgo467,.sec-next>a,.atc-ctrls>.atc-btn) {border-radius:0!important}
 
 /* Or unique sur les boutons d'action de la Boutique, menu plat du configurateur (21 décembre 2026, aperçu validé par le DG) :
    « Ajouter », « Ma demande de devis » et « Demander mon devis » prennent l'or du bouton unifié (#D4A64A, texte #101C2B) ;
    le configurateur, qui charge une ancienne série de feuilles, garde les liens d'en-tête plats des autres pages. */
-:root:not(#z1):not(#z2):not(#z3):not(#z4) :is(.pc-add,#oCta,.cart-btn) {background:#D4A64A!important;background-image:none!important;color:#101C2B!important;-webkit-text-fill-color:#101C2B;border-color:#D4A64A!important}
-html:has(link[href*="/ios_hb1.css"]):not(#z1):not(#z2):not(#z3):not(#z4) #nav a.nav-trigger {background:none!important;border-color:transparent!important;border-radius:0!important;font-family:Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:500!important}
+:root :is(.pc-add,#oCta,.cart-btn) {background:#D4A64A!important;background-image:none!important;color:#101C2B!important;-webkit-text-fill-color:#101C2B;border-color:#D4A64A!important}
+html:has(link[href*="/ios_hb1.css"]) #nav a.nav-trigger {background:none!important;border-color:transparent!important;border-radius:0!important;font-family:Inter,InterRepli,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:500!important}
 /* Arrondis hors échelle ramenés à 0 / 2 px / 18 px (27 décembre 2026, aperçu validé par le DG) : contrôles d'Achats, de
    Publications, du glossaire, liste des champs de la carte Atlas, boutons du calculateur → 0 ; icônes et pastilles → 2 px ;
    encadrés, panneaux et cadres de carte → 18 px. */
