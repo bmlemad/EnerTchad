@@ -1,25 +1,25 @@
 name: Nettoyage markup HTML
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Normaliser le whitespace HTML
+        with:
+          persist-credentials: false
+      - name: Contrôler le whitespace HTML sans écrire
         run: |
-          if git log -1 --pretty=%B | grep -q '^chore: normalize HTML whitespace$'; then
-            echo "Nettoyage déjà appliqué."
-            exit 0
-          fi
           python3 - <<'PY'
           from pathlib import Path
           import re
-          changed = 0
+          changed = []
           saved = 0
           for p in Path('.').rglob('*.html'):
               if any(part in {'.git','node_modules','reports'} for part in p.parts):
@@ -29,18 +29,13 @@ jobs:
               new = re.sub(r'[ \t]+\n', '\n', new)
               new = re.sub(r'\n{4,}', '\n\n\n', new)
               if new != old:
-                  p.write_text(new, encoding='utf-8')
-                  changed += 1
+                  changed.append(str(p))
                   saved += len(old) - len(new)
-          print(f"Changed files: {changed}; bytes saved: {saved}")
+          print(f"Changed files: {len(changed)}; bytes saved: {saved}")
+          if changed:
+              for name in changed:
+                  print(name)
+              raise SystemExit("Corriger le whitespace dans la PR ; aucun commit automatique.")
           PY
       - name: Vérifier
         run: git diff --check
-      - name: Committer
-        run: |
-          if git diff --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- '*.html'
-          git commit -m "chore: normalize HTML whitespace"
-          git push
