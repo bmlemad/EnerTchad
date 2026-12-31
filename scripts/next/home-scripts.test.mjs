@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { homeScriptsAfterPaint, homeLoaderScripts } from './home-scripts.mjs';
+import { homeScriptsAfterPaint, homeLoaderScripts, queueEarlyMenu } from './home-scripts.mjs';
 
 const head = '<html lang="fr"><head><link rel="stylesheet" href="/assets/chrome/home-route-blocking.css?v=b806c50875e1">' +
   '<script defer src="/assets/chrome/modern-home-2026.js?v=444ef1ac94e0"></script>' +
@@ -11,7 +11,7 @@ const body = '<body><main id="main-content" data-et-signature="2027"></main>' +
   '<script>window.x=1</script><script defer src="/assets/chrome/map-system.js?v=a723eb2e1547"></script></body></html>';
 const page = head + body;
 
-test('deferred home scripts are requested at DOMContentLoaded, in their original order', () => {
+test('deferred home scripts are requested after the first paint, in their original order', () => {
   const out = homeScriptsAfterPaint(page, 'index.html');
   assert.deepEqual(homeLoaderScripts(out), [
     '/assets/chrome/modern-home-2026.js?v=444ef1ac94e0',
@@ -58,4 +58,86 @@ test('a load listener added after the page has loaded still runs', async () => {
   await new Promise(r => setTimeout(r, 5));
   assert(ran, 'late load listener executed');
   assert.deepEqual(calls, [['native', 'load']], 'only the loader fallback reached the native listener');
+});
+
+
+function earlyMenuFixture() {
+  const listeners = new Map(), windowListeners = new Map(), attrs = new Map();
+  const mq = { matches: true };
+  let observed, starts = 0, clicks = 0;
+  const toggle = {
+    isConnected: true, disabled: false,
+    closest: sel => sel === '#navTog' ? toggle : null,
+    contains: el => el === toggle,
+    hasAttribute: name => attrs.has(name),
+    getAttribute: name => attrs.get(name),
+    setAttribute: (name, val) => attrs.set(name, val),
+    removeAttribute: name => attrs.delete(name),
+    click: () => { clicks++; }
+  };
+  const doc = { addEventListener: (type, fn) => listeners.set(type, fn) };
+  const win = {
+    matchMedia: () => mq,
+    MutationObserver: class {
+      constructor(fn) { observed = fn; }
+      observe() {}
+      disconnect() { observed = null; }
+    },
+    addEventListener: (type, fn) => windowListeners.set(type, fn)
+  };
+  queueEarlyMenu(doc, win, () => starts++);
+  function activate() {
+    let prevented = false;
+    listeners.get('click')({ target: toggle, preventDefault() { prevented = true; }, stopImmediatePropagation() {} });
+    return prevented;
+  }
+  function ready() { attrs.set('aria-expanded', 'false'); observed?.(); }
+  return { listeners, windowListeners, toggle, mq, activate, ready,
+    get clicks() { return clicks; }, get starts() { return starts; } };
+}
+
+test('early activation starts loading and opens only once when the real controller is ready', () => {
+  const f = earlyMenuFixture();
+  assert(f.activate());
+  assert.equal(f.toggle.getAttribute('aria-busy'), 'true');
+  assert.equal(f.starts, 1);
+  f.ready();
+  assert.equal(f.clicks, 1);
+  assert(!f.toggle.hasAttribute('aria-busy'));
+  assert.equal(f.activate(), false, 'normal later click belongs to the real controller');
+});
+
+for (const [name, abandon] of [
+  ['second activation', f => f.activate()],
+  ['Escape', f => f.listeners.get('keydown')({ key: 'Escape' })],
+  ['focus leaves', f => f.listeners.get('focusin')({ target: {} })],
+  ['outside click', f => f.listeners.get('click')({ target: {} })],
+  ['desktop resize', f => { f.mq.matches = false; f.windowListeners.get('resize')(); }],
+  ['pagehide', f => f.windowListeners.get('pagehide')()]
+]) {
+  test('pending menu intent is canceled by ' + name, () => {
+    const f = earlyMenuFixture();
+    f.activate(); abandon(f); f.ready();
+    assert.equal(f.clicks, 0);
+    assert(!f.toggle.hasAttribute('aria-busy'));
+  });
+}
+
+test('desktop and already initialized menu are not intercepted', () => {
+  const f = earlyMenuFixture();
+  f.mq.matches = false;
+  assert(!f.activate());
+  f.mq.matches = true; f.ready();
+  assert(!f.activate());
+  assert.equal(f.starts, 0);
+});
+
+test('pending menu intent times out without opening a later menu', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const f = earlyMenuFixture();
+  assert(f.activate());
+  t.mock.timers.tick(15000);
+  assert(!f.toggle.hasAttribute('aria-busy'));
+  f.ready();
+  assert.equal(f.clicks, 0);
 });
