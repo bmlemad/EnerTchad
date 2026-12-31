@@ -878,9 +878,25 @@ les anciens noms remplacés par les nouveaux (hors PDF horodatés et identifiant
 | `s_d0fc612525.css` | `sommaire-lateral.css` |
 | `x_54cf12a81868.css` | `sous-menu-pole.css` |
 
-Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79b7a1d9fec.css`, `c_eda8729082dd.css`,
-`s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
-`x_a68928222982.css`.
+Les huit dernières, chargées par les articles figés du Journal, sont renommées le 31 décembre 2026 (choix du DG
+« Appliquer ») sans toucher à ces sources : `rewriteRefs` (`scripts/next/fingerprint.mjs`, table `LEGACY_SHEETS`) remplace
+l'ancien nom par le nouveau quand il pose l'empreinte `?v=`, dans toutes les pages publiées ; `check_integrity.py` lit la
+même table pour les liens des sources ; les anciennes URL répondent 410 (`scripts/ovh/package.py`, règle testée sur
+Apache 2.4). Contrôle : export identique octet pour octet à celui de main une fois les anciens noms remplacés (831
+fichiers ; seuls diffèrent les identifiants de construction de Next).
+
+| Ancien nom | Nouveau nom |
+|---|---|
+| `c_c79b7a1d9fec.css` | `journal-navigation.css` |
+| `c_eda8729082dd.css` | `polices-titres.css` |
+| `s_9c80e27170.css` | `journal-article.css` |
+| `u2_1d8cb71437ac.css` | `journal-pour-aller-plus-loin.css` |
+| `u2_d951178f3383.css` | `journal-reseaux-ariane.css` |
+| `x_110e0ca4d730.css` | `finitions-chiffres.css` |
+| `x_1576951582b2.css` | `bandeau-appel.css` |
+| `x_a68928222982.css` | `boutons-relief.css` |
+
+Plus aucune feuille de `assets/chrome/` ne porte de nom à empreinte.
 
 ## Dernières ombres ramenées aux niveaux (31 décembre 2026, aperçu validé par le DG : « Appliquer »)
 
