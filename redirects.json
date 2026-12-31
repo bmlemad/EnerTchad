@@ -1650,6 +1650,116 @@
       "source": "/aval/rig-rig-en.html",
       "destination": "/petrochimie/rig-rig-en",
       "permanent": true
+    },
+    {
+      "source": "/intermediaire",
+      "destination": "/aval/depots",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/",
+      "destination": "/aval/depots",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/index",
+      "destination": "/aval/depots",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/index.html",
+      "destination": "/aval/depots",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire-en",
+      "destination": "/aval/depots-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire-en.html",
+      "destination": "/aval/depots-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/logistique",
+      "destination": "/aval/desserte",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/logistique.html",
+      "destination": "/aval/desserte",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/logistique-en",
+      "destination": "/aval/desserte-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/logistique-en.html",
+      "destination": "/aval/desserte-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/sites",
+      "destination": "/aval/sites",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/sites.html",
+      "destination": "/aval/sites",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/sites-en",
+      "destination": "/aval/sites-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/sites-en.html",
+      "destination": "/aval/sites-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/services",
+      "destination": "/aval/integrite",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/services.html",
+      "destination": "/aval/integrite",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/services-en",
+      "destination": "/aval/integrite-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/services-en.html",
+      "destination": "/aval/integrite-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/collecte",
+      "destination": "/amont/collecte",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/collecte.html",
+      "destination": "/amont/collecte",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/collecte-en",
+      "destination": "/amont/collecte-en",
+      "permanent": true
+    },
+    {
+      "source": "/intermediaire/collecte-en.html",
+      "destination": "/amont/collecte-en",
+      "permanent": true
     }
   ],
   "headers": [

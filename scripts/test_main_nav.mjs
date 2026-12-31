@@ -9,7 +9,7 @@ const read=p=>readFileSync(p,'utf8');
 const files=readdirSync('.',{recursive:true}).filter(p=>p.endsWith('.html')&&!/^(?:node_modules|out|public|\.next|\.generated|qa|scripts|docs-sources)\//.test(p));
 const nodes=html=>{const out=[];const walk=n=>{out.push(n);(n.children||[]).forEach(walk);};htmlToDOM(html).forEach(walk);return out;};
 const exists=href=>{const p=href.split('#')[0];return p==='/'||existsSync(p.slice(1)+'.html')||existsSync(p.replace(/\/$/,'').slice(1)+'/index.html')||['/atlas-en','/atlas/','/boutique/clients','/boutique/en/clients'].includes(p);};
-test('five global entries, three audience links and five business segments in both languages',()=>{
+test('five global entries, three audience links, three business segments and STIM SA in both languages',()=>{
  assert.deepEqual(nav.header.fr.links.map(l=>l[0]),['Le Groupe','Activités','Projets et implantations','Engagements','Carnets & Documents']);
  assert.deepEqual(nav.header.en.links.map(l=>l[0]),['The Group','Activities','Projects and locations','Commitments','Journal & Documents']);
  for(const lang of ['fr','en']){
@@ -17,8 +17,9 @@ test('five global entries, three audience links and five business segments in bo
   assert.equal(nav.audiences[lang].links.length,3);
   for(const [,href] of nav.audiences[lang].links)assert(exists(href),href);
   for(const [,href] of cfg.links)assert(exists(href),href);
-  const business=cfg.panels.find(p=>p.id==='activites');assert.equal(business.links.length,5);
-  // 21 décembre 2026 (décision du DG) : la cinquième entrée est la filiale STIM SA (services pétroliers intégrés, Ingénierie & Services compris).
+  const business=cfg.panels.find(p=>p.id==='activites');assert.equal(business.links.length,4); // 31 décembre 2026 (choix du DG) : trois segments, puis STIM SA
+  assert.deepEqual(business.links.slice(0,3).map(l=>l[2]),lang==='en'?['/amont-en','/petrochimie-en','/aval-en']:['/amont/','/petrochimie/','/aval/']);
+  // 21 décembre 2026 (décision du DG) : la dernière entrée est la filiale STIM SA (services pétroliers intégrés, Ingénierie & Services compris).
   assert.equal(business.links.at(-1)[0],'STIM SA');assert.equal(business.links.at(-1)[2],lang==='en'?'/stim-en':'/stim/');
   for(const p of cfg.panels){assert(cfg.links.some(l=>l[1]===p.for));for(const l of [...p.links,p.extra,p.spotlight].filter(Boolean))assert(exists(l[2]),l[2]);assert(exists(p.overview[1]));}
  }

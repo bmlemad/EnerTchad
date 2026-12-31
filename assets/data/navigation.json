@@ -85,18 +85,13 @@
        "/amont/"
       ],
       [
-       "Transport & Logistique",
-       "02 · Transporter",
-       "/aval/depots"
-      ],
-      [
        "Raffinage",
-       "03 · Raffiner, transformer",
+       "02 · Raffiner, transformer",
        "/petrochimie/"
       ],
       [
        "Approvisionnement & Distribution",
-       "04 · Distribuer, vendre",
+       "03 · Distribuer, vendre",
        "/aval/"
       ],
       [
@@ -249,18 +244,13 @@
        "/amont-en"
       ],
       [
-       "Transport & Logistics",
-       "02 · Transport",
-       "/aval/depots-en"
-      ],
-      [
        "Refining",
-       "03 · Refine, transform",
+       "02 · Refine, transform",
        "/petrochimie-en"
       ],
       [
        "Supply & Distribution",
-       "04 · Distribute, sell",
+       "03 · Distribute, sell",
        "/aval-en"
       ],
       [
@@ -528,11 +518,6 @@
        "Exploration & Production",
        "Produire",
        "/amont/"
-      ],
-      [
-       "Transport & Logistique",
-       "Transporter",
-       "/aval/depots"
       ],
       [
        "Raffinage",
@@ -983,11 +968,6 @@
        "Exploration & Production",
        "Produce",
        "/amont-en"
-      ],
-      [
-       "Transport & Logistics",
-       "Transport",
-       "/aval/depots-en"
       ],
       [
        "Refining",

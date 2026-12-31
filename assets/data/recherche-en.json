@@ -316,23 +316,23 @@
  },
  {
   "u": "/aval/desserte-en",
-  "t": "Logistics & national supply · Transport & Logistics",
+  "t": "Logistics & national supply · Depots & Logistics",
   "d": "Supplying the national market: HSE trucking, gathering-line integrity and logistics from the corridor to the depot — the backbone of energy autonomy.",
-  "s": "Transport & Logistics",
+  "s": "Supply & Distribution",
   "k": "The link that secures the country, end to end. The chain of custody, from weighbridge to offloading. From well to depot: the flow in six steps The middle link, told in the journ"
  },
  {
   "u": "/aval/integrite-en",
-  "t": "Integrity & operations · Transport & Logistics",
+  "t": "Integrity & operations · Depots & Logistics",
   "d": "The flow-operation services EnerTchad is aiming for: asset integrity, SCADA supervision and O&M of lines and depots.",
-  "s": "Transport & Logistics",
+  "s": "Supply & Distribution",
   "k": "Keep the flow moving & secure Integrity, five disciplines day in, day out Tell us who you are, and we will show you where to come in. Our operating commitments — dated targets, not slogans. The middle link, told in the j"
  },
  {
   "u": "/aval/sites-en",
-  "t": "Sites & infrastructure · Transport & Logistics",
+  "t": "Sites & infrastructure · Depots & Logistics",
   "d": "The map of the infrastructure that secures supply: EnerTchad’s depots, distributed reserve, modular refineries and storage assets across Chad.",
-  "s": "Transport & Logistics",
+  "s": "Supply & Distribution",
   "k": "Our place in Chad’s infrastructure. How a site enters service: five milestones The middle link, told in the journal. From source rock to the pump, built in Chad."
  },
  {
@@ -666,9 +666,9 @@
  },
  {
   "u": "/aval/depots-en",
-  "t": "Transport & Logistics",
+  "t": "Depots & Logistics",
   "d": "EnerTchad Midstream pole: The logistics link — moving and storing barrels along the corridor, safely. Targets of a newly incorporated company.",
-  "s": "Site",
+  "s": "Supply & Distribution",
   "k": "Mobilise the corridor, build the reserve Securing the flow, from well to depot. What we put in place Fluid, redundant, monitored: the Midstream method From the real problem to the EnerTchad response Our cross-cutting cap What Midstream offers third parties."
  },
  {
@@ -967,9 +967,9 @@
  },
  {
   "u": "/amont/collecte-en",
-  "t": "Gathering · Transport & Logistics",
+  "t": "Gathering · Exploration & Production",
   "d": "From wellpad to processing facility: flowlines, manifolds, inlet metering, pigs — gathering, the first link of transport, connecting wells to the transport network.",
-  "s": "Transport & Logistics",
+  "s": "Exploration & Production",
   "k": "Gathering What a gathering network is The points that matter In Chad: gathering as the first job What we put in place Benchmarks Read next Integrity, five disciplines day in, day out Tell us who you are, and we will show you where to come in. Our operating commitments — dated targets, not slogans. The middle link, told in the journal. The field has stories about this."
  },
  {

@@ -1,7 +1,7 @@
 {
   "activities": {
     "amont": {"fr":"Exploration & production","en":"Exploration & production"},
-    "intermediaire": {"fr":"Transport & Logistique","en":"Transport & Logistics"},
+    "intermediaire": {"fr":"Dépôts & logistique","en":"Depots & Logistics"},
     "aval": {"fr":"Approvisionnement & Distribution","en":"Supply & Distribution"},
     "petrochimie": {"fr":"Raffinage","en":"Refining"},
     "ingenierie": {"fr":"Ingénierie & conseil","en":"Engineering & advisory"},

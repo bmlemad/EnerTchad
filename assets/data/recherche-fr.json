@@ -358,30 +358,30 @@
  },
  {
   "u": "/aval/depots",
-  "t": "Transport & Logistique",
+  "t": "Dépôts & logistique",
   "d": "Transport & Logistique chez EnerTchad : desservir le marché national et bâtir la réserve distribuée — dépôts, logistique, intégrité des lignes de collecte.",
-  "s": "Transport & Logistique",
+  "s": "Approvisionnement & Distribution",
   "k": "Mobiliser le corridor, bâtir la réserve Sécuriser le flux, du puits au dépôt. Ce que nous mettons en œuvre Fluide, redondante, surveillée : la méthode Intermédiaire Du problème réel à la réponse EnerTchad Nos capacités t Ce que l’Intermédiaire propose aux tiers."
  },
  {
   "u": "/aval/desserte",
-  "t": "Desserte nationale · Transport & Logistique",
+  "t": "Desserte nationale · Dépôts & logistique",
   "d": "Desservir le marché national : transport par camion HSE, intégrité des lignes de collecte et logistique du dépôt au dernier kilomètre.",
-  "s": "Transport & Logistique",
+  "s": "Approvisionnement & Distribution",
   "k": "Le segment qui sécurise le pays, de bout en bout. La chaîne de custody, du pont-bascule au dépotage. Du puits au dépôt : le flux en six étapes Le segment du milieu, raconté au journ"
  },
  {
   "u": "/aval/integrite",
-  "t": "Intégrité & exploitation · Transport & Logistique",
+  "t": "Intégrité & exploitation · Dépôts & logistique",
   "d": "Les services d’exploitation du flux visés par EnerTchad : intégrité des ouvrages, supervision SCADA et maintenance O&M du corridor et des dépôts.",
-  "s": "Transport & Logistique",
+  "s": "Approvisionnement & Distribution",
   "k": "Faire circuler & sécuriser le flux L’intégrité, cinq disciplines au quotidien Dites-nous qui vous êtes, nous vous montrons par où entrer. Nos engagements d’exploitation — des cibles datées, pas des slogans. Le segment du"
  },
  {
   "u": "/aval/sites",
-  "t": "Sites & infrastructures · Transport & Logistique",
+  "t": "Sites & infrastructures · Dépôts & logistique",
   "d": "L’Atlas des sites et infrastructures intermédiaires d’EnerTchad : dépôts, réserve distribuée et actifs de stockage du pays.",
-  "s": "Transport & Logistique",
+  "s": "Approvisionnement & Distribution",
   "k": "Notre place dans l’infrastructure du Tchad. Comment un site entre en service : cinq jalons Le segment du milieu, raconté au journal. De la roche-mère à la pompe, bâti au Tchad."
  },
  {
@@ -981,9 +981,9 @@
  },
  {
   "u": "/amont/collecte",
-  "t": "Collecte · Transport & Logistique",
+  "t": "Collecte · Exploration & Production",
   "d": "Du wellpad au centre de traitement : flowlines, manifolds, comptage d’entrée, racleurs — la collecte, qui relie les puits au réseau de transport.",
-  "s": "Transport & Logistique",
+  "s": "Exploration & Production",
   "k": "Collecte Ce qu’est un réseau de collecte Les points qui comptent Au Tchad : la collecte comme premier chantier Ce que nous mettons en œuvre Repères Lire ensuite L’intégrité, cinq disciplines au quotidien Dites-nous qui vous êtes, nous vous montrons par où entrer. Nos engagements d’exploitation — des cibles datées, pas des slogans. Le segment du milieu, raconté au journal. Le terrain en parle."
  },
  {
