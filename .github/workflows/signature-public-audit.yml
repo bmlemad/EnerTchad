@@ -1,0 +1,122 @@
+name: Signature 2027 — public WCAG and mobile lab (read only)
+on:
+  push:
+    branches: [qa/signature-phase1-wcag-ar-20261231]
+    paths: ['.github/workflows/signature-public-audit.yml']
+permissions:
+  contents: read
+jobs:
+  lighthouse-public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lang: fr
+            route: /
+          - lang: en
+            route: /index-en
+          - lang: ar
+            route: /ar
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verify public revision and install tools
+        run: |
+          set -e
+          mkdir -p reports
+          curl -fsS --retry 2 https://enertchad.com/deploy-version.txt | tee reports/revision-before.txt
+          test "$(tr -d '\r\n' < reports/revision-before.txt)" = f7d0e7a1c5a8747a41e299f0bf538fba1a078809
+          npm install --prefix "$RUNNER_TEMP/phase1-tools" --no-audit --no-fund lighthouse@12.8.2
+      - name: Three independent mobile traces on the deployed route
+        env:
+          ROUTE: ${{ matrix.route }}
+          LANG_CODE: ${{ matrix.lang }}
+        run: |
+          set -euo pipefail
+          for sample in 1 2 3; do
+            CHROME_PATH="$(command -v google-chrome)" "$RUNNER_TEMP/phase1-tools/node_modules/.bin/lighthouse" "https://enertchad.com${ROUTE}" --chrome-flags="--headless --no-sandbox --disable-background-networking --disable-quic" --only-categories=performance,accessibility,best-practices,seo --blocked-url-patterns="*google-analytics.com*","*googletagmanager.com*","*doubleclick.net*","*facebook.com*","*wa.me*","*enertchad.com/api/*","*enertchad.com/*.php*" --output=json --output-path="reports/${LANG_CODE}-sample${sample}.json" --quiet
+          done
+          curl -fsS --retry 2 https://enertchad.com/deploy-version.txt | tee reports/revision-after.txt
+          cmp reports/revision-before.txt reports/revision-after.txt
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const lang=process.env.LANG_CODE;
+          const rows=[1,2,3].map(i=>{const r=JSON.parse(fs.readFileSync('reports/'+lang+'-sample'+i+'.json','utf8'));if(r.runtimeError||!r.categories?.performance?.score)throw Error(JSON.stringify(r.runtimeError));return {sample:i,score:Math.round(r.categories.performance.score*100),lcpMs:r.audits['largest-contentful-paint'].numericValue,cls:r.audits['cumulative-layout-shift'].numericValue,tbtMs:r.audits['total-blocking-time'].numericValue,ttfbMs:r.audits['server-response-time']?.numericValue,accessibility:Math.round(r.categories.accessibility.score*100),lcpElement:r.audits['largest-contentful-paint-element']?.details,opportunities:Object.entries(r.audits).filter(([k,v])=>v.score!==null&&v.score<0.9&&v.details?.overallSavingsMs).map(([k,v])=>({id:k,savingsMs:v.details.overallSavingsMs}))}});
+          const lcp=rows.map(r=>r.lcpMs).sort((a,b)=>a-b)[1];
+          const summary={lang,rows,medianLcpMs:lcp,targetMet:lcp<=2500&&rows.every(r=>r.score>=90&&r.cls<=0.1),environment:'GitHub hosted Chrome, Lighthouse simulated mobile; production HTTPS; not field data'};
+          console.log(JSON.stringify(summary)); fs.writeFileSync('reports/summary.json',JSON.stringify(summary,null,2));
+          JS
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: public-lighthouse-${{ matrix.lang }}
+          path: reports/
+          retention-days: 14
+  axe-public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - locale: fr
+            routes: '/ /contact /achats /atlas/ /boutique/ /clients /technologies/ /accessibilite /groupe /projets'
+          - locale: en
+            routes: '/index-en /contact-en /achats-en /atlas-en /boutique/en/ /clients-en /technologies-en /accessibilite-en /groupe-en /projets-en'
+          - locale: ar
+            routes: '/ar /ar-societe /ar-poles /ar-amont /ar-intermediaire /ar-aval /ar-leadership /ar-investisseurs /ar-presse /ar-contact /ar-cookies /ar-projets /ar-rig-rig /ar-cibles-2030'
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Verify revision and install tools
+        run: |
+          mkdir -p reports
+          curl -fsS --retry 2 https://enertchad.com/deploy-version.txt | tee reports/revision-before.txt
+          test "$(tr -d '\r\n' < reports/revision-before.txt)" = f7d0e7a1c5a8747a41e299f0bf538fba1a078809
+          npm install --prefix "$RUNNER_TEMP/phase1-tools" --no-audit --no-fund playwright@1.56.1 axe-core@4.11.1
+      - name: WCAG 2.2 A and AA audit, read-only in Chrome
+        env:
+          ROUTES: ${{ matrix.routes }}
+          LOCALE: ${{ matrix.locale }}
+        run: |
+          node <<'JS'
+          const fs=require('fs');const path=require('path');
+          const tools=path.join(process.env.RUNNER_TEMP,'phase1-tools','node_modules');
+          const {chromium}=require(path.join(tools,'playwright'));
+          const axe=require(path.join(tools,'axe-core'));
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox','--disable-background-networking']});
+            const out=[];const denied=[];
+            for(const [idx,route] of process.env.ROUTES.split(' ').entries()){
+              for(const [width,theme] of (idx===0?[[390,'dark'],[390,'light'],[1440,'dark'],[1440,'light']]:[[390,'dark'],[1440,'light']])){
+                const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:theme,reducedMotion:'reduce',serviceWorkers:'block'});
+                await ctx.addInitScript(t=>{try{localStorage.setItem('et-plight',t==='light'?'1':'0')}catch{}},theme);
+                await ctx.route('**/*',r=>{const req=r.request();if(!['GET','HEAD'].includes(req.method())){denied.push({method:req.method(),url:req.url()});return r.abort()}return req.url().startsWith('https://enertchad.com/')?r.continue():r.abort()});
+                const page=await ctx.newPage();const row={route,width,theme};
+                try{
+                  const res=await page.goto('https://enertchad.com'+route,{waitUntil:'load',timeout:45000});
+                  if(!res?.ok())throw Error('HTTP '+res?.status());
+                  await page.waitForTimeout(700);await page.addScriptTag({content:axe.source});
+                  const a=await page.evaluate(async()=>{const x=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:x.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))})),incomplete:x.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))})),passes:x.passes.map(v=>v.id)}});
+                  Object.assign(row,a,await page.evaluate(()=>({lang:document.documentElement.lang,dir:getComputedStyle(document.documentElement).direction,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length})));
+                  if(idx===0){await page.screenshot({path:'reports/home-'+width+'-'+theme+'.png'});const sel=process.env.LOCALE==='ar'?'#arh-tog':'#navTog';const b=page.locator(sel);if(await b.isVisible()){await b.focus();await page.keyboard.press('Enter');await page.waitForTimeout(400);row.keyboardMenu={expanded:await b.getAttribute('aria-expanded')};await page.keyboard.press('Escape');await page.waitForTimeout(100);row.keyboardMenu.closed=await b.getAttribute('aria-expanded');row.keyboardMenu.focus=await page.evaluate(()=>document.activeElement?.id)}}
+                }catch(e){row.error=String(e)}
+                console.log(JSON.stringify({route,width,theme,error:row.error,violations:row.violations?.map(v=>({id:v.id,nodes:v.nodes.length,targets:v.nodes.slice(0,4).map(n=>n.target)})),incomplete:row.incomplete?.map(v=>v.id),keyboardMenu:row.keyboardMenu,overflow:row.scrollWidth>width}));
+                out.push(row);fs.writeFileSync('reports/axe-results.json',JSON.stringify({locale:process.env.LOCALE,rows:out,blockedNonGetRequests:denied},null,2));await ctx.close();
+              }
+            }
+            await browser.close();if(out.some(r=>r.error))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          curl -fsS --retry 2 https://enertchad.com/deploy-version.txt | tee reports/revision-after.txt
+          cmp reports/revision-before.txt reports/revision-after.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: public-axe-${{ matrix.locale }}
+          path: reports/
+          retention-days: 14
