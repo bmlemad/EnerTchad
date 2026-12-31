@@ -12,7 +12,7 @@ const read = p => readFileSync(new URL(p, root), 'utf8');
 const built = name => withArNav(read(name + '.html'));
 
 test('recherche : bouton, boîte et script sur chaque page arabe', () => {
-  for (const name of ['ar', 'ar-poles', 'ar-amont', 'ar-contact', 'ar-leadership']) {
+  for (const name of ['ar', 'ar-poles', 'ar-amont', 'ar-petrochimie', 'ar-contact', 'ar-leadership']) {
     const h = built(name);
     assert.equal((h.match(/id="arh-srch"/g) || []).length, 1, name);
     assert.match(h, /<dialog class="arh-sd" id="arh-sd"/, name);
@@ -26,6 +26,7 @@ test('barre du bas : trois onglets, celui de la page allumé', () => {
   assert.deepEqual(cur(built('ar')), ['/ar']);
   assert.deepEqual(cur(built('ar-poles')), ['/ar-poles']);
   assert.deepEqual(cur(built('ar-amont')), ['/ar-poles']);
+  assert.deepEqual(cur(built('ar-petrochimie')), ['/ar-poles']);
   assert.deepEqual(cur(built('ar-contact')), ['/ar-contact']);
   assert.deepEqual(cur(built('ar-leadership')), []);
   const bar = built('ar').match(/<nav class="arbar" id="arBar"[^>]*>([\s\S]*?)<\/nav>/)[1];
@@ -44,6 +45,7 @@ test('index de recherche arabe à jour', () => {
   execFileSync('python3', ['scripts/gen_ar_search_index.py', '--check'], { cwd: root });
   const idx = JSON.parse(read('assets/data/recherche-ar.json'));
   const pages = new Set(idx.filter(e => !e.u.includes('#')).map(e => e.u));
-  assert.equal(pages.size, 14);
+  assert.equal(pages.size, 15);
+  assert(pages.has('/ar-petrochimie'));
   assert(pages.has('/ar-cibles-2030'));
 });
