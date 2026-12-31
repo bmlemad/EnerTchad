@@ -296,6 +296,80 @@ def run(browser, route, width, theme, motion, kind):
         persist()
         print(json.dumps(result,ensure_ascii=False),flush=True)
         ctx.close()
+# Isolated cold-menu regression. The controller response is deliberately held,
+# not the whole page, so the first real keyboard/touch activation occurs before
+# the actual controller initializes. This is separate from native CSSOM QA.
+def run_early_menu(browser, route, scenario):
+    result=dict(browser=engine,route=route,width=390,kind='early-menu',scenario=scenario,passed=False)
+    ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block',
+                            reduced_motion='reduce',has_touch=True)
+    if route=='/index-en':
+        ctx.add_init_script("window.PerformanceObserver=undefined")
+    held=[]
+    posts=[]
+    errors=[]
+    def intercept(r):
+        q=r.request
+        if q.method not in ('GET','HEAD'):
+            posts.append(q.method+' '+q.url)
+            r.abort()
+        elif not q.url.startswith(BASE+'/'):
+            r.abort()
+        elif '/c_ac04328f0f47.js?' in q.url:
+            held.append(r)
+        else:
+            r.continue_()
+    ctx.route('**/*',intercept)
+    page=ctx.new_page()
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    try:
+        response=page.goto(BASE+route,wait_until='domcontentloaded',timeout=30000)
+        assert response and response.ok
+        toggle=page.locator('#navTog')
+        expect(toggle).to_be_visible(timeout=10000)
+        assert toggle.get_attribute('aria-expanded') is None, 'controller was not held'
+        if scenario=='touch':
+            toggle.tap(timeout=10000)
+        else:
+            toggle.focus()
+            toggle.press('Enter')
+        expect(toggle).to_have_attribute('aria-busy','true',timeout=3000)
+        if scenario=='double':
+            toggle.press('Enter')
+        elif scenario=='escape':
+            page.keyboard.press('Escape')
+        elif scenario=='focus':
+            page.locator('h1').first.evaluate("el => {el.setAttribute('tabindex','-1');el.focus()}")
+        if scenario in ('double','escape','focus'):
+            expect(toggle).not_to_have_attribute('aria-busy','true')
+        for _ in range(100):
+            if held: break
+            page.wait_for_timeout(50)
+        assert len(held)==1, 'expected exactly one delayed controller request'
+        held.pop().continue_()
+        expected='true' if scenario in ('keyboard','touch') else 'false'
+        expect(toggle).to_have_attribute('aria-expanded',expected,timeout=15000)
+        expect(toggle).not_to_have_attribute('aria-busy','true')
+        # Confirm the unmodified controller handles the next activation normally.
+        toggle.focus()
+        toggle.press('Enter')
+        expect(toggle).to_have_attribute('aria-expanded','false' if expected=='true' else 'true')
+        if expected=='false':
+            toggle.press('Enter')
+            expect(toggle).to_have_attribute('aria-expanded','false')
+        assert not posts, posts
+        assert not errors, errors
+        result['passed']=True
+    except Exception as e:
+        result['error']=str(e)
+    finally:
+        result['attemptedNonReadRequests']=len(posts)
+        result['errors']=errors
+        results.append(result)
+        persist()
+        print(json.dumps(result,ensure_ascii=False),flush=True)
+        ctx.close()
+
 def run_all():
     proxy = None
     try:
@@ -338,6 +412,9 @@ def run_all():
                 for w in (390,1440):
                     for theme in ('light','dark'):
                         run(browser,route,w,theme,'reduce',form)
+            for route in ('/','/index-en'):
+                for scenario in ('keyboard','touch','double','escape','focus'):
+                    run_early_menu(browser,route,scenario)
             browser.close()
     finally:
         if proxy is not None:
@@ -346,6 +423,6 @@ def run_all():
 
 run_all()
 failed=[r for r in results if not r['passed']]
-expected=124
+expected=134
 print(f'{engine} — {len(results)-len(failed)}/{expected} passed; failures={len(failed)}; executed={len(results)}')
 sys.exit(bool(failed) or len(results)!=expected)

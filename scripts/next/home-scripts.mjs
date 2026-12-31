@@ -1,5 +1,5 @@
 // 31 décembre 2026 (choix du DG « next » après la mise en ligne de la Signature 2027) : sur l'accueil FR et EN, les
-// scripts différés ne sont plus demandés pendant le premier affichage mais au moment où le DOM est prêt.
+// scripts différés ne sont plus demandés pendant le premier affichage mais après le premier paint.
 //
 // Mesure (Lighthouse mobile, 3 essais, comme la CI) : LCP médian 2 638 ms → 2 310 ms. L'image du héros s'affiche à
 // 0,26 s sans limitation ; en 4G simulée, Lighthouse impute au LCP toutes les requêtes lancées avant ce premier
@@ -20,6 +20,52 @@
 const HOME_PAGES = new Set(['index.html', 'index-en.html']);
 const DEFERRED = /<script\b(?=[^>]*\sdefer\b)(?![^>]*\stype=)([^>]*)\ssrc="(\/assets\/chrome\/[^"?]+\.js\?v=[0-9a-f]{12})"([^>]*)><\/script>/g;
 
+// The visible mobile menu can be activated while its deferred controller is still downloading.
+// Do not emulate the controller: deliver the intended activation only once it has installed
+// aria-expanded and its listener. A second activation, Escape, leaving the toggle, desktop
+// resize, pagehide or a timeout cancels the pending intent.
+export function queueEarlyMenu(doc, win, start) {
+  if (!doc.addEventListener || !win.matchMedia || !win.MutationObserver) return;
+  const mobile = win.matchMedia('(max-width:1240px)');
+  let pending = null;
+  function cancel() {
+    if (!pending) return;
+    const q = pending;
+    pending = null;
+    clearTimeout(q.timer);
+    q.observer.disconnect();
+    q.toggle.removeAttribute('aria-busy');
+  }
+  doc.addEventListener('click', function (event) {
+    const toggle = event.target?.closest?.('#navTog');
+    if (!toggle || !mobile.matches || toggle.hasAttribute('aria-expanded') || toggle.disabled) {
+      if (pending && toggle !== pending.toggle) cancel();
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (pending) { cancel(); return; }
+    const q = { toggle };
+    q.observer = new win.MutationObserver(function () {
+      if (pending !== q || !toggle.hasAttribute('aria-expanded')) return;
+      cancel();
+      if (toggle.isConnected && mobile.matches && !toggle.disabled &&
+          toggle.getAttribute('aria-expanded') === 'false') toggle.click();
+    });
+    pending = q;
+    toggle.setAttribute('aria-busy', 'true');
+    q.observer.observe(toggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+    q.timer = setTimeout(cancel, 15000);
+    start();
+  }, true);
+  doc.addEventListener('keydown', event => { if (event.key === 'Escape') cancel(); }, true);
+  doc.addEventListener('focusin', event => {
+    if (pending && !pending.toggle.contains(event.target)) cancel();
+  }, true);
+  win.addEventListener('resize', () => { if (!mobile.matches) cancel(); });
+  win.addEventListener('pagehide', cancel);
+}
+
 export function homeScriptsAfterPaint(html, rel) {
   if (!HOME_PAGES.has(String(rel).split('\\').join('/')) || !html.includes('data-et-signature="2027"')) return html;
   const items = [];
@@ -34,6 +80,7 @@ export function homeScriptsAfterPaint(html, rel) {
   if (!items.length) return html;
   const loader = '<script>(function(){var w=window,a=w.addEventListener,d=0,L=' + JSON.stringify(items) + ';' +
     'w.addEventListener=function(t,f){if(t==="load"&&typeof f==="function"&&document.readyState==="complete"){setTimeout(f,0);return}return a.apply(this,arguments)};' +
+    '(' + queueEarlyMenu.toString() + ')(document,w,go);' +
     'function go(){if(d)return;d=1;L.forEach(function(x){var s=document.createElement("script");s.src=x[0];s.async=false;s.defer=true;if(x[1])s.id=x[1];document.head.appendChild(s)})}' +
     'try{new PerformanceObserver(function(l,o){o.disconnect();setTimeout(go,0)}).observe({type:"paint",buffered:true})}catch(e){}' +
     'a.call(w,"load",go,{once:true})})();</script>';
