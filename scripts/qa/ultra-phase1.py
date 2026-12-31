@@ -178,14 +178,16 @@ def run(browser, route, width, theme, motion, kind):
                   const sheets=[...document.querySelectorAll('head link[rel="stylesheet"]')];
                   const routeInline=[...document.querySelectorAll('head style[data-et-home-route-inline]')];
                   const inline=document.querySelector('head style[data-et-home-css-inline]');
-                  return {hints:hints.length,sheets:sheets.map(s=>s.href),groups:sheets.map(s=>s.getAttribute('data-et-home-route-css')),routeInline:routeInline.map(s=>({group:s.dataset.etHomeRouteCss,applied:!!s.sheet&&s.sheet.cssRules.length>0,hash:s.dataset.etHomeRouteInline,ordered:sheets.every(x=>!!(x.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))&&!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING)})),inline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,ordered:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
+                  const hero=document.querySelector('#et-bg-hero-preload');
+                  return {hints:hints.length,hintDetails:hints.map(h=>({href:h.href,rel:h.rel,as:h.as,marker:h.dataset.etHomeCssPreload,ordered:!!hero&&!!(hero.compareDocumentPosition(h)&4)&&sheets.every(s=>!!(h.compareDocumentPosition(s)&4))})),sheets:sheets.map(s=>s.href),groups:sheets.map(s=>s.getAttribute('data-et-home-route-css')),routeInline:routeInline.map(s=>({group:s.dataset.etHomeRouteCss,applied:!!s.sheet&&s.sheet.cssRules.length>0,hash:s.dataset.etHomeRouteInline,ordered:sheets.every(x=>!!(x.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))&&!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING)})),inline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,ordered:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
                     duplicateSignature:performance.getEntriesByType('resource').some(e=>e.name.includes('home-signature-2027.css'))};
                 }""")
                 css_inline=result['cssInline']
-                assert css_inline['hints']==0,css_inline
                 if route=='/ar':
-                    assert css_inline['inline'] is None,css_inline
+                    assert css_inline['hints']==0 and css_inline['inline'] is None,css_inline
                 else:
+                    assert css_inline['hints']==1 and len(css_inline['sheets'])==1,css_inline
+                    assert css_inline['hintDetails']==[{'href':css_inline['sheets'][0],'rel':'preload','as':'style','marker':'combined','ordered':True}],css_inline
                     assert css_inline['groups']==['bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css'],css_inline
                     assert [s['group'] for s in css_inline['routeInline']]==['home-2026.css','immersif-2026.css'] and all(s['applied'] and s['ordered'] and len(s['hash'])==12 for s in css_inline['routeInline']),css_inline
                     assert len(css_inline['sheets'])==1 and '/assets/chrome/home-route-blocking.css?v=' in css_inline['sheets'][0] and css_inline['inline']['applied'] and css_inline['inline']['ordered'] and not css_inline['duplicateSignature'],css_inline

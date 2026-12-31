@@ -86,10 +86,10 @@ class SignatureTest(unittest.TestCase):
                 self.assertLess(text.index('name="viewport"'), hint_at)
                 self.assertLess(hint_at, text.index('</head>'))
                 self.assertLess(hint_at, text.index('rel="stylesheet"'))
-                self.assertFalse(home.css_preloads)
-                self.assertNotIn("data-et-home-css-preload", text)
                 signature = ROOT / "assets/chrome/home-signature-2027.css"
                 if lang == "ar":
+                    self.assertFalse(home.css_preloads)
+                    self.assertNotIn("data-et-home-css-preload", text)
                     self.assertNotIn("data-et-home-css-inline", text)
                     self.assertRegex(text, r'home-signature-2027\.css\?v=[a-f0-9]{12}')
                 else:
@@ -110,6 +110,9 @@ class SignatureTest(unittest.TestCase):
                     combined=a+b
                     self.assertEqual((ROOT/'assets/chrome/home-route-blocking.css').read_bytes(), combined)
                     self.assertEqual(hrefs,[f'/assets/chrome/home-route-blocking.css?v={hashlib.sha256(combined).hexdigest()[:12]}'])
+                    self.assertEqual(home.css_preloads,[{'rel':'preload','as':'style','data-et-home-css-preload':'combined','href':hrefs[0]}])
+                    self.assertLess(hint_at,text.index('data-et-home-css-preload="combined"'))
+                    self.assertLess(text.index('data-et-home-css-preload="combined"'),text.index('rel="stylesheet"'))
                     self.assertNotIn('home-route-bundle_head_b2.css?v=',text)
                     self.assertNotIn('home-route-premium-chrome.css?v=',text)
                     self.assertEqual(text.count('/*et-nav-once*/'), 1)

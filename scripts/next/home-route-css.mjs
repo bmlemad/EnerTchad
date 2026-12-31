@@ -273,6 +273,27 @@ export function consolidateHomeBlockingLinks(html,groups,combined) {
   const link='<link rel="stylesheet" id="lum-css" data-et-home-route-css="'+COMBINED_SOURCES+'" href="/assets/chrome/'+combined.name+'?v='+combined.hash+'">';
   return html.replace(pair,link);
 }
+// Discover the single fingerprinted blocking bundle next to the responsive
+// hero hint. The stylesheet remains active at its original cascade position;
+// the preload only starts fetching the SAME URL earlier. Do not anticipate
+// the former six separate sheets or touch Arabic/non-Signature routes.
+export function preloadCombinedHomeCss(html,combined) {
+  if(!combined||combined.name!==COMBINED_HOME_CSS||combined.delivery!=='link'||!(/^[a-f0-9]{12}$/.test(combined.hash)))return html;
+  const end=html.indexOf('</head>');
+  if(end<0||!/<html\b[^>]*\blang="(?:fr|en)"/.test(html.slice(0,end)))return html;
+  const head=html.slice(0,end);
+  const heroes=[...head.matchAll(/<link\b[^>]*\bid="et-bg-hero-preload"[^>]*>/g)];
+  const viewport=head.match(/<meta\b[^>]*\bname="viewport"[^>]*>/);
+  const sheets=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)];
+  const href='/assets/chrome/'+COMBINED_HOME_CSS+'?v='+combined.hash;
+  const active='<link rel="stylesheet" id="lum-css" data-et-home-route-css="'+COMBINED_SOURCES+'" href="'+href+'">';
+  if(heroes.length!==1||!viewport||sheets.length!==1||sheets[0][0]!==active||
+     !heroes[0][0].includes('fetchpriority="high"')||viewport.index>heroes[0].index||heroes[0].index>=sheets[0].index||
+     head.includes('data-et-home-css-preload')||/<link\b[^>]*rel="preload"[^>]*as="style"/.test(head))return html;
+  const hint='<link rel="preload" as="style" data-et-home-css-preload="combined" href="'+href+'">';
+  const at=heroes[0].index+heroes[0][0].length;
+  return html.slice(0,at)+hint+html.slice(at);
+}
 // Exact head style slots shared across routes. No changes to the first
 // layer declarations, relative order, IDs or styles outside this allowlist.
 const sharedSlots=new Set([
@@ -353,7 +374,7 @@ export function partitionHomeLinks(html,versions) {
   const shared=pruneSharedHomeStyles(body,new Set(manifest.absent));
   manifest.shared[page]=shared.records;
   writeFileSync(HOME_ROUTE_MANIFEST,JSON.stringify(manifest,null,2)+'\n');
-  return shared.html;
+  return preloadCombinedHomeCss(shared.html,manifest.combined);
 }
 export async function verifyHomeRouteCss(root,versions) {
   const info=JSON.parse(await readFile(HOME_ROUTE_MANIFEST,'utf8'));
@@ -394,6 +415,9 @@ export async function verifyHomeRouteCss(root,versions) {
     const links=[...head.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*>/g)].map(m=>m[0]);
     const active='<link rel="stylesheet" id="lum-css" data-et-home-route-css="'+COMBINED_SOURCES+'" href="/assets/chrome/'+COMBINED_HOME_CSS+'?v='+combined.hash+'">';
     if(links.length!==1||links[0]!==active||BLOCKING_GROUPS.some(n=>head.includes('/assets/chrome/'+n+'?v=')))throw Error('Consolidated Home CSS delivery '+page);
+    const hint='<link rel="preload" as="style" data-et-home-css-preload="combined" href="/assets/chrome/'+COMBINED_HOME_CSS+'?v='+combined.hash+'">';
+    const withoutHint=html.replace(hint,'');
+    if(head.split(hint).length!==2||preloadCombinedHomeCss(withoutHint,combined)!==html)throw Error('Consolidated Home CSS early discovery '+page);
     const secondary=info.secondary,from='/assets/chrome/'+SECONDARY+'?v='+versions[SECONDARY],to='/assets/chrome/'+secondaryName+'?v='+secondary.hash;
     const expected=`<link rel="preload" as="style"${lang==='en'?' id="nez-css"':''} data-et-home-route-css="${SECONDARY}" href="${to}" onload="this.onload=null;this.rel='stylesheet'">`;
     if(html.includes(from)||html.split(expected).length!==2||html.indexOf(expected)<html.indexOf('</head>'))throw Error('Secondary delivery integrity '+page);

@@ -108,13 +108,14 @@ try {
     const routeInline=[...document.querySelectorAll('head style[data-et-home-route-inline]')];
     const inline=document.querySelector('head style[data-et-home-css-inline]');
     return {width:innerWidth,dpr:devicePixelRatio,src:i.currentSrc,loading:i.loading,priority:i.fetchPriority,cssPreload:hints.length,
+      cssHint:hints.map(h=>({href:h.href,rel:h.rel,as:h.as,marker:h.dataset.etHomeCssPreload,ordered:!!(link.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING)&&sheets.every(s=>!!(h.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))})),
       cssInline:inline?{hash:inline.dataset.etHomeCssInline,applied:!!inline.sheet&&inline.sheet.cssRules.length>0,afterSheets:sheets.every(s=>!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING))}:null,
       routeInline:routeInline.map(s=>({group:s.dataset.etHomeRouteCss,hash:s.dataset.etHomeRouteInline,applied:!!s.sheet&&s.sheet.cssRules.length>0,ordered:sheets.every(x=>!!(x.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING))&&!!(s.compareDocumentPosition(inline)&Node.DOCUMENT_POSITION_FOLLOWING)})),
       cssStyles:sheets.map(s=>({href:s.href,group:s.getAttribute('data-et-home-route-css'),applies:!!s.sheet,timings:performance.getEntriesByName(s.href,'resource').map(e=>({bytes:e.transferSize}))})),
       viewportBeforeHint:!!(viewport.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING),
       timings:performance.getEntriesByName(i.currentSrc,'resource').map(e=>({startMs:e.startTime,endMs:e.responseEnd,bytes:e.transferSize,initiator:e.initiatorType}))};
    });
-   const cssPass=m.cssPreload===0&&(route==='/ar'?m.cssInline===null:
+   const cssPass=(route==='/ar'?m.cssPreload===0&&m.cssInline===null:m.cssPreload===1&&m.cssHint[0].href===m.cssStyles[0]?.href&&m.cssHint[0].rel==='preload'&&m.cssHint[0].as==='style'&&m.cssHint[0].marker==='combined'&&m.cssHint[0].ordered&&
       !!m.cssInline?.applied&&m.cssInline.afterSheets&&/^[a-f0-9]{12}$/.test(m.cssInline.hash)&&m.cssStyles.length===1&&m.cssStyles[0].group==='bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css'&&/\/home-route-blocking\.css\?v=[a-f0-9]{12}$/.test(m.cssStyles[0].href)&&!styles.some(u=>/home-route-(?:bundle_head_b2|premium-chrome)\.css/.test(u))&&m.routeInline.map(s=>s.group).join('|')==='home-2026.css|immersif-2026.css'&&m.routeInline.every(s=>s.applied&&s.ordered&&/^[a-f0-9]{12}$/.test(s.hash))&&!styles.some(u=>/home-route-(?:home-2026|immersif-2026)\.css/.test(u))&&
       !styles.some(u=>u.includes('home-signature-2027.css'))&&m.cssStyles.every(s=>s.applies&&styles.filter(u=>u===s.href).length===1&&s.timings.filter(t=>t.bytes>0).length===1));
    heroPriority.push({route,...m,requests:images,cssRequests:styles,cssPass,errors,passed:cssPass&&m.width===412&&m.loading==='eager'&&m.priority==='high'&&m.viewportBeforeHint&&images.length===1&&images[0]===m.src&&!errors.length});

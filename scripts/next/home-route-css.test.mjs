@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap, clusterHomeBlockingLinks, consolidateHomeBlockingLinks, pruneSharedHomeStyles, replaceSecondaryHomeSheet } from './home-route-css.mjs';
+import { mandatoryHomeTokens, pruneHomeCSS, moveIndependentHomeLayers, prioritizeHomeBlockingLinks, safeHomeGroupGap, clusterHomeBlockingLinks, consolidateHomeBlockingLinks, preloadCombinedHomeCss, pruneSharedHomeStyles, replaceSecondaryHomeSheet } from './home-route-css.mjs';
 
 test('only positive outer class/id requirements can prove absence', () => {
   const cases = [
@@ -121,4 +121,19 @@ test('consolidation accepts only the adjacent fingerprinted active pair',()=>{
  for(const invalid of [html.replace(first,first+'<style>.x{color:blue}</style>'),html.replace('bbbbbbbbbbbb','dddddddddddd'),html.replace('id="premium-chrome"','id="premium-chrome" media="print"'),html.replace(second,second+first+second)])
    assert.equal(consolidateHomeBlockingLinks(invalid,groups,combined),invalid);
  assert.equal(consolidateHomeBlockingLinks(html,groups,{...combined,groups:[...combined.groups].reverse()}),html);
+});
+
+
+test('one exact stylesheet is discovered after the hero without changing cascade or Arabic',()=>{
+ const combined={name:'home-route-blocking.css',delivery:'link',hash:'cccccccccccc'};
+ const hero='<link id="et-bg-hero-preload" rel="preload" as="image" fetchpriority="high">';
+ const active='<link rel="stylesheet" id="lum-css" data-et-home-route-css="bundle_head_b2.css,bundle_core_a1.css,reglage-luminosite.css,nav_a.css,premium-chrome.css,clarity-20261005.css" href="/assets/chrome/home-route-blocking.css?v=cccccccccccc">';
+ const hint='<link rel="preload" as="style" data-et-home-css-preload="combined" href="/assets/chrome/home-route-blocking.css?v=cccccccccccc">';
+ const html='<html lang="fr"><head><meta name="viewport" content="width=device-width">'+hero+'<style>@layer base;.x{x:y}</style>'+active+'</head><body></body></html>';
+ const expected=html.replace(hero,hero+hint);
+ assert.equal(preloadCombinedHomeCss(html,combined),expected);
+ assert.equal(preloadCombinedHomeCss(expected,combined),expected);
+ assert.equal(preloadCombinedHomeCss(html.replace('lang="fr"','lang="en"'),combined),expected.replace('lang="fr"','lang="en"'));
+ for(const invalid of [html.replace('lang="fr"','lang="ar"'),html.replace('cccccccccccc','dddddddddddd'),html.replace(active,active+active),html.replace(hero,hero+hero),html.replace(hero,hero+'<link rel="preload" as="style" href="other.css">'),html.replace('name="viewport"','name="other"')])
+  assert.equal(preloadCombinedHomeCss(invalid,combined),invalid);
 });
