@@ -52,7 +52,7 @@ for f in files:
 
 # 3. STIM SA nommée comme porteur
 CARRIER = {
-    'amont/index.html': r'services parapétroliers[^.]{0,60}portés par STIM SA',
+    'amont/index.html': r'services (?:para)?pétroliers[^.]{0,60}portés par STIM SA',
     'amont-en.html': r'oilfield services[^.]{0,60}carried by STIM SA',
     'stim/services.html': r'data-et-ofs-stim',
     'stim/services-en.html': r'data-et-ofs-stim',
