@@ -10,6 +10,9 @@
 // reste inchangée (feuilles bloquantes, comme avant). Extraction : scripts/critical/extract.py.
 // Mesure au prototype (/amont/, profil mobile Slow 4G, CPU ×4) : FCP 3,2 → 1,0 s, CLS 0,01.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { minifyCss } from './harden.mjs';
+import { partitionHomeLinks } from './home-route-css.mjs';
 
 // Contact a longtemps gardé ses feuilles bloquantes : le chrome différé déplaçait le titre et le bouton après la première
 // peinture. Remis en service le 13 décembre 2026 après réextraction : 16 chargements bridés (téléphone et bureau, FR et EN)
@@ -66,6 +69,45 @@ function load() {
 
 const nameOf = href => href.split('?')[0].split('/').pop();
 
+// Accueils Signature FR/EN : l’image LCP est découverte en tête, sans
+// concurrence anticipée des CSS lourdes (deux essais Lighthouse rejetés).
+// La petite feuille propre à Signature est intégrée EXACTEMENT à la position de
+// son lien d'origine : un aller-retour bloquant évité, aucune règle supprimée.
+export function optimizeBlockingHomeCss(html, page, versions) {
+  if (!['index.html', 'index-en.html'].includes(page) || !html.includes('data-et-signature="2027"')) return html;
+  const end = html.indexOf('</head>');
+  if (end < 0) return html;
+  const head = html.slice(0, end);
+  const hero = head.match(/<link\b[^>]*id="et-bg-hero-preload"[^>]*>/);
+  const viewport = head.match(/<meta\b[^>]*name="viewport"[^>]*>/);
+  const charset = head.match(/<meta\s+charset="utf-8"[^>]*>/i);
+  const htmlTag = head.match(/<html\b[^>]*>/i);
+  const headTag = head.match(/<head\b[^>]*>/i);
+  const styles = [...head.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)];
+  if (!hero || !viewport || !charset || !htmlTag || !headTag || viewport.index > hero.index ||
+      styles.length !== 9 || hero.index > styles[0].index || head.includes('as="style"') ||
+      head.includes('data-et-home-css-inline') ||
+      styles.some(([tag]) => /\b(?:disabled|data-et-defer|data-h|crossorigin|integrity)(?:[=\s>])/.test(tag) || (/\bmedia="/.test(tag) && !/\bmedia="all"/.test(tag)))) return html;
+  const hrefs = styles.map(([tag]) => tag.match(/\bhref="([^"]+)"/)?.[1]);
+  if (hrefs.length !== new Set(hrefs).size || !hrefs.every(href => {
+    const m = href?.match(/^\/assets\/chrome\/([A-Za-z0-9_.-]+\.css)\?v=([a-f0-9]{12})$/);
+    return m && versions[m[1]] === m[2];
+  })) return html;
+  const signature = 'home-signature-2027.css';
+  if (nameOf(hrefs.at(-1)) !== signature || !styles.at(-1)[0].includes('id="et-home-signature"')) return html;
+  const css = minifyCss(readFileSync(`assets/chrome/${signature}`, 'utf8'));
+  const hash = createHash('sha256').update(css).digest('hex').slice(0,12);
+  // URL relative, @import, @charset ou contenu de balise : aucune intégration.
+  if (hash !== versions[signature] || /url\s*\(|@(?:import|charset|namespace)\b|<\/?style\b/i.test(css)) return html;
+  const at = htmlTag.index + htmlTag[0].length;
+  const beforeHead = head.slice(at, headTag.index);
+  if (beforeHead.replace(/<style\b[^>]*data-et-(?:verre|allege)[^>]*>[\s\S]*?<\/style>/g, '').trim()) return html;
+  let rest = head.slice(at);
+  for (const tag of [headTag[0], charset[0], viewport[0], hero[0]]) rest = rest.replace(tag, '');
+  rest = rest.replace(styles.at(-1)[0], '<style id="et-home-signature" data-et-home-css-inline="' + hash + '">' + css + '</style>');
+  return head.slice(0, at) + headTag[0] + charset[0] + viewport[0] + hero[0] + rest + html.slice(end);
+}
+
 // html : page exportée (URL déjà versionnées) ; page : chemin relatif (ex. « stim/eau.html ») ;
 // versions : table des empreintes (.generated/fingerprints.json).
 export function inlineCritical(html, page, versions) {
@@ -77,7 +119,8 @@ export function inlineCritical(html, page, versions) {
   if (end < 0 || close < end) return html;
   // 13 décembre 2026 : la feuille de la barre du bas posée par lib/mobile-bar.js (1,5 Ko) reste bloquante et hors jeu :
   // elle ne change pas la liste des feuilles qu'un jeu critique compare.
-  const links = [...html.slice(0, end).matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)].filter(m => !m[0].includes('id="nezbar-autonome"'));
+  // Signature 2027 : feuille spécifique à la Home, petite et bloquante ; conserve les jeux critiques existants.
+  const links = [...html.slice(0, end).matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)].filter(m => !m[0].includes('id="nezbar-autonome"') && !m[0].includes('id="et-home-signature"'));
   const hrefs = links.map(m => (m[0].match(/\bhref="([^"]+)"/) || [])[1] || '');
   if (hrefs.map(nameOf).join(',') !== set.order.join(',')) return html;
   if (!hrefs.every(h => h.startsWith('/assets/chrome/'))) return html;
@@ -86,7 +129,7 @@ export function inlineCritical(html, page, versions) {
   // sur trois traces (TBT 522–668 ms). Variante explicite : les huit feuilles sont
   // demandées/appliquées une seule fois, dans l'ordre, sans chargeur différé.
   // Le test de recette vérifie exactement ces liens et leurs empreintes.
-  if (set.delivery === 'blocking') return html;
+  if (set.delivery === 'blocking') return partitionHomeLinks(optimizeBlockingHomeCss(html, page, versions), versions);
   const hero = set.hero === undefined ? '.pp-hero-img' : set.hero;
   // Démarrage différé des feuilles : seulement si l'image d'en-tête attendue est bien dans la page.
   const delay = typeof hero === 'string' && /^\.[\w-]+$/.test(hero) && new RegExp(`<img\\b[^>]*\\bclass="(?:[^"]*\\s)?${hero.slice(1)}(?:\\s[^"]*)?"`).test(html);

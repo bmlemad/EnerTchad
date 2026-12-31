@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'scripts/qa/ultra-phase1.py'
+      - 'scripts/test_home_signature.py'
+      - 'lib/home-signature.js'
+      - 'assets/chrome/home-signature-2027.css'
       - 'scripts/critical/reextract_home.py'
       - 'scripts/critical/extract.py'
       - '.github/workflows/ultra-phase1-qa.yml'
@@ -44,6 +47,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check:migration
+      - name: Signature 2027 exported structure and local links
+        run: python3 scripts/test_home_signature.py
       - name: Start loopback static export
         run: |
           node scripts/bench/serve.mjs out 4173 >/tmp/phase1-serve.log 2>&1 &

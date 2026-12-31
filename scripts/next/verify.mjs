@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { PRUNABLE } from './harden-export.mjs';
+import { verifyHomeRouteCss } from './home-route-css.mjs';
 import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
 import { withYouTubeBadge } from '../../lib/youtube.js';
@@ -20,6 +21,7 @@ import { builtSource } from './sources.mjs';
 // porte des URL /assets/chrome versionnees par empreinte (m10).
 const versions = JSON.parse(await readFile(FINGERPRINTS, 'utf8'));
 const manifest = JSON.parse(await readFile('.generated/site.json', 'utf8'));
+await verifyHomeRouteCss('out',versions);
 const { journalImageBudget } = await import('../../lib/journal-illustrations.js');
 if (manifest.journalImages?.length) {
   const { default: sharp } = await import('sharp');

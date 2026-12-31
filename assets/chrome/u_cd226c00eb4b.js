@@ -104,21 +104,62 @@ try{(function(){
    et de 132px en grand ecran. Le panneau de menu mobile et le mega-menu, qui
    se dimensionnent par calc(100dvh - var(--nav-h)), depassaient donc le bas de
    la fenetre de 21 a 60px. On observe la barre plutot que la fenetre. */
+/* et-nav-height-observer:start */
 try{(function(){
   var n=document.getElementById('nav');
   if(!n)return;
-  function pose(){
-    var h=Math.round(n.getBoundingClientRect().height);
-    var re=document.documentElement,now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();
-    /* Rien si la valeur est deja la bonne (valeur de depart posee en CSS) : ecrire sur la racine fait recalculer toute la page. */
-    if(h>0&&now!==h+'px')re.style.setProperty('--nav-h',h+'px');
+  var re=document.documentElement;
+  function applyHeight(h){
+    if(!Number.isFinite(h)||h<=0)return;
+    var val=h+'px',now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();
+    /* Use the CSS default when already correct; do not invalidate the document. */
+    if(now!==val)re.style.setProperty('--nav-h',val);
   }
-  /* 25 déc. 2026 : l'observateur de taille livre une première mesure juste après la mise en page ; l'appel immédiat forçait un recalcul de plus. */
-  if(window.ResizeObserver)new ResizeObserver(pose).observe(n);
-  else{pose();window.addEventListener('resize',pose);}
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pose);
-  window.addEventListener('load',pose);
+  function pose(){applyHeight(Math.round(n.getBoundingClientRect().height));}
+  function legacy(){
+    var observed=false;
+    if(window.ResizeObserver){try{new ResizeObserver(pose).observe(n);observed=true;}catch(e){}}
+    if(!observed){pose();window.addEventListener('resize',pose);}
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pose);
+    window.addEventListener('load',pose);
+  }
+  /* Only exported horizontal FR/EN Signature homes: the observer is the
+     single owner of --nav-h. Every real change (fonts, breakpoints, zoom)
+     produces a border-box measurement without reading document geometry. */
+  var main=document.getElementById('main-content'),signature=main&&main.getAttribute('data-et-signature')==='2027'&&/^(fr|en)$/.test(re.lang);
+  if(signature&&window.ResizeObserver){
+    var observer,pending=false,height=0,last=-1,active=true;
+    function fallback(){
+      active=false;n.__etSignatureHeightObserver=false;
+      if(observer)observer.disconnect();
+      legacy();
+      requestAnimationFrame(function(){setTimeout(pose,0)});
+    }
+    try{
+      observer=new ResizeObserver(function(entries){
+        if(!active)return;
+        for(var i=0;i<entries.length;i++){
+          var e=entries[i];if(e.target!==n)continue;
+          var size=e.borderBoxSize&&(e.borderBoxSize[0]||e.borderBoxSize);
+          if(!size||!Number.isFinite(size.blockSize)){fallback();return;}
+          height=Math.round(size.blockSize);
+          if(!pending&&height>0&&height!==last){
+            pending=true;requestAnimationFrame(function(){
+              pending=false;if(!active||height<=0||height===last)return;
+              last=height;applyHeight(height);
+            });
+          }
+        }
+      });
+      observer.observe(n,{box:'border-box'});
+      n.__etSignatureHeightObserver=true;
+      return;
+    }catch(e){if(observer)observer.disconnect();n.__etSignatureHeightObserver=false;}
+  }
+  /* Existing behaviour for all other pages and unsupported browsers. */
+  legacy();
 })()}catch(e){}
+/* et-nav-height-observer:end */
 
 
 /* ---------------------------------------------------------------------------
@@ -140,6 +181,7 @@ try{(function(){
    4. #plightBtn recouvrait « FAQ ». Le degagement du pied existait deja sous
       520px (etFootClear) ; il manquait au-dessus.
    --------------------------------------------------------------------------- */
+/* et-float-clear:start */
 ;(function(){try{
   var s=document.createElement('style');s.id='etFloatClear';
   s.textContent=
@@ -155,23 +197,25 @@ try{(function(){
   var tick=false;
   function upd(){
     tick=false;
+    var cue=document.getElementById('scrollcue');
+    var rail=document.getElementById('secrail')||document.getElementById('aurail');
+    /* No floating controls on Signature homes: do not force a document
+       layout to compute geometry that would never be used. */
+    if(!cue&&!rail)return;
     var d=document.documentElement;
-    var y=window.scrollY||d.scrollTop||0;
     var vh=window.innerHeight||d.clientHeight;
-    var reste=d.scrollHeight-y-vh;          // ce qu'il reste a derouler
     var f=document.querySelector('footer');
     var pied=f?f.getBoundingClientRect().top:1e9;
-
-    var cue=document.getElementById('scrollcue');
     if(cue){
+      var y=window.scrollY||d.scrollTop||0,h=d.scrollHeight;
+      var reste=h-y-vh;          // ce qu'il reste a derouler
       // on masque des qu'il n'y a plus rien dessous, des que le pied est
       // entame, ou si la page n'est pas defilante du tout.
-      var off=(reste<=120)||(pied<vh-40)||((d.scrollHeight-vh)<80);
+      var off=(reste<=120)||(pied<vh-40)||((h-vh)<80);
       cue.classList.toggle('hide',off);
       cue.setAttribute('aria-hidden',off?'true':'false');
       cue.tabIndex=off?-1:0;
     }
-    var rail=document.getElementById('secrail')||document.getElementById('aurail');
     if(rail)rail.classList.toggle('pied-off',pied<vh*0.62);
   }
   function onS(){if(!tick){tick=true;requestAnimationFrame(upd);}}
@@ -199,6 +243,7 @@ try{(function(){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);
   else go();
 }catch(e){}})();
+/* et-float-clear:end */
 
 /* Ch169 : compteurs KPI — les chiffres se comptent a l'apparition. */
 try{(function etcCount(){
@@ -328,7 +373,31 @@ else setTimeout(boot,1200);
 ;/* Ch257 : le bouton toTop etait mort sur 117 pages — le balisage y est mais seul
    u2_75a2c4383ddf.js (90 pages) l'animait. Bloc repris ici avec garde d'idempotence
    (les 90 pages saines chargent les deux scripts). */
-try{(function(){var b=document.getElementById('toTop');if(!b||b.dataset.ttInit)return;b.dataset.ttInit='1';var p=b.querySelector('.ttp'),C=2*Math.PI*24;if(p){p.style.strokeDasharray=C;p.style.strokeDashoffset=C;}var r=matchMedia('(prefers-reduced-motion:reduce)').matches,t=false;function u(){var s=scrollY||document.documentElement.scrollTop,hh=document.documentElement.scrollHeight-innerHeight,pr=hh>0?Math.min(s/hh,1):0;if(p)p.style.strokeDashoffset=C*(1-pr);b.classList.toggle('show',s>600);t=false;}addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{passive:true});b.addEventListener('click',function(){scrollTo({top:0,behavior:r?'auto':'smooth'});});u();})();}catch(_e){}
+/* et-top-progress:start */
+try{(function(){
+  var b=document.getElementById('toTop');if(!b||b.dataset.ttInit)return;
+  b.dataset.ttInit='1';
+  var p=b.querySelector('.ttp'),C=2*Math.PI*24;
+  if(p){p.style.strokeDasharray=C;p.style.strokeDashoffset=C;}
+  var r=matchMedia('(prefers-reduced-motion:reduce)').matches,t=false;
+  var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+  var nav=home&&window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  var fresh=!!(nav&&nav.type==='navigate'&&!location.hash);
+  function u(){
+    var s=scrollY||document.documentElement.scrollTop,show=s>600;
+    // The ring is hidden until the button is visible; no page-height read at the top.
+    if(p){var hh=show?document.documentElement.scrollHeight-innerHeight:0;p.style.strokeDashoffset=C*(1-(hh>0?Math.min(s/hh,1):0));}
+    b.classList.toggle('show',show);t=false;
+  }
+  function queue(){if(!t){t=true;requestAnimationFrame(u);}}
+  addEventListener('scroll',queue,{passive:true});
+  b.addEventListener('click',function(){scrollTo({top:0,behavior:r?'auto':'smooth'});});
+  // A fresh Signature visit starts with the hidden button and empty ring already set.
+  // Keep real restoration, anchor navigation and legacy routes on the measured path.
+  if(!fresh)u();
+  if(home)addEventListener('pageshow',function(e){if(!fresh||location.hash||(e&&e.persisted))queue();});
+})();}catch(_e){}
+/* et-top-progress:end */
 
 /* Ch450 : QA visuel face aux majors. Exxon et Chevron exposent une commande de
    pause visible sur tout mouvement automatique (carrousels, videos) ; chez nous

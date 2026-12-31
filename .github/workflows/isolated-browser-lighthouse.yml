@@ -29,7 +29,7 @@ jobs:
       - run: npm run check:migration
       - name: Install QA tools
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1 lighthouse@12.8.2
+          npm install --no-save --package-lock=false playwright@1.56.1 @playwright/test@1.56.1 lighthouse@12.8.2
           npx playwright install --with-deps chromium
       - name: Serve local export
         run: |
@@ -38,6 +38,10 @@ jobs:
           exit 1
       - name: Responsive browser checks
         run: node scripts/qa/browser.mjs
+      - name: CSS design governance — local export only
+        env:
+          SITE_URL: http://127.0.0.1:4173/
+        run: npx playwright test qa/spacing-tokens.spec.js qa/css-debt-budget.spec.js --workers=1 --reporter=line
       - name: Lighthouse reports
         if: ${{ !cancelled() }}
         run: |
@@ -81,7 +85,8 @@ jobs:
             if [ "$valid" -lt "$needed" ]; then echo "::error::Insufficient valid Lighthouse $mode reports: $valid/$needed"; status=1; fi
           done
           # Acceptance criterion for EnerTchad: every valid mobile sample
-          # reaches 90/100 and CLS <= 0.10. Retain all reports even on failure.
+          # reaches 90/100 and CLS <= 0.10; the median of all three LCPs <= 2500 ms.
+          # Retain all reports even on failure.
           if ! node --input-type=module <<'JS'
           import fs from 'node:fs';
           const rows = [];
@@ -94,8 +99,10 @@ jobs:
             rows.push({sample:i,performance,lcpMs:metric('largest-contentful-paint'),tbtMs:metric('total-blocking-time'),cls:metric('cumulative-layout-shift')});
           }
           console.log(JSON.stringify(rows,null,2));
-          fs.writeFileSync('qa-results/lighthouse/mobile-acceptance.json',JSON.stringify({target:90,maxCLS:0.1,samples:rows},null,2));
-          if(rows.length!==3 || rows.some(r=>!Number.isFinite(r.performance)||!Number.isFinite(r.cls)||r.performance<90||r.cls>0.1)) process.exitCode=1;
+          const medianLcpMs=rows.length===3?rows.map(r=>r.lcpMs).sort((a,b)=>a-b)[1]:null;
+          console.log(JSON.stringify({medianLcpMs,targetLcpMs:2500}));
+          fs.writeFileSync('qa-results/lighthouse/mobile-acceptance.json',JSON.stringify({target:90,maxCLS:0.1,targetLcpMs:2500,medianLcpMs,samples:rows},null,2));
+          if(rows.length!==3 || !Number.isFinite(medianLcpMs) || medianLcpMs>2500 || rows.some(r=>!Number.isFinite(r.performance)||!Number.isFinite(r.cls)||!Number.isFinite(r.lcpMs)||r.performance<90||r.cls>0.1)) process.exitCode=1;
           JS
           then echo "::error::Mobile Lighthouse acceptance gate not satisfied"; status=1; fi
           exit "$status"
