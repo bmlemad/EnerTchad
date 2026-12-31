@@ -477,5 +477,12 @@ html:has(link[href*="/ios_hb1.css"]) #nav a.nav-trigger {background:none!importa
    page » (flottant) → niveau 2. */
 .jfoot,.isv-s,.svc-head,.ppl-tile,.pp-navcards{box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre)!important}
 #toTop{box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre-2)!important}
+/* Dernières ombres ramenées aux niveaux (31 décembre 2026, aperçu validé par le DG : « Appliquer ») : recensement des ombres
+   rendues sur les 323 pages (clair et sombre, 1 440 px, haut de page et défilé). Cartes, paliers, tableaux et figures → niveau 1 ;
+   panneaux et info-bulle de la carte de l'Atlas → niveau 2, chacun dans le seul thème où il portait une ombre (aucune ombre ajoutée). Survol de .divc et .dist-btn laissé tel quel.
+   Restent hors niveaux : contexte d'architecture (ombre propre à 6 pages), halo coloré du lien actif du Journal (a.on), configurateur (sa propre boîte à outils), boutons, halos,
+   anneaux de focus, filets intérieurs, ombre vers le haut du bandeau de consentement. */
+:is(.cmp-c,.divc:not(:hover),.ngs-t,.ngs-p,.ec-tier,.dist-btn:not(:hover),.app-card,.tool-card,.tool-feature-card,.glow-card,.et-dr-card),html.et-plight :is(.cr-item,.pp-backcard,figure.tp-map,figure.ppmap,table.atl-tbl,table.jtab){box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre)!important}
+:is(.avnet-panel,.app-panel,.cdm-frame),html.et-plight .icorr-panel,html:not(.et-plight) :is(.ngs-stage,.cdm-tip){box-shadow:inset 0 1px 0 var(--et-surface-reflet),var(--et-surface-ombre-2)!important}
 
 }
