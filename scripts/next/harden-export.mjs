@@ -3,6 +3,7 @@ import { join, relative } from 'node:path';
 import { withEngineeringRoute } from '../../lib/engineering-route.js';
 import { minifyCss, hardenHtml, CSP_MARK } from './harden.mjs';
 import { compileHomeRouteCss } from './home-route-css.mjs';
+import { homeScriptsAfterPaint } from './home-scripts.mjs';
 import { FINGERPRINTS, rewriteRefs, readChrome, digest } from './fingerprint.mjs';
 import { inlineCritical, earlyConsent, deferScripts, navCapabilities, glassChrome, pressRoom, decorativeIcons, latestPublication } from './critical.mjs';
 // Dessins au trait retirables de l'export quand plus rien ne les cite (voir la fin de hardenExport et verify.mjs).
@@ -32,7 +33,7 @@ export async function hardenExport(root) {
       css++;
     } else if (path.endsWith('.html')) {
       // Lot 37 : CSS critique en ligne (gabarit de pôle) avant la politique CSP, qui empreinte le chargeur.
-      const text = await readFile(path, 'utf8'), fp = rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(text, relative(root, path)), relative(root, path))))))), versions), out = hardenHtml(withEngineeringRoute(inlineCritical(fp, relative(root, path), versions)));
+      const text = await readFile(path, 'utf8'), fp = rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(text, relative(root, path)), relative(root, path))))))), versions), out = hardenHtml(withEngineeringRoute(homeScriptsAfterPaint(inlineCritical(fp, relative(root, path), versions), relative(root, path))));
       if (fp !== text) versioned++;
       if (out !== text) await writeFile(path, out);
       pages++; if (out.includes(CSP_MARK)) policies++;
