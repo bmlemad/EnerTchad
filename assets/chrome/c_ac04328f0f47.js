@@ -39,7 +39,9 @@ const tog=document.getElementById('navTog'),links=document.getElementById('navLi
   setTimeout(function(){if(pl&&!pl.classList.contains('done')){pl.classList.add('done');setTimeout(function(){if(pl)pl.remove();},800);}},6000);
 })();
 /* Ne pose la variable que si elle change : la feuille annonce deja la hauteur de barre, et une variable posee sur la racine fait recalculer les styles de toute la page. */
-function setNavH(){var re=document.documentElement,v=navEl.offsetHeight+'px',now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();if(now!==v)re.style.setProperty('--nav-h',v);}
+/* et-nav-height-legacy:start */
+function setNavH(){if(navEl.__etSignatureHeightObserver)return;var re=document.documentElement,v=navEl.offsetHeight+'px',now=re.style.getPropertyValue('--nav-h')||getComputedStyle(re).getPropertyValue('--nav-h').trim();if(now!==v)re.style.setProperty('--nav-h',v);}
+/* et-nav-height-legacy:end */
 /* 25 déc. 2026 (choix du DG « Corriger les scripts ») : mesure faite après le premier affichage, quand les styles sont déjà calculés ; au chargement, la lecture forçait un recalcul de toute la page. */requestAnimationFrame(function(){setTimeout(setNavH,0)});window.addEventListener('resize',setNavH);window.addEventListener('load',function(){setNavH();setTimeout(setNavH,400);setTimeout(setNavH,3200);});
 /* Lot 28 (M1) : verrou de defilement partage (menu mobile, recherche). html porte overflow-x:clip, donc
    body{overflow:hidden} n'est pas propage au viewport : on fige la racine et on fixe body a sa position
