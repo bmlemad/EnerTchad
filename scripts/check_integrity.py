@@ -16,8 +16,13 @@ if os.path.exists('redirects.json'):
     for r in vj.get('redirects', []) + vj.get('rewrites', []):
         src = r.get('source', '')
         if src and not re.search(r'[:*(]', src): redir.add(src.lstrip('/'))
+# 31 décembre 2026 : feuilles renommées. Les sources figées du Journal gardent l'ancien nom ; le build publie le nouveau
+# (table LEGACY_SHEETS de scripts/next/fingerprint.mjs, seule source de la correspondance).
+_fp = open('scripts/next/fingerprint.mjs', encoding='utf-8').read()
+LEGACY_SHEETS = dict(re.findall(r"'([\w-]+\.css)': '([\w-]+\.css)'", _fp.split('export const LEGACY_SHEETS', 1)[1].split('};', 1)[0]))
 def exists(t):
     # Supports clean URLs, explicit .html files, directory indexes and Vercel rewrites.
+    if t.startswith('assets/chrome/') and t[14:] in LEGACY_SHEETS: t = 'assets/chrome/' + LEGACY_SHEETS[t[14:]]
     candidates = {t, t.rstrip('/') + '/index.html', t + '.html'}
     if t.endswith('/index'): candidates.add(t[:-6] + '/index.html')
     if t.endswith('/'): candidates.add(t + 'index.html')
