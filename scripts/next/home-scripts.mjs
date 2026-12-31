@@ -18,6 +18,10 @@
 // Restent des balises : audience-consent.js (async, pour peindre le bandeau sans attendre — lot 89), les scripts
 // sans defer, les modules et les scripts externes.
 const HOME_PAGES = new Set(['index.html', 'index-en.html']);
+// The FR/EN segment overviews share the same header controller and contain a large
+// critical CSS set. Apply the already tested after-paint scheduling to these two
+// routes only, so the hero competes with neither decoration nor layout scripts.
+const SEGMENT_OVERVIEWS = new Set(['nos-activites.html', 'nos-activites-en.html']);
 const DEFERRED = /<script\b(?=[^>]*\sdefer\b)(?![^>]*\stype=)([^>]*)\ssrc="(\/assets\/chrome\/[^"?]+\.js\?v=[0-9a-f]{12})"([^>]*)><\/script>/g;
 
 // The visible mobile menu can be activated while its deferred controller is still downloading.
@@ -67,7 +71,10 @@ export function queueEarlyMenu(doc, win, start) {
 }
 
 export function homeScriptsAfterPaint(html, rel) {
-  if (!HOME_PAGES.has(String(rel).split('\\').join('/')) || !html.includes('data-et-signature="2027"')) return html;
+  const path = String(rel).split('\\').join('/');
+  const signature = HOME_PAGES.has(path) && html.includes('data-et-signature="2027"');
+  const overview = SEGMENT_OVERVIEWS.has(path) && html.includes('id="interfaces-segments"') && html.includes('class="pp-hero-img"');
+  if (!signature && !overview) return html;
   const items = [];
   let first = -1;
   const out = html.replace(DEFERRED, (tag, before, src, after, offset) => {

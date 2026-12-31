@@ -39,11 +39,22 @@ test('loader takes the place of the first moved tag and has no inline handler (p
   assert(!/\bon[a-z]+=\\?["']/i.test(out.match(/<script>\(function\(\)\{var w=window[^<]*<\/script>/)[0]));
 });
 
-test('only the Signature home pages change, and the transform is idempotent', () => {
-  for (const rel of ['ar.html', 'amont/index.html', 'contact.html']) assert.equal(homeScriptsAfterPaint(page, rel), page);
+test('only the Signature home pages and verified segment overviews change; the transform is idempotent', () => {
+  for (const rel of ['ar.html', 'ar-poles.html', 'amont/index.html', 'contact.html', 'nos-activites.html']) assert.equal(homeScriptsAfterPaint(page, rel), page);
   assert.equal(homeScriptsAfterPaint(page.replace('data-et-signature="2027"', ''), 'index.html'), page.replace('data-et-signature="2027"', ''));
   const once = homeScriptsAfterPaint(page, 'index-en.html');
   assert.equal(homeScriptsAfterPaint(once, 'index-en.html'), once);
+});
+
+test('FR and EN segment overviews share the after-paint loader and retain the async consent script', () => {
+  const overview = page.replace('data-et-signature="2027"></main>', 'class="ppl"><img class="pp-hero-img"><section id="interfaces-segments"></section></main>');
+  for (const rel of ['nos-activites.html','nos-activites-en.html']) {
+    const out = homeScriptsAfterPaint(overview,rel);
+    assert.equal(homeLoaderScripts(out).length,4);
+    assert(out.includes('<script async src="/assets/chrome/audience-consent.js?v=2f112a5de835"></script>'));
+    assert.equal(homeScriptsAfterPaint(out,rel),out);
+  }
+  for (const rel of ['ar-poles.html','aval/index.html','index.html']) assert.equal(homeScriptsAfterPaint(overview,rel),overview);
 });
 
 test('a load listener added after the page has loaded still runs', async () => {

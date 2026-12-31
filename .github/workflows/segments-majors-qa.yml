@@ -21,6 +21,8 @@ on:
       - 'assets/chrome/pole-premium.css'
       - 'assets/chrome/da_glass.js'
       - 'assets/chrome/u_cd226c00eb4b.js'
+      - 'scripts/next/home-scripts.mjs'
+      - 'scripts/next/home-scripts.test.mjs'
       - 'scripts/qa/segments-majors.mjs'
       - 'scripts/test_segment_harmonisation.py'
       - '.github/workflows/segments-majors-qa.yml'

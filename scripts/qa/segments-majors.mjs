@@ -31,8 +31,17 @@ try {
       page.on('pageerror', e => row.errors.push('JS: '+e.message));
       page.on('response', r => {if (r.url().startsWith(origin) && r.status()>=400) row.errors.push(r.status()+' '+r.url());});
       try {
-        const r = await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
+        const r = await page.goto(origin+path,{waitUntil:'commit',timeout:45000});
         assert.equal(r.status(),200);
+        // Firefox can miss the protocol-level DOMContentLoaded notification.
+        // Establish that the actual document and main are ready instead.
+        await page.waitForFunction(()=>document.readyState!=='loading'&&!!document.querySelector('main h1'),null,{timeout:45000});
+        // Test the final CSS cascade as well as the initial hero, including late styles.
+        await page.waitForFunction(()=>!document.querySelector('link[data-et-defer]')||(
+          document.documentElement.hasAttribute('data-et-css')&&
+          [...document.querySelectorAll('link[data-et-defer]')].every(l=>l.sheet&&l.media!=='not all')
+        ),null,{timeout:45000});
+        if(i!==2 && width===390) await page.waitForFunction(()=>document.querySelector('#navTog')?.hasAttribute('aria-expanded'),null,{timeout:45000});
         await page.waitForFunction(()=>document.fonts.status==='loaded',null,{timeout:45000});
         // Wait for the above-the-fold image, not unrelated third-party load events.
         await page.waitForFunction(()=>[...document.querySelectorAll('main .pp-hero-img')].every(img=>img.complete&&img.naturalWidth>0),null,{timeout:45000});
@@ -67,6 +76,14 @@ try {
           row.axe=result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}));
           row.axePasses=result.passes.length;
           if(row.axe.length) row.errors.push('WCAG automated violations: '+row.axe.map(x=>x.id).join(', '));
+        }
+        if(group===0 && i!==2 && width===390) {
+          await page.evaluate(()=>window.scrollTo(0,0));
+          const btn=page.locator('#navTog');
+          await btn.focus(); await page.keyboard.press('Enter');
+          await page.waitForFunction(()=>document.querySelector('#navTog')?.getAttribute('aria-expanded')==='true');
+          await btn.focus(); await page.keyboard.press('Enter');
+          await page.waitForFunction(()=>document.querySelector('#navTog')?.getAttribute('aria-expanded')==='false');
         }
         if(i===2 && width===390) {
           await page.evaluate(()=>window.scrollTo(0,0));
