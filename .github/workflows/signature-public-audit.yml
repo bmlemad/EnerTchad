@@ -63,9 +63,9 @@ jobs:
       matrix:
         include:
           - locale: fr
-            routes: '/ /contact /achats /atlas/ /boutique/ /clients /technologies/ /accessibilite /groupe /projets'
+            routes: '/ /contact /achats /atlas/ /boutique/ /clients /technologies/ /accessibilite /groupe /projets /nos-activites /amont/ /intermediaire/ /petrochimie/ /aval/ /stim/'
           - locale: en
-            routes: '/index-en /contact-en /achats-en /atlas-en /boutique/en/ /clients-en /technologies-en /accessibilite-en /groupe-en /projets-en'
+            routes: '/index-en /contact-en /achats-en /atlas-en /boutique/en/ /clients-en /technologies-en /accessibilite-en /groupe-en /projets-en /nos-activites-en /amont-en /intermediaire-en /petrochimie-en /aval-en /stim-en'
           - locale: ar
             routes: '/ar /ar-societe /ar-poles /ar-amont /ar-intermediaire /ar-aval /ar-leadership /ar-investisseurs /ar-presse /ar-contact /ar-cookies /ar-projets /ar-rig-rig /ar-cibles-2030'
     steps:
@@ -100,7 +100,7 @@ jobs:
                 try{
                   const res=await page.goto('https://enertchad.com'+route,{waitUntil:'load',timeout:45000});
                   if(!res?.ok())throw Error('HTTP '+res?.status());
-                  await page.waitForTimeout(700);await page.addScriptTag({content:axe.source});
+                  await page.waitForTimeout(700);await page.evaluate(axe.source);
                   const a=await page.evaluate(async()=>{const x=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});return {violations:x.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))})),incomplete:x.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))})),passes:x.passes.map(v=>v.id)}});
                   Object.assign(row,a,await page.evaluate(()=>({lang:document.documentElement.lang,dir:getComputedStyle(document.documentElement).direction,scrollWidth:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length})));
                   if(idx===0){await page.screenshot({path:'reports/home-'+width+'-'+theme+'.png'});const sel=process.env.LOCALE==='ar'?'#arh-tog':'#navTog';const b=page.locator(sel);if(await b.isVisible()){await b.focus();await page.keyboard.press('Enter');await page.waitForTimeout(400);row.keyboardMenu={expanded:await b.getAttribute('aria-expanded')};await page.keyboard.press('Escape');await page.waitForTimeout(100);row.keyboardMenu.closed=await b.getAttribute('aria-expanded');row.keyboardMenu.focus=await page.evaluate(()=>document.activeElement?.id)}}
