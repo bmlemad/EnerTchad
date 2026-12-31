@@ -51,6 +51,8 @@ jobs:
         run: python3 scripts/test_distribution_modele.py
       - name: Check the Inter fallback font and the declared header heights (14 December 2026)
         run: python3 scripts/test_inter_repli.py
+      - name: Contrast and mobile contracts brought back into CI (repository audit, 31 December 2026)
+        run: node --test scripts/test_map_contrast.mjs scripts/test_verre_clair.mjs scripts/test_mobile_fixes.mjs
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
