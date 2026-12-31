@@ -438,7 +438,7 @@ Contrôles : `qa/button-coherence.spec.js` (géométrie, couleurs, flèches et l
 ## Réseau de stations et Communautés (22 novembre 2026)
 
 - Réseau de stations (FR, EN) : 11 arrondis différents dans le contenu (13 à 22 px) contre 1 ou 2 (18 px) sur les autres pages
-  de pôle. `scripts/align_reseau_cards.py` ramène à 18 px les arrondis de 12 à 22 px des styles en ligne et des blocs `<style>`
+  de pôle. `scripts/align_reseau_cards.py` (script ponctuel, retiré le 31 décembre 2026) a ramené à 18 px les arrondis de 12 à 22 px des styles en ligne et des blocs `<style>`
   de la page (hors carte du réseau, navigation, bande image) ; le bloc `#reseau-cartes-18` couvre les grandes cartes stylées par
   les feuilles partagées (`.card-m`, `.divc`, `.flagship`, `.ngs-stage`, tableau). Les éléments imbriqués gardent 14 px, les
   pastilles et cercles ne changent pas. Après : 18 px sur 129 éléments, plus 14 px imbriqués.
@@ -473,7 +473,7 @@ l'accueil arabe garde ses six blocs jusqu'à son lot.
   écrits au build depuis la liste officielle par `withLatestNews`, `lib/latest-release.js`) → Impact et engagements (bande
   illustrée ; Environnement remplace Formation) → Leadership (monogrammes, aucun portrait publié) → Investisseurs et Carrières
   côte à côte → Contact.
-- Source : `scripts/apply_home_refonte.py` (rejouable). Styles : fin de `immersif-2026.css` ; les couleurs passent par les
+- Source : `scripts/apply_home_refonte.py` (script ponctuel retiré le 31 décembre 2026, consultable dans l'historique git ; l'accueil est désormais construit par `lib/home-signature.js`). Styles : fin de `immersif-2026.css` ; les couleurs passent par les
   variables lues par la couche et-glass, les surcharges `!important` sont écrites dans `@layer et-verre`. Cartes opaques
   (contrat `glass-chrome`).
 - CSS critique des deux accueils ré-extrait (`scripts/critical/extract.py`) ; premier écran identique avec ou sans feuilles liées.
