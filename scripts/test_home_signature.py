@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1] / "out"
-ORDER = ["signature-hub", "vision", "chaine", "tchad", "signature-projects",
+ORDER = ["signature-coeur", "vision", "chaine", "tchad", "signature-hub", "signature-projects",
          "impact", "gouvernance-accueil", "investisseurs-accueil", "contact-accueil"]
 CASES = [
     ("index.html", "fr", "L’énergie du Tchad. Intégrée.", "/aval/", "/achats#galyam"),
@@ -138,7 +138,7 @@ class SignatureTest(unittest.TestCase):
                     for candidate in srcset.split(","):
                         self.assertTrue((ROOT / candidate.strip().split()[0].lstrip("/")).is_file(), candidate)
                 self.assertIn("sig-photo-credit", text)
-                self.assertEqual(len(home.cards), 8 if lang == "ar" else 7)
+                self.assertEqual(len(home.cards), 14 if lang == "ar" else 13)  # + 6 cartes du cœur de métier (31 déc. 2026)
                 self.assertIn(galyam, [c["href"] for c in home.cards])
                 if lang == "ar":
                     self.assertRegex(text, r'<html\b[^>]*dir="rtl"')
