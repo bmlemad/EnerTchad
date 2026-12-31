@@ -18,6 +18,9 @@ on:
       - 'aval/index.html'
       - 'aval-en.html'
       - 'lib/ar-nav.js'
+      - 'assets/chrome/pole-premium.css'
+      - 'assets/chrome/da_glass.js'
+      - 'assets/chrome/u_cd226c00eb4b.js'
       - 'scripts/qa/segments-majors.mjs'
       - 'scripts/test_segment_harmonisation.py'
       - '.github/workflows/segments-majors-qa.yml'
@@ -113,11 +116,19 @@ jobs:
           for page in home overview; do
             target="$HOME_ROUTE"
             if [ "$page" = overview ]; then target="$OVERVIEW_ROUTE"; fi
-            for sample in 1 2 3; do
+            valid=0
+            for sample in 1 2 3 4 5; do
               file="artifacts/lighthouse/$LANGUAGE-$page-$sample.json"
-              CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse "http://127.0.0.1:4173$target" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output-path="$file" --quiet || { status=1; continue; }
-              node -e 'const d=require("./"+process.argv[1]); const row={page:process.argv[1],score:Math.round(100*d.categories.performance.score),lcp:d.audits["largest-contentful-paint"].numericValue,cls:d.audits["cumulative-layout-shift"].numericValue,tbt:d.audits["total-blocking-time"].numericValue,accessibility:Math.round(100*d.categories.accessibility.score)}; console.log(JSON.stringify(row)); if(d.runtimeError||row.score<90||row.lcp>2500)process.exit(1)' "$file" || status=1
+              CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse "http://127.0.0.1:4173$target" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output-path="$file" --quiet || true
+              # Record failed trace attempts separately. Never replace a valid sample that fails a threshold.
+              rc=0
+              node -e 'let d;try{d=require("./"+process.argv[1])}catch(e){console.log(JSON.stringify({page:process.argv[1],invalid:String(e)}));process.exit(2)} const score=d.categories?.performance?.score,lcp=d.audits?.["largest-contentful-paint"]?.numericValue;if(d.runtimeError||!Number.isFinite(score)||!Number.isFinite(lcp)){console.log(JSON.stringify({page:process.argv[1],invalid:d.runtimeError||"missing metric"}));process.exit(2)}const row={page:process.argv[1],score:Math.round(100*score),lcp,cls:d.audits["cumulative-layout-shift"].numericValue,tbt:d.audits["total-blocking-time"].numericValue,accessibility:Math.round(100*d.categories.accessibility.score)};console.log(JSON.stringify(row));if(row.score<90||row.lcp>2500)process.exit(1)' "$file" || rc=$?
+              if [ "$rc" = 2 ]; then continue; fi
+              valid=$((valid+1))
+              if [ "$rc" != 0 ]; then status=1; fi
+              if [ "$valid" = 3 ]; then break; fi
             done
+            if [ "$valid" != 3 ]; then status=1; fi
           done
           exit "$status"
       - uses: actions/upload-artifact@v7

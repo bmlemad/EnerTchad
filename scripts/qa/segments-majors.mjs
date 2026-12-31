@@ -31,9 +31,11 @@ try {
       page.on('pageerror', e => row.errors.push('JS: '+e.message));
       page.on('response', r => {if (r.url().startsWith(origin) && r.status()>=400) row.errors.push(r.status()+' '+r.url());});
       try {
-        const r = await page.goto(origin+path,{waitUntil:'load',timeout:45000});
+        const r = await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
         assert.equal(r.status(),200);
-        await page.evaluate(()=>document.fonts.ready);
+        await page.waitForFunction(()=>document.fonts.status==='loaded',null,{timeout:45000});
+        // Wait for the above-the-fold image, not unrelated third-party load events.
+        await page.waitForFunction(()=>[...document.querySelectorAll('main .pp-hero-img')].every(img=>img.complete&&img.naturalWidth>0),null,{timeout:45000});
         const actual = await page.evaluate(({group}) => {
           const main=document.querySelector('main');
           const links=[...document.querySelectorAll('head link[rel=alternate][hreflang]')].map(a=>[a.hreflang,new URL(a.href).pathname]);
