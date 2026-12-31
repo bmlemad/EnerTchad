@@ -179,9 +179,9 @@ function scrollHarness({path='/',isHome=true,position=0,navType='navigate',hash=
  const paint=()=>{while(frames.length)frames.shift()();while(timers.length)timers.shift()()};
  return {header,bar,emit,paint,setY:v=>{y=v},reads:()=>reads,menu:v=>{expanded=v;menuObserver()}};
 }
-test('Signature FR/EN startup avoids synchronous scroll geometry and preserves scroll affordances',()=>{
- for(const path of ['/','/index-en','/index.html','/index-en.html']){
-  const h=scrollHarness({path});
+test('Signature and segment overviews avoid synchronous startup scroll geometry and preserve scroll affordances',()=>{
+ for(const path of ['/','/index-en','/index.html','/index-en.html','/nos-activites','/nos-activites-en','/nos-activites.html','/nos-activites-en.html']){
+  const h=scrollHarness({path,isHome:!path.startsWith('/nos-activites')});
   assert.equal(h.reads(),0,path);
   h.emit('pageshow');assert.equal(h.reads(),0,path+' pageshow before paint');
   h.paint();assert.equal(h.reads(),0,path+' fresh visit after paint');assert(!h.header.has('scrolled'));assert(!h.bar.has('nez-cache'));
@@ -204,15 +204,15 @@ test('restored and fragment positions reconcile without hiding the bar on first 
  assert(outside.reads()>0);assert(outside.header.has('scrolled'));
 });
 
-function consentGeometryHarness({signature=true,barPresent=true,supported=true,width=390}={}){
+function consentGeometryHarness({signature=true,overview=false,lang='fr',barPresent=true,supported=true,width=390}={}){
  const source=readFileSync('assets/chrome/audience-consent.js','utf8');
  const start='/* et-consent-geometry:start */',end='/* et-consent-geometry:end */';
  assert.equal(source.split(start).length,2);assert.equal(source.split(end).length,2);
  let callback,reads=0,writes=0,disconnected=false;const frames=[],timers=[],handlers=new Map(),values=new Map(),watched=[];
  const box={hidden:false,getBoundingClientRect(){reads++;return {height:56.4}}};
  const bar={getBoundingClientRect(){reads++;return {height:67.6}}};
- const document={getElementById(id){if(id==='main-content')return {getAttribute:k=>k==='data-et-signature'&&signature?'2027':null};return id==='nezBar'&&barPresent?bar:null},
-  documentElement:{style:{getPropertyValue:k=>values.get(k)||'',setProperty(k,v){values.set(k,v);writes++}}}};
+ const document={getElementById(id){if(id==='main-content')return {getAttribute:k=>k==='data-et-signature'&&signature?'2027':null};return id==='nezBar'&&barPresent?bar:id==='interfaces-segments'&&overview?{}:null},
+  documentElement:{lang,style:{getPropertyValue:k=>values.get(k)||'',setProperty(k,v){values.set(k,v);writes++}}}};
  const window={innerWidth:width,addEventListener(k,fn){handlers.set(k,fn)},removeEventListener(k,fn){if(handlers.get(k)===fn)handlers.delete(k)}};
  const ctx={document,window,box,ResizeObserver:supported?class{constructor(fn){callback=fn}observe(target,opts){watched.push([target,opts.box])}disconnect(){disconnected=true}}:undefined,
   requestAnimationFrame:fn=>frames.push(fn),setTimeout:fn=>timers.push(fn)};
@@ -232,6 +232,13 @@ test('Signature consent geometry uses observed border-box sizes, not startup lay
  h.resize(390);h.feed(80,67.6);h.flush();assert.equal(h.values.get('--et-consent-h'),'156px');assert.equal(h.reads(),0);
  h.box.hidden=true;h.feed(0,68);h.flush();assert.equal(h.values.get('--et-consent-h'),'156px');
  h.box.hidden=false;h.fit();assert.equal(h.reads(),2);assert.equal(h.values.get('--et-consent-h'),'132px');
+});
+test('FR and EN overview consent geometry uses the same observer without changing Arabic or other routes',()=>{
+ for(const lang of ['fr','en']){
+  const h=consentGeometryHarness({signature:false,overview:true,lang});assert(h.active);
+  h.feed(56.4,67.6);h.flush();assert.equal(h.reads(),0);assert.equal(h.values.get('--et-consent-h'),'132px');
+ }
+ const ar=consentGeometryHarness({signature:false,overview:true,lang:'ar'});assert(!ar.active);
 });
 test('Signature consent geometry fails closed to the original fit when border-box observations are unavailable',()=>{
  for(const options of [{signature:false},{barPresent:false},{supported:false}]){const h=consentGeometryHarness(options);assert.equal(h.active,false);assert.equal(h.reads(),0);}

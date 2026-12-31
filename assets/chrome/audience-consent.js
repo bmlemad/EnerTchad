@@ -23,13 +23,14 @@ var had=box.contains(document.activeElement);box.hidden=true;if(had)back();else 
 function applyFit(nh,bh){if(!box||box.hidden)return;var st=document.documentElement.style,a=Math.round(nh)+'px',b=Math.round(bh+nh+8)+'px';if(st.getPropertyValue('--et-nez-h')!==a)st.setProperty('--et-nez-h',a);if(st.getPropertyValue('--et-consent-h')!==b)st.setProperty('--et-consent-h',b)}
 function fit(){if(!box||box.hidden)return;/* Lectures puis ecritures; mesure synchrone conservee pour une ouverture volontaire et le repli. */var nez=document.getElementById('nezBar')||document.getElementById('arBar'),nh=nez&&window.innerWidth<=768?nez.getBoundingClientRect().height:0;applyFit(nh,box.getBoundingClientRect().height)}
 function fitAfterPaint(){requestAnimationFrame(function(){setTimeout(fit,0)})}
-// Signature uniquement : le bandeau reste affiche des le chargement. Lire les
+// Signature et apercus FR/EN : le bandeau reste affiche des le chargement. Lire les
 // dimensions de bordure deja calculees par ResizeObserver plutot que forcer
 // une mise en page de tout le document lors du premier affichage. Les
 // ecritures sont coalescees dans la frame suivante (pas de boucle observer).
 function observeFit(){
  var main=document.getElementById('main-content'),bar=document.getElementById('nezBar')||document.getElementById('arBar');
- if(!main||main.getAttribute('data-et-signature')!=='2027'||!bar||typeof ResizeObserver!=='function')return false;
+ var overview=document.getElementById('interfaces-segments')&&/^(fr|en)$/.test(document.documentElement.lang||'');
+ if(!main||(main.getAttribute('data-et-signature')!=='2027'&&!overview)||!bar||typeof ResizeObserver!=='function')return false;
  var bh=null,nh=null,pending=false,observed=true,observer;
  function write(){pending=false;if(observed&&bh!==null&&nh!==null&&bh>0)applyFit(window.innerWidth<=768?nh:0,bh)}
  function schedule(){if(observed&&!pending){pending=true;requestAnimationFrame(write)}}
