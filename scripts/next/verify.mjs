@@ -3,6 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { PRUNABLE } from './harden-export.mjs';
 import { verifyHomeRouteCss } from './home-route-css.mjs';
+import { homeScriptsAfterPaint } from './home-scripts.mjs';
 import { createHash } from 'node:crypto';
 import { htmlToDOM } from 'html-react-parser';
 import { withYouTubeBadge } from '../../lib/youtube.js';
@@ -59,7 +60,7 @@ for (const page of manifest.pages) {
     let expected = withGieStudy(withAtlasDirectoryLabels(withEngineeringRoute(withYouTubeBadge(withNewsletterStatus(before.toString())))));
     const atlas = atlasPages.find(p => p.source === page.source);
     if (atlas) expected = renderSubsite(expected, atlas, 'atlas');
-    assert.equal(hash(after),hash(hardenHtml(withEngineeringRoute(inlineCritical(rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(expected, page.source), page.source)))))), versions), page.source, versions)))),page.source); preserved++; continue;
+    assert.equal(hash(after),hash(hardenHtml(withEngineeringRoute(homeScriptsAfterPaint(inlineCritical(rewriteRefs(deferScripts(earlyConsent(glassChrome(decorativeIcons(pressRoom(latestPublication(navCapabilities(expected, page.source), page.source)))))), versions), page.source, versions), page.source)))),page.source); preserved++; continue;
   }
   native++;
   assert(after.toString().includes('/assets/chrome/audience-consent.js') && after.toString().includes('et-audience-consent'), page.source+' missing consent loader');
