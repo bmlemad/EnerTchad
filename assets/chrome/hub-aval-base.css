@@ -8,7 +8,7 @@
 #oilticker{display:none!important}#main-content .pole-subnav{margin-top:79px}@media(min-width:1241px){#main-content .pole-subnav{margin-top:118px}}
 
 /* aa-noscript */
-.rv,.reveal,[class*="reveal"],.mln,.plc-card,.acth,.mleg,.intro{opacity:1!important;transform:none!important;visibility:visible!important;filter:none!important;clip-path:none!important;transition:none!important;animation:none!important}
+.rv,.reveal,[class*="reveal"],.mln,.acth,.mleg,.intro{opacity:1!important;transform:none!important;visibility:visible!important;filter:none!important;clip-path:none!important;transition:none!important;animation:none!important}
 /* cue-tact */
 #scrollcue{transition:opacity .3s,visibility .3s}html.cue-off #scrollcue{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 
@@ -69,7 +69,7 @@ body::after{
 @media (prefers-reduced-motion:reduce){body::before,html::before{animation:none}}
 
 /* ---- glass cards (all component families) ---- */
-.card,.card-m,.biz-card,.plc-card,.ppj-card,.pmore-card,.segc,.prof,.sc-card,.panel,.hxi-card,.hncard,.mfo-lever,.hubdrawer,.flip-face,.hpcard,.hpcard-kpis,.hx-stat{
+.card-m,.segc,.prof,.panel,.hncard,.mfo-lever,.hubdrawer,.flip-face,.hpcard,.hpcard-kpis,.hx-stat{
   background:var(--g-bg)!important;
   -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
   border:1px solid var(--g-brd)!important;
@@ -78,7 +78,7 @@ body::after{
   transition:transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s, border-color .55s, background .55s;
 }
 .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.card:hover,.biz-card:hover,.plc-card:hover,.ppj-card:hover,.segc:hover,.prof:hover,.sc-card:hover,.hxi-card:hover,.hncard:hover{
+.segc:hover,.prof:hover,.hncard:hover{
   transform:translateY(-6px) scale(1.012);
   border-color:var(--g-brd-str)!important;
   box-shadow:var(--g-spec), 0 26px 66px rgba(0,0,0,.6), 0 0 0 1px rgba(219,174,74,.30), 0 0 40px rgba(219,174,74,.12)!important;
@@ -120,14 +120,8 @@ body::after{
 main > section, .sec, .hx-strip{background:transparent!important}
 
 /* ---- specular sheen + diagonal streak on the biggest cards ---- */
-.card,.biz-card,.plc-card,.hxi-card{position:relative;overflow:hidden}
-.card::after,.biz-card::after,.plc-card::after,.hxi-card::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 16%),
-    linear-gradient(115deg, transparent 30%, rgba(255,255,255,.07) 45%, transparent 58%);
-  mix-blend-mode:screen;opacity:.7;
-}
+
+
 /* article reading surfaces stay crisp */
 .jbody,.jkey{background:rgba(12,18,30,.72)!important;-webkit-backdrop-filter:saturate(150%) blur(18px);backdrop-filter:saturate(150%) blur(18px);border:1px solid var(--g-brd)!important;border-radius:var(--g-radius)!important;box-shadow:var(--g-shadow)!important}
 /* command palette + lum panel frost */

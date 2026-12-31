@@ -882,6 +882,13 @@ Gardent leur nom, parce que des articles figés du Journal les chargent : `c_c79
 `s_9c80e27170.css`, `u2_1d8cb71437ac.css`, `u2_d951178f3383.css`, `x_110e0ca4d730.css`, `x_1576951582b2.css`,
 `x_a68928222982.css`.
 
+## Classes de carte mortes (31 décembre 2026, choix du DG : « Retirer les 39 mortes »)
+
+- Mesure sur 648 chargements (toutes les pages, clair à 390 px et sombre à 1 440 px, scripts exécutés, page défilée) : sur 53 noms de carte présents dans les feuilles, 14 sont portés par un élément et gardent leur nom : `im-amont-card` (66 pages), `card-m`, `pp-card`, `mod-card`, `hm-maquette-card`, `glow-card` (posée par script), `et-dr-card`, `app-card`, `tool-card` et ses trois variantes `tool-card-blue|gold|green`, `tool-feature-card`, `atlas-card`. Une nouvelle carte réutilise l’une d’elles ou la carte unifiée (`pp-cell`, `et-proof-card`), jamais un nom neuf.
+- Les 39 autres (`card`, `esg-card`, `biz-card`, `hm-card`, `sb-card`, `hxi-card`, `sc-card`…) ne sont portées par aucun élément ; les scripts qui les citent ne font que les chercher. Retirées de 30 feuilles et de leurs copies de CSS critique : un sélecteur qui exige l’une d’elles hors de toute pseudo-classe fonctionnelle est supprimé (règle entière si tous ses sélecteurs le sont), et un argument de `:where()` qui l’exige est retiré (spécificité nulle). Preuve : les 184 sélecteurs ou arguments retirés ne trouvent aucun élément sur les 648 chargements, et aucun n’est invalide (un sélecteur invalide annule toute sa règle : le retirer l’aurait réveillée). Occurrences dans les feuilles : 1 145 → 573 ; 25 Ko de moins.
+- Restent volontairement les occurrences dans `:is()`, `:not()` et `:has()` (leur spécificité dépend de leurs arguments), les blocs de style recopiés dans les pages sources (dont les pages figées du Journal et des communiqués) et `design-system.css`. Constat non traité ici : `home-corporate-2026.css` n’est chargée par aucune page.
+- Outil corrigé au passage : un bloc `@media` précédé d’un commentaire était lu comme une règle ordinaire et sauté en entier.
+
 ## Poids de la cascade, étape 4 (30 décembre 2026, choix du DG : « Poids de la cascade »)
 
 - Les chaînes `:not(#…)` (`:not(#_):not(#__)`, `:not(#q0)…:not(#q16)`…) ne servent qu'à gonfler la spécificité d'une règle pour qu'elle l'emporte sur une autre. Une chaîne n'est retirée que si, sur chacune des 340 pages, en clair et en sombre à 1 440 px et en clair à 412 px, aucune autre règle ne reprendrait la main après retrait : media queries et états transitoires (survol, focus, classes posées par script) comptés comme présents, propriétés logiques et physiques traitées ensemble, propriétés animées exclues. Même outillage que les étapes 1 à 3 (`scripts/css/cascade/`).

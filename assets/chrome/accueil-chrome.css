@@ -83,7 +83,7 @@ html.et-plight main h1:not(#_),html.et-plight main h2:not(#_),html.et-plight mai
 html.et-plight main p:not(#_),html.et-plight main li:not(#_),html.et-plight main span:not(#_),html.et-plight main td:not(#_),html.et-plight main th:not(#_),html.et-plight main i:not(#_),html.et-plight main em:not(#_),html.et-plight main small:not(#_),html.et-plight main dd:not(#_),html.et-plight main figcaption:not(#_),html.et-plight main blockquote:not(#_),html.et-plight main label:not(#_){color:var(--et-c-ardoise,#2A3648)!important;text-shadow:none!important}
 html.et-plight main h1 em:not(#_),html.et-plight main h2 em:not(#_),html.et-plight main .kick:not(#_),html.et-plight main [class*="kick"]:not(#_){color:var(--et-c-bronze,#7A5A12)!important}
 html.et-plight main a:not(#_){color:var(--et-c-bleu,#155FA8)!important}
-html.et-plight main .card:not(#_),html.et-plight main [class*="card"]:not(#_),html.et-plight main [class*="panel"]:not(#_){background:var(--et-white,#FFFFFF)!important;border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;box-shadow:0 2px 10px rgba(26,35,48,.06)!important}
+html.et-plight main [class*="card"]:not(#_),html.et-plight main [class*="panel"]:not(#_){background:var(--et-white,#FFFFFF)!important;border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;box-shadow:0 2px 10px rgba(26,35,48,.06)!important}
 html.et-plight main td,html.et-plight main th{border-color:rgba(26,35,48,.2);background:var(--et-white,#fff)!important}
 html.et-plight .subland{display:none}
 html.et-plight body{background:var(--et-c-creme,#FAF7F1)!important}
@@ -119,7 +119,7 @@ html.et-plight body>section h1,html.et-plight body>section h2,html.et-plight bod
 html.et-plight body>section p:not(#_),html.et-plight body>section li:not(#_),html.et-plight body>section span:not(#_),html.et-plight body>section td:not(#_),html.et-plight body>section th:not(#_),html.et-plight body>section i:not(#_),html.et-plight body>section em:not(#_),html.et-plight body>section small:not(#_),html.et-plight body>section dd:not(#_),html.et-plight body>section caption:not(#_),html.et-plight body>section label:not(#_),html.et-plight body>section button:not(#_){color:var(--et-c-ardoise,#2A3648)!important;text-shadow:none}
 html.et-plight body>section a:not(#_){color:var(--et-c-bleu,#155FA8)!important}
 html.et-plight body>section td,html.et-plight body>section th{background:var(--et-white,#fff)!important;border-color:rgba(26,35,48,.2)}
-html.et-plight body>section .card,html.et-plight body>section [class*="card"]{background:var(--et-white,#FFFFFF)!important;border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))}
+html.et-plight body>section [class*="card"]{background:var(--et-white,#FFFFFF)!important;border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))}
 html.et-plight body>section [class*="kick"],html.et-plight body>section h2 em,html.et-plight body>section [class*="-no"],html.et-plight body>section [class*="-k"]{color:var(--et-gold-800,#6B500F)}
 html.et-plight body>header.pghero h1,html.et-plight body>header.pghero h2{color:var(--et-white,#fff)}
 html.et-plight body>header.pghero p,html.et-plight body>header.pghero span{color:rgba(245,247,250,.92)}
@@ -229,7 +229,7 @@ html[lang="ar"] a{padding-top:6px;padding-bottom:6px}
 
 /* light-theme glass (translucent panels) */
 html.et-plight main:not(#_),html.et-plight body>section:not(#_){background:linear-gradient(162deg,var(--et-c-creme,#FAF7F1) 0%,#EDEDF1 52%,#F3EEE6 100%)!important}
-html.et-plight main .card:not(#_),html.et-plight main [class*="card"]:not(#_),html.et-plight main [class*="panel"]:not(#_),html.et-plight main article:not(#_),html.et-plight body>section .card:not(#_),html.et-plight body>section [class*="card"]:not(#_){background:rgba(255,255,255,.46)!important;background-color:rgba(255,255,255,.46)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)!important;border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;box-shadow:0 8px 30px rgba(26,35,48,.12),inset 0 1px 0 rgba(255,255,255,.65)!important}
+html.et-plight main [class*="card"]:not(#_),html.et-plight main [class*="panel"]:not(#_),html.et-plight main article:not(#_),html.et-plight body>section [class*="card"]:not(#_){background:rgba(255,255,255,.46)!important;background-color:rgba(255,255,255,.46)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)!important;border:1px solid var(--et-hair-ink,rgba(26,35,48,.16))!important;box-shadow:0 8px 30px rgba(26,35,48,.12),inset 0 1px 0 rgba(255,255,255,.65)!important}
 
 /* --- polish 202607 : barre carnets, cue mobile, lisibilite nav mobile --- */
 header.jtop .hero-cap,header.jtop .hero-halo{display:none}
@@ -696,8 +696,6 @@ div.bx410 p,
 div.bx482 p,
 div.bx95 p,
 div.card-m p,
-div.card div,
-div.ce-card span,
 div.comm-grid p,
 div.ct-grid p,
 div.eor-grid p,
@@ -715,7 +713,6 @@ div.lc-grid p,
 div.nextgen-grid p,
 div.ofs4-grid p,
 div.pc p,
-div.ppt-card span,
 div.prod-b2b p,
 div.qx3_54 p,
 div.reg-grid p,
@@ -729,7 +726,6 @@ div.tt-grid div,
 div.val-levers p,
 div.vc-grid p,
 div.viz-grid p,
-div.voie-card div,
 div.welltype-grid p,
 li.bx90 span,
 ol.acq-steps span,
@@ -744,7 +740,7 @@ ul.bx36 li,
 ul.bx49 li,
 ul.bx531 li,
 ul.ce-li li{font-size:var(--et-fs-15,.9375rem);line-height:1.6}
-a.fid-card span,
+
 a.ttg-t span,
 button.dist-step p,
 div.bx110 span,
@@ -763,7 +759,6 @@ div.bx388 p,
 div.bx588 span,
 div.bx72 p,
 div.card-m div,
-div.fam-card p,
 div.ia-grid p,
 div.nextgen-grid li,
 div.pr span,
@@ -796,7 +791,7 @@ div.tri-biz:not(#_):not(#__) p,
 div.tri-c:not(#_):not(#__) p,
 table.esg-t:not(#_):not(#__) td{font-size:var(--et-fs-15,.9375rem)!important;line-height:1.6!important}
 div.hp p{font-size:var(--et-fs-15,.9375rem);line-height:1.7}
-div.acq-card p{font-size:var(--et-fs-15,.9375rem);line-height:1.64}
+
 div.expand-grid p{font-size:var(--et-fs-15,.9375rem);line-height:1.65}
 }
 /* ============================================================
@@ -813,19 +808,16 @@ div.expand-grid p{font-size:var(--et-fs-15,.9375rem);line-height:1.65}
    ============================================================ */
 
 /* ---- 1. RAYONS : cran 22 (cartes editoriales / vitrines) ---- */
-main .card:not(#_):not(#__),
+
 main .card-m:not(#_):not(#__),
 main .prof:not(#_):not(#__),
 main .hpcard:not(#_):not(#__),
 main .hpcard-kpis:not(#_):not(#__),
-main .hxi-card:not(#_):not(#__),
 main .mfo-lever:not(#_):not(#__),
 main .hncard:not(#_):not(#__),
-main .sc-card:not(#_):not(#__),
 main .glow-card:not(#_):not(#__),
 main .pubc:not(#_):not(#__),
 main .divc:not(#_):not(#__),
-main .esg-card:not(#_):not(#__),
 main .pj:not(#_):not(#__),
 main article.cp:not(#_):not(#__){border-radius:18px!important}
 
@@ -836,20 +828,12 @@ main .tri-step,
 main .tri-kpi,
 main .kpi,
 main a.cp,
-main .rh-card,
-main .fam-card,
-main .acq-card,
-main .ce-card,
-main .ppt-card,
-main .it-card,
-main .vb-card,
 main .val,
 main .sfam,
 main .dist-btn,
 main .ngs-p,
 main .doc,
 main .gov-c,
-main .ct-card,
 main .ets-bar{border-radius:18px}
 
 /* ---- 1. RAYONS : cran 14 (puces compactes / chiffres) ---- */
@@ -921,8 +905,7 @@ html:not(.et-plight) main .ngs-t{
  main a.doc,
  main a.hncard,
  main button.dist-btn,
- main button.ets-bar,
- main label.ct-card{
+ main button.ets-bar{
   transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease,border-color .2s ease}
  html.et-plight main a.ttg-t:hover,
  html.et-plight main a.prof:hover,
@@ -931,8 +914,7 @@ html:not(.et-plight) main .ngs-t{
  html.et-plight main a.doc:hover,
  html.et-plight main a.hncard:hover,
  html.et-plight main button.dist-btn:hover,
- html.et-plight main button.ets-bar:hover,
- html.et-plight main label.ct-card:hover{
+ html.et-plight main button.ets-bar:hover{
   transform:translateY(-2px)!important;
   box-shadow:0 2px 4px rgba(26,35,48,.06),0 20px 40px -24px rgba(26,35,48,.5)!important;
   border-color:rgba(26,35,48,.24)}
@@ -943,8 +925,7 @@ html:not(.et-plight) main .ngs-t{
  html:not(.et-plight) main a.doc:hover,
  html:not(.et-plight) main a.hncard:hover,
  html:not(.et-plight) main button.dist-btn:hover,
- html:not(.et-plight) main button.ets-bar:hover,
- html:not(.et-plight) main label.ct-card:hover{
+ html:not(.et-plight) main button.ets-bar:hover{
   transform:translateY(-2px)!important;
   box-shadow:0 2px 6px rgba(0,0,0,.3),0 26px 48px -28px rgba(0,0,0,.85)!important}
 }
@@ -957,8 +938,7 @@ html:not(.et-plight) main .ngs-t{
  main a.doc,
  main a.hncard,
  main button.dist-btn,
- main button.ets-bar,
- main label.ct-card{transition:none;transform:none!important}
+ main button.ets-bar{transition:none;transform:none!important}
 }
 
 /* ---- 5. .mseg : puce de categorie, non plus bandeau gris ----
