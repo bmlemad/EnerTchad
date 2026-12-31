@@ -568,11 +568,3 @@
 /* 7 décembre 2026 : pastille « Visé » dans le texte courant (Investisseurs d'abord), même forme que l'accueil
    (immersif-2026.css) ; couleur et bordure or : logo-colors.css. */
 @M .im-status{display:inline-block;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:4px 8px;margin:0 .15em;border-radius:999px;white-space:nowrap;border-width:1px;border-style:dashed;vertical-align:.12em}
-
-/* Segment QA: opening announcement is on the always-dark hero, even in light mode. */
-@M .pp-hero .pp-note[data-et-ouverture]{color:#fff;background:#0a1a2f;padding:8px 12px;border-left:3px solid #d9b567}
-@M .pp-hero .pp-note[data-et-ouverture] strong{color:#fff}
-@media(max-width:760px){
-  @M[dir="rtl"] #chaine .pp-chips{gap:12px}
-  @M[dir="rtl"] #chaine .pp-chips .pp-link{min-height:60px;margin-right:0;scroll-margin-block:100px}
-}

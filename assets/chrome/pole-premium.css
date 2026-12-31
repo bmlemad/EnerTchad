@@ -603,11 +603,3 @@ html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not
 
 /* Contraste des liens sur la bande sombre (22 décembre 2026, mesure WCAG 2.2 mobile, choix du DG) : en thème clair, la bande .pp-night garde la teinte de lien du thème sombre (#74DDC7, environ 6,5:1 au pire endroit du dégradé, au lieu de #00665C, environ 2:1). Variable seule, hors couche : aucune déclaration prioritaire ni écriture dans la page. */
 html.et-plight .pp-night{--et-premium-link:#74ddc7}
-
-/* Segment QA: opening announcement is on the always-dark hero, even in light mode. */
-html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero .pp-note[data-et-ouverture]{color:#fff!important;background:#0a1a2f!important;padding:8px 12px!important;border-left:3px solid #d9b567!important}
-html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl .pp-hero .pp-note[data-et-ouverture] strong{color:#fff!important}
-@media(max-width:760px){
-  html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl[dir="rtl"] #chaine .pp-chips{gap:12px!important}
-  html:not(#q0):not(#q1):not(#q2):not(#q3):not(#q4):not(#q5):not(#q6):not(#q7):not(#q8):not(#q9):not(#q10):not(#q11):not(#q12):not(#q13):not(#q14):not(#q15):not(#q16):not(#q17):not(#q18):not(#q19):not(#q20):not(#q21):not(#q22):not(#q23) body main.ppl[dir="rtl"] #chaine .pp-chips .pp-link{min-height:60px!important;margin-right:0!important;scroll-margin-block:100px!important}
-}
