@@ -312,7 +312,6 @@ html header.pghero::before{display:none}
     backdrop-filter:blur(30px) saturate(1.1)}
 }
 .gtt-c > i[aria-hidden="true"],
-.ttf-card > i[aria-hidden="true"],
 .tts > i[aria-hidden="true"]{
   position:relative;
   background:
@@ -326,17 +325,14 @@ html header.pghero::before{display:none}
   
 }
 .gtt-c > i[aria-hidden="true"]::after,
-.ttf-card > i[aria-hidden="true"]::after,
 .tts > i[aria-hidden="true"]::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(118deg,
     transparent 0%, transparent 34%,
     rgba(255,255,255,.14) 41%, rgba(255,255,255,.02) 47%,
     transparent 54%, transparent 100%)}
-.gtt-c:nth-of-type(2) > i[aria-hidden="true"],
-.ttf-card:nth-of-type(2) > i[aria-hidden="true"]{background-position:22% 0,22% 0,22% 0,22% 0,22% 0,0 0 !important}
-.gtt-c:nth-of-type(3) > i[aria-hidden="true"],
-.ttf-card:nth-of-type(3) > i[aria-hidden="true"]{transform:scaleX(-1)}
+.gtt-c:nth-of-type(2) > i[aria-hidden="true"]{background-position:22% 0,22% 0,22% 0,22% 0,22% 0,0 0 !important}
+.gtt-c:nth-of-type(3) > i[aria-hidden="true"]{transform:scaleX(-1)}
 .gtt-c:nth-of-type(4) > i[aria-hidden="true"]{background-position:-18% 0,-18% 0,-18% 0,-18% 0,-18% 0,0 0 !important}
 html header.pghero .lead,
 html body div.hero .lead{
@@ -569,19 +565,10 @@ html.et-plight:not([lang="ar"]) .plmap-li-raffinerie::before, html.et-jlight:not
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) nav.nav:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plnav:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .chv:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .ppj-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .biz-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .ppt-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .pmore-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .oeco-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .hxi-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .sb-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .hpcard:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plc-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .b111-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .pe-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .exp-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .avk-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .pole-subnav:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plmap-svg:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:not(.et-plight):not(.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) footer:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){
@@ -595,19 +582,10 @@ html.et-plight:not([lang="ar"]) .plmap-li-raffinerie::before, html.et-jlight:not
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) nav.nav:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plnav:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .chv:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .ppj-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .biz-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .ppt-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .pmore-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .oeco-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .hxi-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .sb-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .hpcard:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plc-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .b111-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .pe-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .exp-c:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
-  html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .avk-card:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .pole-subnav:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .plmap-svg:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______),
   html:is(.et-plight,.et-jlight):not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) footer:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){
@@ -639,13 +617,11 @@ html.et-plight:not([lang="ar"]) .plmap-li-raffinerie::before, html.et-jlight:not
     background-color:var(--et-c-creme,#FAF7F1) !important;
   }
 }
-.plc-card[data-plc] .plc-arr{transform:none !important}
-.plc-card[data-plc]:hover .plc-arr{transform:translateX(5px) !important}
-.plc-card[href^="#"] .plc-arr{transform:rotate(90deg) !important}
-.plc-card[href^="#"]:hover .plc-arr{transform:rotate(90deg) translateX(4px) !important}
-@media(prefers-reduced-motion:reduce){
-  .plc-card:hover .plc-arr{transition:none}
-}
+
+
+
+
+
 main p:not(#_):not(#__),
 main dd:not(#_):not(#__),
 article p:not(#_):not(#__),
@@ -813,8 +789,8 @@ html:is(.et-plight,.et-jlight) body.hm:not(#_):not(#__):not(#___) main:not(#a1):
  .atlas-grid:not(#_g):where([data-eh~=eh15]):not(.ehz):not(.ehz)>*:nth-child(n+9):nth-child(-n+11),.ppl-grid:not(#_g):where([data-eh~=eh15]):not(.ehz):not(.ehz)>*:nth-child(n+9):nth-child(-n+11){grid-column:span 4}
  .atlas-grid:where([data-eh~=eh16]):not(.ehz):not(.ehz)>*,.ppl-grid:where([data-eh~=eh16]):not(.ehz):not(.ehz)>*{grid-column:span 3}
 }
-.plc-card .plc-b{display:flex;flex-direction:column;align-self:stretch}
-.plc-card .plc-badge{margin-top:auto;align-self:flex-start}
+
+
 :where(h2){font-size:var(--ts-4,clamp(1.55rem,3.4vw,2.35rem))}
 :where(h3){font-size:var(--ts-6,clamp(1.2rem,2.5vw,1.8rem))}
 :where(h4){font-size:var(--ts-8,clamp(1rem,1.8vw,1.25rem))}

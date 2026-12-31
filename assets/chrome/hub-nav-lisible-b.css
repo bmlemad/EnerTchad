@@ -100,12 +100,8 @@ html.et-plight .pole-subnav a{
 }
 
 /* ---- I4 : cartes .fp-card a voile (32 echecs) ---- */
-html.et-plight .fp-card {
-  color:var(--et-c-brume,#F5F7FA);-webkit-text-fill-color:var(--et-c-brume,#F5F7FA);
-}
-html.et-plight .fp-card .fp-badge{
-  color:var(--et-white,#FFFFFF);-webkit-text-fill-color:var(--et-white,#FFFFFF);
-}
+
+
 
 /* ---- I5 : cartes .adx code couleur par pole (17 echecs) ---- */
 html.et-plight .adx,

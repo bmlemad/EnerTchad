@@ -401,7 +401,7 @@ html.et-jlight body footer:not(#k1):not(#k2):not(#k3):not(#k4):not(#k5):not(#k6)
 html.et-plight .sec-k[style*="opacity:.65"]{opacity:.8!important} /* Ch713 : limite aux accroches attenuees en ligne ; la regle nue baissait a .8 les .sec-k pleines (16 elements, 8 pages) */
 html.et-plight .fn-d{opacity:.95!important}
 html.et-plight .fn-alt{opacity:.95!important}
-html.et-plight .pr-k,html.et-plight .pr-card em{opacity:.8!important}
+html.et-plight .pr-k{opacity:.8!important}
 html.et-plight .org604 .box li em{opacity:1!important}
 html.et-plight #histoire .he p{opacity:.95!important}
 html.et-plight #cadre-reporting .frm-off{opacity:.88!important}

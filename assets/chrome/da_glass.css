@@ -30,7 +30,7 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:va
 }
 /* Niveau 1 : chrome, doit rester lisible sur le contenu */
 /* Niveau 2 : contenu, verre plus dense mais moins coûteux que les surfaces de focus */
-.hpcard,.hxi-card,.mfo-lever,.hncard,.sc-card,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis{
+.hpcard,.mfo-lever,.hncard,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis{
   --glass-blur:var(--et-glass-blur-2);
   -webkit-backdrop-filter:saturate(175%) blur(var(--glass-blur))!important;
   backdrop-filter:saturate(175%) blur(var(--glass-blur))!important;
@@ -42,7 +42,7 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:va
 }
 /* Réduction de charge sur petits écrans : conserver la profondeur, pas le coût maximal. */
 @media(max-width:760px){
-  .hpcard,.hxi-card,.mfo-lever,.hncard,.sc-card,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis{
+  .hpcard,.mfo-lever,.hncard,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis{
     --glass-blur:14px;
     -webkit-backdrop-filter:saturate(155%) blur(var(--glass-blur))!important;
     backdrop-filter:saturate(155%) blur(var(--glass-blur))!important;
@@ -53,15 +53,14 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:va
   }
 }
 @media(prefers-reduced-transparency:reduce){
-  .hpcard,.hxi-card,.mfo-lever,.hncard,.sc-card,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis,
+  .hpcard,.mfo-lever,.hncard,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis,
   .hx-slide .rt,.hx-aside,[class*="router"],.nx-mega,.mega,.nx-panel{
     background:#0D1A2A!important;
     -webkit-backdrop-filter:none!important;
     backdrop-filter:none!important;
     
   }
-  html.et-plight .hpcard,html.et-plight .hxi-card,html.et-plight .mfo-lever,html.et-plight .hncard,
-  html.et-plight .sc-card,html.et-plight .hx-stat,html.et-plight .hubdrawer,html.et-plight .flip-face,
+  html.et-plight .hpcard,html.et-plight .mfo-lever,html.et-plight .hncard,html.et-plight .hx-stat,html.et-plight .hubdrawer,html.et-plight .flip-face,
   html.et-plight .hpcard-kpis,html.et-plight .hx-slide .rt,html.et-plight .hx-aside,
   html.et-plight [class*="router"],html.et-plight .nx-mega,html.et-plight .mega,html.et-plight .nx-panel{
     background:var(--et-c-creme,#FAF7F1)!important;
@@ -73,20 +72,19 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:va
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .nav.nx:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):not(#e6),
   .nav:not(#e1):not(#e2):not(#e3):not(#e4):not(#e5):not(#e6),
-  .hpcard,.hxi-card,.mfo-lever,.hncard,.sc-card,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis,
+  .hpcard,.mfo-lever,.hncard,.hx-stat,.hubdrawer,.flip-face,.hpcard-kpis,
   .hx-slide .rt,.hx-aside,[class*="router"],.nx-mega,.mega,.nx-panel{
     background:#0D1A2A!important;
     -webkit-backdrop-filter:none!important;
     backdrop-filter:none!important;
   }
   html.et-plight .nav,html.et-jlight .nav,
-  html.et-plight .hpcard,html.et-jlight .hpcard,
-  html.et-plight .hxi-card,html.et-jlight .hxi-card{
+  html.et-plight .hpcard,html.et-jlight .hpcard{
     background:var(--et-c-creme,#FAF7F1)!important;
   }
 }
 @media(forced-colors:active){
-  .nav,.nav.nx,.hpcard,.hxi-card,.mfo-lever,.hncard,.sc-card,.hx-stat,.hubdrawer,
+  .nav,.nav.nx,.hpcard,.mfo-lever,.hncard,.hx-stat,.hubdrawer,
   .flip-face,.hpcard-kpis,.nx-mega,.mega,.nx-panel,.btn{
     background:Canvas!important;
     color:CanvasText!important;
@@ -95,5 +93,5 @@ html.et-plight .nav .brand-tx small,html.et-jlight .nav .brand-tx small{color:va
     border:1px solid CanvasText!important;
     box-shadow:none!important;
   }
-  .hpcard:hover,.hxi-card:hover,.sc-card:hover,.hncard:hover{transform:none!important}
+  .hpcard:hover,.hncard:hover{transform:none!important}
 }

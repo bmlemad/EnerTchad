@@ -40,7 +40,7 @@ html{-webkit-tap-highlight-color:transparent}
    grille portent un lien pose en ligne de 31px, et les appels a l'action du
    heros s'arretent a 41px. */
 @media(pointer:coarse){
-  .card > a{display:inline-flex;align-items:center;min-height:44px}
+  
   .cta:not(#_):not(#__) .btn2,.cta:not(#_):not(#__) .btn{min-height:44px}
   .foot-legal-links a{min-height:44px;display:inline-flex;align-items:center}
   .share-b{min-width:44px;min-height:44px}
