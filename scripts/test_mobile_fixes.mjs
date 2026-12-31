@@ -65,5 +65,6 @@ test('mobile fixes — QA du 7 décembre : bandeau au-dessus de #arBar, slogan q
   assert.ok(consent.includes("document.getElementById('nezBar')||document.getElementById('arBar')"), 'le bandeau mesure aussi la barre du bas arabe');
   assert.equal(withMobileFixes('<footer><span class="brand-tx et-tag"><small>S</small></span></footer>'), `<footer><span class="brand-tx et-tag" style="${TAGLINE_STYLE}"><small style="${TAGLINE_SMALL_STYLE}">S</small></span></footer>`, 'le slogan du pied de page peut passer à la ligne');
   const ar = readFileSync(new URL('../assets/chrome/home-inline-ar-premium.css', import.meta.url), 'utf8');
-  assert.ok(ar.includes('.arh-brand .et-logo{color:#0A1A2F!important;--et-logo-or:#7A5A12!important}'), 'or foncé du logo arabe en thème clair');
+  // 27 déc. 2026 : couleurs passées aux variables de la palette (même valeur de repli).
+  assert.ok(ar.includes('.arh-brand .et-logo{color:var(--et-c-encre-nuit,#0A1A2F)!important;--et-logo-or:var(--et-c-bronze,#7A5A12)!important}'), 'or foncé du logo arabe en thème clair');
 });
