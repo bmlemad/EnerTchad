@@ -7,8 +7,8 @@ const { test, expect } = require('@playwright/test');
 // 8 pages en défaut avant correctif, 0 après. Ce contrat garde les pages d'entrée des pôles et quelques gabarits à scène.
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const pages = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
-  '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en',
+const pages = ['/amont/', '/aval/depots', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
+  '/amont-en', '/aval/depots-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en',
   '/academie-en', '/stim/ingenierie-en', '/gouvernance', '/boutique/clients', '/petrochimie/raffinage', '/carrieres', '/cadre-hse'];
 
 for (const width of [390, 1440]) test(`mobile navigation — secondary scene artwork and frame ${width}`, async ({browser}) => {

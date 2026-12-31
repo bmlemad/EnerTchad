@@ -20,10 +20,10 @@ const pages = [
   ['/aval/reseau', 'fr'],
   ['/aval/produits', 'fr'],
   ['/boutique/', 'fr'],
-  ['/intermediaire/collecte', 'fr'],
-  ['/intermediaire/logistique', 'fr'],
-  ['/intermediaire/sites', 'fr'],
-  ['/intermediaire/services', 'fr'],
+  ['/amont/collecte', 'fr'],
+  ['/aval/desserte', 'fr'],
+  ['/aval/sites', 'fr'],
+  ['/aval/integrite', 'fr'],
 ];
 
 test.describe('hub secondary pages — canonical, language and link integrity', () => {

@@ -17,7 +17,7 @@ def navigation(block, en):
     suffix = '-en' if en else ''
     centre = '/investisseurs' + suffix
     block = block.replace('Trois pôles de cœur et la pétrochimie, prolongés par quatre capacités intégrées.',
-                          'Quatre segments industriels, soutenus par quatre capacités intégrées.')
+                          'Trois segments industriels, soutenus par quatre capacités intégrées.')
     block = block.replace('Three core divisions and petrochemicals, extended by four integrated capabilities.',
                           'Four industrial segments, supported by four integrated capabilities.')
     # The overview is the canonical investor entrance. Detailed thesis, agenda
@@ -106,7 +106,7 @@ def activities(text, en):
                 '<span>6 units planned in 3 phases</span><span>Explore →</span></a>')
     else:
         text = text.replace('Extraire, acheminer, transformer — la même molécule de brut traverse trois pôles de cœur,',
-                            'Extraire, transporter, raffiner, transformer — la même molécule de brut traverse quatre segments industriels,')
+                            'Extraire, transporter, raffiner, transformer — la même molécule de brut traverse trois segments industriels,')
         text = text.replace('La pétrochimie prolonge la chaîne industrielle. Quatre capacités intégrées',
                             'Quatre capacités intégrées')
         card = ('<a class="pp-cell" href="/petrochimie/"><i>04 · Pétrochimie</i><b>Pétrochimie</b>'
@@ -131,20 +131,20 @@ def current_structure(text):
     # Keep dated press releases and journal stories unchanged. These replacements
     # are for current institutional descriptions, including FAQ structured data.
     pairs = [
-        ('trois pôles de cœur — la Pétrochimie prolongeant le Raffinage &amp; distribution —', 'quatre segments industriels'),
-        ('trois pôles de cœur — la Pétrochimie prolongeant le Raffinage & distribution —', 'quatre segments industriels'),
+        ('trois pôles de cœur — la Pétrochimie prolongeant le Raffinage &amp; distribution —', 'trois segments industriels'),
+        ('trois pôles de cœur — la Pétrochimie prolongeant le Raffinage & distribution —', 'trois segments industriels'),
         ('three core poles — Petrochemicals extending Refining &amp; Distribution —', 'four industrial segments'),
         ('three core poles — Petrochemicals extending Refining & Distribution —', 'four industrial segments'),
-        ('Trois pôles de cœur — la pétrochimie prolonge le Raffinage &amp; distribution —', 'Quatre segments industriels'),
+        ('Trois pôles de cœur — la pétrochimie prolonge le Raffinage &amp; distribution —', 'Trois segments industriels'),
         ('Trois forment la chaîne pétrolière, — la Pétrochimie prolonge le Raffinage &amp; distribution —', 'Quatre forment la chaîne industrielle, de l’exploration à la pétrochimie'),
         ('Three form the oil chain — Petrochemicals extends Refining &amp; Distribution —', 'Four form the industrial chain, from exploration to petrochemicals'),
         ('trois pôles de cœur — Exploration &amp; Production, Transport &amp; Logistique, Raffinage &amp; distribution — la Pétrochimie prolongeant le Raffinage &amp; distribution — à',
-         'quatre segments industriels — Exploration &amp; Production, Transport &amp; Logistique, Raffinage &amp; distribution, Pétrochimie — soutenus par'),
+         'trois segments industriels — Exploration &amp; Production, Transport &amp; Logistique, Raffinage &amp; distribution, Pétrochimie — soutenus par'),
         ('three core poles — Exploration &amp; Production, Transport &amp; Logistics, Refining &amp; Distribution — Petrochemicals extending Refining &amp; Distribution — with',
          'four industrial segments — Exploration &amp; Production, Transport &amp; Logistics, Refining &amp; Distribution, Petrochemicals — supported by'),
-        ('trois maillons industriels de cœur, une extension de transformation', 'quatre segments industriels'),
+        ('trois maillons industriels de cœur, une extension de transformation', 'trois segments industriels'),
         ('three core industrial links, one transformation extension', 'four industrial segments'),
-        ('trois pôles de cœur', 'quatre segments industriels'), ('Trois pôles de cœur', 'Quatre segments industriels'),
+        ('trois pôles de cœur', 'trois segments industriels'), ('Trois pôles de cœur', 'Trois segments industriels'),
         ('three core poles', 'four industrial segments'), ('Three core poles', 'Four industrial segments'),
         ('Three core divisions and petrochemicals, extended by four integrated capabilities.', 'Four industrial segments, supported by four integrated capabilities.'),
         ('3 pôles de cœur', '4 segments industriels'), ('3 core poles', '4 industrial segments'),
@@ -263,7 +263,7 @@ def main():
         if page.name in ('recherche.html', 'recherche-en.html'):
             text = search_context(text, en)
             text = text.replace('Plus de cent pages, trois pôles de cœur, trente-deux carnets, quatre-vingts termes de glossaire : tapez un mot, la liste se filtre.',
-                                'Quatre segments industriels, quatre capacités intégrées, actualités et ressources : tapez un mot, la liste se filtre.')
+                                'Trois segments industriels, quatre capacités intégrées, actualités et ressources : tapez un mot, la liste se filtre.')
             text = text.replace('More than one hundred pages, three core poles, thirty-two notebooks, eighty glossary terms: type a word and the list narrows.',
                                 'Four industrial segments, four integrated capabilities, news and resources: type a word and the list narrows.')
         if page.as_posix() in ('petrochimie/index.html', 'petrochimie-en.html'):
@@ -289,9 +289,9 @@ def main():
         entries = json.loads(path.read_text())
         for entry in entries:
             if entry['u'] in ('/nos-activites', '/nos-activites-en'):
-                entry['d'] = ('Quatre segments industriels — exploration et production, transport et stockage, raffinage et distribution, pétrochimie — soutenus par quatre capacités intégrées.' if lang == 'fr' else
+                entry['d'] = ('Trois segments industriels — exploration et production, transport et stockage, raffinage et distribution, pétrochimie — soutenus par quatre capacités intégrées.' if lang == 'fr' else
                               'Four industrial segments — exploration and production, transport and storage, refining and distribution, petrochemicals — supported by four integrated capabilities.')
-                entry['k'] = 'pétrochimie quatre segments quatre capacités' if lang == 'fr' else 'petrochemicals four segments four capabilities'
+                entry['k'] = 'pétrochimie trois segments quatre capacités' if lang == 'fr' else 'petrochemicals three segments four capabilities'
         centre = '/investisseurs' + ('-en' if lang == 'en' else '')
         entry = dict(u=centre, t='Centre investisseurs' if lang == 'fr' else 'Investor Centre',
                      d='Synthèse, statut, thèse, hypothèses, risques, gouvernance et documents.' if lang == 'fr' else 'Overview, status, thesis, assumptions, risks, governance and documents.',

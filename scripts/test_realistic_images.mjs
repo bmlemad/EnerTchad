@@ -12,7 +12,7 @@ const LINE = /\/assets\/img\/p\/|\/assets\/img\/(chantier-ferraillage|casques-ch
 const cases = [
   ['amont/index.html', 'upstream'], ['amont-en.html', 'upstream'], ['achats.html', 'clients'],
   ['investisseurs.html', 'engineering'], ['communautes.html', 'communautes-eau'], ['academie/index.html', 'formation-talents'],
-  ['intermediaire/index.html', 'transport'], ['petrochimie/index.html', 'petrochemicals'], ['aval/produits.html', 'station-service']
+  ['aval/depots.html', 'transport'], ['petrochimie/index.html', 'petrochemicals'], ['aval/produits.html', 'station-service']
 ];
 for (const [file, photo] of cases) test(`photo réaliste en héros : ${file}`, () => {
   const out = withRealisticImages(fs.readFileSync(file, 'utf8'));

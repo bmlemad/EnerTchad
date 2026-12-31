@@ -268,12 +268,12 @@
     },
     {
       "source": "/pole-intermediaire-en",
-      "destination": "/intermediaire-en",
+      "destination": "/aval/depots-en",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire-en.html",
-      "destination": "/intermediaire-en",
+      "destination": "/aval/depots-en",
       "permanent": true
     },
     {
@@ -348,42 +348,42 @@
     },
     {
       "source": "/pole-intermediaire",
-      "destination": "/intermediaire/",
+      "destination": "/aval/depots",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire.html",
-      "destination": "/intermediaire/",
+      "destination": "/aval/depots",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire-logistique",
-      "destination": "/intermediaire/logistique",
+      "destination": "/aval/desserte",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire-logistique.html",
-      "destination": "/intermediaire/logistique",
+      "destination": "/aval/desserte",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire-services",
-      "destination": "/intermediaire/services",
+      "destination": "/aval/integrite",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire-services.html",
-      "destination": "/intermediaire/services",
+      "destination": "/aval/integrite",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire-sites",
-      "destination": "/intermediaire/sites",
+      "destination": "/aval/sites",
       "permanent": true
     },
     {
       "source": "/pole-intermediaire-sites.html",
-      "destination": "/intermediaire/sites",
+      "destination": "/aval/sites",
       "permanent": true
     },
     {

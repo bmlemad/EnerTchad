@@ -66,42 +66,42 @@
   "u": "/aval/distribution",
   "t": "Modèle de distribution · Distribution",
   "d": "Approvisionnement B2B envisagé avant l’extension du réseau : produit, volumes récurrents, sites, calendrier et conditions de livraison à qualifier pour chaque demande.",
-  "s": "Distribution & Commercialisation",
+  "s": "Approvisionnement & Distribution",
   "k": "approvisionnement carburants distribution livraison diesel essence contrat B2B flotte industriels"
  },
  {
   "u": "/aval",
-  "t": "Distribution & Commercialisation",
+  "t": "Approvisionnement & Distribution",
   "d": "Mini-raffineries modulaires pilotées par IA, réseau de stations cible et distribution : du dépôt à la pompe, au prix ARSAT partout au Tchad.",
-  "s": "Distribution & Commercialisation",
+  "s": "Approvisionnement & Distribution",
   "k": "Transformer et distribuer au plus près du Tchadien Rapprocher l’énergie de chaque Tchadien. Ce que nous mettons en œuvre Proche, régulière, traçable : la méthode Aval Du problème réel à la réponse EnerTchad Nos capacités Ce que l’Aval propose aux tiers."
  },
  {
   "u": "/aval/produits",
   "t": "Produits raffinés & dérivés",
   "d": "Carburants, GPL, lubrifiants et bitume : la gamme produits d’EnerTchad, des mini-raffineries modulaires jusqu’au dernier kilomètre.",
-  "s": "Distribution & Commercialisation",
+  "s": "Approvisionnement & Distribution",
   "k": "Une gamme aux normes internationales. La mini-raffinerie : d’où viennent nos produits. Une qualité par partenariat Les chiffres de la gamme, produit par produit. Deux façons d’acheter, un seul prix officiel. De la roch"
  },
  {
   "u": "/petrochimie/rig-rig",
-  "t": "Mini-raffinerie de Rig-Rig · Raffinage & Pétrochimie",
+  "t": "Mini-raffinerie de Rig-Rig · Raffinage",
   "d": "Le projet de première mini-raffinerie d’EnerTchad, à Rig-Rig (Kanem), au pied des champs du bassin du Lac Tchad : schéma à l’étude et maquette 3D.",
-  "s": "Raffinage & Pétrochimie",
+  "s": "Raffinage",
   "k": "Raffiner au pied des champs Le site, équipement par équipement Un premier train, puis le site à pleine taille Ce qui reste à réunir Rig-Rig Kanem Sédigui maquette 3D"
  },
  {
   "u": "/petrochimie/raffinage",
-  "t": "Mini-raffinerie modulaire · Raffinage & Pétrochimie",
+  "t": "Mini-raffinerie modulaire · Raffinage",
   "d": "Le modèle de raffinage d’EnerTchad : une mini-raffinerie modulaire et redéployable — trains 500–2 000 b/j sur skid, maintenance par échange de module.",
-  "s": "Raffinage & Pétrochimie",
+  "s": "Raffinage",
   "k": "La mini-raffinerie modulaire & amovible Anatomie du modèle : une chaîne courte, sur skid Du brut au produit : la mini-raffinerie, étape par étape Spécifications, certificats — et les limites assumées du premier palier. T"
  },
  {
   "u": "/aval/reseau",
   "t": "Stations EnerTchad · Réseau de stations",
   "d": "Stations EnerTchad et stations mobiles : le réseau de distribution cible d’EnerTchad, du dépôt à la pompe.",
-  "s": "Distribution & Commercialisation",
+  "s": "Approvisionnement & Distribution",
   "k": "Le réseau de stations EnerTchad, partout au Tchad. Moins de stations, mais mieux pensées. Plus qu’une pompe : une expérience client. Du dépôt à la piste, étape par étape. Devenir gérant Stations EnerTchad : un métier, pas seulement une enseign"
  },
  {
@@ -123,7 +123,7 @@
   "t": "EnerTchad S.A. — Les hydrocarbures, de la roche-mère à la pompe",
   "d": "EnerTchad S.A. — énergéticien intégré tchadien. Le Tchad exporte son brut et importe ses carburants : nous inversons la logique, du puits à la pompe.",
   "s": "Site",
-  "k": "Où voulez-vous aller ? Une société, quatre segments. Un groupe énergétique intégré en construction et frugale. Accompagner l’autonomie énergétique du Tchad. Récupérer 2 à 3× plus de chaque réservoir. Le sous-sol tchadien recèle ce"
+  "k": "Où voulez-vous aller ? Une société, trois segments. Un groupe énergétique intégré en construction et frugale. Accompagner l’autonomie énergétique du Tchad. Récupérer 2 à 3× plus de chaque réservoir. Le sous-sol tchadien recèle ce"
  },
  {
   "u": "/carnets",
@@ -282,9 +282,9 @@
  {
   "u": "/nos-activites",
   "t": "EnerTchad — Nos activités, la chaîne d’un seul tenant",
-  "d": "EnerTchad : Exploration & Production, Transport & Logistique, Raffinage & Pétrochimie, Distribution & Commercialisation, Ingénierie & Services.",
+  "d": "EnerTchad : Exploration & Production, Raffinage, Approvisionnement & Distribution, Ingénierie & Services.",
   "s": "Site",
-  "k": "pétrochimie quatre segments Ingénierie & Services Académie EnerTchad filiale STIM SA"
+  "k": "pétrochimie trois segments Ingénierie & Services Académie EnerTchad filiale STIM SA"
  },
  {
   "u": "/faq",
@@ -357,28 +357,28 @@
   "k": "Nos signatures d’innovation Notre approche R&D L’innovation au service de la valeur De l’idée au terrain : comment une innovation entre chez EnerTchad De la roche-mère à la pompe, bâti au Tchad."
  },
  {
-  "u": "/intermediaire",
+  "u": "/aval/depots",
   "t": "Transport & Logistique",
   "d": "Transport & Logistique chez EnerTchad : desservir le marché national et bâtir la réserve distribuée — dépôts, logistique, intégrité des lignes de collecte.",
   "s": "Transport & Logistique",
   "k": "Mobiliser le corridor, bâtir la réserve Sécuriser le flux, du puits au dépôt. Ce que nous mettons en œuvre Fluide, redondante, surveillée : la méthode Intermédiaire Du problème réel à la réponse EnerTchad Nos capacités t Ce que l’Intermédiaire propose aux tiers."
  },
  {
-  "u": "/intermediaire/logistique",
+  "u": "/aval/desserte",
   "t": "Desserte nationale · Transport & Logistique",
   "d": "Desservir le marché national : transport par camion HSE, intégrité des lignes de collecte et logistique du dépôt au dernier kilomètre.",
   "s": "Transport & Logistique",
   "k": "Le segment qui sécurise le pays, de bout en bout. La chaîne de custody, du pont-bascule au dépotage. Du puits au dépôt : le flux en six étapes Le segment du milieu, raconté au journ"
  },
  {
-  "u": "/intermediaire/services",
+  "u": "/aval/integrite",
   "t": "Intégrité & exploitation · Transport & Logistique",
   "d": "Les services d’exploitation du flux visés par EnerTchad : intégrité des ouvrages, supervision SCADA et maintenance O&M du corridor et des dépôts.",
   "s": "Transport & Logistique",
   "k": "Faire circuler & sécuriser le flux L’intégrité, cinq disciplines au quotidien Dites-nous qui vous êtes, nous vous montrons par où entrer. Nos engagements d’exploitation — des cibles datées, pas des slogans. Le segment du"
  },
  {
-  "u": "/intermediaire/sites",
+  "u": "/aval/sites",
   "t": "Sites & infrastructures · Transport & Logistique",
   "d": "L’Atlas des sites et infrastructures intermédiaires d’EnerTchad : dépôts, réserve distribuée et actifs de stockage du pays.",
   "s": "Transport & Logistique",
@@ -647,35 +647,35 @@
   "u": "/petrochimie/chimie-eor",
   "t": "Chimie au service du brut (EOR) · Pétrochimie",
   "d": "La chimie pétrolière qui fait couler le brut : chimie EOR à intrants locaux (ASP — natron, neem), traitement et protection du flux de production.",
-  "s": "Raffinage & Pétrochimie",
+  "s": "Raffinage",
   "k": "Au-delà des produits, la chimie qui fait couler le brut. Une qualité par partenariat De la roche-mère à la pompe, bâti au Tchad."
  },
  {
   "u": "/petrochimie/complexe",
   "t": "Complexe & unités · Pétrochimie",
   "d": "Six unités, trois phases : la trajectoire industrielle qui transforme le gaz de Sédigui et les fractions du brut en ammoniac, engrais, méthanol et dérivés, au Tchad.",
-  "s": "Raffinage & Pétrochimie",
+  "s": "Raffinage",
   "k": "Six unités, une seule molécule Trois phases, du plus mûr au plus capitalistique Ce que chaque unité suppose De la roche-mère à la pompe, bâti au Tchad."
  },
  {
   "u": "/petrochimie",
   "t": "Pétrochimie",
-  "d": "Le segment Raffinage & Pétrochimie d’EnerTchad : valoriser au pays le gaz et les coupes tchadiens — engrais, méthanol, GPL, soufre, bitume.",
-  "s": "Raffinage & Pétrochimie",
+  "d": "Le segment Raffinage d’EnerTchad : valoriser au pays le gaz et les coupes tchadiens — engrais, méthanol, GPL, soufre, bitume.",
+  "s": "Raffinage",
   "k": "La molécule transformée, les intrants au Tchad Transformer le gaz et le brut en valeur locale. Ce que nous mettons en œuvre Du problème réel à la réponse EnerTchad Adossée, séquencée, substitutive : la méthode Pétrochimi Ce que la Pétrochimie propose aux tiers."
  },
  {
   "u": "/petrochimie/marches",
   "t": "Marchés & applications · Pétrochimie",
   "d": "Agriculture, BTP, industrie et amont pétrolier : à qui servent les molécules du complexe pétrochimique, et quels imports elles remplacent au Tchad.",
-  "s": "Raffinage & Pétrochimie",
+  "s": "Raffinage",
   "k": "Quatre marchés, un même principe Substituer l’import, ligne par ligne Le monde de l’engrais a changé — et il donne raison au gaz local À qui nous parlons dès maintenant De la roche-mère à la pompe, bâti au Tchad."
  },
  {
   "u": "/petrochimie/produits",
   "t": "Produits pétrochimiques transformés · Pétrochimie",
   "d": "Au-delà du carburant : engrais azotés, méthanol, GPL, bitume, soufre, polymères — la molécule transformée en produits à plus forte valeur au Tchad.",
-  "s": "Raffinage & Pétrochimie",
+  "s": "Raffinage",
   "k": "Une charge, une famille de produits. Au-delà du carburant, transformer la molécule. Du gaz et du brut, des produits à forte valeur. Une qualité par partenariat De la roche-mère à la pompe, bâti au Tchad."
  },
  {
@@ -980,7 +980,7 @@
   "k": "Forage & complétion Du wellpad à la cible Les étapes, dans l’ordre Après la mise en production : l’intervention sur puits Ce que nous mettons en œuvre Repères Lire ensuite"
  },
  {
-  "u": "/intermediaire/collecte",
+  "u": "/amont/collecte",
   "t": "Collecte · Transport & Logistique",
   "d": "Du wellpad au centre de traitement : flowlines, manifolds, comptage d’entrée, racleurs — la collecte, qui relie les puits au réseau de transport.",
   "s": "Transport & Logistique",
@@ -990,7 +990,7 @@
   "u": "/aval/commercialisation",
   "t": "Commercialisation · Distribution",
   "d": "Prix ARSAT, marques, clients B2B, flottes, aviation, GPL : comment EnerTchad envisage de commercialiser ses produits, de la pompe aux contrats industriels.",
-  "s": "Distribution & Commercialisation",
+  "s": "Approvisionnement & Distribution",
   "k": "Commercialisation Trois offres B2B, développées progressivement Le litre juste ne se déclare pas : il se prouve. Le terrain en parle."
  },
  {

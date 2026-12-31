@@ -5,7 +5,7 @@ Vérifie dans les sources :
   1. la carte énergétique (FR/EN) et la carte des cibles (FR/EN) placent les cinq dépôts décidés
      le 22 novembre 2026 : hubs de N'Djamena, Moundou et Abéché, relais de Sarh et Faya-Largeau ;
   2. leurs descriptions alternatives nomment les cinq dépôts ;
-  3. la carte Distribution & Commercialisation du Groupe commence par l'approvisionnement
+  3. la carte Approvisionnement & Distribution du Groupe commence par l'approvisionnement
      professionnel (décision du 14 décembre 2026 : distribution d'abord) ;
   4. l'offre est la carte carburant EnerTchad, la gestion de flotte est confiée à GALYAM ;
   5. Transport & Logistique n'affiche aucun référentiel de pipeline ;
@@ -52,7 +52,7 @@ for path, relay, desc_re in MAPS:
 for path, first in (('groupe.html', 'Approvisionnement professionnel, réseau de stations'),
                     ('groupe-en.html', 'Professional supply, station network')):
     if first not in read(path):
-        errors.append(f'{path} : la carte Distribution & Commercialisation doit commencer par l’approvisionnement professionnel')
+        errors.append(f'{path} : la carte Approvisionnement & Distribution doit commencer par l’approvisionnement professionnel')
 
 # 4. Carte carburant EnerTchad ; la gestion de flotte (plafonds, suivi par véhicule) revient à GALYAM (19 décembre 2026).
 CARD_PAGES = ['aval/distribution.html', 'aval/distribution-en.html', 'aval/reseau.html', 'aval/reseau-en.html',
@@ -69,7 +69,7 @@ for path in CARD_PAGES:
         errors.append(f'{path} : la gestion de flotte doit être rattachée à GALYAM PROCUREMENT')
 
 # 5. Transport & Logistique : route et dépôts, aucun référentiel de pipeline (8 décembre 2026).
-for path in ('intermediaire/services.html', 'intermediaire/services-en.html'):
+for path in ('aval/integrite.html', 'aval/integrite-en.html'):
     s = read(path)
     for std in ('API 1160', 'ASME B31.4'):
         if std in s:

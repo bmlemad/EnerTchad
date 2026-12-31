@@ -1122,7 +1122,7 @@ input[type=range]:focus-visible{
    style en ligne dans le gabarit). Pastille decorative : memes valeurs dans
    les deux themes. */
 footer .foot-pole[href^="/amont"],footer .foot-pole[href^="/pole-amont"]{--pc:var(--et-gold-brand,#E8C36A)}
-footer .foot-pole[href^="/intermediaire"],footer .foot-pole[href^="/pole-intermediaire"]{--pc:var(--et-c-bleu-clair,#5AA7F0)}
+footer .foot-pole[href^="/aval/depots"],footer .foot-pole[href^="/pole-intermediaire"]{--pc:var(--et-c-bleu-clair,#5AA7F0)}
 footer .foot-pole[href^="/aval"],footer .foot-pole[href^="/pole-aval"]{--pc:#F09A4A}
 footer .foot-pole[href^="/petrochimie"],footer .foot-pole[href^="/pole-enerchimie"]{--pc:#D177B4}
 footer .foot-pole[href^="/transition-energetique"],footer .foot-pole[href^="/pole-greentech"]{--pc:#34D399}

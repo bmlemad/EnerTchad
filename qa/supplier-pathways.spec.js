@@ -54,7 +54,7 @@ for (const width of [390, 1440]) {
       await open(page, alternate);
       await expect(page.locator('#eq-service')).toHaveValue('distribution');
 
-      await open(page, '/intermediaire/services' + suffix);
+      await open(page, '/aval/integrite' + suffix);
       const logistics = page.locator('main a.go[href*="activite=intermediaire"][href*="service="]');
       const logisticsLinks = await logistics.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')));
       expect(logisticsLinks.map(link => new URL(link, base).searchParams.get('service'))).toEqual(['transport', 'depot', 'metrologie']);

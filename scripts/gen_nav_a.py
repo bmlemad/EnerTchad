@@ -46,7 +46,7 @@ def nav_fr(brand, lang, act):
              ('Amont', [link('/amont/', 'Exploration-Production', 'Le cœur E&amp;P'),
                         link('/stim/services#services-ep', 'Services parapétroliers', 'Du sismique à la pompe'),
                         link('/amont/eor#eor', 'Récupération assistée', 'EOR à intrants locaux')]),
-             ('Intermédiaire &amp; Aval', [link('/intermediaire/', 'Transport &amp; Logistique', 'Corridor · dépôts · camions'),
+             ('Intermédiaire &amp; Aval', [link('/aval/depots', 'Transport &amp; Logistique', 'Corridor · dépôts · camions'),
                                            link('/petrochimie/raffinage', 'Raffinage &amp; mini-raffinerie', 'Modulaire · 500–2 000 b/j'),
                                            link('/aval/reseau#reseau', 'Distribution &amp; stations', 'Réseau « Le Relais »')]),
              feat('/aval/produits#produits', 'Transversal', 'Produits · Pétrochimie · GreenTech',
@@ -125,7 +125,7 @@ def nav_en(brand, lang, act):
              ('Upstream', [link('/amont-en', 'Exploration-Production', 'The E&amp;P core'),
                            link('/stim/services#services-ep', 'Oilfield services', 'From seismic to the pump'),
                            link('/amont/eor#eor', 'Enhanced oil recovery', 'EOR with local inputs')]),
-             ('Midstream &amp; Downstream', [link('/intermediaire-en', 'Transport &amp; Logistics', 'Corridor · depots · trucking'),
+             ('Midstream &amp; Downstream', [link('/aval/depots-en', 'Transport &amp; Logistics', 'Corridor · depots · trucking'),
                                              link('/petrochimie/raffinage', 'Refining &amp; mini-refinery', 'Modular · 500–2,000 b/d'),
                                              link('/aval/reseau#reseau', 'Distribution &amp; stations', '“Le Relais” network')]),
              feat('/aval/produits#produits', 'Cross-cutting', 'Products · Petrochemicals · GreenTech',
@@ -196,7 +196,7 @@ FR_ACT = [
 ]
 EN_ACT = [
     (1, ('societe-en.html',)),
-    (2, ('amont-en.html', 'intermediaire-en.html', 'aval-en.html',
+    (2, ('amont-en.html', 'aval/depots-en.html', 'aval-en.html',
          'petrochimie-en.html', 'activites-en.html')),
     (3, ('technologies-en.html', 'stim/ingenierie-en.html')),
     (4, ('transition-energetique-en.html', 'engagements-en.html', 'pole-enertalents-en.html')),

@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 // Lots 130 et 133 (16 novembre 2026, plan validé par le DG) : direction immersive, phase C, treize pages de plus (FR et EN) sous /aval,
-// /petrochimie, /intermediaire et /enertech. Posé au build par lib/immersif-amont.js (table PICK_130) : une section par page
+// /petrochimie, /aval/depots et /enertech. Posé au build par lib/immersif-amont.js (table PICK_130) : une section par page
 // devient une scène (photo de fond décorative chargée au défilement, contenu dans une carte en verre au texte clair).
 // Contrat : à 390 px et à 1440 px, une seule scène, l'ancre de la section est conservée, la scène contient un titre (h2 ou h3) dans la carte et, si elle porte aria-labelledby, il pointe vers un titre de la carte, la photo est décorative, publiée et couvre la scène, le texte, les titres, les liens et les tableaux de la carte restent
 // clairs, aucun débordement horizontal ; les pages écartées (aval/boutique, aval/commercialisation) restent sans scène.
@@ -12,9 +12,9 @@ const picks = [
   ['/petrochimie/raffinage', 'mini-raffinerie-modele', 'complexe-industriel'], ['/aval/reseau', 'reseau-services', 'dunes-sahara'],
   ['/petrochimie/chimie-eor', 'chimie-eor', 'complexe-industriel'], ['/petrochimie/complexe', 'phasage', 'raffinerie-jour'],
   ['/petrochimie/marches', 'substitution', 'camion-route'], ['/petrochimie/produits', 'petrochimie', 'flamme-gaz'],
-  // 7 décembre 2026 : /intermediaire/collecte n'a plus de scène — sa section « engagements » a été retirée le 4 décembre (ec1033c13).
-  ['/intermediaire/logistique', 'corridor-flux', 'camion-route'],
-  ['/intermediaire/services', 'inter-services', 'complexe-industriel'], ['/intermediaire/sites', 'sit-jalons', 'village-sahel'],
+  // 7 décembre 2026 : /amont/collecte n'a plus de scène — sa section « engagements » a été retirée le 4 décembre (ec1033c13).
+  ['/aval/desserte', 'corridor-flux', 'camion-route'],
+  ['/aval/integrite', 'inter-services', 'complexe-industriel'], ['/aval/sites', 'sit-jalons', 'village-sahel'],
   ['/technologies/outils', 'out-usages', 'lac-tchad-espace'],
   // Lot 133 : pages racine
   ['/societe', 'g568-z', 'pipeline'], ['/engagements', 'esg', 'lac-tchad-espace'], ['/innovation', 'inn-terrain', 'solaire-champ'],

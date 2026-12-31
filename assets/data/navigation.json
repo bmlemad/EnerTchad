@@ -87,15 +87,15 @@
       [
        "Transport & Logistique",
        "02 · Transporter",
-       "/intermediaire/"
+       "/aval/depots"
       ],
       [
-       "Raffinage & Pétrochimie",
+       "Raffinage",
        "03 · Raffiner, transformer",
        "/petrochimie/"
       ],
       [
-       "Distribution & Commercialisation",
+       "Approvisionnement & Distribution",
        "04 · Distribuer, vendre",
        "/aval/"
       ],
@@ -251,15 +251,15 @@
       [
        "Transport & Logistics",
        "02 · Transport",
-       "/intermediaire-en"
+       "/aval/depots-en"
       ],
       [
-       "Refining & Petrochemicals",
+       "Refining",
        "03 · Refine, transform",
        "/petrochimie-en"
       ],
       [
-       "Distribution & Marketing",
+       "Supply & Distribution",
        "04 · Distribute, sell",
        "/aval-en"
       ],
@@ -514,7 +514,7 @@
   {
    "id": "b",
    "label": "Activités",
-   "description": "Quatre segments, la filiale STIM SA (services pétroliers intégrés), une académie, deux marques partenaires, des solutions par besoin.",
+   "description": "Trois segments, la filiale STIM SA (services pétroliers intégrés), une académie, deux marques partenaires, des solutions par besoin.",
    "overview": [
     "Vue d’ensemble",
     "Nos activités",
@@ -532,15 +532,15 @@
       [
        "Transport & Logistique",
        "Transporter",
-       "/intermediaire/"
+       "/aval/depots"
       ],
       [
-       "Raffinage & Pétrochimie",
+       "Raffinage",
        "Raffiner, transformer",
        "/petrochimie/"
       ],
       [
-       "Distribution & Commercialisation",
+       "Approvisionnement & Distribution",
        "Distribuer, vendre",
        "/aval/"
       ],
@@ -969,7 +969,7 @@
   {
    "id": "b",
    "label": "Activities",
-   "description": "Four segments, the STIM SA subsidiary (integrated oilfield services), one academy, two partner brands, solutions by need.",
+   "description": "Three segments, the STIM SA subsidiary (integrated oilfield services), one academy, two partner brands, solutions by need.",
    "overview": [
     "Overview",
     "What we do",
@@ -987,15 +987,15 @@
       [
        "Transport & Logistics",
        "Transport",
-       "/intermediaire-en"
+       "/aval/depots-en"
       ],
       [
-       "Refining & Petrochemicals",
+       "Refining",
        "Refine, transform",
        "/petrochimie-en"
       ],
       [
-       "Distribution & Marketing",
+       "Supply & Distribution",
        "Distribute, sell",
        "/aval-en"
       ],

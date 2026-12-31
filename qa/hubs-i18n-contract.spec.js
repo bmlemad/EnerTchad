@@ -9,9 +9,9 @@ const matrix = [
   ['/aval/', 'fr', '/aval/', { fr: '/aval/', en: '/aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
   ['/aval-en', 'en', '/aval-en', { fr: '/aval/', en: '/aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
   ['/ar-aval', 'ar', '/ar-aval', { fr: '/aval/', en: '/aval-en', ar: '/ar-aval', 'x-default': '/aval/' }],
-  ['/intermediaire/', 'fr', '/intermediaire/', { fr: '/intermediaire/', en: '/intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
-  ['/intermediaire-en', 'en', '/intermediaire-en', { fr: '/intermediaire/', en: '/intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
-  ['/ar-intermediaire', 'ar', '/ar-intermediaire', { fr: '/intermediaire/', en: '/intermediaire-en', ar: '/ar-intermediaire', 'x-default': '/intermediaire/' }],
+  ['/aval/depots', 'fr', '/aval/depots', { fr: '/aval/depots', en: '/aval/depots-en', ar: '/ar-intermediaire', 'x-default': '/aval/depots' }],
+  ['/aval/depots-en', 'en', '/aval/depots-en', { fr: '/aval/depots', en: '/aval/depots-en', ar: '/ar-intermediaire', 'x-default': '/aval/depots' }],
+  ['/ar-intermediaire', 'ar', '/ar-intermediaire', { fr: '/aval/depots', en: '/aval/depots-en', ar: '/ar-intermediaire', 'x-default': '/aval/depots' }],
   ['/transition-energetique/', 'fr', '/transition-energetique/', { fr: '/transition-energetique/', en: '/transition-energetique-en', 'x-default': '/transition-energetique/' }],
   ['/transition-energetique-en', 'en', '/transition-energetique-en', { fr: '/transition-energetique/', en: '/transition-energetique-en', 'x-default': '/transition-energetique/' }],
 ];

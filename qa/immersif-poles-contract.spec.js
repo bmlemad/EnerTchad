@@ -6,10 +6,10 @@ const { test, expect } = require('@playwright/test');
 // pastilles. Ce contrat vérifie la présence et la forme sur les 16 pages, et l'absence de débordement à 390 px.
 
 const base = process.env.SITE_URL || 'https://enertchad.com/';
-const hubs = ['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
-  '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en', '/academie-en', '/stim/ingenierie-en'];
-const withStatus = new Set(['/amont/', '/intermediaire/', '/aval/', '/petrochimie/', '/amont-en', '/intermediaire-en', '/aval-en', '/petrochimie-en']);
-const SEGMENTS = ['/amont/', '/amont-en', '/intermediaire/', '/intermediaire-en', '/aval/', '/aval-en', '/petrochimie/', '/petrochimie-en'];
+const hubs = ['/amont/', '/aval/depots', '/aval/', '/petrochimie/', '/transition-energetique/', '/technologies/', '/academie/', '/enerconseils/',
+  '/amont-en', '/aval/depots-en', '/aval-en', '/petrochimie-en', '/transition-energetique-en', '/technologies-en', '/academie-en', '/stim/ingenierie-en'];
+const withStatus = new Set(['/amont/', '/aval/depots', '/aval/', '/petrochimie/', '/amont-en', '/aval/depots-en', '/aval-en', '/petrochimie-en']);
+const SEGMENTS = ['/amont/', '/amont-en', '/aval/depots', '/aval/depots-en', '/aval/', '/aval-en', '/petrochimie/', '/petrochimie-en'];
 
 function luminance(color) {
   const m = String(color).match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
@@ -30,7 +30,7 @@ test.describe('immersive pole hubs — conviction scene and status pills', () =>
         // On l'amène à l'écran et on attend deux images avant de mesurer (contrat instable sinon, relevé au lot 116).
         if (scene) { scene.scrollIntoView(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
         const bg = scene && scene.querySelector(':scope > img.im-bg, :scope > picture > img.im-bg') /* 7 décembre 2026 : depuis le lot portrait mobile (#436), l’image peut être enveloppée dans un <picture> en display:contents */;
-        // 23 novembre 2026 (refonte des segments, décision du DG) : sur les quatre segments, la scène est une bande éditoriale
+        // 23 novembre 2026 (refonte des segments, décision du DG) : sur les trois segments, la scène est une bande éditoriale
         // encre (.et-ed) et le bloc n'est plus une carte en verre ; les autres pôles gardent la carte.
         const edito = !!scene && scene.classList.contains('et-ed');
         const glass = scene && scene.querySelector(edito ? '.pp-sig:not(.im-glass)' : '.pp-sig.im-glass');

@@ -1,4 +1,4 @@
-// 1er décembre 2026 (lot 3) : les pages d'entrée des quatre segments industriels sont raccourcies sans perdre de lien.
+// 1er décembre 2026 (lot 3) : les pages d'entrée des trois segments industriels sont raccourcies sans perdre de lien.
 // Après « npm run build » : chaque lien de la page d'origine (avant lib/pole-compact.js) reste présent dans la page exportée,
 // les ancres #offre-services et #enjeux existent toujours, l'index des pages du segment est replié, et la transformation est idempotente.
 import { test } from 'node:test';
@@ -9,7 +9,7 @@ import { withEngineeringRoute } from '../lib/engineering-route.js';
 
 const PAGES = {
   'amont/index.html': 'out/amont/index.html', 'amont-en.html': 'out/amont-en.html',
-  'intermediaire/index.html': 'out/intermediaire/index.html', 'intermediaire-en.html': 'out/intermediaire-en.html',
+  'aval/depots.html': 'out/aval/depots.html', 'aval/depots-en.html': 'out/aval/depots-en.html',
   'aval/index.html': 'out/aval/index.html', 'aval-en.html': 'out/aval-en.html',
   'petrochimie/index.html': 'out/petrochimie/index.html', 'petrochimie-en.html': 'out/petrochimie-en.html',
 };

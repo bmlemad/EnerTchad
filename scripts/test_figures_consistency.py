@@ -83,7 +83,7 @@ with zipfile.ZipFile(os.path.join(ROOT, 'Data_Book_EnerTchad.xlsx')) as z:
 check(not any('source a confirmer' in s or 'source à confirmer' in s for s in strings), 'Data Book : une ligne reste « source a confirmer »')
 # 25 novembre 2026 (formule validée par le DG) : cinq segments et trois fonctions techniques ;
 # 30 novembre 2026 (décision du DG) : GreenTech et EnerTech deviennent des marques de STIM SA, organisation « 5 + 1 » (académie Tchaditude)
-# 13 décembre 2026 (décision du DG) : quatre segments, Ingénierie & Services à leur service, une académie
+# 13 décembre 2026 (décision du DG) : trois segments, Ingénierie & Services à leur service, une académie
 check(any('4 segments + Ingénierie & Services + 1' in s for s in strings), 'Data Book : organisation « 4 segments + Ingénierie & Services + 1 académie » absente')
 fiche = rd('docs-sources/fiche_investisseur.html')
 check('8 pôles' not in fiche and '<b>4 + 1</b>' in fiche, 'fiche_investisseur.html : organisation ≠ 4 + 1 (segments + Ingénierie & Services)')

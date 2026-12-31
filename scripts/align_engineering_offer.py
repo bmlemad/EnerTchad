@@ -18,7 +18,7 @@ ACTIVITIES = [
      'Exploration & production', 'Exploration & production',
      'Capacité prévue : études de réservoir, conception des installations, assistance au développement et suivi des projets.',
      'Planned capability: reservoir studies, facility design, development assistance and project monitoring.'),
-    ('intermediaire/index.html', 'intermediaire-en.html', '/intermediaire/', '/intermediaire-en',
+    ('aval/depots.html', 'aval/depots-en.html', '/aval/depots', '/aval/depots-en',
      'Transport & Logistique', 'Transport & Logistics',
      'Capacité prévue : études de flux, conception des dépôts et réseaux, assistance technique et suivi des infrastructures.',
      'Planned capability: flow studies, depot and network design, technical assistance and infrastructure monitoring.'),
@@ -69,7 +69,7 @@ def hub(text, en):
     old = 'Advisory' if en else 'Conseil'
     text = text.replace(f'<h1>{old}</h1>', f'<h1>{label}</h1>')
     text = text.replace(f'<span aria-current="page">{old}</span>', f'<span aria-current="page">{label}</span>')
-    text = text.replace('Capacité intégrée · Au cœur des trois pôles', 'Capacité intégrée · Au service des quatre segments industriels')
+    text = text.replace('Capacité intégrée · Au cœur des trois pôles', 'Capacité intégrée · Au service des trois segments industriels')
     text = text.replace('Integrated capability · At the heart of the three hubs', 'Integrated capability · Supporting four industrial segments')
     text = text.replace('Built-in capability · Inside the core hubs', 'Integrated capability · Supporting four industrial segments')
     lead = ('Studies, design, technical assistance and project monitoring: a planned capability to prepare robust decisions and projects suited to Chad.' if en else
@@ -138,7 +138,7 @@ def navigation(text):
 
 
 def homepage_access(text, en):
-    """Keep engineering visible beside the programme, outside its four segments."""
+    """Keep engineering visible beside the programme, outside its three segments."""
     marker = 'id="engineering-home-access"'
     if marker in text:
         return text

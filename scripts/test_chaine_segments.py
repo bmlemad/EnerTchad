@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Intégration de la chaîne : les quatre segments se tiennent (audit du 17 décembre 2026, « Valider » du DG).
+"""Intégration de la chaîne : les trois segments se tiennent (audit du 17 décembre 2026, « Valider » du DG).
 
 Échoue si, dans les sources :
   1. une page d'entrée de segment (FR et EN) ne s'ouvre pas sur son rang dans la chaîne, « Segment 0N · <nom> » ;
@@ -10,7 +10,7 @@
   3 bis. la page Mini-raffinerie modulaire n'est pas rangée sous /petrochimie/raffinage (audit de la distribution du
      20 décembre 2026), ou une page courante renvoie encore vers /aval/raffinage (communiqués, carnets datés et
      sources des PDF exceptés : la redirection permanente les sert) ;
-  4. Ingénierie & Services ne se présente plus « au service des quatre segments » ;
+  4. Ingénierie & Services ne se présente plus « au service des trois segments » ;
   5. le bloc « Place dans la chaîne » manque sur un segment (FR, EN, AR) ou le schéma des flux sur Le Groupe.
 """
 import re
@@ -19,12 +19,12 @@ import sys
 
 HUBS = {
     'amont': ('amont/index.html', 'amont-en.html', 'Segment 01 · Exploration &amp; Production', 'Segment 01 · Exploration &amp; Production'),
-    'inter': ('intermediaire/index.html', 'intermediaire-en.html', 'Segment 02 · Transport &amp; Logistique', 'Segment 02 · Transport &amp; Logistics'),
-    'petro': ('petrochimie/index.html', 'petrochimie-en.html', 'Segment 03 · Raffinage &amp; Pétrochimie', 'Segment 03 · Refining &amp; Petrochemicals'),
-    'aval': ('aval/index.html', 'aval-en.html', 'Segment 04 · Distribution &amp; Commercialisation', 'Segment 04 · Distribution &amp; Marketing'),
+    'inter': ('aval/depots.html', 'aval/depots-en.html', 'Segment 02 · Transport &amp; Logistique', 'Segment 02 · Transport &amp; Logistics'),
+    'petro': ('petrochimie/index.html', 'petrochimie-en.html', 'Segment 02 · Raffinage', 'Segment 02 · Refining'),
+    'aval': ('aval/index.html', 'aval-en.html', 'Segment 03 · Approvisionnement &amp; Distribution', 'Segment 03 · Supply &amp; Distribution'),
 }
 HREF = {
-    'amont': ('/amont/', '/amont-en'), 'inter': ('/intermediaire/', '/intermediaire-en'),
+    'amont': ('/amont/', '/amont-en'), 'inter': ('/aval/depots', '/aval/depots-en'),
     'petro': ('/petrochimie/', '/petrochimie-en'), 'aval': ('/aval/', '/aval-en'),
 }
 NEIGHBOURS = {'amont': ['petro'], 'petro': ['amont', 'inter'], 'inter': ['petro', 'aval'], 'aval': ['inter']}
@@ -108,10 +108,10 @@ for path in ('aval/distribution.html', 'aval/commercialisation.html', 'aval/prod
     html = read(path)
     i = html.find('aria-label="Continuer dans la Distribution"')
     if i >= 0 and '/petrochimie/' in html[i:html.find('</nav>', i)]:
-        gaps.append(f'{path} : « Continuer dans la Distribution » propose une page du segment Raffinage & Pétrochimie')
+        gaps.append(f'{path} : « Continuer dans la Distribution » propose une page du segment Raffinage')
 
-for path, words in (('enerconseils/index.html', 'Au service des quatre segments'),
-                    ('stim/ingenierie-en.html', 'Serving the Group’s four segments')):
+for path, words in (('enerconseils/index.html', 'Au service des trois segments'),
+                    ('stim/ingenierie-en.html', 'Serving the Group’s three segments')):
     if words not in read(path):
         gaps.append(f'{path} : « {words} » absent')
 
