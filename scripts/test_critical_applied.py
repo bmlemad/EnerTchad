@@ -57,7 +57,17 @@ def blocking_contract(html, expected, groups):
     bodies = re.findall(r'<style id="([\w-]+)" data-et-home-route-css="([^"]+)" data-et-home-route-inline="([a-f0-9]{12})">([\s\S]*?)</style>',html)
     expected_bodies=[(g['sources'][0]['name'][:-4],g['sources'][0]['name'],g['hash'],open(os.path.join(ROOT,'out/assets/chrome',g['name']),encoding='utf-8').read()) for g in inline_groups]
     route_inline_ok=bodies==expected_bodies and len(bodies)==2 and all(html.rindex('rel="stylesheet"')<html.index('data-et-home-route-inline="'+g['hash']+'"')<html.index('data-et-home-css-inline') for g in inline_groups)
-    return route_inline_ok and actual == expected and partition == grouped and active and not residual and not parser.preloads and inline_ok and ordered, actual
+    # The single FR/EN fingerprinted blocking bundle may be discovered before
+    # the inline layers. It must be a pure preload of the identical URL,
+    # immediately after the high-priority hero hint, not another stylesheet.
+    # No extra requests or weakening of the critical CSS rules are allowed.
+    preload = {'rel': 'preload', 'as': 'style', 'data-et-home-css-preload': 'combined', 'href': expected[0]}
+    pure_hint = f'<link rel="preload" as="style" data-et-home-css-preload="combined" href="{expected[0]}">'
+    hero = re.search(r'<link\b[^>]*\bid="et-bg-hero-preload"[^>]*>', html)
+    preload_ok = (len(expected) == 1 and parser.preloads == [preload] and hero is not None
+                  and html[hero.end():].startswith(pure_hint) and html.count(pure_hint) == 1
+                  and html.index(pure_hint) < html.index('rel="stylesheet"'))
+    return route_inline_ok and actual == expected and partition == grouped and active and not residual and preload_ok and inline_ok and ordered, actual
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

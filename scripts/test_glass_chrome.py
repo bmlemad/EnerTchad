@@ -6,7 +6,8 @@ sous-navigation .pp-sub). Contrôle après « npm run build » :
    couches fait l'effet, pas la spécificité) et ne contient qu'une couche ;
  - chaque page concernée de out/ a <style data-et-verre> comme PREMIER enfant de <head>, une seule fois,
    avec les huit sélecteurs de chrome et les trois jetons ; pour les deux Home Signature FR/EN seulement,
-   seuls le charset, le viewport et le preload responsive du héros peuvent
+   seuls le charset, le viewport, le preload responsive du héros et le preload
+   exact de la feuille consolidée peuvent
    précéder le verre : aucune feuille appliquée, aucun style ni script ne peut le précéder ;
  - aucune page sans surface ne le porte.
 Les styles calculés (teinte 80 %, flou 16/10 px, replis) sont vérifiés dans le navigateur par
@@ -51,7 +52,8 @@ for dirpath, dirs, files in os.walk(os.path.join(ROOT, 'out')):
             if not m and rel in ('out/index.html', 'out/index-en.html') and 'data-et-signature="2027"' in html:
                 prefix = (r'\A\s*<!doctype html>\s*<html\b[^>]*>\s*<head><meta charset="utf-8">\s*'
                           r'<meta name="viewport"[^>]*>\s*'
-                          r'<link id="et-bg-hero-preload" rel="preload" as="image"[^>]*>\s*')
+                          r'<link id="et-bg-hero-preload" rel="preload" as="image"[^>]*>\s*'
+                          r'<link rel="preload" as="style" data-et-home-css-preload="combined" href="/assets/chrome/home-route-blocking\.css\?v=[a-f0-9]{12}">\s*')
                 m = re.search(prefix + r'<style data-et-verre>(.*?)</style>', html, re.S)
             if not m:
                 errors.append(f'{rel} : le style du verre n’est pas la première feuille appliquée (préfixe strict)')
