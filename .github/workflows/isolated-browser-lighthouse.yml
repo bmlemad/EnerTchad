@@ -9,6 +9,7 @@ on:
       - 'scripts/qa/browser.mjs'
       - 'scripts/critical/home-*.json'
       - 'scripts/next/critical.mjs'
+      - 'scripts/next/home-scripts.mjs'
       - 'scripts/bench/serve.mjs'
       - '.github/workflows/isolated-browser-lighthouse.yml'
 permissions:
