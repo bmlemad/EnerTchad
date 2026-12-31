@@ -120,7 +120,7 @@
   /* bandeaux flex (référentiels, principes) : empilage propre */
   .reveal[style*="display:flex"][style*="gap:22px"]{gap:12px!important}
 }@media print{
-  *{-webkit-text-fill-color:#111!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;background:var(--et-white,#fff)!important;color:#111!important;box-shadow:none!important;text-shadow:none!important}header,#oilticker,#dotnav,#cmdk,.nav-tog,.nav-search,#preloader,.field,video,.btn,.cp-card em,#nlSubmit{display:none!important}
+  *{-webkit-text-fill-color:#111!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;background:var(--et-white,#fff)!important;color:#111!important;box-shadow:none!important;text-shadow:none!important}header,#oilticker,#dotnav,#cmdk,.nav-tog,.nav-search,#preloader,.field,video,.btn,#nlSubmit{display:none!important}
   main{padding:0!important}
   section{padding:18px 0!important;page-break-inside:avoid;border:none!important;background:var(--et-white,#fff)!important}
   h1,h2,h3,h4{color:var(--et-c-encre,#0B1422)!important;page-break-after:avoid}

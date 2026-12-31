@@ -11,7 +11,7 @@ p:not(#_),li:not(#_),span:not(#_),td:not(#_),th:not(#_),i:not(#_),em:not(#_),sma
 h1 em:not(#_),h2 em:not(#_),h3 em:not(#_){color:var(--et-c-bronze,#7A5A12)!important}
 a:not(#_){color:#1B4E8C!important;text-decoration:underline}
 main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.72em;color:#666}
-.card:not(#_),[class*="card"]:not(#_),[class*="panel"]:not(#_),.pgh-kpi:not(#_){background:var(--et-white,#fff)!important;border:1px solid #bbb!important;box-shadow:none!important}
+[class*="card"]:not(#_),[class*="panel"]:not(#_),.pgh-kpi:not(#_){background:var(--et-white,#fff)!important;border:1px solid #bbb!important;box-shadow:none!important}
 table{border-collapse:collapse}
 td,th{border:1px solid #999;background:var(--et-white,#fff)!important}
 .foot-desc:not(#_):not(#__),footer p:not(#_):not(#__),footer a:not(#_):not(#__){color:#222!important}
@@ -187,7 +187,7 @@ html:is(.et-plight,.et-jlight) .pgh-main .pgl b{
 /* 239.7 — Deux encres bleues trop sombres pour le fond nuit qui les porte :
    le numero des cartes ESG (#1B4E8C sur #0D1423) et le sur-titre de section de
    societe.html (#5AA7F0 sur une photo de sable). */
-html:not(.et-plight):not(.et-jlight) .esg-card .v{color:var(--et-c-bleu-clair,#5AA7F0)}
+
 html:not(.et-plight):not(.et-jlight) .sk{color:#9CC7F6;text-shadow:0 1px 2px rgba(4,8,16,.9),0 0 10px rgba(4,8,16,.7)}
 
 /* 239.8 — correction de ma propre erreur, posee quelques minutes plus tot dans ce meme
@@ -247,7 +247,7 @@ html:not(.et-plight):not(.et-jlight) .esg-note a,
 html:not(.et-plight):not(.et-jlight) .epw a{color:#9CC7F6}
 
 /* 241.5 — intitules des cartes ESG en theme sombre (3,82) */
-html:not(.et-plight):not(.et-jlight) .esg-card .k{color:var(--et-c-gris-clair,#A9B4C4)}
+
 
 /* 241.6 — vert des etiquettes de norme en theme sombre (3,70) */
 html:not(.et-plight):not(.et-jlight) .tag b{color:#8FE9C4}
