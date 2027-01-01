@@ -3,8 +3,8 @@ const { test, expect } = require('@playwright/test');
 const base = process.env.SITE_URL || 'https://enertchad.com/';
 const poles = ['produire', 'transporter', 'raffiner', 'distribuer', 'developper'];
 const pages = [
-  ['/', ['/amont/', '/intermediaire/', '/petrochimie/raffinage', '/aval/', '/stim/ingenierie'], /Illustration de synthèse/, /Aucune installation réelle/],
-  ['/index-en', ['/amont-en', '/intermediaire-en', '/petrochimie/raffinage-en', '/aval-en', '/stim/ingenierie-en'], /Conceptual illustration/, /No actual EnerTchad facility/],
+  ['/', ['/amont/', '/aval/depots', '/petrochimie/raffinage', '/aval/', '/stim/ingenierie'], /Illustration de synthèse/, /Aucune installation réelle/],
+  ['/index-en', ['/amont-en', '/aval/depots-en', '/petrochimie/raffinage-en', '/aval-en', '/stim/ingenierie-en'], /Conceptual illustration/, /No actual EnerTchad facility/],
   ['/ar', ['/ar-amont', '/ar-intermediaire', null, '/ar-aval', null], /صورة توضيحية/, /لا تمثّل أي منشأة فعلية/]
 ];
 
@@ -32,8 +32,10 @@ for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await openPage(page, home);
       const cards = page.locator('[data-pole-card]');
-      await expect(cards).toHaveCount(5);
-      for (const [i, pole] of poles.entries()) {
+      // 1er janvier 2027 : trois segments + STIM SA sur l'accueil FR et EN ; l'arabe garde cinq cartes.
+      const cardPoles = home === '/ar' ? poles : poles.filter(p => p !== 'transporter');
+      await expect(cards).toHaveCount(cardPoles.length);
+      for (const [i, pole] of cardPoles.entries()) {
         const card = cards.nth(i);
         await expect(card).toHaveAttribute('data-pole-card', pole);
         const image = card.locator('img');

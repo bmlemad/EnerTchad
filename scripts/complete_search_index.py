@@ -19,9 +19,9 @@ NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}loc'
 IDX = {'fr': ROOT / 'assets/data/recherche-fr.json', 'en': ROOT / 'assets/data/recherche-en.json'}
 SECTIONS = (
     ('/communique/', ('Communiqués', 'Press releases')), ('/atlas/', ('Atlas', 'Atlas')), ('/amont/', ('Exploration & Production', 'Exploration & Production')),
-    ('/intermediaire/', ('Transport & Logistique', 'Transport & Logistics')), ('/petrochimie/raffinage', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/petrochimie/rig-rig', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')),
-    ('/aval/', ('Distribution & Commercialisation', 'Distribution & Marketing')),
-    ('/petrochimie/', ('Raffinage & Pétrochimie', 'Refining & Petrochemicals')), ('/transition-energetique/', ('Durabilité', 'Sustainability')),
+    ('/aval/depots', ('Transport & Logistique', 'Transport & Logistics')), ('/petrochimie/raffinage', ('Raffinage', 'Refining')), ('/petrochimie/rig-rig', ('Raffinage', 'Refining')),
+    ('/aval/', ('Approvisionnement & Distribution', 'Supply & Distribution')),
+    ('/petrochimie/', ('Raffinage', 'Refining')), ('/transition-energetique/', ('Durabilité', 'Sustainability')),
     ('/technologies/', ('Technologies', 'Technology')), ('/stim/ingenierie', ('Ingénierie & Services', 'Engineering & Services')),
     ('/academie/', ('Académie EnerTchad', 'EnerTchad Academy')), ('/boutique/', ('Solutions clients', 'Client solutions')),
     ('/journal-', ('Carnets', 'Notebooks')),

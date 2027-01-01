@@ -7,7 +7,7 @@ for(const en of [false,true])for(const width of [320,1440]){
     const page=await browser.newPage({viewport:{width,height:900}});
     for(const [fr,english,activity,profile,service]of [
       ['/amont/','/amont-en','amont','ep','faisabilite'],
-      ['/intermediaire/','/intermediaire-en','intermediaire','',''],
+      ['/aval/depots','/aval/depots-en','intermediaire','',''],
       ['/aval/','/aval-en','aval','b2b',''],
       ['/petrochimie/','/petrochimie-en','petrochimie','',''],
       ['/enerconseils/','/stim/ingenierie-en','ingenierie','ep',''],

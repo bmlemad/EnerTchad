@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """Organisation en cinq segments. Décision du DG du 2 décembre 2026, qui remplace celle du 25 novembre (#300, #306) :
-EnerTchad compte cinq segments — Exploration & Production, Transport & Logistique, Raffinage & Pétrochimie
-(accueil /petrochimie/), Distribution & Commercialisation (accueil /aval/), Ingénierie & Services — et trois
+EnerTchad compte cinq segments — Exploration & Production, Transport & Logistique, Raffinage
+(accueil /petrochimie/), Approvisionnement & Distribution (accueil /aval/), Ingénierie & Services — et trois
 fonctions techniques. Le raffinage quitte la distribution pour rejoindre la pétrochimie ; les adresses ne changent pas.
 
 13 décembre 2026 (décision du DG, « Détache ingénierie et services des segments cœur du métier pétrolier ») : la chaîne
-compte quatre segments numérotés 01 à 04 ; Ingénierie & Services reste, hors numérotation, « au service des quatre ».
+compte trois segments numérotés 01 à 04 ; Ingénierie & Services reste, hors numérotation, « au service des quatre ».
 La règle 2 est inversée : « 5 / cinq / five segments » est refusé sur les pages et les données publiées. Les documents
 (PDF, Data Book : docs/, docs-sources/) restent à aligner dans un lot séparé et ne sont pas lus ici.
 
@@ -28,7 +28,7 @@ FOUR = re.compile(r'(?i)(?<![\d.,])(?:4|quatre|four)(?:\s|&nbsp;|&#160;| |<[^>]
 FIVE = re.compile(r'(?i)(?<![\d.,])(?:5|cinq|five)(?:\s|&nbsp;|&#160;|\u00a0|<[^>]+>)*(?:industrial\s+|business\s+)?segments?\b')
 # commentaires de mise en page et note de navigation datés, mots-clés de recherche (non affichés)
 FIVE_OK = re.compile(r'grille-sans-orpheline|/\* Les cinq segments de la chaîne de valeur en 3 \+ 2|Adresses existantes conservées\.|"k": ?"|\bk:\'')
-FOUR_OK = re.compile(r'formulation corrigée le 23 octobre|wording corrected on 23 October|Cette doctrine oriente les quatre segments|This doctrine guides the four segments')
+FOUR_OK = re.compile(r'formulation corrigée le 23 octobre|wording corrected on 23 October|Cette doctrine oriente les trois segments|This doctrine guides the three segments')
 
 gaps, n = [], 0
 files = subprocess.run(['git', 'ls-files', '*.html', '*.json', '*.js', '*.txt', '*.md'],
@@ -44,11 +44,11 @@ for f in files:
     for m in OLD_NAME.finditer(s):
         if DATED_TAG.search(s[max(0, m.start() - 30):m.start()]) or re.match(r'[\s\u00a0]*·[\s\u00a0]*(?:Économie|Economy)', s[m.end():m.end() + 16]):
             continue
-        gaps.append(f'{f}: « {m.group(0)} » — le segment s’appelle Raffinage & Pétrochimie (/petrochimie/) ou Distribution & Commercialisation (/aval/)')
+        gaps.append(f'{f}: « {m.group(0)} » — le segment s’appelle Raffinage (/petrochimie/) ou Approvisionnement & Distribution (/aval/)')
     for m in FIVE.finditer(s):
         if FIVE_OK.search(s[max(0, m.start() - 200):m.end() + 60]):
             continue
-        gaps.append(f'{f}: « {re.sub(r"<[^>]+>", " ", m.group(0))} » — quatre segments, plus Ingénierie & Services (décision du 13 décembre 2026)')
+        gaps.append(f'{f}: « {re.sub(r"<[^>]+>", " ", m.group(0))} » — trois segments, plus Ingénierie & Services (décision du 13 décembre 2026)')
     for m in re.finditer(r'<(\w+)[^>]*\bdata-count="([^"]+)"[^>]*>(.*?)</\1>', s, re.S):
         txt = html.unescape(re.sub(r'<[^>]+>', '', m.group(3))).replace(' ', ' ').replace(' ', ' ')
         num = re.search(r'\d[\d ]*(?:[.,]\d+)?', txt)

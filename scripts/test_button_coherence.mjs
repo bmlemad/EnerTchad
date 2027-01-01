@@ -55,7 +55,7 @@ test('button coherence — contact pills reach 44 px', () => {
   assert.equal(withButtonCoherence(out), out, 'idempotent');
 });
 
-for (const file of ['contact.html', 'contact-en.html', 'aval/index.html', 'enerconseils/index.html', 'intermediaire/collecte.html', 'achats.html']) test(`button coherence — ${file} keeps its markup, idempotent, no old label left`, () => {
+for (const file of ['contact.html', 'contact-en.html', 'aval/index.html', 'enerconseils/index.html', 'amont/collecte.html', 'achats.html']) test(`button coherence — ${file} keeps its markup, idempotent, no old label left`, () => {
   const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
   const out = withButtonCoherence(html);
   assert.equal(withButtonCoherence(out), out, 'idempotent');

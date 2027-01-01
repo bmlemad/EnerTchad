@@ -14,7 +14,7 @@ function nodes(html){const all=[],walk=n=>{all.push(n);(n.children||[]).forEach(
 test('pole contact actions preserve their activity and select only an explicit enquiry intent',()=>{
   for(const [fr,en,activity,profile,service] of [
     ['amont/index.html','amont-en.html','amont','ep','faisabilite'],
-    ['intermediaire/index.html','intermediaire-en.html','intermediaire','',''],
+    ['aval/depots.html','aval/depots-en.html','intermediaire','',''],
     ['aval/index.html','aval-en.html','aval','b2b',''],
     ['petrochimie/index.html','petrochimie-en.html','petrochimie','',''],
     ['enerconseils/index.html','stim/ingenierie-en.html','ingenierie','ep',''],

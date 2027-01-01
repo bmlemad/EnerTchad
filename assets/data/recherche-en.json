@@ -45,35 +45,35 @@
   "u": "/aval/distribution-en",
   "t": "Distribution model · Distribution",
   "d": "Proposed B2B supply before network expansion: qualify the product, recurring volumes, sites, schedule and delivery terms for each requirement.",
-  "s": "Distribution & Marketing",
+  "s": "Supply & Distribution",
   "k": "fuel supply distribution delivery diesel petrol contract B2B fleet industry"
  },
  {
   "u": "/aval/produits-en",
   "t": "Refined products & derivatives",
   "d": "EnerTchad’s refined range: diesel EN 590, SP95 EN 228, Jet A-1, LPG, bitumen and lubricants — international standards, batch quality control targeted, ARSAT pricing.",
-  "s": "Distribution & Marketing",
+  "s": "Supply & Distribution",
   "k": "A range built to international standards. The mini-refinery: where our products come from. Quality through partnership The range in figures, product by product. Two ways to buy, one official price. From source rock to p"
  },
  {
   "u": "/petrochimie/rig-rig-en",
-  "t": "Rig-Rig mini-refinery · Refining & Petrochemicals",
+  "t": "Rig-Rig mini-refinery · Refining",
   "d": "EnerTchad’s first mini-refinery project, at Rig-Rig (Kanem), beside the fields of the Lake Chad basin: the scheme under study and a 3D model.",
-  "s": "Refining & Petrochemicals",
+  "s": "Refining",
   "k": "Refining beside the fields The site, unit by unit A first train, then the full-size site What remains to be secured Rig-Rig Kanem Sédigui 3D model"
  },
  {
   "u": "/petrochimie/raffinage-en",
-  "t": "Modular mini-refinery · Refining & Petrochemicals",
+  "t": "Modular mini-refinery · Refining",
   "d": "EnerTchad’s downstream trump card: a modular, skid-mounted, redeployable mini-refinery — 500–2,000 b/d trains, module-swap maintenance under 24 h.",
-  "s": "Refining & Petrochemicals",
+  "s": "Refining",
   "k": "The modular & removable mini-refinery Anatomy of the model: a short chain, on a skid From crude to product: the mini-refinery, step by step Three models, one DNA: refine as close to the need as possible. A refinery born "
  },
  {
   "u": "/aval/reseau-en",
   "t": "EnerTchad Stations · Station network",
   "d": "EnerTchad’s station network in English: the EnerTchad network and mobile stations across Chad — fewer but better stations, reaching enclaved regions.",
-  "s": "Distribution & Marketing",
+  "s": "Supply & Distribution",
   "k": "The EnerTchad network, everywhere in Chad. Fewer stations, but better designed. More than a pump: a customer experience. From the depot to the forecourt, step by step. Becoming a EnerTchad Stations dealer: a trade, not just a sign."
  },
  {
@@ -95,7 +95,7 @@
   "t": "EnerTchad S.A. — Hydrocarbons, from source rock to the pump",
   "d": "EnerTchad S.A. — Chad's integrated energy company. Chad exports its crude and imports its fuels: we reverse that logic, from well to pump.",
   "s": "Site",
-  "k": "Where would you like to go? One company, four segments. An oil company, integrated and frugal. Supporting theenergy autonomy of Chad. Recover 2 to 3× more from every reservoir. Chad’s subsoil holds what the industry i"
+  "k": "Where would you like to go? One company, three segments. An oil company, integrated and frugal. Supporting theenergy autonomy of Chad. Recover 2 to 3× more from every reservoir. Chad’s subsoil holds what the industry i"
  },
  {
   "u": "/carnets-en",
@@ -247,9 +247,9 @@
  {
   "u": "/nos-activites-en",
   "t": "EnerTchad — What we do, the chain in one story",
-  "d": "EnerTchad’s complete oil chain: Exploration & Production, Transport & Logistics, Refining & Petrochemicals, Distribution & Marketing, Engineering & Services.",
+  "d": "EnerTchad’s complete oil chain: Exploration & Production, Refining, Supply & Distribution, Engineering & Services.",
   "s": "Site",
-  "k": "petrochemicals four segments Engineering & Services EnerTchad Academy subsidiary STIM SA"
+  "k": "petrochemicals three segments Engineering & Services EnerTchad Academy subsidiary STIM SA"
  },
  {
   "u": "/faq-en",
@@ -315,24 +315,24 @@
   "k": "Our innovation signatures Our R&D approach Innovation in the service of value From idea to field: how an innovation enters EnerTchad From source rock to the pump, built in Chad."
  },
  {
-  "u": "/intermediaire/logistique-en",
-  "t": "Logistics & national supply · Transport & Logistics",
+  "u": "/aval/desserte-en",
+  "t": "Logistics & national supply · Depots & Logistics",
   "d": "Supplying the national market: HSE trucking, gathering-line integrity and logistics from the corridor to the depot — the backbone of energy autonomy.",
-  "s": "Transport & Logistics",
+  "s": "Supply & Distribution",
   "k": "The link that secures the country, end to end. The chain of custody, from weighbridge to offloading. From well to depot: the flow in six steps The middle link, told in the journ"
  },
  {
-  "u": "/intermediaire/services-en",
-  "t": "Integrity & operations · Transport & Logistics",
+  "u": "/aval/integrite-en",
+  "t": "Integrity & operations · Depots & Logistics",
   "d": "The flow-operation services EnerTchad is aiming for: asset integrity, SCADA supervision and O&M of lines and depots.",
-  "s": "Transport & Logistics",
+  "s": "Supply & Distribution",
   "k": "Keep the flow moving & secure Integrity, five disciplines day in, day out Tell us who you are, and we will show you where to come in. Our operating commitments — dated targets, not slogans. The middle link, told in the j"
  },
  {
-  "u": "/intermediaire/sites-en",
-  "t": "Sites & infrastructure · Transport & Logistics",
+  "u": "/aval/sites-en",
+  "t": "Sites & infrastructure · Depots & Logistics",
   "d": "The map of the infrastructure that secures supply: EnerTchad’s depots, distributed reserve, modular refineries and storage assets across Chad.",
-  "s": "Transport & Logistics",
+  "s": "Supply & Distribution",
   "k": "Our place in Chad’s infrastructure. How a site enters service: five milestones The middle link, told in the journal. From source rock to the pump, built in Chad."
  },
  {
@@ -598,28 +598,28 @@
   "u": "/petrochimie/chimie-eor-en",
   "t": "Chemistry for the barrel · Petrochemicals",
   "d": "The chemistry that makes crude flow: EOR chemistry on local Chadian feedstocks (ASP — natron, gum arabic, neem), flow treatment and drilling fluids.",
-  "s": "Refining & Petrochemicals",
+  "s": "Refining",
   "k": "Beyond products, the chemistry that makes crude flow. Quality through partnership From source rock to the pump, built in Chad."
  },
  {
   "u": "/petrochimie/complexe-en",
   "t": "Complex & units · Petrochemicals",
   "d": "Six units, three phases: the industrial trajectory that turns Sédigui gas and crude fractions into ammonia, fertiliser, methanol and derivatives, in Chad.",
-  "s": "Refining & Petrochemicals",
+  "s": "Refining",
   "k": "Six units, one molecule Three phases, from most mature to most capital-intensive What each unit presupposes From source rock to the pump, built in Chad."
  },
  {
   "u": "/petrochimie/marches-en",
   "t": "Markets & applications · Petrochemicals",
   "d": "Agriculture, construction, industry and the oil upstream: four outlets for Chadian petrochemicals, one principle — replace an import with local production.",
-  "s": "Refining & Petrochemicals",
+  "s": "Refining",
   "k": "Four markets, one principle Substituting imports, line by line The fertiliser world has shifted — in favour of local gas Who we are already talking to From source rock to the pump, built in Chad."
  },
  {
   "u": "/petrochimie/produits-en",
   "t": "Transformed products · Petrochemicals",
   "d": "Beyond fuel: nitrogen fertilisers, methanol, LPG, bitumen, sulphur and polymers — the Chadian molecule turned into higher-value products, at home.",
-  "s": "Refining & Petrochemicals",
+  "s": "Refining",
   "k": "One feedstock, one family of products. Beyond fuel, transforming the molecule. From gas and crude, high-value products. Quality through partnership From source rock to the pump, built in Chad."
  },
  {
@@ -638,7 +638,7 @@
  },
  {
   "u": "/aval-en",
-  "t": "Distribution & Marketing",
+  "t": "Supply & Distribution",
   "d": "EnerTchad Downstream pole: From the depot to the pump — modular refining and a fair-price distribution network. Targets of a newly incorporated company.",
   "s": "Site",
   "k": "Processing and distributing as close as possible to Chadians Bringing energy closer to every Chadian. What we put in place Close, regular, traceable: the Downstream method From the real problem to the EnerTchad response What Downstream offers third parties."
@@ -665,10 +665,10 @@
   "k": "Decarbonising without giving up the barrel What we put in place Four pillars, a single requirement: producing while leaving less behind. Sustainability plays out across four Chadian terrains. From the real problem to the Sustainability: the offer to third parties."
  },
  {
-  "u": "/intermediaire-en",
-  "t": "Transport & Logistics",
-  "d": "EnerTchad Midstream pole: The logistics link — moving and storing barrels along the corridor, safely. Targets of a newly incorporated company.",
-  "s": "Site",
+  "u": "/aval/depots-en",
+  "t": "Depots & Logistics",
+  "d": "EnerTchad depots & logistics: three hubs and two relay depots, depot integrity and a 30-day reserve targeted; road transport entrusted to contracted carriers.",
+  "s": "Supply & Distribution",
   "k": "Mobilise the corridor, build the reserve Securing the flow, from well to depot. What we put in place Fluid, redundant, monitored: the Midstream method From the real problem to the EnerTchad response Our cross-cutting cap What Midstream offers third parties."
  },
  {
@@ -966,17 +966,17 @@
   "k": "Drilling & completion From wellpad to target The steps, in order After first oil: well intervention What we put in place Benchmarks Read next"
  },
  {
-  "u": "/intermediaire/collecte-en",
-  "t": "Gathering · Transport & Logistics",
+  "u": "/amont/collecte-en",
+  "t": "Gathering · Exploration & Production",
   "d": "From wellpad to processing facility: flowlines, manifolds, inlet metering, pigs — gathering, the first link of transport, connecting wells to the transport network.",
-  "s": "Transport & Logistics",
+  "s": "Exploration & Production",
   "k": "Gathering What a gathering network is The points that matter In Chad: gathering as the first job What we put in place Benchmarks Read next Integrity, five disciplines day in, day out Tell us who you are, and we will show you where to come in. Our operating commitments — dated targets, not slogans. The middle link, told in the journal. The field has stories about this."
  },
  {
   "u": "/aval/commercialisation-en",
   "t": "Marketing & sales · Distribution",
   "d": "ARSAT pricing, brands, B2B customers, fleets, aviation, LPG: how EnerTchad plans to market its products, from the pump to industrial contracts.",
-  "s": "Distribution & Marketing",
+  "s": "Supply & Distribution",
   "k": "Marketing & sales Three B2B offers, developed progressively A fair litre is not declared: it is proven. The field has stories about this."
  },
  {

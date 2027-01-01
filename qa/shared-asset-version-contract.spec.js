@@ -13,9 +13,9 @@ const paths = [
   '/cibles-2030', '/cibles-2030-en',
   '/solutions', '/solutions-en',
   '/aval/reseau', '/aval/reseau-en',
-  '/amont/', '/intermediaire/', '/aval/', '/transition-energetique/',
+  '/amont/', '/aval/depots', '/aval/', '/transition-energetique/',
   '/academie/', '/enerconseils/',
-  '/amont-en', '/intermediaire-en', '/aval-en', '/transition-energetique-en',
+  '/amont-en', '/aval/depots-en', '/aval-en', '/transition-energetique-en',
   '/technologies-en', '/petrochimie-en', '/academie-en', '/stim/ingenierie-en'
 ];
 

@@ -8,7 +8,7 @@ import { withLegacyGrids } from '../lib/legacy-grids.js';
 const sorted = list => [...list].sort();
 const words = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<summary[\s\S]*?<\/summary>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 // 4 décembre 2026 : Logistique et Produits pétrochimiques rejoignent la réparation.
-const pages = { 'aval/distribution.html': 5, 'aval/distribution-en.html': 5, 'amont/eor.html': 3, 'amont/eor-en.html': 3, 'intermediaire/logistique.html': 2, 'intermediaire/logistique-en.html': 2, 'petrochimie/produits.html': 1, 'petrochimie/produits-en.html': 1 };
+const pages = { 'aval/distribution.html': 5, 'aval/distribution-en.html': 5, 'amont/eor.html': 3, 'amont/eor-en.html': 3, 'aval/desserte.html': 2, 'aval/desserte-en.html': 2, 'petrochimie/produits.html': 1, 'petrochimie/produits-en.html': 1 };
 
 for (const [file, folds] of Object.entries(pages)) test(`legacy grid — ${file}`, () => {
   const before = readFileSync(file, 'utf8'), after = withLegacyGrids(before);
@@ -35,7 +35,7 @@ test('legacy grid — same chapters fold in French and English', () => {
   const labels = file => (withLegacyGrids(readFileSync(file, 'utf8')).match(/data-block-fold/g) || []).length;
   assert.equal(labels('aval/distribution.html'), labels('aval/distribution-en.html'));
   assert.equal(labels('amont/eor.html'), labels('amont/eor-en.html'));
-  assert.equal(labels('intermediaire/logistique.html'), labels('intermediaire/logistique-en.html'));
+  assert.equal(labels('aval/desserte.html'), labels('aval/desserte-en.html'));
   assert.equal(labels('petrochimie/produits.html'), labels('petrochimie/produits-en.html'));
 });
 

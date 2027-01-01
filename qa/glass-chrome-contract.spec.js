@@ -25,7 +25,7 @@ const CHROME = ['#nav.nx', '#nav.nx .nx-util', 'nav.pp-sub', 'header.arh', 'nav.
 const SOLID = ['#nav.nx .pn-mega', '#main-content.et-home .et-paths > *', 'html:not([lang^="ar"]) #main-content.et-home .et-segments > *:not(.im-glass)'];
 const FIGS = '.pp-figs';
 const SCENE = '.im-scene .im-glass';
-const SEGMENTS = ['/amont/', '/amont-en', '/intermediaire/', '/intermediaire-en', '/petrochimie/', '/petrochimie-en', '/aval/', '/aval-en'];
+const SEGMENTS = ['/amont/', '/amont-en', '/aval/depots', '/aval/depots-en', '/petrochimie/', '/petrochimie-en', '/aval/', '/aval-en'];
 
 function alphaOf(color) {
   const m = String(color).match(/rgba?\(([^)]+)\)/);
@@ -78,7 +78,7 @@ test.describe('glass chrome — one rule for every sliding surface', () => {
           for (const s of scene) {
             // Direction éditoriale (11 novembre 2026, décision du DG du 10 novembre) : sur l'accueil, plus de carte en verre ;
             // les blocs sont posés à plat sur des bandes pleines. Le verre de contenu reste la règle des scènes des pôles.
-            // Refonte des segments (23 novembre 2026, décision du DG) : les quatre segments adoptent la bande éditoriale de l'accueil.
+            // Refonte des segments (23 novembre 2026, décision du DG) : les trois segments adoptent la bande éditoriale de l'accueil.
             if (path === '/' || SEGMENTS.includes(path)) {
               expect(alphaOf(s.background), `${path} ${theme.name} ${width}px : pas de verre de contenu (accueil, segments)`).toBe(0);
               expect(s.filter, `${path} ${theme.name} ${width}px : pas de flou de contenu (accueil, segments)`).toBe('none');

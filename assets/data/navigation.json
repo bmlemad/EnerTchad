@@ -85,18 +85,13 @@
        "/amont/"
       ],
       [
-       "Transport & Logistique",
-       "02 · Transporter",
-       "/intermediaire/"
-      ],
-      [
-       "Raffinage & Pétrochimie",
-       "03 · Raffiner, transformer",
+       "Raffinage",
+       "02 · Raffiner, transformer",
        "/petrochimie/"
       ],
       [
-       "Distribution & Commercialisation",
-       "04 · Distribuer, vendre",
+       "Approvisionnement & Distribution",
+       "03 · Distribuer, vendre",
        "/aval/"
       ],
       [
@@ -249,18 +244,13 @@
        "/amont-en"
       ],
       [
-       "Transport & Logistics",
-       "02 · Transport",
-       "/intermediaire-en"
-      ],
-      [
-       "Refining & Petrochemicals",
-       "03 · Refine, transform",
+       "Refining",
+       "02 · Refine, transform",
        "/petrochimie-en"
       ],
       [
-       "Distribution & Marketing",
-       "04 · Distribute, sell",
+       "Supply & Distribution",
+       "03 · Distribute, sell",
        "/aval-en"
       ],
       [
@@ -514,7 +504,7 @@
   {
    "id": "b",
    "label": "Activités",
-   "description": "Quatre segments, la filiale STIM SA (services pétroliers intégrés), une académie, deux marques partenaires, des solutions par besoin.",
+   "description": "Trois segments, la filiale STIM SA (services pétroliers intégrés), une académie, deux marques partenaires, des solutions par besoin.",
    "overview": [
     "Vue d’ensemble",
     "Nos activités",
@@ -530,17 +520,12 @@
        "/amont/"
       ],
       [
-       "Transport & Logistique",
-       "Transporter",
-       "/intermediaire/"
-      ],
-      [
-       "Raffinage & Pétrochimie",
+       "Raffinage",
        "Raffiner, transformer",
        "/petrochimie/"
       ],
       [
-       "Distribution & Commercialisation",
+       "Approvisionnement & Distribution",
        "Distribuer, vendre",
        "/aval/"
       ],
@@ -969,7 +954,7 @@
   {
    "id": "b",
    "label": "Activities",
-   "description": "Four segments, the STIM SA subsidiary (integrated oilfield services), one academy, two partner brands, solutions by need.",
+   "description": "Three segments, the STIM SA subsidiary (integrated oilfield services), one academy, two partner brands, solutions by need.",
    "overview": [
     "Overview",
     "What we do",
@@ -985,17 +970,12 @@
        "/amont-en"
       ],
       [
-       "Transport & Logistics",
-       "Transport",
-       "/intermediaire-en"
-      ],
-      [
-       "Refining & Petrochemicals",
+       "Refining",
        "Refine, transform",
        "/petrochimie-en"
       ],
       [
-       "Distribution & Marketing",
+       "Supply & Distribution",
        "Distribute, sell",
        "/aval-en"
       ],

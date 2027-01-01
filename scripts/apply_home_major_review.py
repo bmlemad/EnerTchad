@@ -28,7 +28,7 @@ def home(s,en):
  figure=re.search(r'<figure class="et-hero-media">.*?</figure>',s,re.S)[0]
  chain=section(s,'chaine');team=section(s,'mod-equipe')
  # Keep industrial routes, image attributions and the original named governance.
- chain=chain.replace('Découvrez les activités envisagées. Leur présentation ne signifie pas qu’elles sont en exploitation. Les photographies sont des illustrations, pas des installations d’EnerTchad.','Quatre segments envisagés pour relier la ressource aux besoins du pays. Photographies d’illustration, hors installations d’EnerTchad.')
+ chain=chain.replace('Découvrez les activités envisagées. Leur présentation ne signifie pas qu’elles sont en exploitation. Les photographies sont des illustrations, pas des installations d’EnerTchad.','Trois segments envisagés pour relier la ressource aux besoins du pays. Photographies d’illustration, hors installations d’EnerTchad.')
  chain=chain.replace('Explore the planned activities. Their presentation does not mean they are operating. The photographs are illustrations, not EnerTchad facilities.','Four planned segments connecting resources with the country’s needs. Illustrative photographs, not EnerTchad facilities.')
  article=(ROOT/('journal-gouvernance-avant-actifs'+suf+'.html')).read_text()
  published=re.search(r'"datePublished":"(\d{4}-\d{2}-\d{2})"',article)[1]

@@ -10,11 +10,11 @@ for (const en of [false, true]) {
   // Lot 136 (17 novembre 2026, choix du DG) : le repli mobile des cas et de la méthode de la page Amont est remplacé par le repli
   // du détail de chaque page de pôle, valable à toutes les largeurs (voir lib/pole-folds.js).
   // Lot 141 (17 novembre 2026, choix du DG) : GreenTech, EnerConseils, EnerTech et TchadiTude s'ajoutent (cinq rubriques chacun).
-  // Lot 3 (1er décembre 2026, #374) : l'index « Toutes les pages du segment » rejoint le détail replié sur les quatre segments
+  // Lot 3 (1er décembre 2026, #374) : l'index « Toutes les pages du segment » rejoint le détail replié sur les trois segments
   // industriels, et l'offre technique aussi sur Exploration & Production (ses liens d'action restent visibles sous les solutions).
   for (const [path, count] of en
-    ? [['/amont-en', 8], ['/aval-en', 8], ['/intermediaire-en', 8], ['/petrochimie-en', 5], ['/transition-energetique-en', 5], ['/stim/ingenierie-en', 4], ['/technologies-en', 5], ['/academie-en', 4]]
-    : [['/amont/', 8], ['/aval/', 8], ['/intermediaire/', 8], ['/petrochimie/', 5], ['/transition-energetique/', 5], ['/enerconseils/', 4], ['/technologies/', 5], ['/academie/', 4]]) {
+    ? [['/amont-en', 8], ['/aval-en', 8], ['/petrochimie-en', 5], ['/transition-energetique-en', 5], ['/stim/ingenierie-en', 4], ['/technologies-en', 5], ['/academie-en', 4]]
+    : [['/amont/', 8], ['/aval/', 8], ['/petrochimie/', 5], ['/transition-energetique/', 5], ['/enerconseils/', 4], ['/technologies/', 5], ['/academie/', 4]]) {
     test(`mobile navigation — pole detail folds ${path}`, async ({ browser }) => {
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });

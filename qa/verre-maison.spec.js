@@ -74,7 +74,7 @@ for (const theme of ['clair', 'sombre']) {
 
 // Lot 3 du 1er décembre 2026 (« NEXT ») : les gabarits hérités (journal, boutique, fiches produits, outils, glossaire, contact)
 // prennent les deux mêmes recettes. Lot 4 (même soir) : leurs grandes surfaces passent aussi aux deux rayons 18 et 28 px (images exclues).
-const HERITES = ['/intermediaire/sites-en', '/atlas/bassins-champs', '/cibles-2030', '/aval/reseau-en', '/journal-corridor-doba-kribi', '/journal-atlas-secteur-en', '/boutique/en/', '/petrochimie/produits-en', '/technologies/outils-en', '/glossaire-petrolier-en', '/contact-en', '/nos-activites-en'];
+const HERITES = ['/aval/sites-en', '/atlas/bassins-champs', '/cibles-2030', '/aval/reseau-en', '/journal-corridor-doba-kribi', '/journal-atlas-secteur-en', '/boutique/en/', '/petrochimie/produits-en', '/technologies/outils-en', '/glossaire-petrolier-en', '/contact-en', '/nos-activites-en'];
 for (const theme of ['clair', 'sombre']) {
   for (const path of HERITES) {
     test(`${path} ${theme} : deux recettes de verre, deux rayons`, async ({ browser }) => {

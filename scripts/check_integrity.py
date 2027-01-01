@@ -153,7 +153,7 @@ for p in pages:
 EXPECTED_ROUTES = [
     'index.html', 'index-en.html', 'ar.html',
     'ar-poles.html',
-    'amont/index.html', 'intermediaire/index.html', 'aval/index.html',
+    'amont/index.html', 'aval/depots.html', 'aval/index.html',
     'petrochimie/index.html', 'transition-energetique/index.html',
     'technologies/index.html', 'academie/index.html', 'enerconseils/index.html',
 ]
@@ -173,7 +173,7 @@ for route in EXPECTED_HUBS:
 # Pages polaires anglaises : de vraies pages servies en anglais depuis le Ch742
 # (cibles hreflang « en » des pages françaises) — elles ne doivent plus être redirigées.
 EXPECTED_EN_POLES = [
-    '/amont-en', '/intermediaire-en', '/aval-en',
+    '/amont-en', '/aval/depots-en', '/aval-en',
     '/petrochimie-en', '/transition-energetique-en', '/technologies-en',
     '/academie-en', '/stim/ingenierie-en',
 ]

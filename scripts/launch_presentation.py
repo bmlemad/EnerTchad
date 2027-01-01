@@ -24,7 +24,7 @@ def launch_presentation(text, name, en):
     if name in ('gouvernance.html','gouvernance-en.html'):
         def organisation(m):
             s=m[0]
-            s=s.replace('Trois pôles, trois directions générales adjointes.', 'Quatre segments industriels, des responsabilités à formaliser.').replace('Three poles, three deputy general managers.', 'Four industrial segments, responsibilities to formalise.')
+            s=s.replace('Trois pôles, trois directions générales adjointes.', 'Trois segments industriels, des responsabilités à formaliser.').replace('Three poles, three deputy general managers.', 'Four industrial segments, responsibilities to formalise.')
             paragraph = ('The target organisation covers Exploration &amp; Production, Transport &amp; Logistics, Refining &amp; Distribution and Petrochemicals. Engineering, corporate support and strategy are shared functions. Responsibilities and office holders will be announced as governance bodies are formalised.' if en else 'L’organisation cible couvre l’Exploration &amp; Production, le Transport &amp; Logistique, le Raffinage &amp; distribution et la Pétrochimie. L’ingénierie, le support et la stratégie sont des fonctions transversales. Les responsabilités et les titulaires seront annoncés lors de la formalisation des organes.')
             s=re.sub(r'<p class="pp-lp">.*?</p>', '<p class="pp-lp">'+paragraph+'</p>', s, count=1, flags=re.S)
             s=s.replace('<span>Pôle</span>', '<span>Segment</span>').replace('<span>Pole</span>', '<span>Segment</span>').replace('DGA ', '').replace('DGM ', '')

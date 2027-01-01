@@ -14,7 +14,7 @@ SERVICES = [
      'Préparer le développement d’un champ ou une intervention sur un actif existant.', 'Prepare field development or an intervention on an existing asset.',
      'Cadrage des données, comparaison des options et coordination des expertises nécessaires.', 'Scope the available data, compare options and coordinate the required expertise.',
      'Note de cadrage, options techniques et liste des études complémentaires.', 'Scoping note, technical options and further-study requirements.'),
-    ('intermediaire/index.html', 'intermediaire-en.html', 'depot', 'Étude de dépôt et de logistique', 'Storage and logistics study',
+    ('aval/depots.html', 'aval/depots-en.html', 'depot', 'Étude de dépôt et de logistique', 'Storage and logistics study',
      'Dimensionner une solution de stockage et organiser les flux.', 'Size a storage solution and plan product flows.',
      'Analyse des besoins, scénarios d’implantation et interfaces logistiques.', 'Requirements analysis, siting scenarios and logistics interfaces.',
      'Scénarios de capacité, schéma de flux et points de décision.', 'Capacity scenarios, flow diagram and decision points.'),

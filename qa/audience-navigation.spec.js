@@ -66,7 +66,8 @@ for (const [lang, language] of Object.entries(languages)) {
       expect(groupPaths.filter(href => activityPaths.includes(href))).toEqual([]);
       // 14 décembre 2026 (audit des menus, décision du DG) : en français et en anglais, trois appuis s'ajoutent sous les segments
       // (Académie EnerTchad, Technologies, Durabilité). Le menu arabe garde ses six entrées.
-      expect(activityPaths).toHaveLength(ar ? 6 : 9);
+      // 1er janvier 2027 : trois segments (Transport & Logistique devient une page du segment 03) : huit entrées en FR et EN.
+      expect(activityPaths).toHaveLength(ar ? 6 : 8);
       expect([...groupPaths, ...activityPaths]).not.toContain(language.projects);
       await projects.click();
       await expect(page).toHaveURL(new URL(language.projects, base).href);

@@ -122,7 +122,8 @@ def run(browser, route, width, theme, motion, kind):
                 assert page.locator('main h1').count()==1
                 assert page.locator('#signature-hub .sig-card').count()==4
                 assert page.locator('#signature-projects .sig-card').count()==3
-                assert page.locator('#chaine article[data-pole-card]').count()==5
+                # 1er janvier 2027 : trois segments + STIM SA sur l'accueil FR et EN ; l'arabe garde cinq cartes.
+                assert page.locator('#chaine article[data-pole-card]').count()==(5 if route=='/ar' else 4)
                 assert page.locator('#tchad').count()==1
                 if route=='/ar':
                     expect(page.locator('html')).to_have_attribute('dir','rtl')
