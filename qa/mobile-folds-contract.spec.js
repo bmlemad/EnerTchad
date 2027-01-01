@@ -13,8 +13,8 @@ for (const en of [false, true]) {
   // Lot 3 (1er décembre 2026, #374) : l'index « Toutes les pages du segment » rejoint le détail replié sur les trois segments
   // industriels, et l'offre technique aussi sur Exploration & Production (ses liens d'action restent visibles sous les solutions).
   for (const [path, count] of en
-    ? [['/amont-en', 8], ['/aval-en', 8], ['/aval/depots-en', 8], ['/petrochimie-en', 5], ['/transition-energetique-en', 5], ['/stim/ingenierie-en', 4], ['/technologies-en', 5], ['/academie-en', 4]]
-    : [['/amont/', 8], ['/aval/', 8], ['/aval/depots', 8], ['/petrochimie/', 5], ['/transition-energetique/', 5], ['/enerconseils/', 4], ['/technologies/', 5], ['/academie/', 4]]) {
+    ? [['/amont-en', 8], ['/aval-en', 8], ['/petrochimie-en', 5], ['/transition-energetique-en', 5], ['/stim/ingenierie-en', 4], ['/technologies-en', 5], ['/academie-en', 4]]
+    : [['/amont/', 8], ['/aval/', 8], ['/petrochimie/', 5], ['/transition-energetique/', 5], ['/enerconseils/', 4], ['/technologies/', 5], ['/academie/', 4]]) {
     test(`mobile navigation — pole detail folds ${path}`, async ({ browser }) => {
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 900 } });

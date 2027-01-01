@@ -32,8 +32,10 @@ for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await openPage(page, home);
       const cards = page.locator('[data-pole-card]');
-      await expect(cards).toHaveCount(5);
-      for (const [i, pole] of poles.entries()) {
+      // 1er janvier 2027 : trois segments + STIM SA sur l'accueil FR et EN ; l'arabe garde cinq cartes.
+      const cardPoles = home === '/ar' ? poles : poles.filter(p => p !== 'transporter');
+      await expect(cards).toHaveCount(cardPoles.length);
+      for (const [i, pole] of cardPoles.entries()) {
         const card = cards.nth(i);
         await expect(card).toHaveAttribute('data-pole-card', pole);
         const image = card.locator('img');

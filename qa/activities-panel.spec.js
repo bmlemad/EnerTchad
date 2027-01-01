@@ -15,7 +15,7 @@ for(const path of ['/','/index-en','/savoirs','/publications-en']){
     await page.keyboard.press('Tab');await expect(panel.locator('a').first()).toBeFocused();
     if(id==='activites'){
      const project=path.includes('-en')?'/projets-en':'/projets';
-     await expect(panel.locator('a.et-sub-link')).toHaveCount(5);
+     await expect(panel.locator('a.et-sub-link')).toHaveCount(4); // 1er janv. 2027 : trois segments + STIM SA
      await expect(panel.locator(`a[href="${project}"]`)).toHaveCount(0);
      await expect(page.locator(`#navLinks > .nav-item > a[href="${project}"]`)).toBeVisible();
     }

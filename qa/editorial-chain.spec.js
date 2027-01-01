@@ -3,16 +3,16 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 const open = (page, path) => page.goto(new URL(path, base).href, { waitUntil: 'domcontentloaded' });
 
 for (const width of [390, 1440]) {
-  test(`forms, anchors and interactive — five French business areas and Rig-Rig at ${width}px`, async ({ page, request }) => {
+  test(`forms, anchors and interactive — four French business areas and Rig-Rig at ${width}px`, async ({ page, request }) => {
     await page.setViewportSize({ width, height: 900 });
     await open(page, '/tchad');
     await page.evaluate(() => document.querySelector('#et-consent')?.remove());
     const chain = page.locator('#chaine-integree');
     await expect(chain.locator('.pp-grid')).toHaveCSS('display', 'grid');
     const cards = chain.locator('article');
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(4); // 1er janv. 2027 : trois segments + Ingénierie & Services
     await expect(cards.locator('.pp-k')).toHaveText([
-      '01 · Produire', '02 · Transporter', '03 · Raffiner, transformer', '04 · Distribuer, vendre', 'Au service des quatre'
+      '01 · Produire', '02 · Raffiner, transformer', '03 · Distribuer, vendre', 'Au service des trois'
     ]);
     await expect(cards.last().getByRole('link', { name: 'Ingénierie & Services' })).toHaveAttribute('href', '/stim/ingenierie');
     await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/petrochimie/rig-rig');
@@ -52,7 +52,7 @@ for (const width of [390, 1440]) {
     await open(page, '/tchad-en');
     const chain = page.locator('#chaine-integree');
     await expect(chain.locator('.pp-k')).toHaveText([
-      '01 · Produce', '02 · Transport', '03 · Refine, transform', '04 · Distribute, sell', 'Serving all four'
+      '01 · Produce', '02 · Refine, transform', '03 · Distribute, sell', 'Serving all three'
     ]);
     await expect(chain.locator('.pp-grid')).toHaveCSS('display', 'grid');
     await expect(chain.getByRole('link', { name: 'Rig-Rig' })).toHaveAttribute('href', '/petrochimie/rig-rig-en');

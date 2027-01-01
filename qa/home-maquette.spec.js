@@ -3,9 +3,9 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 // 23 déc. 2026 (QA de la home, texte validé par le DG) : le bouton principal du héros mène à la distribution, cœur de métier.
 const cases = [
   ['fr', '/', '/aval/', '/boutique/clients#industriels',
-    '/gouvernance', '/groupe#modele-integre', ['/amont/', '/aval/depots', '/petrochimie/', '/aval/', '/stim/'], '/carnets'],
+    '/gouvernance', '/groupe#modele-integre', ['/amont/', '/petrochimie/', '/aval/', '/stim/'], '/carnets'],
   ['en', '/index-en', '/aval-en', '/boutique/en/clients#industriels',
-    '/gouvernance-en', '/groupe-en#modele-integre', ['/amont-en', '/aval/depots-en', '/petrochimie-en', '/aval-en', '/stim-en'], '/carnets-en'], // 21 déc. 2026 : cinquième carte = STIM SA
+    '/gouvernance-en', '/groupe-en#modele-integre', ['/amont-en', '/petrochimie-en', '/aval-en', '/stim-en'], '/carnets-en'], // 21 déc. 2026 : dernière carte = STIM SA ; 1er janv. 2027 : trois segments
   ['ar', '/ar', '/ar-aval', '/ar-aval#industriels',
     '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/stim/ingenierie'], '/carnets']
 ];
@@ -27,7 +27,7 @@ for (const [lang, path, engineering, client, governance, model, poles, journal] 
     // 20 décembre 2026 (revue de design, validé par le DG) : « Repères clés », « Carnets » et « Équipes » quittent l'accueil.
     await expect(home.locator('#hm-reperes, #hm-carnets, #equipes-accueil')).toHaveCount(0);
     const segments = home.locator('#chaine .et-segments article');
-    await expect(segments).toHaveCount(5);
+    await expect(segments).toHaveCount(poles.length);
     for (const [index, href] of poles.entries()) {
       await expect(segments.nth(index).locator('a').first()).toHaveAttribute('href', href);
       await expect(segments.nth(index).locator('.hm-seg-description')).toBeVisible();
