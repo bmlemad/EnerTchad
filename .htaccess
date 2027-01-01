@@ -644,11 +644,11 @@ RewriteRule ^pole\-amont\-en$ https://%{HTTP_HOST}/amont-en [R=308,END,NE]
 # /pole-amont-en.html /amont-en 308!
 RewriteRule ^pole\-amont\-en\.html$ https://%{HTTP_HOST}/amont-en [R=308,END,NE]
 
-# /pole-intermediaire-en /intermediaire-en 308!
-RewriteRule ^pole\-intermediaire\-en$ https://%{HTTP_HOST}/intermediaire-en [R=308,END,NE]
+# /pole-intermediaire-en /aval/depots-en 308!
+RewriteRule ^pole\-intermediaire\-en$ https://%{HTTP_HOST}/aval/depots-en [R=308,END,NE]
 
-# /pole-intermediaire-en.html /intermediaire-en 308!
-RewriteRule ^pole\-intermediaire\-en\.html$ https://%{HTTP_HOST}/intermediaire-en [R=308,END,NE]
+# /pole-intermediaire-en.html /aval/depots-en 308!
+RewriteRule ^pole\-intermediaire\-en\.html$ https://%{HTTP_HOST}/aval/depots-en [R=308,END,NE]
 
 # /pole-enerchimie-en /petrochimie-en 308!
 RewriteRule ^pole\-enerchimie\-en$ https://%{HTTP_HOST}/petrochimie-en [R=308,END,NE]
@@ -692,29 +692,29 @@ RewriteRule ^pole\-amont\-services\-ep$ https://%{HTTP_HOST}/stim/services [R=30
 # /pole-amont-services-ep.html /stim/services 308!
 RewriteRule ^pole\-amont\-services\-ep\.html$ https://%{HTTP_HOST}/stim/services [R=308,END,NE]
 
-# /pole-intermediaire /intermediaire/ 308!
-RewriteRule ^pole\-intermediaire$ https://%{HTTP_HOST}/intermediaire/ [R=308,END,NE]
+# /pole-intermediaire /aval/depots 308!
+RewriteRule ^pole\-intermediaire$ https://%{HTTP_HOST}/aval/depots [R=308,END,NE]
 
-# /pole-intermediaire.html /intermediaire/ 308!
-RewriteRule ^pole\-intermediaire\.html$ https://%{HTTP_HOST}/intermediaire/ [R=308,END,NE]
+# /pole-intermediaire.html /aval/depots 308!
+RewriteRule ^pole\-intermediaire\.html$ https://%{HTTP_HOST}/aval/depots [R=308,END,NE]
 
-# /pole-intermediaire-logistique /intermediaire/logistique 308!
-RewriteRule ^pole\-intermediaire\-logistique$ https://%{HTTP_HOST}/intermediaire/logistique [R=308,END,NE]
+# /pole-intermediaire-logistique /aval/desserte 308!
+RewriteRule ^pole\-intermediaire\-logistique$ https://%{HTTP_HOST}/aval/desserte [R=308,END,NE]
 
-# /pole-intermediaire-logistique.html /intermediaire/logistique 308!
-RewriteRule ^pole\-intermediaire\-logistique\.html$ https://%{HTTP_HOST}/intermediaire/logistique [R=308,END,NE]
+# /pole-intermediaire-logistique.html /aval/desserte 308!
+RewriteRule ^pole\-intermediaire\-logistique\.html$ https://%{HTTP_HOST}/aval/desserte [R=308,END,NE]
 
-# /pole-intermediaire-services /intermediaire/services 308!
-RewriteRule ^pole\-intermediaire\-services$ https://%{HTTP_HOST}/intermediaire/services [R=308,END,NE]
+# /pole-intermediaire-services /aval/integrite 308!
+RewriteRule ^pole\-intermediaire\-services$ https://%{HTTP_HOST}/aval/integrite [R=308,END,NE]
 
-# /pole-intermediaire-services.html /intermediaire/services 308!
-RewriteRule ^pole\-intermediaire\-services\.html$ https://%{HTTP_HOST}/intermediaire/services [R=308,END,NE]
+# /pole-intermediaire-services.html /aval/integrite 308!
+RewriteRule ^pole\-intermediaire\-services\.html$ https://%{HTTP_HOST}/aval/integrite [R=308,END,NE]
 
-# /pole-intermediaire-sites /intermediaire/sites 308!
-RewriteRule ^pole\-intermediaire\-sites$ https://%{HTTP_HOST}/intermediaire/sites [R=308,END,NE]
+# /pole-intermediaire-sites /aval/sites 308!
+RewriteRule ^pole\-intermediaire\-sites$ https://%{HTTP_HOST}/aval/sites [R=308,END,NE]
 
-# /pole-intermediaire-sites.html /intermediaire/sites 308!
-RewriteRule ^pole\-intermediaire\-sites\.html$ https://%{HTTP_HOST}/intermediaire/sites [R=308,END,NE]
+# /pole-intermediaire-sites.html /aval/sites 308!
+RewriteRule ^pole\-intermediaire\-sites\.html$ https://%{HTTP_HOST}/aval/sites [R=308,END,NE]
 
 # /pole-aval /aval/ 308!
 RewriteRule ^pole\-aval$ https://%{HTTP_HOST}/aval/ [R=308,END,NE]
@@ -1474,6 +1474,72 @@ RewriteRule ^aval/rig\-rig\-en$ https://%{HTTP_HOST}/petrochimie/rig-rig-en [R=3
 
 # /aval/rig-rig-en.html /petrochimie/rig-rig-en 308!
 RewriteRule ^aval/rig\-rig\-en\.html$ https://%{HTTP_HOST}/petrochimie/rig-rig-en [R=308,END,NE]
+
+# /intermediaire /aval/depots 308!
+RewriteRule ^intermediaire$ https://%{HTTP_HOST}/aval/depots [R=308,END,NE]
+
+# /intermediaire/ /aval/depots 308!
+RewriteRule ^intermediaire/$ https://%{HTTP_HOST}/aval/depots [R=308,END,NE]
+
+# /intermediaire/index /aval/depots 308!
+RewriteRule ^intermediaire/index$ https://%{HTTP_HOST}/aval/depots [R=308,END,NE]
+
+# /intermediaire/index.html /aval/depots 308!
+RewriteRule ^intermediaire/index\.html$ https://%{HTTP_HOST}/aval/depots [R=308,END,NE]
+
+# /intermediaire-en /aval/depots-en 308!
+RewriteRule ^intermediaire\-en$ https://%{HTTP_HOST}/aval/depots-en [R=308,END,NE]
+
+# /intermediaire-en.html /aval/depots-en 308!
+RewriteRule ^intermediaire\-en\.html$ https://%{HTTP_HOST}/aval/depots-en [R=308,END,NE]
+
+# /intermediaire/logistique /aval/desserte 308!
+RewriteRule ^intermediaire/logistique$ https://%{HTTP_HOST}/aval/desserte [R=308,END,NE]
+
+# /intermediaire/logistique.html /aval/desserte 308!
+RewriteRule ^intermediaire/logistique\.html$ https://%{HTTP_HOST}/aval/desserte [R=308,END,NE]
+
+# /intermediaire/logistique-en /aval/desserte-en 308!
+RewriteRule ^intermediaire/logistique\-en$ https://%{HTTP_HOST}/aval/desserte-en [R=308,END,NE]
+
+# /intermediaire/logistique-en.html /aval/desserte-en 308!
+RewriteRule ^intermediaire/logistique\-en\.html$ https://%{HTTP_HOST}/aval/desserte-en [R=308,END,NE]
+
+# /intermediaire/sites /aval/sites 308!
+RewriteRule ^intermediaire/sites$ https://%{HTTP_HOST}/aval/sites [R=308,END,NE]
+
+# /intermediaire/sites.html /aval/sites 308!
+RewriteRule ^intermediaire/sites\.html$ https://%{HTTP_HOST}/aval/sites [R=308,END,NE]
+
+# /intermediaire/sites-en /aval/sites-en 308!
+RewriteRule ^intermediaire/sites\-en$ https://%{HTTP_HOST}/aval/sites-en [R=308,END,NE]
+
+# /intermediaire/sites-en.html /aval/sites-en 308!
+RewriteRule ^intermediaire/sites\-en\.html$ https://%{HTTP_HOST}/aval/sites-en [R=308,END,NE]
+
+# /intermediaire/services /aval/integrite 308!
+RewriteRule ^intermediaire/services$ https://%{HTTP_HOST}/aval/integrite [R=308,END,NE]
+
+# /intermediaire/services.html /aval/integrite 308!
+RewriteRule ^intermediaire/services\.html$ https://%{HTTP_HOST}/aval/integrite [R=308,END,NE]
+
+# /intermediaire/services-en /aval/integrite-en 308!
+RewriteRule ^intermediaire/services\-en$ https://%{HTTP_HOST}/aval/integrite-en [R=308,END,NE]
+
+# /intermediaire/services-en.html /aval/integrite-en 308!
+RewriteRule ^intermediaire/services\-en\.html$ https://%{HTTP_HOST}/aval/integrite-en [R=308,END,NE]
+
+# /intermediaire/collecte /amont/collecte 308!
+RewriteRule ^intermediaire/collecte$ https://%{HTTP_HOST}/amont/collecte [R=308,END,NE]
+
+# /intermediaire/collecte.html /amont/collecte 308!
+RewriteRule ^intermediaire/collecte\.html$ https://%{HTTP_HOST}/amont/collecte [R=308,END,NE]
+
+# /intermediaire/collecte-en /amont/collecte-en 308!
+RewriteRule ^intermediaire/collecte\-en$ https://%{HTTP_HOST}/amont/collecte-en [R=308,END,NE]
+
+# /intermediaire/collecte-en.html /amont/collecte-en 308!
+RewriteRule ^intermediaire/collecte\-en\.html$ https://%{HTTP_HOST}/amont/collecte-en [R=308,END,NE]
 
 # /boutique /aval/boutique.html 200
 RewriteCond %{REQUEST_FILENAME} !-f
