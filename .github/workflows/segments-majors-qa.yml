@@ -18,6 +18,8 @@ on:
       - 'aval/index.html'
       - 'aval-en.html'
       - 'lib/ar-nav.js'
+      - 'lib/realistic-images.js'
+      - 'scripts/test_realistic_images.mjs'
       - 'assets/chrome/pole-premium.css'
       - 'assets/chrome/da_glass.js'
       - 'assets/chrome/nav_a.js'
@@ -60,7 +62,7 @@ jobs:
           python3 scripts/test_segment_harmonisation.py --export
           python3 scripts/test_chaine_segments.py
           python3 scripts/audit_i18n_pairs.py
-          node --test scripts/test_ar_nav_mobile.mjs
+          node --test scripts/test_ar_nav_mobile.mjs scripts/test_realistic_images.mjs
       - run: |
           npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
           npx playwright install --with-deps "$QA_ENGINE"

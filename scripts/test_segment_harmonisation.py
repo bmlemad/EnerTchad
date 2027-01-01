@@ -18,6 +18,10 @@ for group,(files,urls) in enumerate(zip(groups,paths)):
         if lang=='ar': assert re.search(r'<html[^>]*dir="rtl"',head),file
         for alt,target in zip(langs,urls):
             assert f'hreflang="{alt}" href="{origin}{target}"' in head,(file,alt)
+        if lang=='en': assert 'href="#main-content">Skip to main content</a>' in html,file
+        if '--export' in sys.argv and file=='ar-poles.html':
+            assert re.search(r'<img\b[^>]*class="pp-hero-img"[^>]*alt="صورة توضيحية مولّدة بالذكاء الاصطناعي · وحدة تكرير معيارية"',html),file
+            assert re.search(r'<a href="/credits-photos#collection-\d+" hreflang="fr">صورة توضيحية مولّدة بالذكاء الاصطناعي · لا تمثّل أي منشأة فعلية لإينيرتشاد\. \(بالفرنسية\)</a>',html),file
         main=re.search(r'<main\b[^>]*>.*?</main>',html,re.S).group()
         assert len(re.findall(r'<h1\b',main))==1,file
         if group:
