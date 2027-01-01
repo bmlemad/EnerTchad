@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { minifyCss } from './harden.mjs';
 import { partitionHomeLinks } from './home-route-css.mjs';
+import { scheduleAfterHero } from './home-scripts.mjs';
 
 // Contact a longtemps gardé ses feuilles bloquantes : le chrome différé déplaçait le titre et le bouton après la première
 // peinture. Remis en service le 13 décembre 2026 après réextraction : 16 chargements bridés (téléphone et bureau, FR et EN)
@@ -39,8 +40,14 @@ export const CRITICAL_FILES = ['scripts/critical/pole.json', 'scripts/critical/j
 // Contrepartie mesurée : les feuilles complètes s'appliquent environ 0,3 s plus tard (2,55 → 2,83 s sur Tchad).
 // Sans image d'en-tête, rien ne change (essai sur Stratégie : aucun gain, 0,3 s de retard). Replis : démarrage forcé
 // 3 s après l'exécution du chargeur et à « load » ; à « load », la bascule n'est forcée qu'après 4 s si des feuilles manquent.
-export const loader = (hero, delay = false) => '(function(){var l=document.querySelectorAll("link[data-et-defer]"),d=0,r=0,w=0,f=0;' + (delay ? 'function st(){for(var i=0;i<l.length;i++){var h=l[i].getAttribute("data-h");if(h){l[i].removeAttribute("data-h");l[i].href=h}}}' : '') + 'function late(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}function done(){if(r)return;r=1;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.setAttribute("data-et-css","")})})}function chk(){if(!d){if(w)go();return}for(var i=0;i<l.length;i++){if(!l[i].sheet&&!l[i].etErr)return}done()}for(var j=0;j<l.length;j++){l[j].addEventListener("load",chk);l[j].addEventListener("error",function(){this.etErr=1;chk()})}function go(){if(d)return;if(!f)for(var k=0;k<l.length;k++){if(!l[k].sheet&&!l[k].etErr){w=1;return}}d=1;for(var i=0;i<l.length;i++){l[i].media=l[i].getAttribute("data-media")||"all"}chk()}' +
-  (delay
+export const loader = (hero, delay = false, afterHeroPaint = false) => '(function(){var l=document.querySelectorAll("link[data-et-defer]"),d=0,r=0,w=0,f=0;' + (delay ? 'function st(){for(var i=0;i<l.length;i++){var h=l[i].getAttribute("data-h");if(h){l[i].removeAttribute("data-h");l[i].href=h}}}' : '') + 'function late(){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,0)})})}function done(){if(r)return;r=1;requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.setAttribute("data-et-css","")})})}function chk(){if(!d){if(w)go();return}for(var i=0;i<l.length;i++){if(!l[i].sheet&&!l[i].etErr)return}done()}for(var j=0;j<l.length;j++){l[j].addEventListener("load",chk);l[j].addEventListener("error",function(){this.etErr=1;chk()})}function go(){if(d)return;if(!f)for(var k=0;k<l.length;k++){if(!l[k].sheet&&!l[k].etErr){w=1;return}}d=1;for(var i=0;i<l.length;i++){l[i].media=l[i].getAttribute("data-media")||"all"}chk()}' +
+  (delay && afterHeroPaint
+    // Exact FR/EN overviews only: don't begin the competing stylesheet requests
+    // while a cached hero is still waiting for paint. The shared gate preserves
+    // early input and a finite fallback, and the original forced load recovery.
+    ? '(' + scheduleAfterHero.toString() + ')(document,window,function(){st();go()},' + JSON.stringify(hero) + ');' +
+      'addEventListener("load",function(){setTimeout(function(){st();f=1;go()},4000);setTimeout(done,9000)})})()'
+    : delay
     ? 'var m=document.querySelector(' + JSON.stringify(hero) + ');function hl(){st();late()}if(m&&!m.complete){m.addEventListener("load",hl);m.addEventListener("error",hl);setTimeout(st,3000)}else{st();go()}' +
       'addEventListener("load",function(){st();go();setTimeout(function(){f=1;go()},4000);setTimeout(done,9000)})})()'
     : (hero === 'load' ? '' : hero ? 'var m=document.querySelector(' + JSON.stringify(hero) + ');if(m&&!m.complete){m.addEventListener("load",late);m.addEventListener("error",late)}else go();' : 'go();') +
@@ -144,7 +151,9 @@ export function inlineCritical(html, page, versions) {
     out = out.slice(0, at) + repl + out.slice(at + tag.length);
   }
   const at = out.lastIndexOf('</body>');
-  const tail = `<noscript>${links.map(m => m[0]).join('')}</noscript><script id="et-defer-css">${loader(hero, delay)}</script>`;
+  const afterHeroPaint = ['nos-activites.html','nos-activites-en.html'].includes(page) &&
+    html.includes('id="interfaces-segments"') && hero === '.pp-hero-img';
+  const tail = `<noscript>${links.map(m => m[0]).join('')}</noscript><script id="et-defer-css">${loader(hero, delay, afterHeroPaint)}</script>`;
   return out.slice(0, at) + tail + out.slice(at);
 }
 

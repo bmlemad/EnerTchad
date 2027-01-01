@@ -7,8 +7,9 @@ sous-navigation .pp-sub). Contrôle après « npm run build » :
  - chaque page concernée de out/ a <style data-et-verre> comme PREMIER enfant de <head>, une seule fois,
    avec les huit sélecteurs de chrome et les trois jetons ; pour les deux Home Signature FR/EN seulement,
    seuls le charset, le viewport, le preload responsive du héros et le preload
-   exact de la feuille consolidée peuvent
-   précéder le verre : aucune feuille appliquée, aucun style ni script ne peut le précéder ;
+   exact de la feuille consolidée peuvent précéder le verre ; pour les deux aperçus des
+   segments FR/EN, uniquement charset, viewport et le preload AVIF responsive exact.
+   Aucune feuille appliquée, aucun style ni script ne peut précéder le verre ;
  - aucune page sans surface ne le porte.
 Les styles calculés (teinte 80 %, flou 16/10 px, replis) sont vérifiés dans le navigateur par
 qa/glass-chrome-contract.spec.js. Exit 1 au premier défaut."""
@@ -45,7 +46,7 @@ for dirpath, dirs, files in os.walk(os.path.join(ROOT, 'out')):
             if n != 1:
                 errors.append(f'{rel} : <style data-et-verre> présent {n} fois (1 attendu)')
                 continue
-            m = re.search(r'(?:<head>|<html\b[^>]*>)\s*<style data-et-verre>(.*?)</style>', html, re.S)
+            m = re.search(r'(?:<head>|<html\b[^>]*>)\s*<style data-et-verre>(?P<glass>.*?)</style>', html, re.S)
             # Signature 2027 : les hints ne participent pas à la cascade. Tolérer
             # uniquement cette séquence fermée sur les deux pages concernées.
             # Toute autre balise, y compris un <style> ou stylesheet, échoue.
@@ -54,11 +55,23 @@ for dirpath, dirs, files in os.walk(os.path.join(ROOT, 'out')):
                           r'<meta name="viewport"[^>]*>\s*'
                           r'<link id="et-bg-hero-preload" rel="preload" as="image"[^>]*>\s*'
                           r'<link rel="preload" as="style" data-et-home-css-preload="combined" href="/assets/chrome/home-route-blocking\.css\?v=[a-f0-9]{12}">\s*')
-                m = re.search(prefix + r'<style data-et-verre>(.*?)</style>', html, re.S)
+                m = re.search(prefix + r'<style data-et-verre>(?P<glass>.*?)</style>', html, re.S)
+            # PR #846 : les deux aperçus émettaient leur hint après ~176 Ko de HTML.
+            # Accepter exclusivement les métadonnées et l'unique hint responsive
+            # AVIF, jamais une autre feuille appliquée, un style ou un script.
+            if not m and rel in ('out/nos-activites.html', 'out/nos-activites-en.html') and 'id="interfaces-segments"' in html:
+                prefix = (r'\A\s*(?i:<!doctype html>)\s*<html\b[^>]*>\s*<head><meta charset="(?i:utf-8)">\s*'
+                          r'<meta name="viewport"[^>]*>\s*'
+                          r'<link id="et-bg-hero-preload" rel="preload" as="image" type="image/avif" '
+                          r'href="(?P<root>/assets/img/collection-\d{8}/[a-z-]+)-1400\.avif" '
+                          r'imagesrcset="(?P=root)-800\.avif 800w, (?P=root)-1400\.avif 1400w" '
+                          r'imagesizes="\(max-width:600px\) 60vw, 100vw" fetchpriority="high">\s*')
+                if html.count('id="et-bg-hero-preload"') == 1:
+                    m = re.search(prefix + r'<style data-et-verre>(?P<glass>.*?)</style>', html, re.S)
             if not m:
                 errors.append(f'{rel} : le style du verre n’est pas la première feuille appliquée (préfixe strict)')
                 continue
-            css = m.group(1)
+            css = m.group("glass")
             missing = [k for k in NEEDED if k not in css]
             if missing or not css.removeprefix('@layer et-liens;').startswith('@layer et-verre;'):  # et-liens : lot 2 du 24 décembre 2026
                 errors.append(f'{rel} : style du verre incomplet ({", ".join(missing) or "couche absente"})')

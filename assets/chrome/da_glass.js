@@ -56,7 +56,20 @@ function pose(){try{
   });
 }catch(_e){}}
 function idle(){(window.requestIdleCallback||function(f){setTimeout(f,300)})(pose)}
-if(document.readyState==='complete'){pose();idle()}
-else addEventListener('load',function(){pose();idle()});
+// On mobile landing and overview routes, the first scan was duplicated around load.
+// Yield until the first paint; run immediately if the visitor starts keyboard navigation.
+var landing=matchMedia('(max-width:760px)').matches&&/^\/(?:index(?:-en)?|ar|nos-activites(?:-en)?|ar-poles)?(?:\.html)?\/?$/.test(location.pathname);
+function start(){
+  if(!landing){pose();idle();return}
+  var done=false;
+  function once(){if(done)return;done=true;removeEventListener('keydown',key,true);pose()}
+  function key(e){if(e.key==='Tab')once()}
+  addEventListener('keydown',key,true);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    if(window.requestIdleCallback)window.requestIdleCallback(once,{timeout:500});else setTimeout(once,0);
+  })});
+}
+if(document.readyState==='complete')start();
+else addEventListener('load',start,{once:true});
 var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(pose,220)},{passive:true});
 })();

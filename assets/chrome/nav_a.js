@@ -117,11 +117,12 @@ try{(function(){
 try{(function(){var nav=document.getElementById('nav')||document.querySelector('.nav.nx');if(!nav)return;
 var f=function(){nav.classList.toggle('scrolled',(window.scrollY||window.pageYOffset||0)>20)};
 addEventListener('scroll',f,{passive:true});
-/* Signature FR/EN: the exported header starts unscrolled. Reading scrollY
+/* Signature and FR/EN segment overviews: the exported header starts unscrolled. Reading scrollY
    synchronously at startup forced a whole-document layout (59–68 ms in the
    three mobile traces of 3c2f1cb). Still react to actual scroll immediately;
    reconcile restored/fragment positions after the first paint and pageshow. */
-var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+var home=(document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname))||
+    /^\/nos-activites(?:-en)?(?:\.html)?\/?$/.test(location.pathname);
 if(home){
   var navEntry=window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   var newTop=!!(navEntry&&navEntry.type==='navigate'&&!location.hash);
@@ -427,9 +428,10 @@ try{(function(){
 /* et-home-scroll-bottom:start */
 ;(function(){try{
   var bar=document.getElementById('nezBar');if(!bar)return;
-  var home=document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname);
+  var home=(document.body.classList.contains('hm')&&/^(?:\/|\/index(?:-en)?(?:\.html)?)$/.test(location.pathname))||
+    /^\/nos-activites(?:-en)?(?:\.html)?\/?$/.test(location.pathname);
   var navEntry=home&&window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-  /* No geometry read during initial parsing of Signature. A new visit
+  /* No geometry read at startup of Signature or the FR/EN segment overviews. A new visit
      starts at 0; restoration/fragment navigation is initialized on the
      first observed position, without treating restoration as a user scroll. */
   var newTop=!!(navEntry&&navEntry.type==='navigate'&&!location.hash);

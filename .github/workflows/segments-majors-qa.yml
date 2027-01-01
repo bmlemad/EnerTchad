@@ -1,0 +1,145 @@
+name: Segments — FR EN AR, visual and WCAG QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'nos-activites*.html'
+      - 'ar-poles.html'
+      - 'ar-amont.html'
+      - 'ar-intermediaire.html'
+      - 'ar-petrochimie.html'
+      - 'ar-aval.html'
+      - 'amont/index.html'
+      - 'amont-en.html'
+      - 'intermediaire/index.html'
+      - 'intermediaire-en.html'
+      - 'petrochimie/index.html'
+      - 'petrochimie-en.html'
+      - 'aval/index.html'
+      - 'aval-en.html'
+      - 'lib/ar-nav.js'
+      - 'lib/realistic-images.js'
+      - 'scripts/test_realistic_images.mjs'
+      - 'assets/chrome/pole-premium.css'
+      - 'assets/chrome/da_glass.js'
+      - 'assets/chrome/nav_a.js'
+      - 'assets/chrome/audience-consent.js'
+      - 'scripts/test_navigation_review.mjs'
+      - 'assets/chrome/u_cd226c00eb4b.js'
+      - 'scripts/next/home-scripts.mjs'
+      - 'scripts/next/home-scripts.test.mjs'
+      - 'scripts/qa/segments-majors.mjs'
+      - 'scripts/test_segment_harmonisation.py'
+      - '.github/workflows/segments-majors-qa.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: segments-majors-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      QA_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:migration
+      - run: |
+          python3 scripts/test_segment_harmonisation.py
+          python3 scripts/test_segment_harmonisation.py --export
+          python3 scripts/test_chaine_segments.py
+          python3 scripts/audit_i18n_pairs.py
+          node --test scripts/test_ar_nav_mobile.mjs scripts/test_realistic_images.mjs
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps "$QA_ENGINE"
+      - name: Serve the local export
+        run: |
+          node scripts/bench/serve.mjs out 4173 >/tmp/segments-serve.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: node scripts/qa/segments-majors.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: segments-qa-${{ matrix.engine }}
+          path: artifacts/segments/
+  mobile-lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: fr
+            home: /
+            overview: /nos-activites
+          - language: en
+            home: /index-en
+            overview: /nos-activites-en
+          - language: ar
+            home: /ar
+            overview: /ar-poles
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false lighthouse@12.8.2
+      - name: Local mobile baseline, all three traces retained
+        env:
+          HOME_ROUTE: ${{ matrix.home }}
+          OVERVIEW_ROUTE: ${{ matrix.overview }}
+          LANGUAGE: ${{ matrix.language }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/lighthouse
+          node scripts/bench/serve.mjs out 4173 >/tmp/segments-serve.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          status=0
+          for page in home overview; do
+            target="$HOME_ROUTE"
+            if [ "$page" = overview ]; then target="$OVERVIEW_ROUTE"; fi
+            valid=0
+            for sample in 1 2 3 4 5; do
+              file="artifacts/lighthouse/$LANGUAGE-$page-$sample.json"
+              CHROME_PATH="$(command -v google-chrome)" npx --no-install lighthouse "http://127.0.0.1:4173$target" --chrome-flags="--headless --no-sandbox --proxy-server=http://127.0.0.1:9 --proxy-bypass-list=127.0.0.1 --disable-background-networking --disable-quic" --output=json --output-path="$file" --quiet || true
+              # Record failed trace attempts separately. Never replace a valid sample that fails a threshold.
+              rc=0
+              node -e 'let d;try{d=require("./"+process.argv[1])}catch(e){console.log(JSON.stringify({page:process.argv[1],invalid:String(e)}));process.exit(2)} const score=d.categories?.performance?.score,lcp=d.audits?.["largest-contentful-paint"]?.numericValue;if(d.runtimeError||!Number.isFinite(score)||!Number.isFinite(lcp)){console.log(JSON.stringify({page:process.argv[1],invalid:d.runtimeError||"missing metric"}));process.exit(2)}const row={page:process.argv[1],score:Math.round(100*score),lcp,cls:d.audits["cumulative-layout-shift"].numericValue,tbt:d.audits["total-blocking-time"].numericValue,accessibility:Math.round(100*d.categories.accessibility.score)};console.log(JSON.stringify(row));if(row.score<90||row.lcp>2500)process.exit(1)' "$file" || rc=$?
+              if [ "$rc" = 2 ]; then continue; fi
+              valid=$((valid+1))
+              if [ "$rc" != 0 ]; then status=1; fi
+              if [ "$valid" = 3 ]; then break; fi
+            done
+            if [ "$valid" != 3 ]; then status=1; fi
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: segments-lighthouse-${{ matrix.language }}
+          path: artifacts/lighthouse/

@@ -78,3 +78,13 @@ test('both home pages receive exactly three portrait backgrounds while preservin
     assert.equal(withRealisticImages(out),out,file+' idempotent');
   }
 });
+
+test('generated Arabic photo descriptions and AI provenance are Arabic, with French credits marked as a fallback', () => {
+  for (const file of ['ar-poles.html','ar-investisseurs.html','ar-contact.html','ar-societe.html','ar-leadership.html','ar-cookies.html']) {
+    const out = withRealisticImages(fs.readFileSync(file,'utf8'));
+    assert.match(out, /<img\b[^>]+alt="صورة توضيحية مولّدة بالذكاء الاصطناعي · [^"]+"/, file);
+    assert.match(out, /<a href="\/credits-photos#collection-\d+" hreflang="fr">صورة توضيحية مولّدة بالذكاء الاصطناعي · لا تمثّل أي منشأة فعلية لإينيرتشاد\. \(بالفرنسية\)<\/a>/, file);
+    assert(!out.includes('Illustration de synthèse générée par IA · Aucune installation réelle d’EnerTchad représentée.'), file);
+    assert.equal(withRealisticImages(out), out, file + ' idempotent');
+  }
+});

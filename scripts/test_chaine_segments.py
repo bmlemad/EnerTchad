@@ -59,7 +59,7 @@ for seg, (fr, en, _, _) in HUBS.items():
         html = read(path)
         if 'id="chaine"' not in html or 'data-et-chaine' not in html:
             gaps.append(f'{path} : bloc « Place dans la chaîne » absent')
-for path in ('ar-amont.html', 'ar-intermediaire.html', 'ar-aval.html'):
+for path in ('ar-amont.html', 'ar-intermediaire.html', 'ar-petrochimie.html', 'ar-aval.html'):
     if 'data-et-chaine-ar' not in read(path):
         gaps.append(f'{path} : tableau de la place dans la chaîne absent')
 for path in ('groupe.html', 'groupe-en.html'):
