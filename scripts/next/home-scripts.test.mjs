@@ -57,6 +57,26 @@ test('FR and EN segment overviews share the after-paint loader and retain the as
   for (const rel of ['ar-poles.html','aval/index.html','index.html']) assert.equal(homeScriptsAfterPaint(overview,rel),overview);
 });
 
+test('FR/EN overviews discover the original responsive hero before inline CSS, without changing cascade order', () => {
+  const charset = '<meta charset="UTF-8">';
+  const viewport = '<meta name="viewport" content="width=device-width,initial-scale=1">';
+  const hero = '<link id="et-bg-hero-preload" rel="preload" as="image" type="image/avif" href="/upstream-1400.avif" imagesrcset="/upstream-800.avif 800w, /upstream-1400.avif 1400w" imagesizes="(max-width:600px) 60vw, 100vw" fetchpriority="high">';
+  const styles = ['<style data-et-verre>.x{color:red}</style>', '<style data-et-allege>.x{color:blue}</style>', '<style data-et-critical>.x{color:green}</style>'];
+  const original = '<!DOCTYPE html><html lang="fr">' + styles[0] + styles[1] + '<head>' + styles[2] +
+    charset + viewport + hero + '</head><body><img class="pp-hero-img"><section id="interfaces-segments"></section></body></html>';
+  for (const rel of ['nos-activites.html','nos-activites-en.html']) {
+    const out = homeScriptsAfterPaint(original, rel);
+    assert(out.startsWith('<!DOCTYPE html><html lang="fr"><head>' + charset + viewport + hero));
+    assert.deepEqual(out.match(/<style[^>]*>[\s\S]*?<\/style>/g), styles);
+    assert.equal(out.split(hero).length, 2, 'only one responsive hint');
+    assert.equal(homeScriptsAfterPaint(out, rel), out);
+    assert.equal(homeScriptsAfterPaint(original.replace(hero, hero + hero), rel), original.replace(hero, hero + hero), 'duplicate hint remains untouched');
+    assert.equal(homeScriptsAfterPaint(original.replace('type="image/avif"', 'type="image/webp"'), rel), original.replace('type="image/avif"', 'type="image/webp"'));
+    assert.equal(homeScriptsAfterPaint(original.replace('<head>', '<script>window.x=1</script><head>'), rel), original.replace('<head>', '<script>window.x=1</script><head>'));
+  }
+  assert.equal(homeScriptsAfterPaint(original, 'ar-poles.html'), original);
+});
+
 test('a load listener added after the page has loaded still runs', async () => {
   const out = homeScriptsAfterPaint(page, 'index.html');
   const code = out.match(/<script>(\(function\(\)\{var w=window[^<]*)<\/script>/)[1];

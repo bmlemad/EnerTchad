@@ -70,11 +70,39 @@ export function queueEarlyMenu(doc, win, start) {
   win.addEventListener('pagehide', cancel);
 }
 
+// On the FR/EN overviews the responsive hero hint was ~176 kB into the
+// exported HTML, behind legacy glass styles and the inline critical CSS.
+// Move the exact hint (not another URL) after charset and viewport, preserving
+// all stylesheet positions relative to one another. As on the Signature
+// home, normalize the legacy styles emitted before the explicit head tag.
+function prioritizeOverviewHero(html) {
+  const end = html.indexOf('</head>');
+  if (end < 0) return html;
+  const head = html.slice(0, end);
+  const htmlTag = /<html\b[^>]*>/i.exec(head);
+  const headTag = /<head\b[^>]*>/i.exec(head);
+  const charsets = [...head.matchAll(/<meta\s+charset="utf-8"[^>]*>/gi)];
+  const viewports = [...head.matchAll(/<meta\b[^>]*name="viewport"[^>]*>/g)];
+  const heroes = [...head.matchAll(/<link\b[^>]*id="et-bg-hero-preload"[^>]*>/g)];
+  if (!htmlTag || !headTag || charsets.length !== 1 || viewports.length !== 1 || heroes.length !== 1) return html;
+  const [charset] = charsets, [viewport] = viewports, [hero] = heroes;
+  const at = htmlTag.index + htmlTag[0].length;
+  if (headTag.index < at || charset.index < headTag.index || viewport.index < headTag.index || hero.index < headTag.index ||
+      !/\brel="preload"/.test(hero[0]) || !/\bas="image"/.test(hero[0]) ||
+      !/\btype="image\/avif"/.test(hero[0]) || !/\bimagesrcset="[^"]+"/.test(hero[0]) ||
+      !/\bimagesizes="[^"]+"/.test(hero[0]) || !/\bfetchpriority="high"/.test(hero[0])) return html;
+  if (head.slice(at, headTag.index).replace(/<style\b[^>]*data-et-(?:verre|allege)[^>]*>[\s\S]*?<\/style>/g, '').trim()) return html;
+  let rest = head.slice(at);
+  for (const tag of [headTag[0], charset[0], viewport[0], hero[0]]) rest = rest.replace(tag, '');
+  return head.slice(0, at) + headTag[0] + charset[0] + viewport[0] + hero[0] + rest + html.slice(end);
+}
+
 export function homeScriptsAfterPaint(html, rel) {
   const path = String(rel).split('\\').join('/');
   const signature = HOME_PAGES.has(path) && html.includes('data-et-signature="2027"');
   const overview = SEGMENT_OVERVIEWS.has(path) && html.includes('id="interfaces-segments"') && html.includes('class="pp-hero-img"');
   if (!signature && !overview) return html;
+  if (overview) html = prioritizeOverviewHero(html);
   const items = [];
   let first = -1;
   const out = html.replace(DEFERRED, (tag, before, src, after, offset) => {
