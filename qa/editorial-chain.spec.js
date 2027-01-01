@@ -94,21 +94,46 @@ for (const width of [390, 1440]) {
       await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
       await expect(page.locator('main')).toContainText('٢٬٠٠٠ برميل');
       await expect(page.locator('main .pp-figs')).toContainText('قطاعات صناعية');
-      await expect(page.locator('main a[href="/petrochimie/rig-rig"]')).toHaveAttribute('hreflang', 'fr');
+      // Exported Arabic overviews now link to the Arabic project card;
+      // the investor page retains its explicitly labelled French detail.
+      if (path === '/ar-investisseurs') {
+        await expect(page.locator('main a[href="/petrochimie/rig-rig"]')).toHaveAttribute('hreflang', 'fr');
+      } else {
+        await expect(page.locator('main a[href="/ar-rig-rig"]')).toBeVisible();
+      }
       await expect(page.locator(topic)).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
       if (path === '/ar-poles') {
         const cards = page.locator('#chaine .pp-cell');
+        await expect(cards).toHaveCount(4);
         await expect(cards.locator('.pp-k')).toHaveText([
-          '01 · الإنتاج', '02 · النقل', '03 · التكرير والتحويل', '04 · التوزيع والبيع', '05 · التطوير'
+          '01 · الإنتاج', '02 · النقل', '03 · التكرير والتحويل', '04 · التوزيع والبيع'
         ]);
-        await expect(page.locator('#cibles-poles .pp-cell')).toHaveCount(5);
-        await expect(cards.last().locator('a')).toHaveAttribute('href', '/stim/ingenierie');
+        const targets = page.locator('#cibles-poles .pp-cell');
+        await expect(targets).toHaveCount(4);
+        for (const [index, href] of ['/ar-amont', '/ar-intermediaire', '/ar-petrochimie', '/ar-aval'].entries()) {
+          await expect(cards.nth(index).locator(`a[href="${href}"]`)).toBeVisible();
+          await expect(targets.nth(index)).toHaveAttribute('href', href);
+        }
+        await expect(cards.nth(2).locator('a[href="/petrochimie/"]')).toHaveAttribute('hreflang', 'fr');
+        await expect(page.locator('#interfaces-segments')).toContainText('STIM SA');
+        await expect(page.locator('#interfaces-segments a[href="/ar-societe#stim"]')).toBeVisible();
       } else {
         await expect(page.locator(topic)).toContainText('ISO 37001');
         await expect(page.locator(topic)).toContainText('OGMP 2.0');
       }
     }
     await expect(page.locator('#namudhaj')).toContainText('لا يوجد اكتتاب عام مفتوح حاليًا');
+    // Check the actual Arabic summary and its explicitly marked detail links.
+    await open(page, '/ar-petrochimie');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('main a[href="/ar-rig-rig"]').first()).toBeVisible();
+    await expect(page.locator('main a[href="/petrochimie/"]')).toHaveAttribute('hreflang', 'fr');
+    await expect(page.locator('main a[href="/petrochimie-en"]')).toHaveAttribute('hreflang', 'en');
+    await open(page, '/ar-rig-rig');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('main a[href="/petrochimie/rig-rig"]')).toHaveAttribute('hreflang', 'fr');
+    await expect(page.locator('main a[href="/petrochimie/rig-rig-en"]')).toHaveAttribute('hreflang', 'en');
   });
 }

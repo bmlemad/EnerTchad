@@ -41,7 +41,8 @@ test('lot A : les couleurs de texte tiennent 4,5:1 sur le verre clair', () => {
   const end = VERRE.indexOf('html.et-plight :is(#cta-band,');
   assert.ok(start > -1, 'bloc de texte du lot A absent');
   const block = VERRE.slice(start, end > start ? end : undefined);
-  const colors = [...block.matchAll(/(?:color|fill):(#[0-9a-fA-F]{6})!important/g)].map(m => m[1]);
+  // 27 déc. 2026 : couleurs passées aux variables de la palette (var(--et-…,#hex)), !important retiré là où rien ne concourt.
+  const colors = [...block.matchAll(/(?:color|fill):(?:var\(--[a-z0-9-]+,)?(#[0-9a-fA-F]{6})\)?(?:!important)?/g)].map(m => m[1]);
   assert.ok(colors.length >= 8, `couleurs relevées : ${colors.length}`);
   assertText(colors, 'lot A');
 });
@@ -66,7 +67,7 @@ const PIED = LINES.filter(l => l.startsWith('html.et-plight footer.pft'));
 
 test('pied : verre des surfaces en thème clair', () => {
   const base = PIED.find(l => l.startsWith('html.et-plight footer.pft{'));
-  assert.ok(base && base.includes('background-color:var(--et-surface-verre)!important') && /background-image:none(!important)?[;}]/.test(base), 'règle de verre du pied absente'); // 7 décembre 2026 : !important retiré là où aucune règle concurrente ne pose d'image
+  assert.ok(base && /background-color:var\(--et-surface-verre\)(!important)?[;}]/.test(base) && /background-image:none(!important)?[;}]/.test(base), 'règle de verre du pied absente'); // 7 décembre 2026 : !important retiré là où aucune règle concurrente ne pose d'image
 });
 
 test('pied : logo clair en thème clair, fichier présent', () => {
@@ -77,7 +78,7 @@ test('pied : logo clair en thème clair, fichier présent', () => {
 });
 
 test('pied : texte à 4,5:1, pictogrammes de contact à 3:1', () => {
-  const colors = [...PIED.join('\n').matchAll(/(?:^|[;{])color:(#[0-9a-fA-F]{6})!important/gm)].map(m => m[1]);
+  const colors = [...PIED.join('\n').matchAll(/(?:^|[;{])color:(?:var\(--[a-z0-9-]+,)?(#[0-9a-fA-F]{6})\)?(?:!important)?/gm)].map(m => m[1]);
   assert.ok(colors.length >= 5, `couleurs relevées : ${colors.length}`);
   assertText(colors, 'pied');
   const icons = PIED.filter(l => l.includes('.pft-contact'));
@@ -90,7 +91,7 @@ test('pied : texte à 4,5:1, pictogrammes de contact à 3:1', () => {
 });
 
 test('pied : la devise garde l\'encre de titre', () => {
-  assert.ok(/html\.et-plight footer\.pft p\.pft-motto\.pft-motto:not\(\.lum-panel \*\)\{color:#0a1a2f/.test(VERRE), 'règle de la devise absente ou moins spécifique que la règle générale');
+  assert.ok(/html\.et-plight footer\.pft p\.pft-motto\.pft-motto:not\(\.lum-panel \*\)\{color:(?:var\(--et-c-encre-nuit,)?#0a1a2f/.test(VERRE), 'règle de la devise absente ou moins spécifique que la règle générale');
 });
 
 // ---- Configurateur ----

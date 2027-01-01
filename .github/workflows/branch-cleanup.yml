@@ -1,0 +1,50 @@
+name: Nettoyage des branches fusionnées
+# Lancement manuel uniquement (onglet Actions). Par défaut : simulation, rien n'est supprimé.
+# Pour supprimer : mode = supprimer ET confirmation = SUPPRIMER. Règles : scripts/ops/clean_merged_branches.py
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "simulation (liste seulement) ou supprimer"
+        type: choice
+        options: [simulation, supprimer]
+        default: simulation
+      confirmation:
+        description: "Taper SUPPRIMER pour autoriser la suppression"
+        type: string
+        default: ""
+      maximum:
+        description: "Nombre maximal de branches supprimées par passage"
+        type: string
+        default: "800"
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: branch-cleanup
+  cancel-in-progress: false
+jobs:
+  clean:
+    name: clean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Branches fusionnées
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          MAXIMUM: ${{ inputs.maximum }}
+        run: |
+          case "$MAXIMUM" in ''|*[!0-9]*) echo "maximum invalide"; exit 1;; esac
+          if [ "$MODE" = "supprimer" ] && [ "$CONFIRMATION" = "SUPPRIMER" ]; then
+            python3 scripts/ops/clean_merged_branches.py --apply --max "$MAXIMUM"
+          else
+            python3 scripts/ops/clean_merged_branches.py --max "$MAXIMUM"
+          fi

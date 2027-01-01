@@ -7,7 +7,7 @@ const cases = [
   ['en', '/index-en', '/aval-en', '/boutique/en/clients#industriels',
     '/gouvernance-en', '/groupe-en#modele-integre', ['/amont-en', '/intermediaire-en', '/petrochimie-en', '/aval-en', '/stim-en'], '/carnets-en'], // 21 déc. 2026 : cinquième carte = STIM SA
   ['ar', '/ar', '/ar-aval', '/ar-aval#industriels',
-    '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/petrochimie/', '/ar-aval', '/stim/ingenierie'], '/carnets']
+    '/ar-societe#hawkama', '/ar-poles', ['/ar-amont', '/ar-intermediaire', '/ar-petrochimie', '/ar-aval', '/stim/ingenierie'], '/carnets']
 ];
 
 for (const [lang, path, engineering, client, governance, model, poles, journal] of cases) for (const width of [320, 390, 1440]) {
@@ -57,6 +57,11 @@ for (const [lang, path, engineering, client, governance, model, poles, journal] 
       const url = new URL(href, base);
       const response = await request.get(url.href);
       expect(response.status(), href).toBe(200);
+      if (lang === 'ar' && href === '/ar-petrochimie') {
+        const html = await response.text();
+        expect(html, href).toMatch(/<html\b[^>]*\blang="ar"[^>]*>/i);
+        expect(html, href).toMatch(/<html\b[^>]*\bdir="rtl"[^>]*>/i);
+      }
       if (url.hash) expect(await response.text(), href).toContain(`id="${url.hash.slice(1)}"`);
     }
 
