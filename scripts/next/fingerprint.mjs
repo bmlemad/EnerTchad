@@ -26,9 +26,26 @@ const REF = /\/assets\/chrome\/([A-Za-z0-9_.-]+\.(?:css|js))(?:\?[^"'`\s<>)\\]*)
 
 export const digest = text => createHash('sha256').update(text).digest('hex').slice(0, 12);
 
+// 31 décembre 2026 (choix du DG « Appliquer ») : huit feuilles au nom illisible renommées d'après leur contenu. Les articles
+// figés du Journal gardent l'ancien nom dans leur source ; le build publie le nouveau. Les anciennes URL répondent 410
+// (scripts/ovh/package.py).
+export const LEGACY_SHEETS = {
+  'c_c79b7a1d9fec.css': 'journal-navigation.css',
+  'c_eda8729082dd.css': 'polices-titres.css',
+  's_9c80e27170.css': 'journal-article.css',
+  'u2_1d8cb71437ac.css': 'journal-pour-aller-plus-loin.css',
+  'u2_d951178f3383.css': 'journal-reseaux-ariane.css',
+  'x_110e0ca4d730.css': 'finitions-chiffres.css',
+  'x_1576951582b2.css': 'bandeau-appel.css',
+  'x_a68928222982.css': 'boutons-relief.css',
+};
+
 export function rewriteRefs(text, versions) {
   if (!versions || !text.includes('/assets/chrome/')) return text;
-  return text.replace(REF, (match, name) => versions[name] ? `/assets/chrome/${name}?v=${versions[name]}` : match);
+  return text.replace(REF, (match, name) => {
+    const current = LEGACY_SHEETS[name] || name;
+    return versions[current] ? `/assets/chrome/${current}?v=${versions[current]}` : match;
+  });
 }
 
 // contents : { nom: texte publie }. Renvoie { versions, rewritten } ; rewritten ne contient
