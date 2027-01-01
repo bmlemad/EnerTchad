@@ -9,7 +9,8 @@ const css = readFileSync(new URL('../assets/chrome/map-system.css', import.meta.
 
 function tokens(block) {
   const out = {};
-  for (const m of block.matchAll(/--map-([a-z]+):(#[0-9a-fA-F]{6})/g)) out[m[1]] = m[2];
+  // 27 déc. 2026 : les jetons passent par les variables de la palette, var(--et-…,#hex) ; la valeur de repli est la couleur.
+  for (const m of block.matchAll(/--map-([a-z]+):(?:var\(--[a-z0-9-]+,)?(#[0-9a-fA-F]{6})/g)) out[m[1]] = m[2];
   return out;
 }
 function lum(hex) {
