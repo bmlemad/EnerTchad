@@ -62,7 +62,7 @@ class SignatureTest(unittest.TestCase):
                 self.assertEqual(len(home.ids), len(set(home.ids)))
                 self.assertEqual(text.count('id="top"'), 1)
                 if lang == "ar": self.assertIn('id="signature-hero"', text)
-                self.assertEqual(home.poles, ["produire","transporter","raffiner","distribuer","developper"])
+                self.assertEqual(home.poles, ["produire","transporter","raffiner","distribuer","developper"] if lang == "ar" else ["produire","raffiner","distribuer","developper"])  # 1er janv. 2027 : trois segments + STIM SA en FR et EN ; l'arabe attend sa relecture
                 self.assertIn('href="' + primary + '"', text)
                 self.assertIn('data-et-featured-pole', text)
                 self.assertEqual(len(home.images), 1)

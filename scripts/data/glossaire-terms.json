@@ -488,7 +488,7 @@
     ],
     "CN": {
       "amont": "Exploration & Production",
-      "inter": "Transport & Logistique",
+      "inter": "Dépôts & logistique",
       "aval": "Aval",
       "chimie": "Chimie",
       "tech": "Technologies",
@@ -986,7 +986,7 @@
     ],
     "CN": {
       "amont": "Exploration & Production",
-      "inter": "Transport & Logistics",
+      "inter": "Depots & Logistics",
       "aval": "Downstream",
       "chimie": "Chemistry",
       "tech": "Technology",

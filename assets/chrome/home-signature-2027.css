@@ -212,3 +212,6 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] :is(#sign
 #main-content[data-et-signature="2027"]:not([dir="rtl"]) #tchad .et-map--energy .et-map-viewport {
   content-visibility:auto;
 }
+/* 1er janvier 2027 : trois segments et STIM SA sur l'accueil FR et EN — quatre cartes (l'arabe garde ses cinq cartes). */
+@media (min-width:1181px){body.hm #chaine#chaine .et-segments.hm-groupe:has(>article:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:821px) and (max-width:1180px){body.hm #chaine#chaine .et-segments.hm-groupe:has(>article:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}

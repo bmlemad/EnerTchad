@@ -3,8 +3,8 @@
 
 Échoue si, dans les sources :
   1. une page d'entrée de segment (FR et EN) ne s'ouvre pas sur son rang dans la chaîne, « Segment 0N · <nom> » ;
-  2. une page d'entrée ne renvoie pas vers ses voisins de chaîne (01 ↔ 03 ↔ 02 ↔ 04 : le brut va de la production
-     à la mini-raffinerie au champ, les produits partent ensuite vers les dépôts, puis vers la distribution) ;
+  2. une page d'entrée ne renvoie pas vers ses voisins de chaîne (01 ↔ 02 ↔ 03 : le brut va de la production
+     à la mini-raffinerie au champ, les produits partent ensuite vers les dépôts d'Approvisionnement & Distribution) ;
   3. la page du projet Rig-Rig n'est pas rangée sous /petrochimie/ (raffinage), ou une page publiée renvoie encore
      vers son ancienne adresse /aval/rig-rig (communiqués exceptés : jamais réécrits, la redirection les sert) ;
   3 bis. la page Mini-raffinerie modulaire n'est pas rangée sous /petrochimie/raffinage (audit de la distribution du
@@ -19,15 +19,15 @@ import sys
 
 HUBS = {
     'amont': ('amont/index.html', 'amont-en.html', 'Segment 01 · Exploration &amp; Production', 'Segment 01 · Exploration &amp; Production'),
-    'inter': ('aval/depots.html', 'aval/depots-en.html', 'Segment 02 · Transport &amp; Logistique', 'Segment 02 · Transport &amp; Logistics'),
     'petro': ('petrochimie/index.html', 'petrochimie-en.html', 'Segment 02 · Raffinage', 'Segment 02 · Refining'),
     'aval': ('aval/index.html', 'aval-en.html', 'Segment 03 · Approvisionnement &amp; Distribution', 'Segment 03 · Supply &amp; Distribution'),
 }
 HREF = {
-    'amont': ('/amont/', '/amont-en'), 'inter': ('/aval/depots', '/aval/depots-en'),
+    'amont': ('/amont/', '/amont-en'),
     'petro': ('/petrochimie/', '/petrochimie-en'), 'aval': ('/aval/', '/aval-en'),
 }
-NEIGHBOURS = {'amont': ['petro'], 'petro': ['amont', 'inter'], 'inter': ['petro', 'aval'], 'aval': ['inter']}
+# 1er janvier 2027 (choix du DG) : trois segments ; Transport & Logistique devient la page Dépôts & logistique du segment 03.
+NEIGHBOURS = {'amont': ['petro'], 'petro': ['amont', 'aval'], 'aval': ['petro']}
 
 gaps = []
 
