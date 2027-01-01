@@ -56,8 +56,8 @@ for (const width of [390, 1440]) {
   test(`forms, anchors and interactive — Rig-Rig editorial and archives at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const [lang, routes] of Object.entries({
-      fr: ['/tchad', '/impact', '/faq', '/groupe', '/recit'],
-      en: ['/tchad-en', '/impact-en', '/faq-en', '/groupe-en', '/recit-en'],
+      fr: ['/tchad', '/impact', '/faq', '/groupe', '/nos-activites'],
+      en: ['/tchad-en', '/impact-en', '/faq-en', '/groupe-en', '/nos-activites-en'],
       ar: ['/ar-poles', '/ar-societe', '/ar-investisseurs', '/ar-aval']
     })) {
       for (const route of routes) {

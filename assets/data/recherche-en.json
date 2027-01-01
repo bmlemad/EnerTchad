@@ -91,7 +91,7 @@
   "k": "My order 0 items Programmes & related services How it will work"
  },
  {
-  "u": "/brochure-en",
+  "u": "/publications-en",
   "t": "EnerTchad S.A. — Hydrocarbons, from source rock to the pump",
   "d": "EnerTchad S.A. — Chad's integrated energy company. Chad exports its crude and imports its fuels: we reverse that logic, from well to pump.",
   "s": "Site",
@@ -126,7 +126,7 @@
   "k": "fuel supply procurement contract B2B diesel fleet vehicles engineering technical services industry institutions"
  },
  {
-  "u": "/recit-en",
+  "u": "/nos-activites-en#decouvrir",
   "t": "From source rock to the pump — The story",
   "d": "EnerTchad’s story in six chapters: discover, produce, transport, transform, distribute, develop Chad. Newly incorporated company: a project told in the future tense.",
   "s": "Site",
@@ -161,7 +161,7 @@
   "k": "Energy and development of Chad. Map of the territory Basins Infrastructure Local content Human capital"
  },
  {
-  "u": "/durabilite-en",
+  "u": "/transition-energetique-en#emissions",
   "t": "Sustainability — Emissions, safety, local content",
   "d": "Five sustainability pillars: what is targeted, how it will be measured, where it will be published. Newly incorporated company: no indicator to date.",
   "s": "Site",
@@ -308,7 +308,7 @@
   "k": "Three links, one molecule. Technical functions and partner brands, built into the core poles. The ambition, in figures. Building the first 100 % Chadian integrated energy group under construction. Decarbonising the chain, barrel by barrel. Follow EnerTchad, ste"
  },
  {
-  "u": "/innovation-en",
+  "u": "/technologies-en#preuves",
   "t": "Innovation & research",
   "d": "EnerTchad’s innovation and R&D: a digital-native operator, frugal engineering, AI-driven modular mini-refinery and field robotics.",
   "s": "Site",
@@ -595,21 +595,21 @@
   "k": "Publishing the format before there are figures The seven categories we will report By government entity, by project, by financial year When the first report will be published From source rock to the pump, built in Chad."
  },
  {
-  "u": "/petrochimie/chimie-eor-en",
+  "u": "/amont/eor-en#chimie-eor",
   "t": "Chemistry for the barrel · Petrochemicals",
   "d": "The chemistry that makes crude flow: EOR chemistry on local Chadian feedstocks (ASP — natron, gum arabic, neem), flow treatment and drilling fluids.",
   "s": "Refining",
   "k": "Beyond products, the chemistry that makes crude flow. Quality through partnership From source rock to the pump, built in Chad."
  },
  {
-  "u": "/petrochimie/complexe-en",
+  "u": "/petrochimie/produits-en#unites",
   "t": "Complex & units · Petrochemicals",
   "d": "Six units, three phases: the industrial trajectory that turns Sédigui gas and crude fractions into ammonia, fertiliser, methanol and derivatives, in Chad.",
   "s": "Refining",
   "k": "Six units, one molecule Three phases, from most mature to most capital-intensive What each unit presupposes From source rock to the pump, built in Chad."
  },
  {
-  "u": "/petrochimie/marches-en",
+  "u": "/petrochimie/produits-en#debouches",
   "t": "Markets & applications · Petrochemicals",
   "d": "Agriculture, construction, industry and the oil upstream: four outlets for Chadian petrochemicals, one principle — replace an import with local production.",
   "s": "Refining",
@@ -700,13 +700,6 @@
   "k": "What these projects aim to bring the country. Our flagship projects How we run a project: five rules From source rock to the pump, built in Chad."
  },
  {
-  "u": "/publications-en",
-  "t": "Publications & official documents",
-  "d": "Factsheets, media kit, brochure, charter and educational resources: all of EnerTchad's official documents, dated and freely downloadable.",
-  "s": "Site",
-  "k": "Investors Operations & partners Brand & press Company Education From source rock to the pump, built in Chad."
- },
- {
   "u": "/recherche-en",
   "t": "Search",
   "d": "Search the EnerTchad S.A. site — find a page, a pole, a notebook or a term across more than one hundred pages.",
@@ -735,7 +728,7 @@
   "k": "An oil company born  differently. Mobile station Digital-native operator Asset-light model EOR & Water-to-Value Autonomous site power"
  },
  {
-  "u": "/technologies/outils-en",
+  "u": "/technologies-en#apps",
   "t": "Digital tools & data",
   "d": "Data in the service of operations: service configurator, additional-barrel calculator, AI and digital twins — the tools that drive the chain.",
   "s": "Technology",
@@ -896,7 +889,7 @@
   "k": "strategy doctrine energy sovereignty national market export self-sufficiency"
  },
  {
-  "u": "/gaz-en",
+  "u": "/petrochimie/produits-en#constat",
   "t": "Gas, from one end of the chain to the other",
   "d": "The gas associated with Chadian oil, flared today: capture at the well, fertiliser and LPG, cooking cylinders, power for isolated sites. Targets of a newly incorporated company.",
   "s": "Site",
@@ -917,14 +910,14 @@
   "k": "in brief profile fact sheet summary company capital leadership key figures"
  },
  {
-  "u": "/leadership-en",
+  "u": "/societe-en#direction",
   "t": "Leadership · management and board",
   "d": "Who carries EnerTchad: the two mandates filled, the four bodies of the OHADA SA, the six head functions and the targeted committees, with their real status.",
   "s": "Site",
   "k": "management executives board of directors chairman CEO bodies mandates committees team"
  },
  {
-  "u": "/rapports-en",
+  "u": "/publications-en#a-paraitre",
   "t": "Reports · published and forthcoming",
   "d": "EnerTchad’s reports: what is published today and what will be issued — sustainability, payments to governments, accounts — with the due date of each.",
   "s": "Site",
@@ -938,7 +931,7 @@
   "k": "sources method figures sector target estimate verification data CSV register"
  },
  {
-  "u": "/conformite-en",
+  "u": "/ethique-en#socle",
   "t": "Compliance",
   "d": "EnerTchad’s compliance piece by piece: code of conduct, anti-corruption, whistleblowing, payments to governments, targeted standards and their status.",
   "s": "Site",

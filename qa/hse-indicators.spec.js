@@ -3,8 +3,8 @@ const data = require('../assets/data/hse-indicators.json');
 
 const base = process.env.SITE_URL || 'https://enertchad.com';
 const routes = {
-  fr: ['/', '/durabilite'],
-  en: ['/index-en', '/durabilite-en'],
+  fr: ['/', '/transition-energetique/'],
+  en: ['/index-en', '/transition-energetique-en'],
   ar: ['/ar', '/ar-societe']
 };
 const anchor = '#indicateurs-hse-eau';

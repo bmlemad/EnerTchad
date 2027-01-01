@@ -28,8 +28,6 @@ const matrix = [
   ['/gouvernance-en', 'en', '/gouvernance-en'],
   ['/ethique', 'fr', '/ethique'],
   ['/ethique-en', 'en', '/ethique-en'],
-  ['/brochure', 'fr', '/brochure'],
-  ['/brochure-en', 'en', '/brochure-en'],
   ['/carrieres', 'fr', '/carrieres'],
   ['/carrieres-en', 'en', '/carrieres-en'],
 ];

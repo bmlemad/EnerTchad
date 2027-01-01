@@ -45,7 +45,7 @@ test('all shared headers keep unique controls, one current section and contact d
  }assert(checked>220);
 });
 test('business, group and resource pages mark their owning section',()=>{
- for(const [file,href] of [['amont/index.html','/nos-activites'],['enerconseils/index.html','/nos-activites'],['societe.html','/groupe'],['leadership.html','/groupe'],['publications.html','/carnets'],['journal-prix-litre.html','/carnets']]){
+ for(const [file,href] of [['amont/index.html','/nos-activites'],['enerconseils/index.html','/nos-activites'],['societe.html','/groupe'],['publications.html','/carnets'],['journal-prix-litre.html','/carnets']]){
   const marked=nodes(withMainNav(read(file))).filter(n=>n.name==='a'&&/\bnx-direct\b/.test(n.attribs?.class||'')&&n.attribs['aria-current']);
   assert.deepEqual(marked.map(n=>n.attribs.href),[href],file);
  }

@@ -18,7 +18,7 @@ test('mobile fixes — band image fills its band', () => {
   assert.equal(withMobileFixes(out), out, 'idempotent');
 });
 
-for (const file of ['gouvernance.html', 'gouvernance-en.html', 'leadership.html', 'engagements.html', 'aval/reseau.html']) test(`mobile fixes — ${file} keeps its text and gains only style attributes`, () => {
+for (const file of ['gouvernance.html', 'gouvernance-en.html', 'societe.html', 'engagements.html', 'aval/reseau.html']) test(`mobile fixes — ${file} keeps its text and gains only style attributes`, () => {
   const html = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
   const out = withMobileFixes(html);
   const strip = s => s.split(` style="${TAGLINE_STYLE}"`).join('').split(`<small style="${TAGLINE_SMALL_STYLE}">`).join('<small>').replace(/ style="height:100%!important"/g, '').replace('<button style="display:var(--et-totop,grid)!important"', '<button');

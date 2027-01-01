@@ -29,7 +29,7 @@ PAIRS = [
     ('achats.html', 'achats-en.html'),
     ('enerconseils/index.html', 'stim/ingenierie-en.html'),
     ('stim/services.html', 'stim/services-en.html'),
-    ('brochure.html', 'brochure-en.html'),
+    # 1er janv. 2027 : la page Brochure est retirée (le PDF reste dans Publications).
     ('projets.html', 'projets-en.html'),
     ('journal-mobile-stations.html', 'journal-mobile-stations-en.html'),
     ('journal-stockage-strategique.html', 'journal-stockage-strategique-en.html'),

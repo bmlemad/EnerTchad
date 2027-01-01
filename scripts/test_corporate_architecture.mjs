@@ -9,7 +9,7 @@ test('six corporate sections have independent entry points and complete project 
   for(const en of [false,true]){
     const sections=corporateSections(en),s=en?'-en':'';
     assert.equal(sections.length,6);assert.equal(new Set(sections.map(x=>x.href)).size,6);
-    assert.equal(sections[2].href,'/projets'+s);assert.equal(sections[3].href,'/durabilite'+s); // 1er déc. 2026 : la rubrique Engagements devient Durabilité (portail)assert.equal(sections[5].href,'/investisseurs'+s);
+    assert.equal(sections[2].href,'/projets'+s);assert.equal(sections[3].href,en?'/transition-energetique-en':'/transition-energetique/'); // 1er janv. 2027 : Durabilité fusionnée dans Transition énergétique // 1er déc. 2026 : la rubrique Engagements devient Durabilité (portail)assert.equal(sections[5].href,'/investisseurs'+s);
     assert.deepEqual(sections[1].groups.map(x=>x.links.length),[4,3,5]); // 31 déc. 2026 : trois segments + STIM SA (Transport & Logistique n'est plus un segment), trois fonctions techniques, cinq solutions
     assert.equal(sections[2].groups[0].links.length,7);
     for(const section of sections){const links=section.groups.flatMap(g=>g.links.map(x=>x[0]));assert.equal(new Set(links).size,links.length,section.id);}
@@ -27,7 +27,7 @@ test('rendered navigation has five global header links, a common footer and no d
   }
 });
 test('hub wayfinding preserves source content and connects related sections without adding claims',()=>{
-  for(const [file,href]of [['projets.html','/investisseurs'],['projets-en.html','/investisseurs-en'],['durabilite.html','/communautes'],['savoirs-en.html','/communiques-en']]){
+  for(const [file,href]of [['projets.html','/investisseurs'],['projets-en.html','/investisseurs-en'],['transition-energetique/index.html','/communautes'],['savoirs-en.html','/communiques-en']]){
     const source=readFileSync(file,'utf8'),out=withArchitectureWayfinding(source);assert(out.includes('id="et-architecture-context"'));assert(out.includes('href="'+href+'"'));assert.equal(withArchitectureWayfinding(out),out);
     assert.equal(out.replace(/<nav id="et-architecture-context"[\s\S]*?<\/nav>/,''),source);
   }

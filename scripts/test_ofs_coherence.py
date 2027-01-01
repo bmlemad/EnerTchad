@@ -67,8 +67,6 @@ CARRIER = {
     'stim/parc-en.html': r'fleet would be that of STIM SA',
     'services-tiers.html': r'portés par STIM SA, société de services pétroliers du groupe',
     'services-tiers-en.html': r'carried by STIM SA, the Group’s oilfield services company',
-    'brochure.html': r'portés par STIM SA, société de services pétroliers du groupe',
-    'brochure-en.html': r'carried by STIM SA, the Group’s oilfield services company',
     'atlas/cadre-sectoriel.html': r'avec notre filiale STIM SA',
     'atlas/cadre-sectoriel-en.html': r'with our subsidiary STIM SA',
     'investisseurs.html': r'facturés par la filiale STIM SA',

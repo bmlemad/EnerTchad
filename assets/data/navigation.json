@@ -52,7 +52,7 @@
       [
        "Leadership",
        "Direction et conseil",
-       "/leadership"
+       "/societe#direction"
       ],
       [
        "Carrières",
@@ -136,7 +136,7 @@
       [
        "Rapports",
        "Publiés et à paraître",
-       "/rapports"
+       "/publications#a-paraitre"
       ],
       [
        "Connaissances sectorielles",
@@ -211,7 +211,7 @@
       [
        "Leadership",
        "Management and board",
-       "/leadership-en"
+       "/societe-en#direction"
       ],
       [
        "Careers",
@@ -295,7 +295,7 @@
       [
        "Reports",
        "Published and forthcoming",
-       "/rapports-en"
+       "/publications-en#a-paraitre"
       ],
       [
        "Sector knowledge",
@@ -362,8 +362,6 @@
     "/communiques": "/publications",
     "/presse": "/publications",
     "/carnets": "/publications",
-    "/conformite": "/ethique",
-    "/rapports": "/sources",
     "/glossaire-petrolier": "/sources",
     "/amont/calculateur-baril-additionnel": "/sources",
     "/configurateur-service-integre": "/sources",
@@ -413,8 +411,6 @@
     "/communiques-en": "/publications-en",
     "/presse-en": "/publications-en",
     "/carnets-en": "/publications-en",
-    "/conformite-en": "/ethique-en",
-    "/rapports-en": "/sources-en",
     "/glossaire-petrolier-en": "/sources-en",
     "/plan-du-site-en": "/sources-en",
     "/recherche-en": "/faq-en",
@@ -464,12 +460,12 @@
       [
        "Leadership",
        "Direction et conseil",
-       "/leadership"
+       "/societe#direction"
       ],
       [
        "Innovation & R&D",
        "Ingénierie frugale, IA",
-       "/innovation"
+       "/technologies/#preuves"
       ],
       [
        "Éthique & conformité",
@@ -664,7 +660,7 @@
    "overview": [
     "Vue d’ensemble",
     "Les cinq piliers",
-    "/durabilite"
+    "/transition-energetique/"
    ],
    "groups": [
     {
@@ -791,7 +787,7 @@
       [
        "Rapports",
        "Publiés et à paraître",
-       "/rapports"
+       "/publications#a-paraitre"
       ],
       [
        "Sources et méthode",
@@ -801,7 +797,7 @@
       [
        "Conformité",
        "Éthique, alerte, transparence",
-       "/conformite"
+       "/ethique#socle"
       ]
      ]
     }
@@ -914,12 +910,12 @@
       [
        "Leadership",
        "Management and board",
-       "/leadership-en"
+       "/societe-en#direction"
       ],
       [
        "Innovation & R&D",
        "Frugal engineering, AI",
-       "/innovation-en"
+       "/technologies-en#preuves"
       ],
       [
        "Ethics & compliance",
@@ -1114,7 +1110,7 @@
    "overview": [
     "Overview",
     "The five pillars",
-    "/durabilite-en"
+    "/transition-energetique-en"
    ],
    "groups": [
     {
@@ -1241,7 +1237,7 @@
       [
        "Reports",
        "Published and forthcoming",
-       "/rapports-en"
+       "/publications-en#a-paraitre"
       ],
       [
        "Sources and method",
@@ -1251,7 +1247,7 @@
       [
        "Compliance",
        "Ethics, whistleblowing, transparency",
-       "/conformite-en"
+       "/ethique-en#socle"
       ]
      ]
     }
