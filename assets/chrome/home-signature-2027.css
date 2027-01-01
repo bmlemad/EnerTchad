@@ -212,3 +212,29 @@ html:is(.et-plight,.et-jlight) #main-content[data-et-signature="2027"] :is(#sign
 #main-content[data-et-signature="2027"]:not([dir="rtl"]) #tchad .et-map--energy .et-map-viewport {
   content-visibility:auto;
 }
+
+
+/* FR/EN Signature, small screens: keep the initial hero, news and core
+   editorial blocks in normal layout. The deep, independent sections need not
+   build their layout before they approach the viewport. Mobile FR/EN section
+   heights were measured at 412 px; reserve approximately their actual space,
+   then remember the real size. Content remains in the DOM and can be found,
+   focused, navigated to by anchor, and rendered normally when relevant.
+   No containment for print, desktop, Arabic, or the hero. */
+@media screen and (max-width:540px) {
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > :is(#chaine,#tchad,#signature-hub,#signature-projects,#impact,#gouvernance-accueil,#investisseurs-accueil,#contact-accueil) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto var(--sig-section-reserve,70rem);
+  }
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #chaine {--sig-section-reserve:72rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #tchad {--sig-section-reserve:112rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #signature-hub {--sig-section-reserve:33rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #signature-projects {--sig-section-reserve:34rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #impact {--sig-section-reserve:105rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #gouvernance-accueil {--sig-section-reserve:117rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #investisseurs-accueil {--sig-section-reserve:53rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > #contact-accueil {--sig-section-reserve:115rem}
+  #main-content[data-et-signature="2027"]:not([dir="rtl"]) > :is(#chaine,#tchad,#signature-hub,#signature-projects,#impact,#gouvernance-accueil,#investisseurs-accueil,#contact-accueil):is(:target,:focus-within) {
+    content-visibility:visible;
+  }
+}

@@ -72,6 +72,7 @@ class SignatureTest(unittest.TestCase):
                 # LCP must be discoverable and eager on mobile as well as desktop.
                 self.assertEqual(home.images[0]["loading"], "eager")
                 self.assertEqual(home.images[0]["fetchpriority"], "high")
+                self.assertEqual(home.images[0]["decoding"], "async" if lang == "ar" else "sync")
                 self.assertEqual(len(home.preloads), 1)
                 self.assertEqual(len(home.avif_sources), 1)
                 preload, source = home.preloads[0], home.avif_sources[0]
