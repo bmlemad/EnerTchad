@@ -752,11 +752,11 @@ RewriteRule ^pole\-petrochimie$ https://%{HTTP_HOST}/petrochimie/ [R=308,END,NE]
 # /pole-petrochimie.html /petrochimie/ 308!
 RewriteRule ^pole\-petrochimie\.html$ https://%{HTTP_HOST}/petrochimie/ [R=308,END,NE]
 
-# /pole-petrochimie-chimie-eor /petrochimie/chimie-eor 308!
-RewriteRule ^pole\-petrochimie\-chimie\-eor$ https://%{HTTP_HOST}/petrochimie/chimie-eor [R=308,END,NE]
+# /pole-petrochimie-chimie-eor /amont/eor 308!
+RewriteRule ^pole\-petrochimie\-chimie\-eor$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 
-# /pole-petrochimie-chimie-eor.html /petrochimie/chimie-eor 308!
-RewriteRule ^pole\-petrochimie\-chimie\-eor\.html$ https://%{HTTP_HOST}/petrochimie/chimie-eor [R=308,END,NE]
+# /pole-petrochimie-chimie-eor.html /amont/eor 308!
+RewriteRule ^pole\-petrochimie\-chimie\-eor\.html$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 
 # /pole-petrochimie-produits /petrochimie/produits 308!
 RewriteRule ^pole\-petrochimie\-produits$ https://%{HTTP_HOST}/petrochimie/produits [R=308,END,NE]
@@ -806,11 +806,11 @@ RewriteRule ^pole\-enertech\-innovations$ https://%{HTTP_HOST}/technologies/#inn
 # /pole-enertech-innovations.html /technologies/#innovations 308!
 RewriteRule ^pole\-enertech\-innovations\.html$ https://%{HTTP_HOST}/technologies/#innovations [R=308,END,NE]
 
-# /pole-enertech-outils /technologies/outils 308!
-RewriteRule ^pole\-enertech\-outils$ https://%{HTTP_HOST}/technologies/outils [R=308,END,NE]
+# /pole-enertech-outils /technologies/ 308!
+RewriteRule ^pole\-enertech\-outils$ https://%{HTTP_HOST}/technologies/ [R=308,END,NE]
 
-# /pole-enertech-outils.html /technologies/outils 308!
-RewriteRule ^pole\-enertech\-outils\.html$ https://%{HTTP_HOST}/technologies/outils [R=308,END,NE]
+# /pole-enertech-outils.html /technologies/ 308!
+RewriteRule ^pole\-enertech\-outils\.html$ https://%{HTTP_HOST}/technologies/ [R=308,END,NE]
 
 # /pole-enertech-rd /technologies/#rd 308!
 RewriteRule ^pole\-enertech\-rd$ https://%{HTTP_HOST}/technologies/#rd [R=308,END,NE]
@@ -908,11 +908,11 @@ RewriteRule ^enerchimie/petrochimie$ https://%{HTTP_HOST}/petrochimie/produits [
 # /enerchimie/petrochimie.html /petrochimie/produits 308!
 RewriteRule ^enerchimie/petrochimie\.html$ https://%{HTTP_HOST}/petrochimie/produits [R=308,END,NE]
 
-# /enerchimie/chimie-eor /petrochimie/chimie-eor 308!
-RewriteRule ^enerchimie/chimie\-eor$ https://%{HTTP_HOST}/petrochimie/chimie-eor [R=308,END,NE]
+# /enerchimie/chimie-eor /amont/eor 308!
+RewriteRule ^enerchimie/chimie\-eor$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 
-# /enerchimie/chimie-eor.html /petrochimie/chimie-eor 308!
-RewriteRule ^enerchimie/chimie\-eor\.html$ https://%{HTTP_HOST}/petrochimie/chimie-eor [R=308,END,NE]
+# /enerchimie/chimie-eor.html /amont/eor 308!
+RewriteRule ^enerchimie/chimie\-eor\.html$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 
 # /pole-enerchimie /petrochimie/ 308!
 RewriteRule ^pole\-enerchimie$ https://%{HTTP_HOST}/petrochimie/ [R=308,END,NE]
@@ -926,11 +926,11 @@ RewriteRule ^pole\-enerchimie\-petrochimie$ https://%{HTTP_HOST}/petrochimie/pro
 # /pole-enerchimie-petrochimie.html /petrochimie/produits 308!
 RewriteRule ^pole\-enerchimie\-petrochimie\.html$ https://%{HTTP_HOST}/petrochimie/produits [R=308,END,NE]
 
-# /pole-enerchimie-chimie-eor /petrochimie/chimie-eor 308!
-RewriteRule ^pole\-enerchimie\-chimie\-eor$ https://%{HTTP_HOST}/petrochimie/chimie-eor [R=308,END,NE]
+# /pole-enerchimie-chimie-eor /amont/eor 308!
+RewriteRule ^pole\-enerchimie\-chimie\-eor$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 
-# /pole-enerchimie-chimie-eor.html /petrochimie/chimie-eor 308!
-RewriteRule ^pole\-enerchimie\-chimie\-eor\.html$ https://%{HTTP_HOST}/petrochimie/chimie-eor [R=308,END,NE]
+# /pole-enerchimie-chimie-eor.html /amont/eor 308!
+RewriteRule ^pole\-enerchimie\-chimie\-eor\.html$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
 
 # /og-enerchimie.png /og-petrochimie.jpg 308!
 RewriteRule ^og\-enerchimie\.png$ https://%{HTTP_HOST}/og-petrochimie.jpg [R=308,END,NE]
@@ -1540,6 +1540,84 @@ RewriteRule ^intermediaire/collecte\-en$ https://%{HTTP_HOST}/amont/collecte-en 
 
 # /intermediaire/collecte-en.html /amont/collecte-en 308!
 RewriteRule ^intermediaire/collecte\-en\.html$ https://%{HTTP_HOST}/amont/collecte-en [R=308,END,NE]
+
+# /recit /nos-activites 308!
+RewriteRule ^recit$ https://%{HTTP_HOST}/nos-activites [R=308,END,NE]
+
+# /recit-en /nos-activites-en 308!
+RewriteRule ^recit\-en$ https://%{HTTP_HOST}/nos-activites-en [R=308,END,NE]
+
+# /leadership /societe 308!
+RewriteRule ^leadership$ https://%{HTTP_HOST}/societe [R=308,END,NE]
+
+# /leadership-en /societe-en 308!
+RewriteRule ^leadership\-en$ https://%{HTTP_HOST}/societe-en [R=308,END,NE]
+
+# /brochure /publications 308!
+RewriteRule ^brochure$ https://%{HTTP_HOST}/publications [R=308,END,NE]
+
+# /brochure-en /publications-en 308!
+RewriteRule ^brochure\-en$ https://%{HTTP_HOST}/publications-en [R=308,END,NE]
+
+# /conformite /ethique 308!
+RewriteRule ^conformite$ https://%{HTTP_HOST}/ethique [R=308,END,NE]
+
+# /conformite-en /ethique-en 308!
+RewriteRule ^conformite\-en$ https://%{HTTP_HOST}/ethique-en [R=308,END,NE]
+
+# /rapports /publications 308!
+RewriteRule ^rapports$ https://%{HTTP_HOST}/publications [R=308,END,NE]
+
+# /rapports-en /publications-en 308!
+RewriteRule ^rapports\-en$ https://%{HTTP_HOST}/publications-en [R=308,END,NE]
+
+# /durabilite /transition-energetique/ 308!
+RewriteRule ^durabilite$ https://%{HTTP_HOST}/transition-energetique/ [R=308,END,NE]
+
+# /durabilite-en /transition-energetique-en 308!
+RewriteRule ^durabilite\-en$ https://%{HTTP_HOST}/transition-energetique-en [R=308,END,NE]
+
+# /innovation /technologies/ 308!
+RewriteRule ^innovation$ https://%{HTTP_HOST}/technologies/ [R=308,END,NE]
+
+# /innovation-en /technologies-en 308!
+RewriteRule ^innovation\-en$ https://%{HTTP_HOST}/technologies-en [R=308,END,NE]
+
+# /technologies/outils /technologies/ 308!
+RewriteRule ^technologies/outils$ https://%{HTTP_HOST}/technologies/ [R=308,END,NE]
+
+# /technologies/outils-en /technologies-en 308!
+RewriteRule ^technologies/outils\-en$ https://%{HTTP_HOST}/technologies-en [R=308,END,NE]
+
+# /petrochimie/marches /petrochimie/produits 308!
+RewriteRule ^petrochimie/marches$ https://%{HTTP_HOST}/petrochimie/produits [R=308,END,NE]
+
+# /petrochimie/marches-en /petrochimie/produits-en 308!
+RewriteRule ^petrochimie/marches\-en$ https://%{HTTP_HOST}/petrochimie/produits-en [R=308,END,NE]
+
+# /petrochimie/complexe /petrochimie/produits 308!
+RewriteRule ^petrochimie/complexe$ https://%{HTTP_HOST}/petrochimie/produits [R=308,END,NE]
+
+# /petrochimie/complexe-en /petrochimie/produits-en 308!
+RewriteRule ^petrochimie/complexe\-en$ https://%{HTTP_HOST}/petrochimie/produits-en [R=308,END,NE]
+
+# /gaz /petrochimie/produits 308!
+RewriteRule ^gaz$ https://%{HTTP_HOST}/petrochimie/produits [R=308,END,NE]
+
+# /gaz-en /petrochimie/produits-en 308!
+RewriteRule ^gaz\-en$ https://%{HTTP_HOST}/petrochimie/produits-en [R=308,END,NE]
+
+# /petrochimie/chimie-eor /amont/eor 308!
+RewriteRule ^petrochimie/chimie\-eor$ https://%{HTTP_HOST}/amont/eor [R=308,END,NE]
+
+# /petrochimie/chimie-eor-en /amont/eor-en 308!
+RewriteRule ^petrochimie/chimie\-eor\-en$ https://%{HTTP_HOST}/amont/eor-en [R=308,END,NE]
+
+# /marche /aval/distribution 308!
+RewriteRule ^marche$ https://%{HTTP_HOST}/aval/distribution [R=308,END,NE]
+
+# /marche-en /aval/distribution-en 308!
+RewriteRule ^marche\-en$ https://%{HTTP_HOST}/aval/distribution-en [R=308,END,NE]
 
 # /boutique /aval/boutique.html 200
 RewriteCond %{REQUEST_FILENAME} !-f
