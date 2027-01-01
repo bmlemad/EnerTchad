@@ -23,7 +23,7 @@ class HomepageReview(unittest.TestCase):
   self.assertEqual(len(re.findall(r'<h1\b',main)),1)
   ids=re.findall(r'\bid="([^"]+)"',s)
   self.assertEqual(len(ids),len(set(ids)))
-  self.assertEqual(main.count('class="et-seg-img"'),5)  # 24 novembre 2026 : cinq métiers du groupe
+  self.assertEqual(main.count('class="et-seg-img"'),4)  # 24 novembre 2026 : cinq métiers du groupe ; 1er janvier 2027 : trois segments + STIM SA
   self.assertIn('<header class="et-hero"',main)  # crochet de la dernière publication (scripts/next/critical.mjs)
   suffix='-en' if en else ''
   client='/boutique/en/clients' if en else '/boutique/clients'
@@ -43,7 +43,7 @@ class HomepageReview(unittest.TestCase):
   # 17 décembre 2026 (décision du DG) : « actif pétrolier » — STIM SA, filiale, a une activité de services
   self.assertIn('Newly incorporated company · no oil asset in operation' if en else 'Société nouvellement constituée · aucun actif pétrolier en exploitation',main)
   self.assertIn('Target published · not measured' if en else 'Cible publiée · non mesurée',main)
-  self.assertGreaterEqual(main.count('im-status-vise'),9)
+  self.assertGreaterEqual(main.count('im-status-vise'),8)  # 1er janv. 2027 : une carte de segment en moins
   self.assertIn('prix officiel' if not en else 'official price',main)  # 14 déc. 2026 : prix homologué partout ; 23 déc. 2026 : vocabulaire public « prix officiel » (DG, 20 déc.)
   # refonte du 23 novembre 2026 (maquette validée par le DG) : sept sections — les six blocs plus « Actualités » —, dans l'ordre
   self.assertEqual(re.findall(r'<section id="([^"]+)"',main),[x[4:-1] for x in NEW_ORDER])
@@ -101,7 +101,7 @@ class HomepageReview(unittest.TestCase):
   # refonte du 23 novembre 2026 : la chaîne de valeur se lit dans les quatre grandes cartes des métiers, numérotées
   # 13 décembre 2026 (décision du DG) : Ingénierie & Services sort de la numérotation de la chaîne, « au service des quatre »
   chain=re.search(r'<section id="chaine".*?</section>',main,re.S)[0]
-  self.assertEqual(re.findall(r'<p class="hm-seg-k">([^<]+)</p>',chain),['01 · Produce','02 · Transport','03 · Refine, transform','04 · Distribute, sell','Serving all four'] if en else ['01 · Produire','02 · Transporter','03 · Raffiner, transformer','04 · Distribuer, vendre','Au service des quatre'])
+  self.assertEqual(re.findall(r'<p class="hm-seg-k">([^<]+)</p>',chain),['01 · Produce','02 · Refine','03 · Supply, distribute','Serving all three'] if en else ['01 · Produire','02 · Raffiner','03 · Approvisionner, distribuer','Au service des trois'])
   # refonte « verre institutionnel » du 24 novembre 2026 : communiqués et carrières quittent le corps de l'accueil
   # (communiqués → Centre de connaissances, carrières → barre utilitaire et pied de page)
   self.assertNotIn('id="actualites-accueil"',main)
