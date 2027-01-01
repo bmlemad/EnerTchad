@@ -448,12 +448,12 @@
     },
     {
       "source": "/pole-petrochimie-chimie-eor",
-      "destination": "/petrochimie/chimie-eor",
+      "destination": "/amont/eor",
       "permanent": true
     },
     {
       "source": "/pole-petrochimie-chimie-eor.html",
-      "destination": "/petrochimie/chimie-eor",
+      "destination": "/amont/eor",
       "permanent": true
     },
     {
@@ -538,12 +538,12 @@
     },
     {
       "source": "/pole-enertech-outils",
-      "destination": "/technologies/outils",
+      "destination": "/technologies/",
       "permanent": true
     },
     {
       "source": "/pole-enertech-outils.html",
-      "destination": "/technologies/outils",
+      "destination": "/technologies/",
       "permanent": true
     },
     {
@@ -708,12 +708,12 @@
     },
     {
       "source": "/enerchimie/chimie-eor",
-      "destination": "/petrochimie/chimie-eor",
+      "destination": "/amont/eor",
       "permanent": true
     },
     {
       "source": "/enerchimie/chimie-eor.html",
-      "destination": "/petrochimie/chimie-eor",
+      "destination": "/amont/eor",
       "permanent": true
     },
     {
@@ -738,12 +738,12 @@
     },
     {
       "source": "/pole-enerchimie-chimie-eor",
-      "destination": "/petrochimie/chimie-eor",
+      "destination": "/amont/eor",
       "permanent": true
     },
     {
       "source": "/pole-enerchimie-chimie-eor.html",
-      "destination": "/petrochimie/chimie-eor",
+      "destination": "/amont/eor",
       "permanent": true
     },
     {
@@ -1759,6 +1759,136 @@
     {
       "source": "/intermediaire/collecte-en.html",
       "destination": "/amont/collecte-en",
+      "permanent": true
+    },
+    {
+      "source": "/recit",
+      "destination": "/nos-activites",
+      "permanent": true
+    },
+    {
+      "source": "/recit-en",
+      "destination": "/nos-activites-en",
+      "permanent": true
+    },
+    {
+      "source": "/leadership",
+      "destination": "/societe",
+      "permanent": true
+    },
+    {
+      "source": "/leadership-en",
+      "destination": "/societe-en",
+      "permanent": true
+    },
+    {
+      "source": "/brochure",
+      "destination": "/publications",
+      "permanent": true
+    },
+    {
+      "source": "/brochure-en",
+      "destination": "/publications-en",
+      "permanent": true
+    },
+    {
+      "source": "/conformite",
+      "destination": "/ethique",
+      "permanent": true
+    },
+    {
+      "source": "/conformite-en",
+      "destination": "/ethique-en",
+      "permanent": true
+    },
+    {
+      "source": "/rapports",
+      "destination": "/publications",
+      "permanent": true
+    },
+    {
+      "source": "/rapports-en",
+      "destination": "/publications-en",
+      "permanent": true
+    },
+    {
+      "source": "/durabilite",
+      "destination": "/transition-energetique/",
+      "permanent": true
+    },
+    {
+      "source": "/durabilite-en",
+      "destination": "/transition-energetique-en",
+      "permanent": true
+    },
+    {
+      "source": "/innovation",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/innovation-en",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/outils",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/outils-en",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/marches",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/marches-en",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/complexe",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/complexe-en",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/gaz",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/gaz-en",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/chimie-eor",
+      "destination": "/amont/eor",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/chimie-eor-en",
+      "destination": "/amont/eor-en",
+      "permanent": true
+    },
+    {
+      "source": "/marche",
+      "destination": "/aval/distribution",
+      "permanent": true
+    },
+    {
+      "source": "/marche-en",
+      "destination": "/aval/distribution-en",
       "permanent": true
     }
   ],

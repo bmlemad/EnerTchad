@@ -229,7 +229,7 @@ test('hubs — parcours métiers et institutionnels', async ({ browser }) => {
     ['/achats', 'fr'], ['/carrieres', 'fr'], ['/projets', 'fr'], ['/publications', 'fr'],
     ['/amont/activites-en', 'en'], ['/aval/integrite-en', 'en'],
     ['/aval/distribution-en', 'en'], ['/petrochimie/produits-en', 'en'],
-    ['/technologies/outils-en', 'en'], ['/enerconseils/atlas-en', 'en']
+    ['/technologies-en', 'en'], ['/enerconseils/atlas-en', 'en']
   ];
 
   for (const [path, lang] of hubs) {

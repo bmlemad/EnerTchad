@@ -58,7 +58,7 @@ class HomepageReview(unittest.TestCase):
   # investisseurs des Publications, plus à une rubrique du Centre, et le bloc Leadership mène à la page Leadership.
   self.assertNotIn('savoirs-investisseurs',main)
   self.assertIn(f'href="/publications{suffix}#pub-inv"',main)
-  self.assertIn(f'href="/leadership{suffix}"',main)
+  self.assertIn(f'href="/societe{suffix}#direction"',main)  # 1er janv. 2027 : Leadership fusionné dans La Société
   centre=(ROOT/f'savoirs{suffix}.html').read_text()
   self.assertNotIn('id="savoirs-investisseurs"',centre)
   for identity in ('gouvernance','documents','hse','conformite','atlas','faq','outils'):  # 20 nov. 2026 : sept rubriques dans l'ordre de l'en-tête du Centre

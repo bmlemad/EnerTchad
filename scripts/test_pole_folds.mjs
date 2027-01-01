@@ -38,7 +38,7 @@ for (const [file, count] of Object.entries(pages)) test(`pole detail folds — $
 });
 
 test('pole detail folds — other pages are untouched', () => {
-  for (const file of ['index.html', 'contact.html', 'technologies/outils.html', 'amont/eor.html']) {
+  for (const file of ['index.html', 'contact.html', 'amont/eor.html']) {
     const html = readFileSync(file, 'utf8');
     assert.equal(withPoleFolds(html), html);
   }

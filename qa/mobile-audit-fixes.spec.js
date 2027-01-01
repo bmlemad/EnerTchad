@@ -23,7 +23,7 @@ for (const path of ['/gouvernance', '/aval/', '/savoirs', '/aval-en']) {
   });
 }
 
-for (const path of ['/gouvernance', '/gouvernance-en', '/leadership', '/engagements']) {
+for (const path of ['/gouvernance', '/gouvernance-en', '/engagements']) { // 1er janv. 2027 : Leadership fusionné dans La Société
   test(`mobile navigation — immersive band image fills its band ${path}`, async ({ browser }) => {
     const page = await at(browser, path);
     const bands = page.locator('.vi-band');

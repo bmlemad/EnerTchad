@@ -14,7 +14,6 @@ const paths = [
   '/projets', '/projets-en',
   '/gouvernance', '/gouvernance-en',
   '/ethique', '/ethique-en',
-  '/brochure', '/brochure-en',
   '/carrieres', '/carrieres-en',
   '/communiques', '/communiques-en',
   '/en-bref', '/en-bref-en',

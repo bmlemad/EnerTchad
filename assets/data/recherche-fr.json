@@ -119,7 +119,7 @@
   "k": "Ma commande 0 article Programmes & services associés Comment ça marchera"
  },
  {
-  "u": "/brochure",
+  "u": "/publications",
   "t": "EnerTchad S.A. — Les hydrocarbures, de la roche-mère à la pompe",
   "d": "EnerTchad S.A. — énergéticien intégré tchadien. Le Tchad exporte son brut et importe ses carburants : nous inversons la logique, du puits à la pompe.",
   "s": "Site",
@@ -154,7 +154,7 @@
   "k": "approvisionnement carburants contrat B2B diesel flotte véhicules ingénierie services techniques industriels institutions"
  },
  {
-  "u": "/recit",
+  "u": "/nos-activites#decouvrir",
   "t": "De la roche-mère à la pompe — Le récit",
   "d": "Le récit d’EnerTchad en six chapitres : découvrir, produire, transporter, transformer, distribuer, développer le Tchad. Société nouvellement constituée : un projet raconté au futur.",
   "s": "Site",
@@ -189,7 +189,7 @@
   "k": "Énergie et développement du Tchad. Carte du territoire Bassins Infrastructures Contenu local Capital humain"
  },
  {
-  "u": "/durabilite",
+  "u": "/transition-energetique/#emissions",
   "t": "Durabilité — Émissions, sécurité, biodiversité, contenu local, gouvernance",
   "d": "Cinq piliers de durabilité : ce qui est visé, comment ce sera mesuré, où ce sera publié. Société nouvellement constituée : aucun indicateur à ce jour.",
   "s": "Site",
@@ -350,7 +350,7 @@
   "k": "Trois segments, une même molécule. Quatre capacités, intégrées aux pôles de cœur. L’ambition, en chiffres. Bâtir le premier intégré pétrolier 100 % tchadien. Décarboner la chaîne, baril après baril. Suivre EnerTchad, éta"
  },
  {
-  "u": "/innovation",
+  "u": "/technologies/#preuves",
   "t": "Innovation & R&D",
   "d": "Innovation et R&D d’EnerTchad : opérateur né numérique, ingénierie frugale, mini-raffinerie 2.0, robotique, EOR à intrants locaux, IA et jumeaux numériques.",
   "s": "Site",
@@ -644,14 +644,14 @@
   "k": "Publier le format avant d’avoir des chiffres Les sept catégories que nous déclarerons Par entité publique, par projet, par exercice Quand le premier rapport paraîtra De la roche-mère à la pompe, bâti au Tchad."
  },
  {
-  "u": "/petrochimie/chimie-eor",
+  "u": "/amont/eor#chimie-eor",
   "t": "Chimie au service du brut (EOR) · Pétrochimie",
   "d": "La chimie pétrolière qui fait couler le brut : chimie EOR à intrants locaux (ASP — natron, neem), traitement et protection du flux de production.",
   "s": "Raffinage",
   "k": "Au-delà des produits, la chimie qui fait couler le brut. Une qualité par partenariat De la roche-mère à la pompe, bâti au Tchad."
  },
  {
-  "u": "/petrochimie/complexe",
+  "u": "/petrochimie/produits#unites",
   "t": "Complexe & unités · Pétrochimie",
   "d": "Six unités, trois phases : la trajectoire industrielle qui transforme le gaz de Sédigui et les fractions du brut en ammoniac, engrais, méthanol et dérivés, au Tchad.",
   "s": "Raffinage",
@@ -665,7 +665,7 @@
   "k": "La molécule transformée, les intrants au Tchad Transformer le gaz et le brut en valeur locale. Ce que nous mettons en œuvre Du problème réel à la réponse EnerTchad Adossée, séquencée, substitutive : la méthode Pétrochimi Ce que la Pétrochimie propose aux tiers."
  },
  {
-  "u": "/petrochimie/marches",
+  "u": "/petrochimie/produits#debouches",
   "t": "Marchés & applications · Pétrochimie",
   "d": "Agriculture, BTP, industrie et amont pétrolier : à qui servent les molécules du complexe pétrochimique, et quels imports elles remplacent au Tchad.",
   "s": "Raffinage",
@@ -698,13 +698,6 @@
   "d": "Feuille de route EnerTchad : sept chantiers phares — E&P, pilotes EOR, mini-raffineries IA, intrants chimiques et hybridation.",
   "s": "Site",
   "k": "Ce que ces chantiers visent à apporter au pays. Nos chantiers phares Comment nous conduisons un chantier : cinq règles De la roche-mère à la pompe, bâti au Tchad."
- },
- {
-  "u": "/publications",
-  "t": "Publications & documents",
-  "d": "Fiche investisseur, kit média, brochure, charte et ressources pédagogiques : tous les documents officiels d’EnerTchad, téléchargeables librement.",
-  "s": "Site",
-  "k": "Investisseurs Opérations & partenaires Marque & presse Société Pédagogie De la roche-mère à la pompe, bâti au Tchad."
  },
  {
   "u": "/recherche",
@@ -742,7 +735,7 @@
   "k": "Une pétrolière née autrement. Station mobile Opérateur né numérique Modèle actif-léger EOR & Water-to-Value Énergie de site autonome"
  },
  {
-  "u": "/technologies/outils",
+  "u": "/technologies/#apps",
   "t": "Outils digitaux & données",
   "d": "La pile d’outils digitaux d’EnerTchad : configurateur de service, calculateur du baril, données, IA et jumeaux numériques au service de l’exploitation.",
   "s": "Technologies",
@@ -910,7 +903,7 @@
   "k": "stratégie doctrine souveraineté énergétique marché national export autosuffisance"
  },
  {
-  "u": "/gaz",
+  "u": "/petrochimie/produits#constat",
   "t": "Le gaz, d’un bout à l’autre de la chaîne",
   "d": "Le gaz associé au pétrole tchadien, aujourd’hui torché : captage au puits, engrais et GPL, bouteille de cuisson, énergie des sites isolés. Cibles d’une société nouvellement constituée.",
   "s": "Site",
@@ -931,14 +924,14 @@
   "k": "en bref profil fiche synthèse résumé société capital dirigeants chiffres clés"
  },
  {
-  "u": "/leadership",
+  "u": "/societe#direction",
   "t": "Leadership · direction et conseil",
   "d": "Qui porte EnerTchad : les deux mandats attribués, les quatre organes de la SA OHADA, les six fonctions de tête et les comités visés, avec leur état réel.",
   "s": "Site",
   "k": "direction dirigeants conseil d’administration président PCA directeur général DG organes mandats comités équipe"
  },
  {
-  "u": "/rapports",
+  "u": "/publications#a-paraitre",
   "t": "Rapports · publiés et à paraître",
   "d": "Les rapports d’EnerTchad : ce qui est publié aujourd’hui et ce qui paraîtra — durabilité, paiements aux États, comptes — avec l’échéance de chacun.",
   "s": "Site",
@@ -952,7 +945,7 @@
   "k": "sources méthode chiffres secteur cible estimation vérification données CSV registre"
  },
  {
-  "u": "/conformite",
+  "u": "/ethique#socle",
   "t": "Conformité",
   "d": "La conformité d’EnerTchad pièce par pièce : code de conduite, anti-corruption, canal d’alerte, paiements aux États, référentiels visés et leur statut.",
   "s": "Site",

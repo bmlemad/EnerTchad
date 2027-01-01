@@ -10,14 +10,12 @@ const base = process.env.SITE_URL || 'https://enertchad.com/';
 const picks = [
   ['/aval/distribution', 'dist-force', 'camion-route'], ['/aval/produits', 'mini-raffinerie-prod', 'raffinerie-jour'],
   ['/petrochimie/raffinage', 'mini-raffinerie-modele', 'complexe-industriel'], ['/aval/reseau', 'reseau-services', 'dunes-sahara'],
-  ['/petrochimie/chimie-eor', 'chimie-eor', 'complexe-industriel'], ['/petrochimie/complexe', 'phasage', 'raffinerie-jour'],
-  ['/petrochimie/marches', 'substitution', 'camion-route'], ['/petrochimie/produits', 'petrochimie', 'flamme-gaz'],
+  ['/petrochimie/produits', 'petrochimie', 'flamme-gaz'], // 1er janv. 2027 : chimie EOR, complexe et marchés fusionnés
   // 7 décembre 2026 : /amont/collecte n'a plus de scène — sa section « engagements » a été retirée le 4 décembre (ec1033c13).
   ['/aval/desserte', 'corridor-flux', 'camion-route'],
   ['/aval/integrite', 'inter-services', 'complexe-industriel'], ['/aval/sites', 'sit-jalons', 'village-sahel'],
-  ['/technologies/outils', 'out-usages', 'lac-tchad-espace'],
   // Lot 133 : pages racine
-  ['/societe', 'g568-z', 'pipeline'], ['/engagements', 'esg', 'lac-tchad-espace'], ['/innovation', 'inn-terrain', 'solaire-champ'],
+  ['/societe', 'g568-z', 'pipeline'], ['/engagements', 'esg', 'lac-tchad-espace'],
   ['/projets', 'feuille-de-route', 'unite-petrochimie'], ['/carrieres', 'metiers', 'chantier-ferraillage'],
   ['/communautes', 'contenu-local', 'dunes-sahara'], ['/cibles-2030', 'cib-tenue', 'pompe-petrole'],
   ['/savoirs', 'savoirs-gouvernance', 'flamme-gaz'], ['/achats', 'orientation', 'raffinerie-jour'],

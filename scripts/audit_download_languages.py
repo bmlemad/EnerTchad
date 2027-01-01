@@ -24,9 +24,9 @@ for page in root.rglob('*.html'):
         visible = html.unescape(re.sub(r'<[^>]+>', ' ', anchor))
         if not re.search(r'\b' + language + r'\b|\b' + doc['language'].upper() + r'\b', visible, re.I):
             errors.append(str(page) + ': missing ' + language + ' label for ' + doc['path'])
-brochure = (root / 'brochure-en.html').read_text(encoding='utf-8')
+brochure = (root / 'publications-en.html').read_text(encoding='utf-8')  # 1er janv. 2027 : la page Brochure est retirée ; Publications porte le PDF
 if 'href="/Brochure_EnerTchad_EN.pdf"' not in brochure:
-    errors.append('English brochure landing page does not link to the English PDF')
+    errors.append('English publications page does not link to the English brochure PDF')
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f'English download languages verified: {count} registered foreign-language document links')
