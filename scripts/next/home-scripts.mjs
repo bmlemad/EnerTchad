@@ -22,7 +22,7 @@ const DEFERRED = /<script\b(?=[^>]*\sdefer\b)(?![^>]*\stype=)([^>]*)\ssrc="(\/as
 
 // The visible mobile menu can be activated while its deferred controller is still downloading.
 // Do not emulate the controller: deliver the intended activation only once it has installed
-// aria-expanded and its listener. A second activation, Escape, leaving the toggle, desktop
+// the explicit readiness marker and its listener. A second activation, Escape, leaving the toggle, desktop
 // resize, pagehide or a timeout cancels the pending intent.
 export function queueEarlyMenu(doc, win, start) {
   if (!doc.addEventListener || !win.matchMedia || !win.MutationObserver) return;
@@ -38,7 +38,7 @@ export function queueEarlyMenu(doc, win, start) {
   }
   doc.addEventListener('click', function (event) {
     const toggle = event.target?.closest?.('#navTog');
-    if (!toggle || !mobile.matches || toggle.hasAttribute('aria-expanded') || toggle.disabled) {
+    if (!toggle || !mobile.matches || toggle.hasAttribute('data-et-menu-ready') || toggle.disabled) {
       if (pending && toggle !== pending.toggle) cancel();
       return;
     }
@@ -47,14 +47,14 @@ export function queueEarlyMenu(doc, win, start) {
     if (pending) { cancel(); return; }
     const q = { toggle };
     q.observer = new win.MutationObserver(function () {
-      if (pending !== q || !toggle.hasAttribute('aria-expanded')) return;
+      if (pending !== q || !toggle.hasAttribute('data-et-menu-ready')) return;
       cancel();
       if (toggle.isConnected && mobile.matches && !toggle.disabled &&
           toggle.getAttribute('aria-expanded') === 'false') toggle.click();
     });
     pending = q;
     toggle.setAttribute('aria-busy', 'true');
-    q.observer.observe(toggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+    q.observer.observe(toggle, { attributes: true, attributeFilter: ['data-et-menu-ready'] });
     q.timer = setTimeout(cancel, 15000);
     start();
   }, true);

@@ -67,6 +67,7 @@ function setMenu(open){
 tog.setAttribute('aria-expanded','false');
 tog.setAttribute('aria-controls','navLinks');
 tog.addEventListener('click',()=>setMenu(!links.classList.contains('open')));
+tog.setAttribute('data-et-menu-ready','true');
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 /* accordéon méga-menu mobile (chrome commun) — nav_a.js ne gère l'ouverture au clic que sur desktop (>=1241px) ; ici le tactile <1241px */
 (function(){
