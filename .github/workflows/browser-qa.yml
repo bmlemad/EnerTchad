@@ -5,6 +5,10 @@ on:
   pull_request:
     paths:
       - 'qa/**'
+      - 'index.html'
+      - 'index-en.html'
+      - 'scripts/next/home-scripts.mjs'
+      - 'assets/chrome/c_ac04328f0f47.js'
       - '.github/workflows/browser-qa.yml'
       - 'assets/chrome/u2_75a2c4383ddf.js'
       - 'assets/chrome/hub-aval-base.css'
