@@ -4,6 +4,12 @@ on:
     paths:
       - 'scripts/qa/ultra-phase1.py'
       - 'scripts/test_home_signature.py'
+      - 'index.html'
+      - 'index-en.html'
+      - 'ar.html'
+      - 'scripts/next/home-scripts.mjs'
+      - 'scripts/next/home-scripts.test.mjs'
+      - 'assets/chrome/c_ac04328f0f47.js'
       - 'lib/home-signature.js'
       - 'assets/chrome/home-signature-2027.css'
       - 'scripts/critical/reextract_home.py'

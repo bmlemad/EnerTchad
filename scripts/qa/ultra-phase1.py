@@ -328,7 +328,8 @@ def run_early_menu(browser, route, scenario):
         assert response and response.ok
         toggle=page.locator('#navTog')
         expect(toggle).to_be_visible(timeout=10000)
-        assert toggle.get_attribute('aria-expanded') is None, 'controller was not held'
+        assert toggle.get_attribute('aria-expanded') == 'false', 'initial collapsed state must be explicit'
+        assert toggle.get_attribute('data-et-menu-ready') is None, 'controller was not held'
         if scenario=='touch':
             toggle.tap(timeout=10000)
         else:
@@ -349,6 +350,7 @@ def run_early_menu(browser, route, scenario):
         assert len(held)==1, 'expected exactly one delayed controller request'
         held.pop().continue_()
         expected='true' if scenario in ('keyboard','touch') else 'false'
+        expect(toggle).to_have_attribute('data-et-menu-ready','true',timeout=15000)
         expect(toggle).to_have_attribute('aria-expanded',expected,timeout=15000)
         expect(toggle).not_to_have_attribute('aria-busy','true')
         # Confirm the unmodified controller handles the next activation normally.

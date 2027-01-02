@@ -62,7 +62,7 @@ test('a load listener added after the page has loaded still runs', async () => {
 
 
 function earlyMenuFixture() {
-  const listeners = new Map(), windowListeners = new Map(), attrs = new Map();
+  const listeners = new Map(), windowListeners = new Map(), attrs = new Map([['aria-expanded', 'false']]);
   const mq = { matches: true };
   let observed, starts = 0, clicks = 0;
   const toggle = {
@@ -91,13 +91,15 @@ function earlyMenuFixture() {
     listeners.get('click')({ target: toggle, preventDefault() { prevented = true; }, stopImmediatePropagation() {} });
     return prevented;
   }
-  function ready() { attrs.set('aria-expanded', 'false'); observed?.(); }
+  function ready() { attrs.set('data-et-menu-ready', 'true'); observed?.(); }
   return { listeners, windowListeners, toggle, mq, activate, ready,
     get clicks() { return clicks; }, get starts() { return starts; } };
 }
 
 test('early activation starts loading and opens only once when the real controller is ready', () => {
   const f = earlyMenuFixture();
+  assert.equal(f.toggle.getAttribute('aria-expanded'), 'false');
+  assert(!f.toggle.hasAttribute('data-et-menu-ready'));
   assert(f.activate());
   assert.equal(f.toggle.getAttribute('aria-busy'), 'true');
   assert.equal(f.starts, 1);

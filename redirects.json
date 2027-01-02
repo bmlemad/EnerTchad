@@ -1890,6 +1890,266 @@
       "source": "/marche-en",
       "destination": "/aval/distribution-en",
       "permanent": true
+    },
+    {
+      "source": "/brochure-en.html",
+      "destination": "/publications-en",
+      "permanent": true
+    },
+    {
+      "source": "/brochure-en/",
+      "destination": "/publications-en",
+      "permanent": true
+    },
+    {
+      "source": "/brochure.html",
+      "destination": "/publications",
+      "permanent": true
+    },
+    {
+      "source": "/brochure/",
+      "destination": "/publications",
+      "permanent": true
+    },
+    {
+      "source": "/conformite-en.html",
+      "destination": "/ethique-en",
+      "permanent": true
+    },
+    {
+      "source": "/conformite-en/",
+      "destination": "/ethique-en",
+      "permanent": true
+    },
+    {
+      "source": "/conformite.html",
+      "destination": "/ethique",
+      "permanent": true
+    },
+    {
+      "source": "/conformite/",
+      "destination": "/ethique",
+      "permanent": true
+    },
+    {
+      "source": "/durabilite-en.html",
+      "destination": "/transition-energetique-en",
+      "permanent": true
+    },
+    {
+      "source": "/durabilite-en/",
+      "destination": "/transition-energetique-en",
+      "permanent": true
+    },
+    {
+      "source": "/durabilite.html",
+      "destination": "/transition-energetique/",
+      "permanent": true
+    },
+    {
+      "source": "/durabilite/",
+      "destination": "/transition-energetique/",
+      "permanent": true
+    },
+    {
+      "source": "/gaz-en.html",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/gaz-en/",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/gaz.html",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/gaz/",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/innovation-en.html",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/innovation-en/",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/innovation.html",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/innovation/",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/leadership-en.html",
+      "destination": "/societe-en",
+      "permanent": true
+    },
+    {
+      "source": "/leadership-en/",
+      "destination": "/societe-en",
+      "permanent": true
+    },
+    {
+      "source": "/leadership.html",
+      "destination": "/societe",
+      "permanent": true
+    },
+    {
+      "source": "/leadership/",
+      "destination": "/societe",
+      "permanent": true
+    },
+    {
+      "source": "/marche-en.html",
+      "destination": "/aval/distribution-en",
+      "permanent": true
+    },
+    {
+      "source": "/marche-en/",
+      "destination": "/aval/distribution-en",
+      "permanent": true
+    },
+    {
+      "source": "/marche.html",
+      "destination": "/aval/distribution",
+      "permanent": true
+    },
+    {
+      "source": "/marche/",
+      "destination": "/aval/distribution",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/chimie-eor-en.html",
+      "destination": "/amont/eor-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/chimie-eor-en/",
+      "destination": "/amont/eor-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/chimie-eor.html",
+      "destination": "/amont/eor",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/chimie-eor/",
+      "destination": "/amont/eor",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/complexe-en.html",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/complexe-en/",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/complexe.html",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/complexe/",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/marches-en.html",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/marches-en/",
+      "destination": "/petrochimie/produits-en",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/marches.html",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/petrochimie/marches/",
+      "destination": "/petrochimie/produits",
+      "permanent": true
+    },
+    {
+      "source": "/rapports-en.html",
+      "destination": "/publications-en",
+      "permanent": true
+    },
+    {
+      "source": "/rapports-en/",
+      "destination": "/publications-en",
+      "permanent": true
+    },
+    {
+      "source": "/rapports.html",
+      "destination": "/publications",
+      "permanent": true
+    },
+    {
+      "source": "/rapports/",
+      "destination": "/publications",
+      "permanent": true
+    },
+    {
+      "source": "/recit-en.html",
+      "destination": "/nos-activites-en",
+      "permanent": true
+    },
+    {
+      "source": "/recit-en/",
+      "destination": "/nos-activites-en",
+      "permanent": true
+    },
+    {
+      "source": "/recit.html",
+      "destination": "/nos-activites",
+      "permanent": true
+    },
+    {
+      "source": "/recit/",
+      "destination": "/nos-activites",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/outils-en.html",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/outils-en/",
+      "destination": "/technologies-en",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/outils.html",
+      "destination": "/technologies/",
+      "permanent": true
+    },
+    {
+      "source": "/technologies/outils/",
+      "destination": "/technologies/",
+      "permanent": true
     }
   ],
   "headers": [
